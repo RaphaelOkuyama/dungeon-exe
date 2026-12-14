@@ -195,7 +195,7 @@
   padding: 10px 22px;
 }
 .panel-screen > .row .ghost {
-  padding-left: 0;
+  border-color: var(--line);
 }
 .lang {
   display: grid;
