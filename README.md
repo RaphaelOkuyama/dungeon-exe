@@ -62,6 +62,8 @@ Os interpretadores cobrem um subconjunto de cada linguagem. Java e C# são compa
 
 O histórico está em [docs/PROGRESS.md](docs/PROGRESS.md) e o desenho do jogo em [docs/GDD.md](docs/GDD.md).
 
+Feito com TypeScript, React, Vite, Phaser, Monaco, Zustand e Zod.
+
 ## Licença
 
-[MIT](LICENSE). Os casos de `tests/test262` têm [licença própria](tests/test262/LICENSE).
+[MIT](LICENSE), © 2026 Raphael Okuyama. Os casos de `tests/test262` têm [licença própria](tests/test262/LICENSE).
