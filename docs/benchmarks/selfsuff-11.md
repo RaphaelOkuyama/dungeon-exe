@@ -1,0 +1,6 @@
+| Política           | Semente | Entregues | Último terço | Δ moedas | Compras | Vendas | Δ gelatina 1/3 | Δ ossos 1/3 | Δ cristais 1/3 | Energia usada | Energia final | Núcleos gastos | Lotes no fim | Sustentável |
+| ------------------ | ------: | --------: | -----------: | -------: | ------: | -----: | -------------: | ----------: | -------------: | ------------: | ------------: | -------------: | ------------ | :---------: |
+| autossuficiente    |      29 |        42 |            0 |    12031 |       0 |      0 |           1519 |           0 |              0 |             0 |            30 |              0 | READY 2      |     não     |
+| autossuficiente    |      71 |        42 |            0 |    12038 |       0 |      0 |           1510 |           0 |              0 |             0 |            30 |              0 | READY 2      |     não     |
+| demanda coordenada |      29 |        48 |            0 |    10954 |       0 |      0 |           1356 |           0 |              0 |            30 |             8 |              1 |              |     não     |
+| demanda coordenada |      71 |        48 |            0 |    11018 |       0 |      0 |           1357 |           0 |              0 |            30 |             8 |              1 |              |     não     |

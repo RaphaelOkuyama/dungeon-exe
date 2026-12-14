@@ -1,0 +1,13 @@
+cpu_loop_1x1                6.15    6.12   -0.6%
+slime_1x1                  31.23   31.02   -0.6%
+patrol_3x3                 11.32   11.61    2.6%
+patrol_8x8                  8.67    8.67      0%
+collections_8x8             2.09    2.09      0%
+economia_agua_1x1          45.77   47.07    2.8%
+economia_energia_3x3       15.22   15.47    1.7%
+economia_criaturas_2x2      6.04    6.02   -0.3%
+treino_slime               15.63   15.85    1.4%
+habilidades_treino          9.18    9.30    1.4%
+efeitos_periodicos         27.84   27.19   -2.3%
+crafting_ciclo             16.32   16.13   -1.2%
+exit=0

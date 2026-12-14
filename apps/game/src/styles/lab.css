@@ -1,0 +1,169 @@
+/* Laboratório: identidade própria (papel quadriculado claro), para não confundir com a campanha. */
+.lab {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  overflow: auto;
+  background-color: #eef3f1;
+  background-image:
+    linear-gradient(#0f766e14 1px, transparent 1px), linear-gradient(90deg, #0f766e14 1px, transparent 1px);
+  background-size: 24px 24px;
+  color: #10302c;
+  font-family: 'Cascadia Code', Consolas, monospace;
+  padding: 16px 24px 32px;
+}
+.lab button,
+.lab select,
+.lab input,
+.lab textarea {
+  font: inherit;
+  color: #10302c;
+  background: #fff;
+  border: 1px solid #0f766e66;
+  border-radius: 3px;
+  padding: 3px 8px;
+}
+.lab button:not(:disabled) {
+  cursor: pointer;
+}
+.lab button:hover:not(:disabled) {
+  background: #ccfbf1;
+}
+.lab button:disabled {
+  opacity: 0.5;
+}
+.lab-head {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  border-bottom: 2px solid #0f766e;
+  padding-bottom: 8px;
+}
+.lab-head h2 {
+  margin: 0;
+  color: #0f766e;
+}
+.lab-badge {
+  background: #0f766e;
+  color: #fff;
+  padding: 2px 8px;
+  border-radius: 3px;
+  font-size: 12px;
+}
+.lab-close {
+  margin-left: auto;
+}
+.lab-academy {
+  margin-top: 10px;
+  max-width: 64rem;
+}
+.lab-academy label {
+  display: grid;
+  gap: 4px;
+  margin: 8px 0;
+}
+.lab-academy textarea {
+  min-height: 5.5rem;
+  resize: vertical;
+}
+.lab-world {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  margin: 12px 0;
+}
+.lab-world input[type='number'] {
+  width: 90px;
+}
+.lab-hint {
+  color: #3c6560;
+  font-size: 13px;
+  width: 100%;
+  margin: 0;
+}
+.lab-tabs {
+  display: flex;
+  gap: 4px;
+  margin-bottom: 8px;
+}
+.lab-tabs .on {
+  background: #0f766e;
+  color: #fff;
+}
+.lab-body {
+  background: #ffffffcc;
+  border: 1px solid #0f766e33;
+  padding: 12px;
+}
+.lab-body table {
+  border-collapse: collapse;
+  margin-top: 8px;
+  width: 100%;
+  font-size: 13px;
+}
+.lab-body th,
+.lab-body td {
+  border: 1px solid #0f766e33;
+  padding: 3px 6px;
+  text-align: left;
+}
+.lab-body textarea {
+  width: 100%;
+}
+.lab-busy {
+  background: #fef3c7;
+  padding: 6px 10px;
+  margin-bottom: 8px;
+}
+.lab-error {
+  color: #b91c1c;
+}
+.st-PASSED {
+  color: #15803d;
+}
+.st-FAILED,
+.st-ERROR {
+  color: #b91c1c;
+}
+.st-TIMEOUT,
+.st-CANCELLED {
+  color: #a16207;
+}
+.lab-assert {
+  display: flex;
+  gap: 6px;
+  margin: 4px 0;
+}
+.lab-seek {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  margin-top: 8px;
+}
+.lab-seek input {
+  flex: 1;
+}
+.lab-file input {
+  margin-left: 6px;
+}
+.lab-trace {
+  max-height: 200px;
+  overflow: auto;
+  font-size: 12px;
+}
+@media (max-width: 760px) {
+  .lab {
+    padding: 12px;
+  }
+  .lab-head {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .lab-head h2 {
+    font-size: 18px;
+  }
+  .lab :is(select, input, textarea) {
+    max-width: 100%;
+  }
+}

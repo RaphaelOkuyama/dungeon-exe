@@ -1,0 +1,99 @@
+
+ RUN  v3.2.7 C:/dev/dungeon-exe
+
+ ✓ apps/game/src/runtime/javascript.test.ts (5 tests) 35ms
+ ✓ apps/game/src/runtime/javascript.diff.test.ts (33 tests) 67ms
+ ❯ apps/game/src/education/javascript.test.ts (50 tests | 2 failed) 2007ms
+   ✓ aprova a referência JavaScript de 'dobro' 14ms
+   ✓ aprova a referência JavaScript de 'sinal' 5ms
+   ✓ aprova a referência JavaScript de 'soma-ate' 5ms
+   ✓ aprova a referência JavaScript de 'custo' 5ms
+   ✓ aprova a referência JavaScript de 'prova-fundamentos' 5ms
+   ✓ aprova a referência JavaScript de 'positivos' 5ms
+   ✓ aprova a referência JavaScript de 'frequencias' 5ms
+   ✓ aprova a referência JavaScript de 'distintos' 3ms
+   ✓ aprova a referência JavaScript de 'pilha' 6ms
+   ✓ aprova a referência JavaScript de 'prova-estruturas' 4ms
+   ✓ aprova a referência JavaScript de 'ordenar' 4ms
+   ✓ aprova a referência JavaScript de 'busca' 5ms
+   ✓ aprova a referência JavaScript de 'alcance' 4ms
+   ✓ aprova a referência JavaScript de 'distancia' 5ms
+   ✓ aprova a referência JavaScript de 'prova-algoritmos' 7ms
+   ✓ aprova a referência JavaScript de 'estado-slime' 7ms
+   ✓ aprova a referência JavaScript de 'combate-limpo' 5ms
+   ✓ aprova a referência JavaScript de 'priorizar' 5ms
+   ✓ aprova a referência JavaScript de 'patrulha' 4ms
+   ✓ aprova a referência JavaScript de 'prova-estrategia' 3ms
+   ✓ aprova a referência JavaScript de 'contador' 6ms
+   ✓ aprova a referência JavaScript de 'sinal-guilda' 4ms
+   ✓ aprova a referência JavaScript de 'fila-guilda' 7ms
+   ✓ aprova a referência JavaScript de 'refinaria' 12ms
+   ✓ aprova a referência JavaScript de 'prova-sistemas' 14ms
+   ✓ aprova a referência JavaScript de 'testes-custo' 5ms
+   ✓ aprova a referência JavaScript de 'corrigir' 5ms
+   ✓ aprova a referência JavaScript de 'otimizar' 3ms
+   ✓ aprova a referência JavaScript de 'rocket' 8ms
+   ✓ aprova a referência JavaScript de 'prova-engenharia' 38ms
+   × aprova a referência JavaScript de 'cartografia-criptas' 165ms
+     → {"contract":"cartografia-criptas","version":1,"language":"javascript","runtimeVersion":"javascript-1","costModel":"javascript-ast-1","engine":"impl10:1e5ac728","hashes":["a837fc2f"],"configuration":"cartografia-criptas@1","limits":{"ticks":180000,"instructions":125000,"events":10000},"verdict":"OBJECTIVE_NOT_REACHED","metrics":{"ticks":22544,"instructions":21717,"computeTicks":20024,"gameplayTicks":2520,"apiCalls":1693,"invalidActions":0,"validActions":70,"events":0},"actors":[{"id":1,"instructions":21717,"computeTicks":20024,"gameplayTicks":2520,"apiCalls":1693}],"publicCases":[{"verdict":"OBJECTIVE_NOT_REACHED","message":"Alcance a saída da Cripta."}],"hidden":{"passed":0,"total":2,"verdicts":{"OBJECTIVE_NOT_REACHED":2}}}: expected 'OBJECTIVE_NOT_REACHED' to be 'APPROVED' // Object.is equality
+   × aprova a referência JavaScript de 'cavernas-ponderadas' 667ms
+     → {"contract":"cavernas-ponderadas","version":1,"language":"javascript","runtimeVersion":"javascript-1","costModel":"javascript-ast-1","engine":"impl10:1e5ac728","hashes":["a3b71ca4"],"configuration":"cavernas-ponderadas@1","limits":{"ticks":180000,"instructions":125000,"events":10000},"verdict":"PARTIALLY_APPROVED","metrics":{"ticks":147665,"instructions":138481,"computeTicks":128280,"gameplayTicks":19385,"apiCalls":10201,"invalidActions":0,"validActions":555,"events":0},"actors":[{"id":1,"instructions":138481,"computeTicks":128280,"gameplayTicks":19385,"apiCalls":10201}],"publicCases":[{"verdict":"INVALID_ACTION","message":"Orçamento de memória JavaScript excedido.","line":13}],"hidden":{"passed":1,"total":2,"verdicts":{"RUNTIME_ERROR":1}}}: expected 'PARTIALLY_APPROVED' to be 'APPROVED' // Object.is equality
+   ✓ aprova a referência JavaScript de 'escaramuca-tatica' 16ms
+   ✓ aprova a referência JavaScript de 'capturar-ladrao' 11ms
+   ✓ aprova a referência JavaScript de 'vez-da-guilda' 5ms
+   ✓ aprova a referência JavaScript de 'mapa-cooperativo' 6ms
+   ✓ aprova a referência JavaScript de 'carga-hidraulica' 10ms
+   ✓ aprova a referência JavaScript de 'refino-em-cascata' 7ms
+   ✓ aprova a referência JavaScript de 'repor-pocoes' 2ms
+   ✓ aprova a referência JavaScript de 'orcamento-de-lotes' 4ms
+   ✓ aprova a referência JavaScript de 'desafio-snake' 20ms
+   ✓ aprova a referência JavaScript de 'desafio-sokoban' 276ms
+   ✓ aprova a referência JavaScript de 'desafio-tetromino' 281ms
+   ✓ aprova a referência JavaScript de 'desafio-runes' 71ms
+   ✓ aprova a referência JavaScript de 'desafio-mirrors' 4ms
+   ✓ aprova a referência JavaScript de 'desafio-towers' 53ms
+   ✓ aprova a referência JavaScript de 'desafio-sudoku' 23ms
+   ✓ aprova a referência JavaScript de 'desafio-chess' 22ms
+   ✓ aprova a referência JavaScript de 'desafio-life' 6ms
+   ✓ chega ao andar 30 da Torre partindo do primeiro slime do Assassino 146ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  apps/game/src/education/javascript.test.ts > aprova a referência JavaScript de 'cartografia-criptas'
+AssertionError: {"contract":"cartografia-criptas","version":1,"language":"javascript","runtimeVersion":"javascript-1","costModel":"javascript-ast-1","engine":"impl10:1e5ac728","hashes":["a837fc2f"],"configuration":"cartografia-criptas@1","limits":{"ticks":180000,"instructions":125000,"events":10000},"verdict":"OBJECTIVE_NOT_REACHED","metrics":{"ticks":22544,"instructions":21717,"computeTicks":20024,"gameplayTicks":2520,"apiCalls":1693,"invalidActions":0,"validActions":70,"events":0},"actors":[{"id":1,"instructions":21717,"computeTicks":20024,"gameplayTicks":2520,"apiCalls":1693}],"publicCases":[{"verdict":"OBJECTIVE_NOT_REACHED","message":"Alcance a saída da Cripta."}],"hidden":{"passed":0,"total":2,"verdicts":{"OBJECTIVE_NOT_REACHED":2}}}: expected 'OBJECTIVE_NOT_REACHED' to be 'APPROVED' // Object.is equality
+
+Expected: "APPROVED"
+Received: "OBJECTIVE_NOT_REACHED"
+
+ ❯ apps/game/src/education/javascript.test.ts:14:50
+     12|   const scripts = [...JAVASCRIPT_REFERENCES[contract.id]!];
+     13|   const report = await evaluateContract(contract, scripts, options);
+     14|   expect(report.verdict, JSON.stringify(report)).toBe('APPROVED');
+       |                                                  ^
+     15|   expect(report.language).toBe('javascript');
+     16| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  apps/game/src/education/javascript.test.ts > aprova a referência JavaScript de 'cavernas-ponderadas'
+AssertionError: {"contract":"cavernas-ponderadas","version":1,"language":"javascript","runtimeVersion":"javascript-1","costModel":"javascript-ast-1","engine":"impl10:1e5ac728","hashes":["a3b71ca4"],"configuration":"cavernas-ponderadas@1","limits":{"ticks":180000,"instructions":125000,"events":10000},"verdict":"PARTIALLY_APPROVED","metrics":{"ticks":147665,"instructions":138481,"computeTicks":128280,"gameplayTicks":19385,"apiCalls":10201,"invalidActions":0,"validActions":555,"events":0},"actors":[{"id":1,"instructions":138481,"computeTicks":128280,"gameplayTicks":19385,"apiCalls":10201}],"publicCases":[{"verdict":"INVALID_ACTION","message":"Orçamento de memória JavaScript excedido.","line":13}],"hidden":{"passed":1,"total":2,"verdicts":{"RUNTIME_ERROR":1}}}: expected 'PARTIALLY_APPROVED' to be 'APPROVED' // Object.is equality
+
+Expected: "APPROVED"
+Received: "PARTIALLY_APPROVED"
+
+ ❯ apps/game/src/education/javascript.test.ts:14:50
+     12|   const scripts = [...JAVASCRIPT_REFERENCES[contract.id]!];
+     13|   const report = await evaluateContract(contract, scripts, options);
+     14|   expect(report.verdict, JSON.stringify(report)).toBe('APPROVED');
+       |                                                  ^
+     15|   expect(report.language).toBe('javascript');
+     16| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed | 2 passed (3)
+      Tests  2 failed | 86 passed (88)
+   Start at  16:23:54
+   Duration  3.28s (transform 665ms, setup 0ms, collect 2.48s, tests 2.11s, environment 0ms, prepare 336ms)
+

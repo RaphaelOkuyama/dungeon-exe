@@ -1,0 +1,71 @@
+
+ RUN  v3.2.7 C:/dev/dungeon-exe
+
+··································································································································stdout | apps/game/src/runtime/session.journey-final.test.ts > campanha legítima da implementação 07 > parte de uma campanha nova, vence o Rei, extrai ouro ancestral e reutiliza o mapa
+JOURNEY_FINAL {"seed":7,"steps":{"primeiro ataque":100,"primeira coleta":1600,"automação":13600,"arena 2×2":13600,"ossos":177016,"cristais":232907,"núcleos":340227,"runas":1166613,"equipamentos e consumíveis":1231410,"acesso ao Rei":1231410,"vitória e recompensa do Rei":1232646,"catalisadores":1233146,"essência":1245140,"entrada no labirinto":1245200,"primeiro ouro ancestral":1250266,"retorno com ouro ancestral":1252766,"retorno à produção":1262766,"reuso":1262826},"level":79,"techs":["attack","collect","while","enemy_sense","if","movement","else_elif","arena2","variables","compare","for_range","math","resource_sense","pos_sense","bool_ops","flow","functions","params","time_sense","tile_clear","returns","summon_basic","skeleton","vitals","mana_sense","circle","tile_sense","crystal","equipment","creature_state","crafting","lists","numeric_tools","golem","stat_sense","measure","swap","tuples","catalysts","training_field","skill_basics","rest","skill_support","enemy_analysis","skill_magic","effect_sense","alchemy","item_sense","dicts","gear_upgrade","antidote","encounters","target_sense","position_sense","dodge","charge","behavior_sense","threat_sense","weakness_sense","list_tools","dungeon_entry","sets","vision","object_sense","mechanisms","trap_sense","vision_range","rune","boss_sense","maze_craft"],"items":[{"uid":1,"def":"apprentice_sword","level":0,"ench":[]},{"uid":2,"def":"arcane_staff","level":0,"ench":[]},{"uid":3,"def":"crystal_armor","level":0,"ench":[]},{"uid":4,"def":"runic_shield","level":0,"ench":[]}],"produced":{"coins":11105,"jelly":7358,"bones":240,"crystals":241,"cores":30,"energy":0,"runes":8,"water":0,"catalyst":15,"essence":6,"ancient":2},"consumed":{"coins":7981,"jelly":726,"bones":239,"crystals":157,"cores":10,"energy":0,"runes":3,"water":0,"catalyst":15,"essence":3,"ancient":0},"maze":{"id":"maze-1","gen":3,"seed":3191800254,"completed":1,"evadable":true},"ancient":2,"ms":317}
+
+···························-·-·-························································································································································································································································-stdout | apps/game/src/runtime/session.journey07.test.ts > progressão legítima até a masmorra > campanha nova → moedas → fecho de dungeon_entry → cripta explorada por código
+JOURNEY07 24 ciclos de farm; tick 171729 passos 900 descobertas 48 objetivos no_waste
+
+···············································································stdout | apps/game/src/runtime/guildSession.journey.test.ts > forma a Grande Guilda a partir de uma campanha nova
+JOURNEY_08 {"seed":7,"fourAt":179600,"tick":605146,"capacity":32,"activeMembers":32,"techs":["attack","collect","while","enemy_sense","if","movement","arena2","variables","compare","for_range","math","bool_ops","print_tech","resource_sense","time_sense","tile_clear","summon_basic","skeleton","guild_company","lists","guild_reservations","guild_messages","guild_memory","dicts","cost_sense","guild_sync","guild_group","guild_tasks","else_elif","pos_sense","arena3","flow","arena4","tuples","sets","circle","tile_sense","crystal","vitals","catalysts","training_field","encounters","target_sense","position_sense","behavior_sense","threat_sense","numeric_tools","list_tools","dungeon_entry","creature_state","golem","vision","object_sense","mechanisms","vision_range","maze_craft","guild_squad","guild_order","guild_grand"],"produced":{"coins":16901,"jelly":5253,"bones":282,"crystals":231,"cores":44,"energy":0,"runes":0,"water":0,"catalyst":15,"essence":6,"ancient":2},"consumed":{"coins":13431,"jelly":1436,"bones":269,"crystals":146,"cores":30,"energy":0,"runes":0,"water":0,"catalyst":15,"essence":2,"ancient":2}}
+
+····························-······················stdout | apps/game/src/balance/balance.test.ts > balanceamento por simulação (interpretador e motor reais) > relatório (30 min simulados)
+
+### Resultados em 30 minutos simulados (seed 1)
+
+| Estratégia | Moedas/min | Recursos/min | Ticks | Movimentos | Ataques válidos | Ataques no vazio | Ocioso | Nível | Arena |
+|---|---|---|---|---|---|---|---|---|---|
+| A — Parado na origem | 61.8 | 123.6 | 180000 | 0 | 1855 | 3 | 0% | 39 | 1×1 |
+| B — Condicional com sensores | 58.9 | 117.8 | 180000 | 0 | 1768 | 0 | 0% | 38 | 1×1 |
+| C — Patrulha | 147.5 | 199 | 180000 | 1762 | 1545 | 0 | 0% | 35 | 8×8 |
+| D — Patrulha modular | 139.8 | 188.8 | 180000 | 1689 | 1471 | 0 | 0% | 34 | 8×8 |
+
+| Tempo até (min) | A | B | C | D |
+|---|---|---|---|---|
+| collect | 0.0 | 0.0 | 0.0 | 0.0 |
+| while | 0.1 | 0.1 | 0.1 | 0.1 |
+| enemy_sense | — | 0.3 | 0.3 | 0.3 |
+| if | — | 0.6 | 0.6 | 0.6 |
+| movement | — | — | 0.9 | 0.9 |
+| arena2 | — | — | 1.3 | 1.3 |
+| for_range | — | — | 1.3 | 1.3 |
+| arena3 | — | — | 1.4 | 1.7 |
+| functions | — | — | — | 1.4 |
+| arena4 | — | — | 3.5 | 4.9 |
+| arena5 | — | — | 9.5 | 11.0 |
+| arena8 | — | — | 14.5 | 16.2 |
+
+
+### Resultados em 10 minutos simulados (seed 1)
+
+| Estratégia | Moedas/min | Recursos/min | Ticks | Movimentos | Ataques válidos | Ataques no vazio | Ocioso | Nível | Arena |
+|---|---|---|---|---|---|---|---|---|---|
+| A — Parado na origem | 53.6 | 107.1 | 60000 | 0 | 537 | 3 | 0.1% | 21 | 1×1 |
+| B — Condicional com sensores | 50.4 | 100.7 | 60000 | 0 | 505 | 0 | 0% | 20 | 1×1 |
+| C — Patrulha | 117.6 | 162.1 | 60000 | 507 | 446 | 0 | 0% | 19 | 5×5 |
+| D — Patrulha modular | 105.2 | 145.7 | 60000 | 466 | 406 | 0 | 0% | 18 | 4×4 |
+
+| Tempo até (min) | A | B | C | D |
+|---|---|---|---|---|
+| collect | 0.0 | 0.0 | 0.0 | 0.0 |
+| while | 0.1 | 0.1 | 0.1 | 0.1 |
+| enemy_sense | — | 0.3 | 0.3 | 0.3 |
+| if | — | 0.6 | 0.6 | 0.6 |
+| movement | — | — | 0.9 | 0.9 |
+| arena2 | — | — | 1.3 | 1.3 |
+| for_range | — | — | 1.3 | 1.3 |
+| arena3 | — | — | 1.4 | 1.7 |
+| functions | — | — | — | 1.4 |
+| arena4 | — | — | 3.5 | 4.9 |
+| arena5 | — | — | 9.5 | — |
+| arena8 | — | — | — | — |
+
+
+·····························································································································································································································--··-··-----························
+
+ Test Files  49 passed | 8 skipped (57)
+      Tests  785 passed | 13 skipped (798)
+   Start at  21:44:13
+   Duration  5.42s (transform 2.37s, setup 0ms, collect 14.16s, tests 16.09s, environment 10ms, prepare 9.22s)
+

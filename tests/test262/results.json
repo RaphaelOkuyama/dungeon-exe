@@ -1,0 +1,1151 @@
+{
+  "revision": "022c08cbd30ff8936afc56e4dca5862fba8388af",
+  "total": 250,
+  "summary": {
+    "pass": 110,
+    "fail": 48,
+    "excluded": 92
+  },
+  "outcomes": [
+    {
+      "path": "test/built-ins/Array/prototype/forEach/15.4.4.18-7-2.js",
+      "result": "excluded",
+      "reason": "perfil: Construção JavaScript indisponível neste perfil (UnaryExpression)."
+    },
+    {
+      "path": "test/built-ins/Map/newtarget.js",
+      "result": "fail",
+      "reason": "runtime: Valor não é uma função."
+    },
+    {
+      "path": "test/built-ins/Map/prototype/entries/returns-iterator-empty.js",
+      "result": "pass"
+    },
+    {
+      "path": "test/built-ins/Math/proto.js",
+      "result": "fail",
+      "reason": "runtime: Valor não é uma função."
+    },
+    {
+      "path": "test/built-ins/Math/E/value.js",
+      "result": "pass"
+    },
+    {
+      "path": "test/built-ins/Math/LN10/value.js",
+      "result": "fail",
+      "reason": "runtime: Test262Error: esperado number, obtido undefined"
+    },
+    {
+      "path": "test/built-ins/Math/LN2/value.js",
+      "result": "fail",
+      "reason": "runtime: Test262Error: esperado number, obtido undefined"
+    },
+    {
+      "path": "test/built-ins/Math/LOG10E/value.js",
+      "result": "fail",
+      "reason": "runtime: Test262Error: esperado number, obtido undefined"
+    },
+    {
+      "path": "test/built-ins/Math/LOG2E/value.js",
+      "result": "fail",
+      "reason": "runtime: Test262Error: esperado number, obtido undefined"
+    },
+    {
+      "path": "test/built-ins/Math/PI/value.js",
+      "result": "pass"
+    },
+    {
+      "path": "test/built-ins/Math/SQRT1_2/value.js",
+      "result": "fail",
+      "reason": "runtime: Test262Error: esperado number, obtido undefined"
+    },
+    {
+      "path": "test/built-ins/Math/SQRT2/value.js",
+      "result": "fail",
+      "reason": "runtime: Test262Error: esperado number, obtido undefined"
+    },
+    {
+      "path": "test/built-ins/Math/abs/absolute-value.js",
+      "result": "pass"
+    },
+    {
+      "path": "test/built-ins/Math/acos/S15.8.2.2_A2.js",
+      "result": "fail",
+      "reason": "runtime: Valor não é uma função."
+    },
+    {
+      "path": "test/built-ins/Math/acosh/nan-returns.js",
+      "result": "fail",
+      "reason": "runtime: Valor não é uma função."
+    },
+    {
+      "path": "test/built-ins/Math/asin/S15.8.2.3_A3.js",
+      "result": "fail",
+      "reason": "runtime: Valor não é uma função."
+    },
+    {
+      "path": "test/built-ins/Math/asinh/asinh-specialVals.js",
+      "result": "fail",
+      "reason": "runtime: Valor não é uma função."
+    },
+    {
+      "path": "test/built-ins/Math/atan/S15.8.2.4_A3.js",
+      "result": "fail",
+      "reason": "runtime: Valor não é uma função."
+    },
+    {
+      "path": "test/built-ins/Math/atan2/S15.8.2.5_A8.js",
+      "result": "fail",
+      "reason": "runtime: Valor não é uma função."
+    },
+    {
+      "path": "test/built-ins/Math/atanh/atanh-specialVals.js",
+      "result": "fail",
+      "reason": "runtime: Valor não é uma função."
+    },
+    {
+      "path": "test/built-ins/Math/cbrt/cbrt-specialValues.js",
+      "result": "fail",
+      "reason": "runtime: Valor não é uma função."
+    },
+    {
+      "path": "test/built-ins/Math/ceil/S15.8.2.6_A3.js",
+      "result": "pass"
+    },
+    {
+      "path": "test/built-ins/Math/clz32/int32bit.js",
+      "result": "fail",
+      "reason": "runtime: Valor não é uma função."
+    },
+    {
+      "path": "test/built-ins/Math/cos/S15.8.2.7_A5.js",
+      "result": "fail",
+      "reason": "runtime: Valor não é uma função."
+    },
+    {
+      "path": "test/built-ins/Math/cosh/cosh-specialVals.js",
+      "result": "fail",
+      "reason": "runtime: Valor não é uma função."
+    },
+    {
+      "path": "test/built-ins/Math/exp/S15.8.2.8_A5.js",
+      "result": "fail",
+      "reason": "runtime: Valor não é uma função."
+    },
+    {
+      "path": "test/built-ins/Math/expm1/expm1-specialVals.js",
+      "result": "fail",
+      "reason": "runtime: Valor não é uma função."
+    },
+    {
+      "path": "test/built-ins/Math/floor/S15.8.2.9_A1.js",
+      "result": "pass"
+    },
+    {
+      "path": "test/built-ins/Math/fround/value-convertion.js",
+      "result": "fail",
+      "reason": "runtime: Valor não é uma função."
+    },
+    {
+      "path": "test/built-ins/Math/hypot/Math.hypot_Success_2.js",
+      "result": "pass"
+    },
+    {
+      "path": "test/built-ins/Math/imul/results.js",
+      "result": "fail",
+      "reason": "runtime: Valor não é uma função."
+    },
+    {
+      "path": "test/built-ins/Math/log/S15.8.2.10_A4.js",
+      "result": "pass"
+    },
+    {
+      "path": "test/built-ins/Math/log10/Log10-specialVals.js",
+      "result": "fail",
+      "reason": "runtime: Valor não é uma função."
+    },
+    {
+      "path": "test/built-ins/Math/log1p/specific-results.js",
+      "result": "fail",
+      "reason": "runtime: Valor não é uma função."
+    },
+    {
+      "path": "test/built-ins/Math/log2/log2-basicTests.js",
+      "result": "fail",
+      "reason": "runtime: Valor não é uma função."
+    },
+    {
+      "path": "test/built-ins/Math/max/S15.8.2.11_A1.js",
+      "result": "pass"
+    },
+    {
+      "path": "test/built-ins/Math/min/Math.min_each-element-coerced.js",
+      "result": "fail",
+      "reason": "runtime: Test262Error: esperado 1, obtido 0"
+    },
+    {
+      "path": "test/built-ins/Math/pow/applying-the-exp-operator_A17.js",
+      "result": "pass"
+    },
+    {
+      "path": "test/built-ins/Math/random/S15.8.2.14_A1.js",
+      "result": "fail",
+      "reason": "runtime: Valor não é uma função."
+    },
+    {
+      "path": "test/built-ins/Math/round/S15.8.2.15_A3.js",
+      "result": "pass"
+    },
+    {
+      "path": "test/built-ins/Math/sign/sign-specialVals.js",
+      "result": "pass"
+    },
+    {
+      "path": "test/built-ins/Math/sin/S15.8.2.16_A1.js",
+      "result": "fail",
+      "reason": "runtime: Valor não é uma função."
+    },
+    {
+      "path": "test/built-ins/Math/sinh/sinh-specialVals.js",
+      "result": "fail",
+      "reason": "runtime: Valor não é uma função."
+    },
+    {
+      "path": "test/built-ins/Math/sqrt/S15.8.2.17_A3.js",
+      "result": "pass"
+    },
+    {
+      "path": "test/built-ins/Math/tan/S15.8.2.18_A4.js",
+      "result": "fail",
+      "reason": "runtime: Valor não é uma função."
+    },
+    {
+      "path": "test/built-ins/Math/tanh/tanh-specialVals.js",
+      "result": "fail",
+      "reason": "runtime: Valor não é uma função."
+    },
+    {
+      "path": "test/built-ins/Math/trunc/Math.trunc_PosDecimal.js",
+      "result": "pass"
+    },
+    {
+      "path": "test/built-ins/Object/keys/15.2.3.14-5-a-4.js",
+      "result": "excluded",
+      "reason": "perfil: Construção JavaScript indisponível neste perfil (UnaryExpression)."
+    },
+    {
+      "path": "test/built-ins/Set/set-iterable.js",
+      "result": "pass"
+    },
+    {
+      "path": "test/built-ins/Set/prototype/add/does-not-have-setdata-internal-slot-set-prototype.js",
+      "result": "excluded",
+      "reason": "perfil (execução): Propriedade prototype indisponível neste perfil."
+    },
+    {
+      "path": "test/built-ins/String/prototype/search/S15.5.4.12_A2_T7.js",
+      "result": "excluded",
+      "reason": "perfil (execução): Construtor indisponível."
+    },
+    {
+      "path": "test/language/block-scope/leave/nested-block-let-declaration-only-shadows-outer-parameter-value-1.js",
+      "result": "excluded",
+      "reason": "perfil: Construção JavaScript indisponível neste perfil (LabeledStatement)."
+    },
+    {
+      "path": "test/language/block-scope/return-from/block-let.js",
+      "result": "pass"
+    },
+    {
+      "path": "test/language/block-scope/shadowing/catch-parameter-shadowing-function-parameter-name.js",
+      "result": "pass"
+    },
+    {
+      "path": "test/language/block-scope/syntax/redeclaration/function-name-redeclaration-attempt-with-function.js",
+      "result": "pass"
+    },
+    {
+      "path": "test/language/expressions/addition/S11.6.1_A4_T1.js",
+      "result": "excluded",
+      "reason": "perfil (execução): isNaN não está definido."
+    },
+    {
+      "path": "test/language/expressions/array/spread-err-mult-err-unresolvable.js",
+      "result": "pass"
+    },
+    {
+      "path": "test/language/expressions/arrow-function/cannot-override-this-with-thisArg.js",
+      "result": "excluded",
+      "reason": "perfil: Construção JavaScript indisponível neste perfil (ThisExpression)."
+    },
+    {
+      "path": "test/language/expressions/assignment/member-expr-ident-name-this-escaped.js",
+      "result": "pass"
+    },
+    {
+      "path": "test/language/expressions/assignmenttargettype/direct-plus-plus-unaryexpression.js",
+      "result": "pass"
+    },
+    {
+      "path": "test/language/expressions/async-arrow-function/early-errors-arrow-body-contains-super-property.js",
+      "result": "pass"
+    },
+    {
+      "path": "test/language/expressions/async-function/early-errors-expression-body-contains-super-property.js",
+      "result": "pass"
+    },
+    {
+      "path": "test/language/expressions/await/await-in-function.js",
+      "result": "pass"
+    },
+    {
+      "path": "test/language/expressions/bitwise-and/S11.10.1_A3_T1.2.js",
+      "result": "excluded",
+      "reason": "perfil (execução): Construtor indisponível."
+    },
+    {
+      "path": "test/language/expressions/bitwise-not/S11.4.8_A2.1_T2.js",
+      "result": "excluded",
+      "reason": "perfil (execução): ReferenceError não está definido."
+    },
+    {
+      "path": "test/language/expressions/bitwise-or/S11.10.3_A2.1_T1.js",
+      "result": "pass"
+    },
+    {
+      "path": "test/language/expressions/bitwise-xor/S11.10.2_A2.1_T2.js",
+      "result": "excluded",
+      "reason": "perfil (execução): ReferenceError não está definido."
+    },
+    {
+      "path": "test/language/expressions/call/S11.2.3_A4_T3.js",
+      "result": "excluded",
+      "reason": "perfil (execução): Conversão de função para primitivo indisponível."
+    },
+    {
+      "path": "test/language/expressions/class/method/params-trailing-comma-multiple.js",
+      "result": "excluded",
+      "reason": "perfil: Construção JavaScript indisponível neste perfil (ClassExpression)."
+    },
+    {
+      "path": "test/language/expressions/comma/S11.14_A2.1_T2.js",
+      "result": "excluded",
+      "reason": "perfil: Construção JavaScript indisponível neste perfil (SequenceExpression)."
+    },
+    {
+      "path": "test/language/expressions/compound-assignment/S11.13.2_A4.3_T2.5.js",
+      "result": "excluded",
+      "reason": "perfil (execução): Construtor indisponível."
+    },
+    {
+      "path": "test/language/expressions/concatenation/S9.8_A1_T2.js",
+      "result": "excluded",
+      "reason": "perfil (execução): eval não está definido."
+    },
+    {
+      "path": "test/language/expressions/conditional/S11.12_A2.1_T5.js",
+      "result": "pass"
+    },
+    {
+      "path": "test/language/expressions/delete/member-computed-reference-undefined.js",
+      "result": "excluded",
+      "reason": "perfil: Construção JavaScript indisponível neste perfil (UnaryExpression)."
+    },
+    {
+      "path": "test/language/expressions/division/S11.5.2_A4_T7.js",
+      "result": "excluded",
+      "reason": "perfil (execução): isNaN não está definido."
+    },
+    {
+      "path": "test/language/expressions/does-not-equals/S11.9.2_A7.5.js",
+      "result": "excluded",
+      "reason": "perfil (execução): Construtor indisponível."
+    },
+    {
+      "path": "test/language/expressions/equals/S11.9.1_A3.1.js",
+      "result": "pass"
+    },
+    {
+      "path": "test/language/expressions/exponentiation/applying-the-exp-operator_A10.js",
+      "result": "pass"
+    },
+    {
+      "path": "test/language/expressions/function/early-params-super-prop.js",
+      "result": "pass"
+    },
+    {
+      "path": "test/language/expressions/greater-than/S11.8.2_A3.1_T2.6.js",
+      "result": "excluded",
+      "reason": "perfil (execução): Construtor indisponível."
+    },
+    {
+      "path": "test/language/expressions/greater-than-or-equal/S11.8.4_A4.4.js",
+      "result": "pass"
+    },
+    {
+      "path": "test/language/expressions/grouping/S11.1.6_A3_T3.js",
+      "result": "excluded",
+      "reason": "perfil (execução): Construtor indisponível."
+    },
+    {
+      "path": "test/language/expressions/in/S11.8.7_A2.4_T3.js",
+      "result": "excluded",
+      "reason": "perfil: Construção JavaScript indisponível neste perfil (SequenceExpression)."
+    },
+    {
+      "path": "test/language/expressions/instanceof/S11.8.6_A2.4_T3.js",
+      "result": "excluded",
+      "reason": "perfil: Construção JavaScript indisponível neste perfil (SequenceExpression)."
+    },
+    {
+      "path": "test/language/expressions/left-shift/S11.7.1_A3_T2.8.js",
+      "result": "excluded",
+      "reason": "perfil (execução): Construtor indisponível."
+    },
+    {
+      "path": "test/language/expressions/less-than/S11.8.1_A4.1.js",
+      "result": "pass"
+    },
+    {
+      "path": "test/language/expressions/less-than-or-equal/S11.8.3_A3.1_T1.3.js",
+      "result": "pass"
+    },
+    {
+      "path": "test/language/expressions/logical-and/S11.11.1_A2.4_T1.js",
+      "result": "pass"
+    },
+    {
+      "path": "test/language/expressions/logical-not/S11.4.9_A3_T4.js",
+      "result": "pass"
+    },
+    {
+      "path": "test/language/expressions/logical-or/S11.11.2_A2.4_T2.js",
+      "result": "pass"
+    },
+    {
+      "path": "test/language/expressions/member-expression/computed-reference-null-or-undefined.js",
+      "result": "pass"
+    },
+    {
+      "path": "test/language/expressions/modulus/S11.5.3_A4_T1.1.js",
+      "result": "excluded",
+      "reason": "perfil (execução): isNaN não está definido."
+    },
+    {
+      "path": "test/language/expressions/multiplication/S11.5.1_A3_T2.3.js",
+      "result": "excluded",
+      "reason": "perfil (execução): Construtor indisponível."
+    },
+    {
+      "path": "test/language/expressions/new/S11.2.2_A4_T3.js",
+      "result": "excluded",
+      "reason": "perfil (execução): Conversão de função para primitivo indisponível."
+    },
+    {
+      "path": "test/language/expressions/new.target/escaped-new.js",
+      "result": "pass"
+    },
+    {
+      "path": "test/language/expressions/object/ident-name-method-def-case-escaped.js",
+      "result": "excluded",
+      "reason": "perfil: Construção JavaScript indisponível neste perfil (Property)."
+    },
+    {
+      "path": "test/language/expressions/postfix-decrement/S11.3.2_A3_T3.js",
+      "result": "excluded",
+      "reason": "perfil (execução): isNaN não está definido."
+    },
+    {
+      "path": "test/language/expressions/postfix-increment/11.3.1-2-3.js",
+      "result": "excluded",
+      "reason": "perfil (execução): arguments não está definido."
+    },
+    {
+      "path": "test/language/expressions/prefix-decrement/S11.4.5_A2.2_T1.js",
+      "result": "fail",
+      "reason": "runtime: Test262Error: #1: var object = {valueOf: function() {return 1}}; --object === 1 - 1. Actual: NaN"
+    },
+    {
+      "path": "test/language/expressions/prefix-increment/target-cover-id.js",
+      "result": "pass"
+    },
+    {
+      "path": "test/language/expressions/property-accessors/S11.2.1_A4_T9.js",
+      "result": "excluded",
+      "reason": "perfil (execução): Date não está definido."
+    },
+    {
+      "path": "test/language/expressions/relational/S9.1_A1_T4.js",
+      "result": "fail",
+      "reason": "runtime: Test262Error: #1: var object = {valueOf: function() {return -2}, toString: function() {return \"-2\"}}; \"-1\" < object"
+    },
+    {
+      "path": "test/language/expressions/right-shift/S11.7.2_A3_T2.5.js",
+      "result": "excluded",
+      "reason": "perfil (execução): Construtor indisponível."
+    },
+    {
+      "path": "test/language/expressions/strict-does-not-equals/S11.9.5_A2.1_T3.js",
+      "result": "excluded",
+      "reason": "perfil (execução): ReferenceError não está definido."
+    },
+    {
+      "path": "test/language/expressions/strict-equals/S11.9.4_A8_T1.js",
+      "result": "excluded",
+      "reason": "perfil (execução): Construtor indisponível."
+    },
+    {
+      "path": "test/language/expressions/subtraction/S11.6.2_A3_T2.3.js",
+      "result": "excluded",
+      "reason": "perfil (execução): Construtor indisponível."
+    },
+    {
+      "path": "test/language/expressions/super/prop-expr-getsuperbase-before-topropertykey-putvalue-increment.js",
+      "result": "excluded",
+      "reason": "perfil: Construção JavaScript indisponível neste perfil (Property)."
+    },
+    {
+      "path": "test/language/expressions/tagged-template/cache-differing-string-count.js",
+      "result": "excluded",
+      "reason": "perfil: Construção JavaScript indisponível neste perfil (TaggedTemplateExpression)."
+    },
+    {
+      "path": "test/language/expressions/template-literal/middle-list-many-expr-abrupt.js",
+      "result": "pass"
+    },
+    {
+      "path": "test/language/expressions/this/S11.1.1_A4.2.js",
+      "result": "excluded",
+      "reason": "perfil (execução): Function não está definido."
+    },
+    {
+      "path": "test/language/expressions/typeof/get-value-ref-err.js",
+      "result": "pass"
+    },
+    {
+      "path": "test/language/expressions/unary-minus/S11.4.7_A3_T1.js",
+      "result": "excluded",
+      "reason": "perfil (execução): Construtor indisponível."
+    },
+    {
+      "path": "test/language/expressions/unary-plus/S9.3_A3_T2.js",
+      "result": "pass"
+    },
+    {
+      "path": "test/language/expressions/unsigned-right-shift/S11.7.3_A3_T1.4.js",
+      "result": "pass"
+    },
+    {
+      "path": "test/language/expressions/void/S11.4.2_A4_T5.js",
+      "result": "excluded",
+      "reason": "perfil (execução): isNaN não está definido."
+    },
+    {
+      "path": "test/language/function-code/10.4.3-1-57gs.js",
+      "result": "excluded",
+      "reason": "perfil: Construção JavaScript indisponível neste perfil (Property)."
+    },
+    {
+      "path": "test/language/statements/async-function/let-newline-await-in-async-function.js",
+      "result": "pass"
+    },
+    {
+      "path": "test/language/statements/block/S12.1_A5.js",
+      "result": "pass"
+    },
+    {
+      "path": "test/language/statements/break/S12.8_A1_T1.js",
+      "result": "pass"
+    },
+    {
+      "path": "test/language/statements/class/subclass/derived-class-return-override-finally-super.js",
+      "result": "excluded",
+      "reason": "perfil: Construção JavaScript indisponível neste perfil (ClassDeclaration)."
+    },
+    {
+      "path": "test/language/statements/const/syntax/block-scope-syntax-const-declarations-without-initialiser.js",
+      "result": "pass"
+    },
+    {
+      "path": "test/language/statements/continue/S12.7_A1_T2.js",
+      "result": "pass"
+    },
+    {
+      "path": "test/language/statements/debugger/expression.js",
+      "result": "pass"
+    },
+    {
+      "path": "test/language/statements/do-while/S12.6.1_A6_T5.js",
+      "result": "pass"
+    },
+    {
+      "path": "test/language/statements/empty/S12.3_A1.js",
+      "result": "pass"
+    },
+    {
+      "path": "test/language/statements/expression/S12.4_A1.js",
+      "result": "pass"
+    },
+    {
+      "path": "test/language/statements/for/12.6.3_2-3-a-ii-17.js",
+      "result": "pass"
+    },
+    {
+      "path": "test/language/statements/for-in/labelled-fn-stmt-lhs.js",
+      "result": "pass"
+    },
+    {
+      "path": "test/language/statements/for-of/dstr/let-ary-ptrn-init-err.js",
+      "result": "pass"
+    },
+    {
+      "path": "test/language/statements/function/13.2-17-s.js",
+      "result": "excluded",
+      "reason": "perfil (execução): Function não está definido."
+    },
+    {
+      "path": "test/language/statements/if/S12.5_A11.js",
+      "result": "pass"
+    },
+    {
+      "path": "test/language/statements/labeled/cptn-nrml.js",
+      "result": "excluded",
+      "reason": "perfil (execução): eval não está definido."
+    },
+    {
+      "path": "test/language/statements/let/global-closure-get-before-initialization.js",
+      "result": "pass"
+    },
+    {
+      "path": "test/language/statements/return/S12.9_A1_T8.js",
+      "result": "pass"
+    },
+    {
+      "path": "test/language/statements/switch/syntax/redeclaration/let-name-redeclaration-attempt-with-const.js",
+      "result": "pass"
+    },
+    {
+      "path": "test/language/statements/throw/S12.13_A1.js",
+      "result": "pass"
+    },
+    {
+      "path": "test/language/statements/try/cptn-finally-from-catch.js",
+      "result": "excluded",
+      "reason": "perfil (execução): eval não está definido."
+    },
+    {
+      "path": "test/language/statements/variable/12.2.1-21-s.js",
+      "result": "excluded",
+      "reason": "perfil (execução): eval não está definido."
+    },
+    {
+      "path": "test/language/statements/while/decl-const.js",
+      "result": "pass"
+    },
+    {
+      "path": "test/language/statements/with/labelled-fn-stmt.js",
+      "result": "pass"
+    },
+    {
+      "path": "test/language/types/boolean/S8.3_A2.1.js",
+      "result": "pass"
+    },
+    {
+      "path": "test/language/types/list/S8.8_A2_T2.js",
+      "result": "excluded",
+      "reason": "perfil (execução): arguments não está definido."
+    },
+    {
+      "path": "test/language/types/null/S8.2_A2.js",
+      "result": "pass"
+    },
+    {
+      "path": "test/language/types/number/S8.5_A14_T1.js",
+      "result": "pass"
+    },
+    {
+      "path": "test/language/types/object/S8.6.2_A5_T3.js",
+      "result": "excluded",
+      "reason": "perfil: Construção JavaScript indisponível neste perfil (ThisExpression)."
+    },
+    {
+      "path": "test/language/types/reference/S8.7.2_A1_T1.js",
+      "result": "pass"
+    },
+    {
+      "path": "test/language/types/string/S8.4_A7.1.js",
+      "result": "pass"
+    },
+    {
+      "path": "test/language/types/undefined/S8.1_A4.js",
+      "result": "pass"
+    },
+    {
+      "path": "test/built-ins/Array/prototype/lastIndexOf/15.4.4.15-4-2.js",
+      "result": "excluded",
+      "reason": "perfil (execução): Propriedade prototype indisponível neste perfil."
+    },
+    {
+      "path": "test/built-ins/Map/map-no-iterable.js",
+      "result": "excluded",
+      "reason": "perfil (execução): Conversão de função para primitivo indisponível."
+    },
+    {
+      "path": "test/built-ins/Map/prototype/has/does-not-have-mapdata-internal-slot.js",
+      "result": "excluded",
+      "reason": "perfil (execução): Propriedade prototype indisponível neste perfil."
+    },
+    {
+      "path": "test/built-ins/Math/abs/S15.8.2.1_A2.js",
+      "result": "pass"
+    },
+    {
+      "path": "test/built-ins/Math/acos/S15.8.2.2_A1.js",
+      "result": "fail",
+      "reason": "runtime: Valor não é uma função."
+    },
+    {
+      "path": "test/built-ins/Math/acosh/arg-is-one.js",
+      "result": "fail",
+      "reason": "runtime: Valor não é uma função."
+    },
+    {
+      "path": "test/built-ins/Math/asin/S15.8.2.3_A4.js",
+      "result": "fail",
+      "reason": "runtime: Valor não é uma função."
+    },
+    {
+      "path": "test/built-ins/Math/atan/S15.8.2.4_A1.js",
+      "result": "fail",
+      "reason": "runtime: Valor não é uma função."
+    },
+    {
+      "path": "test/built-ins/Math/atan2/S15.8.2.5_A4.js",
+      "result": "fail",
+      "reason": "runtime: Valor não é uma função."
+    },
+    {
+      "path": "test/built-ins/Math/ceil/S15.8.2.6_A5.js",
+      "result": "pass"
+    },
+    {
+      "path": "test/built-ins/Math/clz32/Math.clz32_2.js",
+      "result": "fail",
+      "reason": "runtime: Valor não é uma função."
+    },
+    {
+      "path": "test/built-ins/Math/cos/S15.8.2.7_A3.js",
+      "result": "fail",
+      "reason": "runtime: Valor não é uma função."
+    },
+    {
+      "path": "test/built-ins/Math/exp/S15.8.2.8_A4.js",
+      "result": "fail",
+      "reason": "runtime: Valor não é uma função."
+    },
+    {
+      "path": "test/built-ins/Math/floor/S15.8.2.9_A6.js",
+      "result": "pass"
+    },
+    {
+      "path": "test/built-ins/Math/fround/Math.fround_NaN.js",
+      "result": "fail",
+      "reason": "runtime: Valor não é uma função."
+    },
+    {
+      "path": "test/built-ins/Math/hypot/Math.hypot_ToNumberErr.js",
+      "result": "fail",
+      "reason": "runtime: Test262Error: nada foi lançado; esperado Test262Error · Math.hypot propagates an abrupt completion from coercing an argument to Number"
+    },
+    {
+      "path": "test/built-ins/Math/log/S15.8.2.10_A3.js",
+      "result": "pass"
+    },
+    {
+      "path": "test/built-ins/Math/max/zeros.js",
+      "result": "pass"
+    },
+    {
+      "path": "test/built-ins/Math/min/15.8.2.12-1.js",
+      "result": "pass"
+    },
+    {
+      "path": "test/built-ins/Math/pow/applying-the-exp-operator_A6.js",
+      "result": "pass"
+    },
+    {
+      "path": "test/built-ins/Math/round/S15.8.2.15_A6.js",
+      "result": "pass"
+    },
+    {
+      "path": "test/built-ins/Math/sin/zero.js",
+      "result": "fail",
+      "reason": "runtime: Valor não é uma função."
+    },
+    {
+      "path": "test/built-ins/Math/sqrt/S15.8.2.17_A1.js",
+      "result": "pass"
+    },
+    {
+      "path": "test/built-ins/Math/tan/S15.8.2.18_A1.js",
+      "result": "fail",
+      "reason": "runtime: Valor não é uma função."
+    },
+    {
+      "path": "test/built-ins/Math/trunc/Math.trunc_NaN.js",
+      "result": "pass"
+    },
+    {
+      "path": "test/built-ins/Object/keys/15.2.3.14-2-1.js",
+      "result": "pass"
+    },
+    {
+      "path": "test/built-ins/Set/set-does-not-throw-when-add-is-not-callable.js",
+      "result": "excluded",
+      "reason": "perfil (execução): Propriedade prototype indisponível neste perfil."
+    },
+    {
+      "path": "test/built-ins/Set/prototype/values/does-not-have-setdata-internal-slot-array.js",
+      "result": "excluded",
+      "reason": "perfil (execução): Propriedade prototype indisponível neste perfil."
+    },
+    {
+      "path": "test/built-ins/String/prototype/toLocaleUpperCase/S15.5.4.19_A1_T11.js",
+      "result": "excluded",
+      "reason": "perfil (execução): Propriedade prototype indisponível neste perfil."
+    },
+    {
+      "path": "test/language/block-scope/leave/x-before-continue.js",
+      "result": "pass"
+    },
+    {
+      "path": "test/language/block-scope/return-from/block-const.js",
+      "result": "pass"
+    },
+    {
+      "path": "test/language/block-scope/shadowing/dynamic-lookup-in-and-through-block-contexts.js",
+      "result": "pass"
+    },
+    {
+      "path": "test/language/block-scope/syntax/redeclaration/function-name-redeclaration-attempt-with-class.js",
+      "result": "pass"
+    },
+    {
+      "path": "test/language/expressions/addition/S11.6.1_A3.2_T2.3.js",
+      "result": "excluded",
+      "reason": "perfil (execução): Construtor indisponível."
+    },
+    {
+      "path": "test/language/expressions/array/11.1.4-0.js",
+      "result": "pass"
+    },
+    {
+      "path": "test/language/expressions/arrow-function/syntax/arrowparameters-cover-concisebody-assignmentexpression.js",
+      "result": "pass"
+    },
+    {
+      "path": "test/language/expressions/assignment/member-expr-ident-name-package-escaped.js",
+      "result": "pass"
+    },
+    {
+      "path": "test/language/expressions/assignmenttargettype/direct-shortcircuitexpression-question-assignmentexpression-else-assignmentexpression-2.js",
+      "result": "pass"
+    },
+    {
+      "path": "test/language/expressions/async-arrow-function/rest-params-trailing-comma-early-error.js",
+      "result": "pass"
+    },
+    {
+      "path": "test/language/expressions/async-function/early-errors-expression-NSPL-with-USD.js",
+      "result": "pass"
+    },
+    {
+      "path": "test/language/expressions/await/no-operand.js",
+      "result": "pass"
+    },
+    {
+      "path": "test/language/expressions/bitwise-and/S11.10.1_A2.3_T1.js",
+      "result": "fail",
+      "reason": "runtime: Test262Error: #1.3: var x = { valueOf: function () { throw \"x\"; } }; var y = { valueOf: function () { throw \"y\"; } }; x & y throw \"x\". Actual: [object "
+    },
+    {
+      "path": "test/language/expressions/bitwise-not/S11.4.8_A3_T4.js",
+      "result": "pass"
+    },
+    {
+      "path": "test/language/expressions/bitwise-or/S11.10.3_A3_T1.5.js",
+      "result": "excluded",
+      "reason": "perfil (execução): Conversão de função para primitivo indisponível."
+    },
+    {
+      "path": "test/language/expressions/bitwise-xor/S11.10.2_A3_T1.1.js",
+      "result": "excluded",
+      "reason": "perfil (execução): Construtor indisponível."
+    },
+    {
+      "path": "test/language/expressions/call/scope-var-open.js",
+      "result": "excluded",
+      "reason": "perfil (execução): Conversão de função para primitivo indisponível."
+    },
+    {
+      "path": "test/language/expressions/class/subclass-builtins/subclass-ReferenceError.js",
+      "result": "excluded",
+      "reason": "perfil: Construção JavaScript indisponível neste perfil (ClassExpression)."
+    },
+    {
+      "path": "test/language/expressions/comma/S11.14_A1.js",
+      "result": "excluded",
+      "reason": "perfil (execução): eval não está definido."
+    },
+    {
+      "path": "test/language/expressions/compound-assignment/S11.13.2_A3.1_T9.js",
+      "result": "pass"
+    },
+    {
+      "path": "test/language/expressions/concatenation/S9.8_A4_T2.js",
+      "result": "pass"
+    },
+    {
+      "path": "test/language/expressions/conditional/S11.12_A2.1_T6.js",
+      "result": "pass"
+    },
+    {
+      "path": "test/language/expressions/delete/S11.4.1_A2.1.js",
+      "result": "excluded",
+      "reason": "perfil: Construção JavaScript indisponível neste perfil (UnaryExpression)."
+    },
+    {
+      "path": "test/language/expressions/division/no-magic-asi-from-block-eval.js",
+      "result": "excluded",
+      "reason": "perfil (execução): eval não está definido."
+    },
+    {
+      "path": "test/language/expressions/does-not-equals/S11.9.2_A6.1.js",
+      "result": "excluded",
+      "reason": "perfil (execução): eval não está definido."
+    },
+    {
+      "path": "test/language/expressions/equals/S11.9.1_A4.1_T2.js",
+      "result": "pass"
+    },
+    {
+      "path": "test/language/expressions/function/early-body-super-call.js",
+      "result": "pass"
+    },
+    {
+      "path": "test/language/expressions/greater-than/S11.8.2_A3.2_T1.2.js",
+      "result": "excluded",
+      "reason": "perfil (execução): Conversão de função para primitivo indisponível."
+    },
+    {
+      "path": "test/language/expressions/greater-than-or-equal/S11.8.4_A4.1.js",
+      "result": "pass"
+    },
+    {
+      "path": "test/language/expressions/grouping/S11.1.6_A3_T2.js",
+      "result": "excluded",
+      "reason": "perfil (execução): Construtor indisponível."
+    },
+    {
+      "path": "test/language/expressions/in/S8.12.6_A1.js",
+      "result": "pass"
+    },
+    {
+      "path": "test/language/expressions/instanceof/prototype-getter-with-object-throws.js",
+      "result": "excluded",
+      "reason": "perfil (execução): Function não está definido."
+    },
+    {
+      "path": "test/language/expressions/left-shift/S11.7.1_A3_T2.7.js",
+      "result": "excluded",
+      "reason": "perfil (execução): Construtor indisponível."
+    },
+    {
+      "path": "test/language/expressions/less-than/S11.8.1_A4.11.js",
+      "result": "pass"
+    },
+    {
+      "path": "test/language/expressions/less-than-or-equal/S11.8.3_A4.5.js",
+      "result": "pass"
+    },
+    {
+      "path": "test/language/expressions/logical-and/S11.11.1_A1.js",
+      "result": "excluded",
+      "reason": "perfil (execução): eval não está definido."
+    },
+    {
+      "path": "test/language/expressions/logical-not/S11.4.9_A3_T2.js",
+      "result": "excluded",
+      "reason": "perfil (execução): Construtor indisponível."
+    },
+    {
+      "path": "test/language/expressions/logical-or/S11.11.2_A1.js",
+      "result": "excluded",
+      "reason": "perfil (execução): eval não está definido."
+    },
+    {
+      "path": "test/language/expressions/modulus/S11.5.3_A2.1_T3.js",
+      "result": "excluded",
+      "reason": "perfil (execução): ReferenceError não está definido."
+    },
+    {
+      "path": "test/language/expressions/multiplication/S11.5.1_A4_T5.js",
+      "result": "pass"
+    },
+    {
+      "path": "test/language/expressions/new/spread-err-mult-err-unresolvable.js",
+      "result": "pass"
+    },
+    {
+      "path": "test/language/expressions/new.target/escaped-target.js",
+      "result": "pass"
+    },
+    {
+      "path": "test/language/expressions/object/accessor-name-computed-err-unresolvable.js",
+      "result": "excluded",
+      "reason": "perfil: Construção JavaScript indisponível neste perfil (Property)."
+    },
+    {
+      "path": "test/language/expressions/postfix-decrement/line-terminator-carriage-return.js",
+      "result": "pass"
+    },
+    {
+      "path": "test/language/expressions/postfix-increment/S11.3.1_A4_T5.js",
+      "result": "excluded",
+      "reason": "perfil (execução): isNaN não está definido."
+    },
+    {
+      "path": "test/language/expressions/prefix-decrement/S11.4.5_A3_T1.js",
+      "result": "excluded",
+      "reason": "perfil (execução): Construtor indisponível."
+    },
+    {
+      "path": "test/language/expressions/prefix-increment/this.js",
+      "result": "pass"
+    },
+    {
+      "path": "test/language/expressions/property-accessors/S11.2.1_A3_T1.js",
+      "result": "fail",
+      "reason": "runtime: Valor não é uma função."
+    },
+    {
+      "path": "test/language/expressions/right-shift/S11.7.2_A3_T1.3.js",
+      "result": "excluded",
+      "reason": "perfil (execução): Construtor indisponível."
+    },
+    {
+      "path": "test/language/expressions/strict-does-not-equals/S11.9.5_A6.1.js",
+      "result": "excluded",
+      "reason": "perfil (execução): eval não está definido."
+    },
+    {
+      "path": "test/language/expressions/strict-equals/S11.9.4_A2.4_T3.js",
+      "result": "excluded",
+      "reason": "perfil (execução): ReferenceError não está definido."
+    },
+    {
+      "path": "test/language/expressions/subtraction/S11.6.2_A2.4_T3.js",
+      "result": "excluded",
+      "reason": "perfil (execução): ReferenceError não está definido."
+    },
+    {
+      "path": "test/language/expressions/super/call-spread-sngl-literal.js",
+      "result": "excluded",
+      "reason": "perfil: Construção JavaScript indisponível neste perfil (ClassDeclaration)."
+    },
+    {
+      "path": "test/language/expressions/tagged-template/member-expression-argument-list-evaluation.js",
+      "result": "excluded",
+      "reason": "perfil: Construção JavaScript indisponível neste perfil (TaggedTemplateExpression)."
+    },
+    {
+      "path": "test/language/expressions/template-literal/tv-template-character.js",
+      "result": "excluded",
+      "reason": "perfil: Construção JavaScript indisponível neste perfil (TaggedTemplateExpression)."
+    },
+    {
+      "path": "test/language/expressions/this/S11.1.1_A1.js",
+      "result": "pass"
+    },
+    {
+      "path": "test/language/expressions/typeof/syntax.js",
+      "result": "excluded",
+      "reason": "perfil (execução): eval não está definido."
+    },
+    {
+      "path": "test/language/expressions/unary-minus/S11.4.7_A2.1_T2.js",
+      "result": "excluded",
+      "reason": "perfil (execução): ReferenceError não está definido."
+    },
+    {
+      "path": "test/language/expressions/unary-plus/S9.3_A1_T2.js",
+      "result": "excluded",
+      "reason": "perfil (execução): isNaN não está definido."
+    },
+    {
+      "path": "test/language/expressions/unsigned-right-shift/S11.7.3_A3_T1.5.js",
+      "result": "excluded",
+      "reason": "perfil (execução): Conversão de função para primitivo indisponível."
+    },
+    {
+      "path": "test/language/expressions/void/S11.4.2_A4_T2.js",
+      "result": "excluded",
+      "reason": "perfil (execução): Construtor indisponível."
+    },
+    {
+      "path": "test/language/function-code/10.4.3-1-68gs.js",
+      "result": "excluded",
+      "reason": "perfil: Construção JavaScript indisponível neste perfil (ThisExpression)."
+    },
+    {
+      "path": "test/language/statements/async-function/early-errors-declaration-body-contains-super-call.js",
+      "result": "pass"
+    },
+    {
+      "path": "test/language/statements/block/12.1-1.js",
+      "result": "pass"
+    },
+    {
+      "path": "test/language/statements/break/S12.8_A3.js",
+      "result": "excluded",
+      "reason": "perfil: Construção JavaScript indisponível neste perfil (LabeledStatement)."
+    },
+    {
+      "path": "test/language/statements/class/subclass/builtin-objects/Map/regular-subclassing.js",
+      "result": "excluded",
+      "reason": "perfil: Construção JavaScript indisponível neste perfil (ClassDeclaration)."
+    },
+    {
+      "path": "test/language/statements/const/syntax/const.js",
+      "result": "pass"
+    },
+    {
+      "path": "test/language/statements/continue/S12.7_A5_T3.js",
+      "result": "pass"
+    },
+    {
+      "path": "test/language/statements/debugger/statement.js",
+      "result": "excluded",
+      "reason": "perfil: Construção JavaScript indisponível neste perfil (DebuggerStatement)."
+    },
+    {
+      "path": "test/language/statements/do-while/S12.6.1_A8.js",
+      "result": "excluded",
+      "reason": "perfil (execução): eval não está definido."
+    },
+    {
+      "path": "test/language/statements/empty/cptn-value.js",
+      "result": "excluded",
+      "reason": "perfil (execução): eval não está definido."
+    },
+    {
+      "path": "test/language/statements/expression/S12.4_A2_T1.js",
+      "result": "excluded",
+      "reason": "perfil (execução): eval não está definido."
+    },
+    {
+      "path": "test/language/statements/for/head-let-destructuring.js",
+      "result": "pass"
+    }
+  ]
+}

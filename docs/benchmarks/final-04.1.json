@@ -1,0 +1,93 @@
+{
+  "label": "final-04.1",
+  "engine": "impl04.1",
+  "env": {
+    "node": "v24.13.1",
+    "platform": "win32",
+    "cpus": 16,
+    "rendering": "nenhuma (Session headless, sem Worker, sem Phaser)"
+  },
+  "method": "aquecimento 300 ms + 7 repetições de 600 ms reais; Session real; seed 1; advance(2000) + snapshot() por lote; instruções = passos do interpretador",
+  "results": {
+    "cpu_loop_1x1": {
+      "ticksPerSec": 3787982,
+      "min": 3426078,
+      "max": 3921831,
+      "cvPercent": 4.6,
+      "instrPerSec": 2525323,
+      "simulatedTicks": 2274000,
+      "realSeconds": 4.2,
+      "heapDeltaKB": 1695
+    },
+    "slime_1x1": {
+      "ticksPerSec": 25498249,
+      "min": 24731907,
+      "max": 26009926,
+      "cvPercent": 1.6,
+      "instrPerSec": 840606,
+      "simulatedTicks": 15300000,
+      "realSeconds": 4.2,
+      "heapDeltaKB": 5316
+    },
+    "patrol_3x3": {
+      "ticksPerSec": 8800066,
+      "min": 8454250,
+      "max": 8971892,
+      "cvPercent": 2.1,
+      "instrPerSec": 565785,
+      "simulatedTicks": 5282000,
+      "realSeconds": 4.2,
+      "heapDeltaKB": 10796
+    },
+    "patrol_8x8": {
+      "ticksPerSec": 6218574,
+      "min": 6059680,
+      "max": 6503299,
+      "cvPercent": 2.3,
+      "instrPerSec": 411511,
+      "simulatedTicks": 3732000,
+      "realSeconds": 4.2,
+      "heapDeltaKB": 3347
+    },
+    "collections_8x8": {
+      "ticksPerSec": 1653267,
+      "min": 1587160,
+      "max": 1753497,
+      "cvPercent": 3.3,
+      "instrPerSec": 408470,
+      "simulatedTicks": 992000,
+      "realSeconds": 4.2,
+      "heapDeltaKB": 6841
+    },
+    "economia_agua_1x1": {
+      "ticksPerSec": 35632555,
+      "min": 34949027,
+      "max": 36549567,
+      "cvPercent": 1.8,
+      "instrPerSec": 659864,
+      "simulatedTicks": 21380000,
+      "realSeconds": 4.2,
+      "heapDeltaKB": 90
+    },
+    "economia_energia_3x3": {
+      "ticksPerSec": 11846697,
+      "min": 11368590,
+      "max": 12036263,
+      "cvPercent": 1.8,
+      "instrPerSec": 571877,
+      "simulatedTicks": 7110000,
+      "realSeconds": 4.2,
+      "heapDeltaKB": 7054
+    },
+    "economia_criaturas_2x2": {
+      "ticksPerSec": 3803248,
+      "min": 3728335,
+      "max": 3918663,
+      "cvPercent": 1.8,
+      "instrPerSec": 691377,
+      "simulatedTicks": 2284000,
+      "realSeconds": 4.2,
+      "heapDeltaKB": -217
+    }
+  }
+}

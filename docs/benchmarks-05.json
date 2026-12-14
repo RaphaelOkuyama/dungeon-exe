@@ -1,0 +1,93 @@
+{
+  "rounds": 5,
+  "results": {
+    "cpu_loop_1x1": {
+      "ref": 4596462,
+      "novo": 4668733,
+      "variacaoPercent": 1.6,
+      "refMin": 4289873,
+      "refMax": 6452831,
+      "novoMin": 4194149,
+      "novoMax": 5449541,
+      "refInstr": 3064309,
+      "novoInstr": 3112490
+    },
+    "slime_1x1": {
+      "ref": 26315351,
+      "novo": 27832253,
+      "variacaoPercent": 5.8,
+      "refMin": 22928502,
+      "refMax": 33471425,
+      "novoMin": 24165257,
+      "novoMax": 33801339,
+      "refInstr": 867542,
+      "novoInstr": 917549
+    },
+    "patrol_3x3": {
+      "ref": 8562708,
+      "novo": 9019190,
+      "variacaoPercent": 5.3,
+      "refMin": 7685198,
+      "refMax": 11076622,
+      "novoMin": 8018856,
+      "novoMax": 11415303,
+      "refInstr": 550526,
+      "novoInstr": 579873
+    },
+    "patrol_8x8": {
+      "ref": 6706585,
+      "novo": 6944983,
+      "variacaoPercent": 3.6,
+      "refMin": 6039236,
+      "refMax": 8268893,
+      "novoMin": 6209181,
+      "novoMax": 8439923,
+      "refInstr": 443801,
+      "novoInstr": 459575
+    },
+    "collections_8x8": {
+      "ref": 1710860,
+      "novo": 1734302,
+      "variacaoPercent": 1.4,
+      "refMin": 1464189,
+      "refMax": 2167863,
+      "novoMin": 1629081,
+      "novoMax": 2181986,
+      "refInstr": 422699,
+      "novoInstr": 428492
+    },
+    "economia_agua_1x1": {
+      "ref": 38582943,
+      "novo": 38651517,
+      "variacaoPercent": 0.2,
+      "refMin": 34280105,
+      "refMax": 46779010,
+      "novoMin": 33292196,
+      "novoMax": 49311846,
+      "refInstr": 714499,
+      "novoInstr": 715770
+    },
+    "economia_energia_3x3": {
+      "ref": 11794587,
+      "novo": 12315525,
+      "variacaoPercent": 4.4,
+      "refMin": 11002603,
+      "refMax": 14836973,
+      "novoMin": 10779723,
+      "novoMax": 15498577,
+      "refInstr": 569366,
+      "novoInstr": 594478
+    },
+    "economia_criaturas_2x2": {
+      "ref": 4173390,
+      "novo": 4408074,
+      "variacaoPercent": 5.6,
+      "refMin": 3747075,
+      "refMax": 5027588,
+      "novoMin": 3911408,
+      "novoMax": 5081946,
+      "refInstr": 789019,
+      "novoInstr": 850838
+    }
+  }
+}

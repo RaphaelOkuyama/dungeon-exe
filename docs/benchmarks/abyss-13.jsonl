@@ -1,0 +1,20 @@
+{"seed":1,"difficulty":"classic","result":"defeat","stage":2,"cleared":1,"coins":0,"mods":[[]],"deaths":1}
+{"seed":1,"difficulty":"endurance","result":"defeat","stage":1,"cleared":0,"coins":0,"mods":[[]],"diag":"get_tile_type(direção) só funciona dentro de masmorras.","deaths":1}
+{"seed":2,"difficulty":"classic","result":"defeat","stage":3,"cleared":2,"coins":0,"mods":[[]],"deaths":1}
+{"seed":2,"difficulty":"endurance","result":"defeat","stage":3,"cleared":2,"coins":0,"mods":[["Névoa profunda","Armadilhas afiadas"]],"diag":"get_tile_type(direção) só funciona dentro de masmorras.","deaths":1}
+{"seed":3,"difficulty":"classic","result":"defeat","stage":4,"cleared":3,"coins":0,"mods":[["Névoa profunda"]],"deaths":1}
+{"seed":3,"difficulty":"endurance","result":"defeat","stage":1,"cleared":0,"coins":0,"mods":[[]],"deaths":1}
+{"seed":4,"difficulty":"classic","result":"defeat","stage":2,"cleared":1,"coins":0,"mods":[[]],"diag":"get_tile_type(direção) só funciona dentro de masmorras.","deaths":1}
+{"seed":4,"difficulty":"endurance","result":"extracted","stage":6,"cleared":6,"coins":167,"mods":[["Rotas ponderadas","Armadilhas afiadas"]],"deaths":0}
+{"seed":5,"difficulty":"classic","result":"defeat","stage":2,"cleared":1,"coins":0,"mods":[[]],"diag":"get_tile_type(direção) só funciona dentro de masmorras.","deaths":1}
+{"seed":5,"difficulty":"endurance","mods":[],"deaths":0}
+{"seed":6,"difficulty":"classic","result":"defeat","stage":5,"cleared":4,"coins":0,"mods":[["Névoa profunda"]],"diag":"get_tile_type(direção) só funciona dentro de masmorras.","deaths":1}
+{"seed":6,"difficulty":"endurance","result":"defeat","stage":5,"cleared":4,"coins":0,"mods":[["Névoa profunda","Rotas ponderadas"]],"deaths":1}
+{"seed":7,"difficulty":"classic","result":"defeat","stage":1,"cleared":0,"coins":0,"mods":[[]],"deaths":1}
+{"seed":7,"difficulty":"endurance","result":"defeat","stage":1,"cleared":0,"coins":0,"mods":[[]],"deaths":1}
+{"seed":8,"difficulty":"classic","result":"extracted","stage":8,"cleared":8,"coins":220,"mods":[[]],"deaths":0}
+{"seed":8,"difficulty":"endurance","result":"extracted","stage":6,"cleared":6,"coins":167,"mods":[["Rotas ponderadas","Caçada"]],"deaths":0}
+{"seed":9,"difficulty":"classic","result":"defeat","stage":1,"cleared":0,"coins":0,"mods":[[]],"deaths":1}
+{"seed":9,"difficulty":"endurance","result":"extracted","stage":6,"cleared":6,"coins":163,"mods":[["Névoa profunda","Rotas ponderadas"]],"deaths":0}
+{"seed":10,"difficulty":"classic","result":"defeat","stage":1,"cleared":0,"coins":0,"mods":[[]],"deaths":1}
+{"seed":10,"difficulty":"endurance","result":"extracted","stage":6,"cleared":6,"coins":155,"mods":[[]],"deaths":0}

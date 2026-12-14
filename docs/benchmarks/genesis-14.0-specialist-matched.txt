@@ -1,0 +1,22 @@
+
+ RUN  v3.2.7 C:/dev/dungeon-exe
+
+stdout | apps/game/src/endgame/genesis.refs.test.ts > Gênesis specialist · seed 7
+GENESIS_SEED {"seed":7,"mode":"specialist","approved":true,"ticks":674818,"instructions":81222,"restarts":0,"agents":8,"milestones":[["Origem",2400],["Automação",166400],["Economia avançada",533218],["Guilda",557218],["Infraestrutura",559218],["Combate",674818],["Exploração",null],["Autonomia",null]],"sustainability":{"window":180000,"start":null,"activeLate":0,"lateDeliveries":0,"lateByRecipe":{},"latePotions":0,"lateTrainingHits":0,"lateTrainingTaken":0,"lateTrainingKills":0,"lateCollects":0,"lateHarvests":0,"lateEnergy":{"produced":0,"consumed":0},"minimumEnergy":null,"latePurchases":0,"coinsAtStart":0,"failures":0,"recovered":0,"sustainable":false},"manual":0}
+
+stdout | apps/game/src/endgame/genesis.refs.test.ts > Gênesis specialist · seed 11
+GENESIS_SEED {"seed":11,"mode":"specialist","approved":true,"ticks":661618,"instructions":75805,"restarts":0,"agents":8,"milestones":[["Origem",2400],["Automação",166400],["Economia avançada",533218],["Guilda",557218],["Infraestrutura",559218],["Combate",661618],["Exploração",null],["Autonomia",null]],"sustainability":{"window":180000,"start":null,"activeLate":0,"lateDeliveries":0,"lateByRecipe":{},"latePotions":0,"lateTrainingHits":0,"lateTrainingTaken":0,"lateTrainingKills":0,"lateCollects":0,"lateHarvests":0,"lateEnergy":{"produced":0,"consumed":0},"minimumEnergy":null,"latePurchases":0,"coinsAtStart":0,"failures":0,"recovered":0,"sustainable":false},"manual":0}
+
+stdout | apps/game/src/endgame/genesis.refs.test.ts > Gênesis specialist · seed 13
+GENESIS_SEED {"seed":13,"mode":"specialist","approved":true,"ticks":680018,"instructions":82048,"restarts":0,"agents":8,"milestones":[["Origem",2400],["Automação",166400],["Economia avançada",533218],["Guilda",559218],["Infraestrutura",563218],["Combate",680018],["Exploração",null],["Autonomia",null]],"sustainability":{"window":180000,"start":null,"activeLate":0,"lateDeliveries":0,"lateByRecipe":{},"latePotions":0,"lateTrainingHits":0,"lateTrainingTaken":0,"lateTrainingKills":0,"lateCollects":0,"lateHarvests":0,"lateEnergy":{"produced":0,"consumed":0},"minimumEnergy":null,"latePurchases":0,"coinsAtStart":0,"failures":0,"recovered":0,"sustainable":false},"manual":0}
+
+ ✓ apps/game/src/endgame/genesis.refs.test.ts (6 tests | 3 skipped) 4703ms
+   ✓ Gênesis specialist · seed 7  1766ms
+   ✓ Gênesis specialist · seed 11  1434ms
+   ✓ Gênesis specialist · seed 13  1503ms
+
+ Test Files  1 passed (1)
+      Tests  3 passed | 3 skipped (6)
+   Start at  15:35:29
+   Duration  5.94s (transform 537ms, setup 0ms, collect 908ms, tests 4.70s, environment 0ms, prepare 114ms)
+

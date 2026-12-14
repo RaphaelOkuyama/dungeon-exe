@@ -1,0 +1,1873 @@
+{
+  "seed": 7,
+  "rng": 248188495,
+  "tick": 5900,
+  "level": 6,
+  "xp": 10,
+  "coins": 551,
+  "jelly": 38,
+  "techs": ["attack", "collect", "while", "arcane_academy"],
+  "introDone": true,
+  "w": 1,
+  "h": 1,
+  "x": 0,
+  "y": 0,
+  "objectives": ["no_waste"],
+  "bones": 0,
+  "crystals": 0,
+  "cores": 0,
+  "energy": 0,
+  "runes": 0,
+  "water": 0,
+  "catalyst": 0,
+  "essence": 0,
+  "eco": {
+    "caps": {
+      "energy": 200,
+      "water": 100
+    },
+    "ledger": {
+      "start": 0,
+      "produced": {
+        "coins": 560,
+        "jelly": 38,
+        "bones": 0,
+        "crystals": 0,
+        "cores": 0,
+        "energy": 0,
+        "runes": 0,
+        "water": 0,
+        "catalyst": 0,
+        "essence": 0,
+        "ancient": 0
+      },
+      "consumed": {
+        "coins": 9,
+        "jelly": 0,
+        "bones": 0,
+        "crystals": 0,
+        "cores": 0,
+        "energy": 0,
+        "runes": 0,
+        "water": 0,
+        "catalyst": 0,
+        "essence": 0,
+        "ancient": 0
+      },
+      "wasted": {
+        "coins": 0,
+        "jelly": 0,
+        "bones": 0,
+        "crystals": 0,
+        "cores": 0,
+        "energy": 0,
+        "runes": 0,
+        "water": 0,
+        "catalyst": 0,
+        "essence": 0,
+        "ancient": 0
+      },
+      "ring": {
+        "ids": [
+          0, 1, 2, 3, 4, 5, 6, 7, 8, 9, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
+          -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
+          -1, -1, -1, -1, -1, -1, -1, -1
+        ],
+        "v": {
+          "coins": [
+            4, 1, 0, 4, 0, 0, 4, 0, 0, 4, 5, 0, 4, 0, 0, 4, 0, 0, 204, 0, 0, 4, 0, 0, 4, 0, 0, 324, 3, 0, 0,
+            0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+            0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+            0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+            0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+            0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
+          ],
+          "jelly": [
+            3, 0, 0, 4, 0, 0, 4, 0, 0, 4, 0, 0, 4, 0, 0, 4, 0, 0, 4, 0, 0, 4, 0, 0, 4, 0, 0, 3, 0, 0, 0, 0, 0,
+            0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+            0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+            0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+            0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+            0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
+          ],
+          "bones": [
+            0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+            0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+            0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+            0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+            0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+            0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
+          ],
+          "crystals": [
+            0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+            0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+            0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+            0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+            0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+            0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
+          ],
+          "cores": [
+            0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+            0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+            0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+            0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+            0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+            0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
+          ],
+          "energy": [
+            0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+            0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+            0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+            0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+            0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+            0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
+          ],
+          "runes": [
+            0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+            0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+            0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+            0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+            0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+            0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
+          ],
+          "water": [
+            0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+            0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+            0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+            0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+            0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+            0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
+          ],
+          "catalyst": [
+            0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+            0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+            0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+            0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+            0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+            0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
+          ],
+          "essence": [
+            0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+            0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+            0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+            0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+            0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+            0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
+          ],
+          "ancient": [
+            0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+            0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+            0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+            0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+            0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+            0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
+          ]
+        }
+      }
+    },
+    "energyMode": "off",
+    "energyReserve": 0,
+    "energyFrac": 0,
+    "energyActive": false,
+    "waterProgress": 0,
+    "corruption": 0,
+    "upgrades": {}
+  },
+  "nextId": 1,
+  "fusions": [],
+  "cells": [
+    {
+      "alive": false,
+      "hp": 0,
+      "respawnAt": 5917,
+      "variant": 0.35698101413436234,
+      "loot": {
+        "coins": 1,
+        "jelly": 1,
+        "bones": 0,
+        "crystals": 0,
+        "cores": 0,
+        "energy": 0,
+        "runes": 0,
+        "water": 0,
+        "catalyst": 0,
+        "essence": 0,
+        "ancient": 0
+      },
+      "surface": "stone",
+      "mode": "slime",
+      "mon": null,
+      "bless": 0
+    }
+  ],
+  "hero": {
+    "hp": 126,
+    "mana": 38,
+    "hpAcc": 375,
+    "manaAcc": 0,
+    "clock": 5525,
+    "downUntil": 0
+  },
+  "training": {
+    "active": false,
+    "kind": "Slime",
+    "present": false,
+    "enemyHp": 0,
+    "nextAttack": 0,
+    "spawnAt": 0,
+    "rng": 191034291,
+    "kills": 0
+  },
+  "inv": {
+    "items": [
+      {
+        "uid": 1,
+        "def": "apprentice_sword",
+        "level": 0,
+        "ench": []
+      }
+    ],
+    "equipped": {
+      "weapon": 1
+    },
+    "nextItem": 2
+  },
+  "skills": {
+    "cd": {},
+    "fx": []
+  },
+  "bag": {},
+  "enc": null,
+  "encMeta": {
+    "done": {},
+    "recipes": []
+  },
+  "ancient": 0,
+  "dun": {
+    "active": null,
+    "sites": {},
+    "mazeSeq": 0
+  },
+  "education": {
+    "rev": 31,
+    "next": 32,
+    "tower": 30,
+    "claims": {
+      "dobro@1": "gold",
+      "sinal@1": "gold",
+      "soma-ate@1": "gold",
+      "custo@1": "gold",
+      "prova-fundamentos@1": "gold",
+      "positivos@1": "gold",
+      "frequencias@1": "gold",
+      "distintos@1": "gold",
+      "pilha@1": "gold",
+      "prova-estruturas@1": "gold",
+      "ordenar@1": "gold",
+      "busca@1": "gold",
+      "alcance@1": "gold",
+      "distancia@1": "gold",
+      "prova-algoritmos@1": "gold",
+      "estado-slime@1": "gold",
+      "combate-limpo@1": "gold",
+      "priorizar@1": "gold",
+      "patrulha@1": "gold",
+      "prova-estrategia@1": "gold",
+      "contador@1": "gold",
+      "sinal-guilda@1": "gold",
+      "fila-guilda@1": "gold",
+      "refinaria@1": "gold",
+      "prova-sistemas@1": "gold",
+      "testes-custo@1": "gold",
+      "corrigir@1": "gold",
+      "otimizar@1": "gold",
+      "rocket@1": "gold",
+      "prova-engenharia@1": "gold"
+    },
+    "history": [
+      {
+        "id": 31,
+        "tick": 5900,
+        "contract": "prova-engenharia",
+        "version": 1,
+        "engine": "impl10:a4c6d594",
+        "language": "python",
+        "hashes": ["8b4d5fc6", "ad4864a6"],
+        "configuration": "prova-engenharia@1",
+        "scripts": [
+          "etapa = lab_param(\"etapa\")\nif etapa == 1:\n    gel = get_resource(Resource.Gelatin)\n    while get_gold() < lab_param(\"saldo\") or get_resource(Resource.Gelatin) <= gel:\n        if enemy_nearby():\n            attack()\n        else:\n            collect()\n            wait(20)\nelif etapa == 2:\n    for y in range(3):\n        for x in range(3):\n            move(East)\n        move(North)\nelse:\n    n = lab_param(\"lotes\")\n    shared_set(\"soma\", n * (n + 1) // 2)",
+          "etapa = lab_param(\"etapa\")\nif etapa == 1:\n    for i in range(lab_param(\"lotes\")):\n        id = enqueue_production(2, IndustrialRecipe.ConcentratedGel, 1)\n        while get_job_state(id) != \"READY\":\n            wait(10)\n        collect_production(id)\nelif etapa == 2:\n    for y in range(3):\n        for x in range(3):\n            move(East)\n        move(North)\nelse:\n    n = lab_param(\"lotes\")\n    while shared_get(\"soma\") == None:\n        wait(5)\n    resultado = shared_get(\"soma\")\n    assert_true(resultado >= n)\n    shared_set(\"validado\", resultado)"
+        ],
+        "limits": {
+          "ticks": 16000,
+          "instructions": 12000,
+          "events": 4096
+        },
+        "verdict": "APPROVED",
+        "medal": "gold",
+        "metrics": {
+          "ticks": 5799,
+          "instructions": 624,
+          "computeTicks": 747,
+          "gameplayTicks": 6156,
+          "apiCalls": 660,
+          "invalidActions": 0,
+          "validActions": 153,
+          "events": 368
+        },
+        "actors": [
+          {
+            "id": 1,
+            "instructions": 402,
+            "computeTicks": 531,
+            "gameplayTicks": 5256,
+            "apiCalls": 507
+          },
+          {
+            "id": 2,
+            "instructions": 222,
+            "computeTicks": 216,
+            "gameplayTicks": 900,
+            "apiCalls": 153
+          }
+        ],
+        "publicCases": [
+          {
+            "verdict": "APPROVED"
+          },
+          {
+            "verdict": "APPROVED"
+          },
+          {
+            "verdict": "APPROVED"
+          }
+        ],
+        "hidden": {
+          "passed": 6,
+          "total": 6,
+          "verdicts": {}
+        },
+        "reward": 19
+      },
+      {
+        "id": 30,
+        "tick": 5900,
+        "contract": "rocket",
+        "version": 1,
+        "engine": "impl10:a4c6d594",
+        "language": "python",
+        "hashes": ["2c9a5101"],
+        "configuration": "rocket@1",
+        "scripts": [
+          "def porta(tipo, a, b):\n    n = place_component(tipo)\n    connect_components(a, n, 0)\n    if b != None:\n        connect_components(b, n, 1)\n    return n\n\nentradas = get_inputs()\na = entradas[0]\nif len(entradas) == 1:\n    resultado = porta(Component.Not, a, None)\nif len(entradas) == 2:\n    b = porta(Component.Not, entradas[1], None)\n    resultado = porta(Component.And, a, b)\nif len(entradas) == 3:\n    b = entradas[1]\n    c = entradas[2]\n    ab = porta(Component.And, a, b)\n    ac = porta(Component.And, a, c)\n    bc = porta(Component.And, b, c)\n    parcial = porta(Component.Or, ab, ac)\n    resultado = porta(Component.Or, parcial, bc)\nconnect_components(resultado, get_outputs()[0])\nsubmit_circuit()"
+        ],
+        "limits": {
+          "ticks": 16000,
+          "instructions": 12000,
+          "events": 4096
+        },
+        "verdict": "APPROVED",
+        "medal": "gold",
+        "metrics": {
+          "ticks": 249,
+          "instructions": 72,
+          "computeTicks": 103,
+          "gameplayTicks": 146,
+          "apiCalls": 34,
+          "invalidActions": 0,
+          "validActions": 28,
+          "events": 0
+        },
+        "actors": [
+          {
+            "id": 1,
+            "instructions": 72,
+            "computeTicks": 103,
+            "gameplayTicks": 146,
+            "apiCalls": 34
+          }
+        ],
+        "publicCases": [
+          {
+            "verdict": "APPROVED"
+          }
+        ],
+        "hidden": {
+          "passed": 2,
+          "total": 2,
+          "verdicts": {}
+        },
+        "reward": 16
+      },
+      {
+        "id": 29,
+        "tick": 5900,
+        "contract": "otimizar",
+        "version": 1,
+        "engine": "impl10:a4c6d594",
+        "language": "python",
+        "hashes": ["f83184d0"],
+        "configuration": "otimizar@1",
+        "scripts": ["def soma(n):\n    return n * (n + 1) // 2"],
+        "limits": {
+          "ticks": 5000,
+          "instructions": 5000,
+          "events": 160
+        },
+        "verdict": "APPROVED",
+        "medal": "gold",
+        "metrics": {
+          "ticks": 32,
+          "instructions": 12,
+          "computeTicks": 32,
+          "gameplayTicks": 0,
+          "apiCalls": 0,
+          "invalidActions": 0,
+          "validActions": 0,
+          "events": 0
+        },
+        "actors": [
+          {
+            "id": 1,
+            "instructions": 12,
+            "computeTicks": 32,
+            "gameplayTicks": 0,
+            "apiCalls": 0
+          }
+        ],
+        "publicCases": [
+          {
+            "verdict": "APPROVED"
+          }
+        ],
+        "hidden": {
+          "passed": 3,
+          "total": 3,
+          "verdicts": {}
+        },
+        "reward": 15
+      },
+      {
+        "id": 28,
+        "tick": 5900,
+        "contract": "corrigir",
+        "version": 1,
+        "engine": "impl10:a4c6d594",
+        "language": "python",
+        "hashes": ["b26cdf95"],
+        "configuration": "corrigir@1",
+        "scripts": [
+          "def pares(xs):\n    total = 0\n    for x in xs:\n        if x % 2 == 0:\n            total += x\n    return total"
+        ],
+        "limits": {
+          "ticks": 5000,
+          "instructions": 5000,
+          "events": 160
+        },
+        "verdict": "APPROVED",
+        "medal": "gold",
+        "metrics": {
+          "ticks": 96,
+          "instructions": 52,
+          "computeTicks": 96,
+          "gameplayTicks": 0,
+          "apiCalls": 0,
+          "invalidActions": 0,
+          "validActions": 0,
+          "events": 0
+        },
+        "actors": [
+          {
+            "id": 1,
+            "instructions": 52,
+            "computeTicks": 96,
+            "gameplayTicks": 0,
+            "apiCalls": 0
+          }
+        ],
+        "publicCases": [
+          {
+            "verdict": "APPROVED"
+          }
+        ],
+        "hidden": {
+          "passed": 3,
+          "total": 3,
+          "verdicts": {}
+        },
+        "reward": 15
+      },
+      {
+        "id": 27,
+        "tick": 5900,
+        "contract": "testes-custo",
+        "version": 1,
+        "engine": "impl10:a4c6d594",
+        "language": "python",
+        "hashes": ["b1f742dc"],
+        "configuration": "testes-custo@1",
+        "scripts": [
+          "def test_limite():\n    assert_equal(custo(5), 15)\n    assert_equal(custo(6), 17)\n    assert_equal(custo(0), 0)"
+        ],
+        "limits": {
+          "ticks": 16000,
+          "instructions": 12000,
+          "events": 4096
+        },
+        "verdict": "APPROVED",
+        "medal": "gold",
+        "metrics": {
+          "ticks": 89,
+          "instructions": 36,
+          "computeTicks": 86,
+          "gameplayTicks": 6,
+          "apiCalls": 9,
+          "invalidActions": 0,
+          "validActions": 0,
+          "events": 0
+        },
+        "actors": [
+          {
+            "id": 1,
+            "instructions": 36,
+            "computeTicks": 86,
+            "gameplayTicks": 6,
+            "apiCalls": 9
+          }
+        ],
+        "publicCases": [
+          {
+            "verdict": "APPROVED"
+          }
+        ],
+        "hidden": {
+          "passed": 3,
+          "total": 3,
+          "verdicts": {}
+        },
+        "reward": 16
+      },
+      {
+        "id": 26,
+        "tick": 5900,
+        "contract": "prova-sistemas",
+        "version": 1,
+        "engine": "impl10:a4c6d594",
+        "language": "python",
+        "hashes": ["3bcf58d9", "3bcf58d9"],
+        "configuration": "prova-sistemas@1",
+        "scripts": [
+          "for i in range(1):\n    id = enqueue_production(2, IndustrialRecipe.ConcentratedGel, 1)\n    while get_job_state(id) != \"READY\":\n        wait(10)\n    collect_production(id)",
+          "for i in range(1):\n    id = enqueue_production(2, IndustrialRecipe.ConcentratedGel, 1)\n    while get_job_state(id) != \"READY\":\n        wait(10)\n    collect_production(id)"
+        ],
+        "limits": {
+          "ticks": 16000,
+          "instructions": 12000,
+          "events": 4096
+        },
+        "verdict": "APPROVED",
+        "medal": "gold",
+        "metrics": {
+          "ticks": 546,
+          "instructions": 144,
+          "computeTicks": 150,
+          "gameplayTicks": 669,
+          "apiCalls": 132,
+          "invalidActions": 0,
+          "validActions": 0,
+          "events": 33
+        },
+        "actors": [
+          {
+            "id": 1,
+            "instructions": 93,
+            "computeTicks": 96,
+            "gameplayTicks": 450,
+            "apiCalls": 87
+          },
+          {
+            "id": 2,
+            "instructions": 51,
+            "computeTicks": 54,
+            "gameplayTicks": 219,
+            "apiCalls": 45
+          }
+        ],
+        "publicCases": [
+          {
+            "verdict": "APPROVED"
+          }
+        ],
+        "hidden": {
+          "passed": 2,
+          "total": 2,
+          "verdicts": {}
+        },
+        "reward": 16
+      },
+      {
+        "id": 25,
+        "tick": 5900,
+        "contract": "refinaria",
+        "version": 1,
+        "engine": "impl10:a4c6d594",
+        "language": "python",
+        "hashes": ["5e21e01f"],
+        "configuration": "refinaria@1",
+        "scripts": [
+          "for i in range(lab_param(\"lotes\")):\n    id = enqueue_production(2, IndustrialRecipe.ConcentratedGel, 1)\n    while get_job_state(id) != \"READY\":\n        wait(10)\n    collect_production(id)"
+        ],
+        "limits": {
+          "ticks": 16000,
+          "instructions": 12000,
+          "events": 4096
+        },
+        "verdict": "APPROVED",
+        "medal": "gold",
+        "metrics": {
+          "ticks": 543,
+          "instructions": 99,
+          "computeTicks": 102,
+          "gameplayTicks": 441,
+          "apiCalls": 93,
+          "invalidActions": 0,
+          "validActions": 0,
+          "events": 30
+        },
+        "actors": [
+          {
+            "id": 1,
+            "instructions": 99,
+            "computeTicks": 102,
+            "gameplayTicks": 441,
+            "apiCalls": 93
+          }
+        ],
+        "publicCases": [
+          {
+            "verdict": "APPROVED"
+          }
+        ],
+        "hidden": {
+          "passed": 2,
+          "total": 2,
+          "verdicts": {}
+        },
+        "reward": 15
+      },
+      {
+        "id": 24,
+        "tick": 5900,
+        "contract": "fila-guilda",
+        "version": 1,
+        "engine": "impl10:a4c6d594",
+        "language": "python",
+        "hashes": ["c63d04e1", "7cc2c30c"],
+        "configuration": "fila-guilda@1",
+        "scripts": [
+          "for i in range(lab_param(\"lotes\")):\n    enqueue_task(\"lote\", i)",
+          "feitos = 0\nwhile feitos < lab_param(\"lotes\"):\n    tarefa = claim_task(\"lote\")\n    if tarefa != None:\n        if complete_task(tarefa[0]):\n            feitos += 1\n    else:\n        wait(10)"
+        ],
+        "limits": {
+          "ticks": 16000,
+          "instructions": 12000,
+          "events": 4096
+        },
+        "verdict": "APPROVED",
+        "medal": "gold",
+        "metrics": {
+          "ticks": 204,
+          "instructions": 93,
+          "computeTicks": 135,
+          "gameplayTicks": 126,
+          "apiCalls": 54,
+          "invalidActions": 0,
+          "validActions": 0,
+          "events": 6
+        },
+        "actors": [
+          {
+            "id": 1,
+            "instructions": 27,
+            "computeTicks": 18,
+            "gameplayTicks": 39,
+            "apiCalls": 15
+          },
+          {
+            "id": 2,
+            "instructions": 66,
+            "computeTicks": 117,
+            "gameplayTicks": 87,
+            "apiCalls": 39
+          }
+        ],
+        "publicCases": [
+          {
+            "verdict": "APPROVED"
+          }
+        ],
+        "hidden": {
+          "passed": 2,
+          "total": 2,
+          "verdicts": {}
+        },
+        "reward": 15
+      },
+      {
+        "id": 23,
+        "tick": 5900,
+        "contract": "sinal-guilda",
+        "version": 1,
+        "engine": "impl10:a4c6d594",
+        "language": "python",
+        "hashes": ["b88b7600", "46c0ef31"],
+        "configuration": "sinal-guilda@1",
+        "scripts": [
+          "q = lab_param(\"lotes\")\nsend_message(2, q)\nshared_set(\"enviado\", q)",
+          "m = wait_message(400)\nshared_set(\"recebido\", m[1])"
+        ],
+        "limits": {
+          "ticks": 16000,
+          "instructions": 12000,
+          "events": 4096
+        },
+        "verdict": "APPROVED",
+        "medal": "gold",
+        "metrics": {
+          "ticks": 21,
+          "instructions": 18,
+          "computeTicks": 9,
+          "gameplayTicks": 27,
+          "apiCalls": 15,
+          "invalidActions": 0,
+          "validActions": 0,
+          "events": 15
+        },
+        "actors": [
+          {
+            "id": 1,
+            "instructions": 9,
+            "computeTicks": 3,
+            "gameplayTicks": 18,
+            "apiCalls": 9
+          },
+          {
+            "id": 2,
+            "instructions": 9,
+            "computeTicks": 6,
+            "gameplayTicks": 9,
+            "apiCalls": 6
+          }
+        ],
+        "publicCases": [
+          {
+            "verdict": "APPROVED"
+          }
+        ],
+        "hidden": {
+          "passed": 2,
+          "total": 2,
+          "verdicts": {}
+        },
+        "reward": 15
+      },
+      {
+        "id": 22,
+        "tick": 5900,
+        "contract": "contador",
+        "version": 1,
+        "engine": "impl10:a4c6d594",
+        "language": "python",
+        "hashes": ["6750b833", "6750b833"],
+        "configuration": "contador@1",
+        "scripts": [
+          "for i in range(lab_param(\"lotes\")):\n    atomic_add(\"lotes\", 1)",
+          "for i in range(lab_param(\"lotes\")):\n    atomic_add(\"lotes\", 1)"
+        ],
+        "limits": {
+          "ticks": 16000,
+          "instructions": 12000,
+          "events": 4096
+        },
+        "verdict": "APPROVED",
+        "medal": "gold",
+        "metrics": {
+          "ticks": 45,
+          "instructions": 54,
+          "computeTicks": 36,
+          "gameplayTicks": 54,
+          "apiCalls": 30,
+          "invalidActions": 0,
+          "validActions": 0,
+          "events": 6
+        },
+        "actors": [
+          {
+            "id": 1,
+            "instructions": 27,
+            "computeTicks": 18,
+            "gameplayTicks": 27,
+            "apiCalls": 15
+          },
+          {
+            "id": 2,
+            "instructions": 27,
+            "computeTicks": 18,
+            "gameplayTicks": 27,
+            "apiCalls": 15
+          }
+        ],
+        "publicCases": [
+          {
+            "verdict": "APPROVED"
+          }
+        ],
+        "hidden": {
+          "passed": 2,
+          "total": 2,
+          "verdicts": {}
+        },
+        "reward": 15
+      },
+      {
+        "id": 21,
+        "tick": 5900,
+        "contract": "prova-estrategia",
+        "version": 1,
+        "engine": "impl10:a4c6d594",
+        "language": "python",
+        "hashes": ["cbb3b23f"],
+        "configuration": "prova-estrategia@1",
+        "scripts": [
+          "gel = get_resource(Resource.Gelatin)\nwhile get_gold() < lab_param(\"saldo\") or get_resource(Resource.Gelatin) <= gel:\n    if enemy_nearby():\n        attack()\n    else:\n        collect()\n        wait(20)"
+        ],
+        "limits": {
+          "ticks": 16000,
+          "instructions": 12000,
+          "events": 4096
+        },
+        "verdict": "APPROVED",
+        "medal": "gold",
+        "metrics": {
+          "ticks": 405,
+          "instructions": 27,
+          "computeTicks": 42,
+          "gameplayTicks": 363,
+          "apiCalls": 42,
+          "invalidActions": 0,
+          "validActions": 6,
+          "events": 0
+        },
+        "actors": [
+          {
+            "id": 1,
+            "instructions": 27,
+            "computeTicks": 42,
+            "gameplayTicks": 363,
+            "apiCalls": 42
+          }
+        ],
+        "publicCases": [
+          {
+            "verdict": "APPROVED"
+          }
+        ],
+        "hidden": {
+          "passed": 2,
+          "total": 2,
+          "verdicts": {}
+        },
+        "reward": 15
+      },
+      {
+        "id": 20,
+        "tick": 5900,
+        "contract": "patrulha",
+        "version": 1,
+        "engine": "impl10:a4c6d594",
+        "language": "python",
+        "hashes": ["9613d6c0"],
+        "configuration": "patrulha@1",
+        "scripts": ["for y in range(3):\n    for x in range(3):\n        move(East)\n    move(North)"],
+        "limits": {
+          "ticks": 16000,
+          "instructions": 12000,
+          "events": 4096
+        },
+        "verdict": "APPROVED",
+        "medal": "gold",
+        "metrics": {
+          "ticks": 492,
+          "instructions": 84,
+          "computeTicks": 60,
+          "gameplayTicks": 432,
+          "apiCalls": 36,
+          "invalidActions": 0,
+          "validActions": 36,
+          "events": 0
+        },
+        "actors": [
+          {
+            "id": 1,
+            "instructions": 84,
+            "computeTicks": 60,
+            "gameplayTicks": 432,
+            "apiCalls": 36
+          }
+        ],
+        "publicCases": [
+          {
+            "verdict": "APPROVED"
+          }
+        ],
+        "hidden": {
+          "passed": 2,
+          "total": 2,
+          "verdicts": {}
+        },
+        "reward": 12
+      },
+      {
+        "id": 19,
+        "tick": 5900,
+        "contract": "priorizar",
+        "version": 1,
+        "engine": "impl10:a4c6d594",
+        "language": "python",
+        "hashes": ["63f0ad24"],
+        "configuration": "priorizar@1",
+        "scripts": [
+          "def priorizar(xs):\n    if not xs:\n        return -1\n    melhor = xs[0]\n    for x in xs:\n        if x[1] > melhor[1]:\n            melhor = x\n    return melhor[0]"
+        ],
+        "limits": {
+          "ticks": 5000,
+          "instructions": 5000,
+          "events": 160
+        },
+        "verdict": "APPROVED",
+        "medal": "gold",
+        "metrics": {
+          "ticks": 94,
+          "instructions": 40,
+          "computeTicks": 94,
+          "gameplayTicks": 0,
+          "apiCalls": 0,
+          "invalidActions": 0,
+          "validActions": 0,
+          "events": 0
+        },
+        "actors": [
+          {
+            "id": 1,
+            "instructions": 40,
+            "computeTicks": 94,
+            "gameplayTicks": 0,
+            "apiCalls": 0
+          }
+        ],
+        "publicCases": [
+          {
+            "verdict": "APPROVED"
+          }
+        ],
+        "hidden": {
+          "passed": 3,
+          "total": 3,
+          "verdicts": {}
+        },
+        "reward": 11
+      },
+      {
+        "id": 18,
+        "tick": 5900,
+        "contract": "combate-limpo",
+        "version": 1,
+        "engine": "impl10:a4c6d594",
+        "language": "python",
+        "hashes": ["0e7f4b28"],
+        "configuration": "combate-limpo@1",
+        "scripts": [
+          "abates = 0\nwhile abates < lab_param(\"lotes\"):\n    if enemy_nearby():\n        attack()\n        if not enemy_nearby():\n            abates += 1\n    else:\n        wait(20)"
+        ],
+        "limits": {
+          "ticks": 16000,
+          "instructions": 12000,
+          "events": 4096
+        },
+        "verdict": "APPROVED",
+        "medal": "gold",
+        "metrics": {
+          "ticks": 792,
+          "instructions": 69,
+          "computeTicks": 90,
+          "gameplayTicks": 702,
+          "apiCalls": 57,
+          "invalidActions": 0,
+          "validActions": 9,
+          "events": 0
+        },
+        "actors": [
+          {
+            "id": 1,
+            "instructions": 69,
+            "computeTicks": 90,
+            "gameplayTicks": 702,
+            "apiCalls": 57
+          }
+        ],
+        "publicCases": [
+          {
+            "verdict": "APPROVED"
+          }
+        ],
+        "hidden": {
+          "passed": 2,
+          "total": 2,
+          "verdicts": {}
+        },
+        "reward": 12
+      },
+      {
+        "id": 17,
+        "tick": 5900,
+        "contract": "estado-slime",
+        "version": 1,
+        "engine": "impl10:a4c6d594",
+        "language": "python",
+        "hashes": ["cbb3b23f"],
+        "configuration": "estado-slime@1",
+        "scripts": [
+          "gel = get_resource(Resource.Gelatin)\nwhile get_gold() < lab_param(\"saldo\") or get_resource(Resource.Gelatin) <= gel:\n    if enemy_nearby():\n        attack()\n    else:\n        collect()\n        wait(20)"
+        ],
+        "limits": {
+          "ticks": 16000,
+          "instructions": 12000,
+          "events": 4096
+        },
+        "verdict": "APPROVED",
+        "medal": "gold",
+        "metrics": {
+          "ticks": 405,
+          "instructions": 27,
+          "computeTicks": 42,
+          "gameplayTicks": 363,
+          "apiCalls": 42,
+          "invalidActions": 0,
+          "validActions": 6,
+          "events": 0
+        },
+        "actors": [
+          {
+            "id": 1,
+            "instructions": 27,
+            "computeTicks": 42,
+            "gameplayTicks": 363,
+            "apiCalls": 42
+          }
+        ],
+        "publicCases": [
+          {
+            "verdict": "APPROVED"
+          }
+        ],
+        "hidden": {
+          "passed": 2,
+          "total": 2,
+          "verdicts": {}
+        },
+        "reward": 12
+      },
+      {
+        "id": 16,
+        "tick": 5900,
+        "contract": "prova-algoritmos",
+        "version": 1,
+        "engine": "impl10:a4c6d594",
+        "language": "python",
+        "hashes": ["ef727778"],
+        "configuration": "prova-algoritmos@1",
+        "scripts": [
+          "def rota(g, inicio, alvo):\n    custos = {inicio: 0}\n    visitados = set()\n    while True:\n        proximo = -1\n        for no in custos:\n            if no not in visitados and (proximo == -1 or custos[no] < custos[proximo]):\n                proximo = no\n        if proximo == -1:\n            return -1\n        if proximo == alvo:\n            return custos[proximo]\n        visitados.add(proximo)\n        for v, peso in g[proximo]:\n            candidato = custos[proximo] + peso\n            if v not in custos or candidato < custos[v]:\n                custos[v] = candidato"
+        ],
+        "limits": {
+          "ticks": 5000,
+          "instructions": 5000,
+          "events": 160
+        },
+        "verdict": "APPROVED",
+        "medal": "gold",
+        "metrics": {
+          "ticks": 393,
+          "instructions": 186,
+          "computeTicks": 393,
+          "gameplayTicks": 0,
+          "apiCalls": 0,
+          "invalidActions": 0,
+          "validActions": 0,
+          "events": 0
+        },
+        "actors": [
+          {
+            "id": 1,
+            "instructions": 186,
+            "computeTicks": 393,
+            "gameplayTicks": 0,
+            "apiCalls": 0
+          }
+        ],
+        "publicCases": [
+          {
+            "verdict": "APPROVED"
+          }
+        ],
+        "hidden": {
+          "passed": 3,
+          "total": 3,
+          "verdicts": {}
+        },
+        "reward": 11
+      },
+      {
+        "id": 15,
+        "tick": 5900,
+        "contract": "distancia",
+        "version": 1,
+        "engine": "impl10:a4c6d594",
+        "language": "python",
+        "hashes": ["fab6f475"],
+        "configuration": "distancia@1",
+        "scripts": [
+          "def distancia(g, inicio, alvo):\n    fila = [(inicio, 0)]\n    vistos = set([inicio])\n    i = 0\n    while i < len(fila):\n        no, d = fila[i]\n        i += 1\n        if no == alvo:\n            return d\n        for v in g[no]:\n            if v not in vistos:\n                vistos.add(v)\n                fila.append((v, d + 1))\n    return -1"
+        ],
+        "limits": {
+          "ticks": 5000,
+          "instructions": 5000,
+          "events": 160
+        },
+        "verdict": "APPROVED",
+        "medal": "gold",
+        "metrics": {
+          "ticks": 218,
+          "instructions": 100,
+          "computeTicks": 218,
+          "gameplayTicks": 0,
+          "apiCalls": 0,
+          "invalidActions": 0,
+          "validActions": 0,
+          "events": 0
+        },
+        "actors": [
+          {
+            "id": 1,
+            "instructions": 100,
+            "computeTicks": 218,
+            "gameplayTicks": 0,
+            "apiCalls": 0
+          }
+        ],
+        "publicCases": [
+          {
+            "verdict": "APPROVED"
+          }
+        ],
+        "hidden": {
+          "passed": 3,
+          "total": 3,
+          "verdicts": {}
+        },
+        "reward": 8
+      },
+      {
+        "id": 14,
+        "tick": 5900,
+        "contract": "alcance",
+        "version": 1,
+        "engine": "impl10:a4c6d594",
+        "language": "python",
+        "hashes": ["e481ad87"],
+        "configuration": "alcance@1",
+        "scripts": [
+          "def alcance(grafo, inicio):\n    vistos = set()\n    pilha = [inicio]\n    while pilha:\n        no = pilha.pop()\n        if no not in vistos:\n            vistos.add(no)\n            for vizinho in grafo[no]:\n                pilha.append(vizinho)\n    return len(vistos)"
+        ],
+        "limits": {
+          "ticks": 5000,
+          "instructions": 5000,
+          "events": 160
+        },
+        "verdict": "APPROVED",
+        "medal": "gold",
+        "metrics": {
+          "ticks": 172,
+          "instructions": 99,
+          "computeTicks": 172,
+          "gameplayTicks": 0,
+          "apiCalls": 0,
+          "invalidActions": 0,
+          "validActions": 0,
+          "events": 0
+        },
+        "actors": [
+          {
+            "id": 1,
+            "instructions": 99,
+            "computeTicks": 172,
+            "gameplayTicks": 0,
+            "apiCalls": 0
+          }
+        ],
+        "publicCases": [
+          {
+            "verdict": "APPROVED"
+          }
+        ],
+        "hidden": {
+          "passed": 3,
+          "total": 3,
+          "verdicts": {}
+        },
+        "reward": 8
+      },
+      {
+        "id": 13,
+        "tick": 5900,
+        "contract": "busca",
+        "version": 1,
+        "engine": "impl10:a4c6d594",
+        "language": "python",
+        "hashes": ["fa9a0e67"],
+        "configuration": "busca@1",
+        "scripts": [
+          "def buscar(xs, alvo):\n    inicio = 0\n    fim = len(xs)\n    while inicio < fim:\n        meio = (inicio + fim) // 2\n        if xs[meio] < alvo:\n            inicio = meio + 1\n        else:\n            fim = meio\n    if inicio < len(xs) and xs[inicio] == alvo:\n        return inicio\n    return -1"
+        ],
+        "limits": {
+          "ticks": 5000,
+          "instructions": 5000,
+          "events": 160
+        },
+        "verdict": "APPROVED",
+        "medal": "gold",
+        "metrics": {
+          "ticks": 140,
+          "instructions": 60,
+          "computeTicks": 140,
+          "gameplayTicks": 0,
+          "apiCalls": 0,
+          "invalidActions": 0,
+          "validActions": 0,
+          "events": 0
+        },
+        "actors": [
+          {
+            "id": 1,
+            "instructions": 60,
+            "computeTicks": 140,
+            "gameplayTicks": 0,
+            "apiCalls": 0
+          }
+        ],
+        "publicCases": [
+          {
+            "verdict": "APPROVED"
+          }
+        ],
+        "hidden": {
+          "passed": 3,
+          "total": 3,
+          "verdicts": {}
+        },
+        "reward": 8
+      },
+      {
+        "id": 12,
+        "tick": 5900,
+        "contract": "ordenar",
+        "version": 1,
+        "engine": "impl10:a4c6d594",
+        "language": "python",
+        "hashes": ["8e70abfe"],
+        "configuration": "ordenar@1",
+        "scripts": ["def ordenar(xs):\n    return sorted(xs)"],
+        "limits": {
+          "ticks": 5000,
+          "instructions": 5000,
+          "events": 160
+        },
+        "verdict": "APPROVED",
+        "medal": "gold",
+        "metrics": {
+          "ticks": 56,
+          "instructions": 12,
+          "computeTicks": 56,
+          "gameplayTicks": 0,
+          "apiCalls": 0,
+          "invalidActions": 0,
+          "validActions": 0,
+          "events": 0
+        },
+        "actors": [
+          {
+            "id": 1,
+            "instructions": 12,
+            "computeTicks": 56,
+            "gameplayTicks": 0,
+            "apiCalls": 0
+          }
+        ],
+        "publicCases": [
+          {
+            "verdict": "APPROVED"
+          }
+        ],
+        "hidden": {
+          "passed": 3,
+          "total": 3,
+          "verdicts": {}
+        },
+        "reward": 8
+      },
+      {
+        "id": 11,
+        "tick": 5900,
+        "contract": "prova-estruturas",
+        "version": 1,
+        "engine": "impl10:a4c6d594",
+        "language": "python",
+        "hashes": ["a8c81987"],
+        "configuration": "prova-estruturas@1",
+        "scripts": [
+          "def selecionar(xs, vagas):\n    fila = []\n    vistos = set()\n    for x in xs:\n        if len(fila) == vagas:\n            break\n        if x not in vistos:\n            vistos.add(x)\n            fila.append(x)\n    return fila"
+        ],
+        "limits": {
+          "ticks": 5000,
+          "instructions": 5000,
+          "events": 160
+        },
+        "verdict": "APPROVED",
+        "medal": "gold",
+        "metrics": {
+          "ticks": 98,
+          "instructions": 56,
+          "computeTicks": 98,
+          "gameplayTicks": 0,
+          "apiCalls": 0,
+          "invalidActions": 0,
+          "validActions": 0,
+          "events": 0
+        },
+        "actors": [
+          {
+            "id": 1,
+            "instructions": 56,
+            "computeTicks": 98,
+            "gameplayTicks": 0,
+            "apiCalls": 0
+          }
+        ],
+        "publicCases": [
+          {
+            "verdict": "APPROVED"
+          }
+        ],
+        "hidden": {
+          "passed": 3,
+          "total": 3,
+          "verdicts": {}
+        },
+        "reward": 8
+      },
+      {
+        "id": 10,
+        "tick": 5900,
+        "contract": "pilha",
+        "version": 1,
+        "engine": "impl10:a4c6d594",
+        "language": "python",
+        "hashes": ["7649a4e6"],
+        "configuration": "pilha@1",
+        "scripts": [
+          "def validas(texto):\n    pilha = []\n    for c in texto:\n        if c in \"([\":\n            pilha.append(c)\n        else:\n            if not pilha:\n                return False\n            if {\"}\": \"{\", \")\": \"(\", \"]\": \"[\"}[c] != pilha.pop():\n                return False\n    return not pilha"
+        ],
+        "limits": {
+          "ticks": 5000,
+          "instructions": 5000,
+          "events": 160
+        },
+        "verdict": "APPROVED",
+        "medal": "gold",
+        "metrics": {
+          "ticks": 110,
+          "instructions": 60,
+          "computeTicks": 110,
+          "gameplayTicks": 0,
+          "apiCalls": 0,
+          "invalidActions": 0,
+          "validActions": 0,
+          "events": 0
+        },
+        "actors": [
+          {
+            "id": 1,
+            "instructions": 60,
+            "computeTicks": 110,
+            "gameplayTicks": 0,
+            "apiCalls": 0
+          }
+        ],
+        "publicCases": [
+          {
+            "verdict": "APPROVED"
+          }
+        ],
+        "hidden": {
+          "passed": 4,
+          "total": 4,
+          "verdicts": {}
+        },
+        "reward": 7
+      },
+      {
+        "id": 9,
+        "tick": 5900,
+        "contract": "distintos",
+        "version": 1,
+        "engine": "impl10:a4c6d594",
+        "language": "python",
+        "hashes": ["9db2ca3d"],
+        "configuration": "distintos@1",
+        "scripts": ["def distintos(xs):\n    return len(set(xs))"],
+        "limits": {
+          "ticks": 5000,
+          "instructions": 5000,
+          "events": 160
+        },
+        "verdict": "APPROVED",
+        "medal": "gold",
+        "metrics": {
+          "ticks": 32,
+          "instructions": 12,
+          "computeTicks": 32,
+          "gameplayTicks": 0,
+          "apiCalls": 0,
+          "invalidActions": 0,
+          "validActions": 0,
+          "events": 0
+        },
+        "actors": [
+          {
+            "id": 1,
+            "instructions": 12,
+            "computeTicks": 32,
+            "gameplayTicks": 0,
+            "apiCalls": 0
+          }
+        ],
+        "publicCases": [
+          {
+            "verdict": "APPROVED"
+          }
+        ],
+        "hidden": {
+          "passed": 3,
+          "total": 3,
+          "verdicts": {}
+        },
+        "reward": 7
+      },
+      {
+        "id": 8,
+        "tick": 5900,
+        "contract": "frequencias",
+        "version": 1,
+        "engine": "impl10:a4c6d594",
+        "language": "python",
+        "hashes": ["5d54faa0"],
+        "configuration": "frequencias@1",
+        "scripts": [
+          "def contar(xs):\n    total = {}\n    for x in xs:\n        if x not in total:\n            total[x] = 0\n        total[x] += 1\n    return total"
+        ],
+        "limits": {
+          "ticks": 5000,
+          "instructions": 5000,
+          "events": 160
+        },
+        "verdict": "APPROVED",
+        "medal": "gold",
+        "metrics": {
+          "ticks": 96,
+          "instructions": 50,
+          "computeTicks": 96,
+          "gameplayTicks": 0,
+          "apiCalls": 0,
+          "invalidActions": 0,
+          "validActions": 0,
+          "events": 0
+        },
+        "actors": [
+          {
+            "id": 1,
+            "instructions": 50,
+            "computeTicks": 96,
+            "gameplayTicks": 0,
+            "apiCalls": 0
+          }
+        ],
+        "publicCases": [
+          {
+            "verdict": "APPROVED"
+          }
+        ],
+        "hidden": {
+          "passed": 3,
+          "total": 3,
+          "verdicts": {}
+        },
+        "reward": 7
+      },
+      {
+        "id": 7,
+        "tick": 5900,
+        "contract": "positivos",
+        "version": 1,
+        "engine": "impl10:a4c6d594",
+        "language": "python",
+        "hashes": ["973ca834"],
+        "configuration": "positivos@1",
+        "scripts": [
+          "def filtrar(xs):\n    saida = []\n    for x in xs:\n        if x > 0:\n            saida.append(x)\n    return saida"
+        ],
+        "limits": {
+          "ticks": 5000,
+          "instructions": 5000,
+          "events": 160
+        },
+        "verdict": "APPROVED",
+        "medal": "gold",
+        "metrics": {
+          "ticks": 74,
+          "instructions": 47,
+          "computeTicks": 74,
+          "gameplayTicks": 0,
+          "apiCalls": 0,
+          "invalidActions": 0,
+          "validActions": 0,
+          "events": 0
+        },
+        "actors": [
+          {
+            "id": 1,
+            "instructions": 47,
+            "computeTicks": 74,
+            "gameplayTicks": 0,
+            "apiCalls": 0
+          }
+        ],
+        "publicCases": [
+          {
+            "verdict": "APPROVED"
+          }
+        ],
+        "hidden": {
+          "passed": 3,
+          "total": 3,
+          "verdicts": {}
+        },
+        "reward": 7
+      },
+      {
+        "id": 6,
+        "tick": 5900,
+        "contract": "prova-fundamentos",
+        "version": 1,
+        "engine": "impl10:a4c6d594",
+        "language": "python",
+        "hashes": ["966904f1"],
+        "configuration": "prova-fundamentos@1",
+        "scripts": [
+          "def pagar(n, reserva):\n    feitos = 0\n    for turno in range(1, n + 1):\n        if turno > reserva:\n            break\n        reserva -= turno\n        feitos += 1\n    return feitos"
+        ],
+        "limits": {
+          "ticks": 5000,
+          "instructions": 5000,
+          "events": 160
+        },
+        "verdict": "APPROVED",
+        "medal": "gold",
+        "metrics": {
+          "ticks": 145,
+          "instructions": 83,
+          "computeTicks": 145,
+          "gameplayTicks": 0,
+          "apiCalls": 0,
+          "invalidActions": 0,
+          "validActions": 0,
+          "events": 0
+        },
+        "actors": [
+          {
+            "id": 1,
+            "instructions": 83,
+            "computeTicks": 145,
+            "gameplayTicks": 0,
+            "apiCalls": 0
+          }
+        ],
+        "publicCases": [
+          {
+            "verdict": "APPROVED"
+          }
+        ],
+        "hidden": {
+          "passed": 4,
+          "total": 4,
+          "verdicts": {}
+        },
+        "reward": 7
+      },
+      {
+        "id": 5,
+        "tick": 5900,
+        "contract": "custo",
+        "version": 1,
+        "engine": "impl10:a4c6d594",
+        "language": "python",
+        "hashes": ["a98edf4d"],
+        "configuration": "custo@1",
+        "scripts": ["def custo(n):\n    if n <= 5:\n        return 3 * n\n    return 15 + 2 * (n - 5)"],
+        "limits": {
+          "ticks": 5000,
+          "instructions": 5000,
+          "events": 160
+        },
+        "verdict": "APPROVED",
+        "medal": "gold",
+        "metrics": {
+          "ticks": 46,
+          "instructions": 20,
+          "computeTicks": 46,
+          "gameplayTicks": 0,
+          "apiCalls": 0,
+          "invalidActions": 0,
+          "validActions": 0,
+          "events": 0
+        },
+        "actors": [
+          {
+            "id": 1,
+            "instructions": 20,
+            "computeTicks": 46,
+            "gameplayTicks": 0,
+            "apiCalls": 0
+          }
+        ],
+        "publicCases": [
+          {
+            "verdict": "APPROVED"
+          }
+        ],
+        "hidden": {
+          "passed": 4,
+          "total": 4,
+          "verdicts": {}
+        },
+        "reward": 4
+      },
+      {
+        "id": 4,
+        "tick": 5900,
+        "contract": "soma-ate",
+        "version": 1,
+        "engine": "impl10:a4c6d594",
+        "language": "python",
+        "hashes": ["e4a11aca"],
+        "configuration": "soma-ate@1",
+        "scripts": [
+          "def turnos(n):\n    total = 0\n    for i in range(1, n + 1):\n        total += i\n    return total"
+        ],
+        "limits": {
+          "ticks": 5000,
+          "instructions": 5000,
+          "events": 160
+        },
+        "verdict": "APPROVED",
+        "medal": "gold",
+        "metrics": {
+          "ticks": 87,
+          "instructions": 54,
+          "computeTicks": 87,
+          "gameplayTicks": 0,
+          "apiCalls": 0,
+          "invalidActions": 0,
+          "validActions": 0,
+          "events": 0
+        },
+        "actors": [
+          {
+            "id": 1,
+            "instructions": 54,
+            "computeTicks": 87,
+            "gameplayTicks": 0,
+            "apiCalls": 0
+          }
+        ],
+        "publicCases": [
+          {
+            "verdict": "APPROVED"
+          }
+        ],
+        "hidden": {
+          "passed": 3,
+          "total": 3,
+          "verdicts": {}
+        },
+        "reward": 4
+      },
+      {
+        "id": 3,
+        "tick": 5900,
+        "contract": "sinal",
+        "version": 1,
+        "engine": "impl10:a4c6d594",
+        "language": "python",
+        "hashes": ["8660eb7d"],
+        "configuration": "sinal@1",
+        "scripts": [
+          "def rumo(n):\n    if n < 0:\n        return -1\n    if n > 0:\n        return 1\n    return 0"
+        ],
+        "limits": {
+          "ticks": 5000,
+          "instructions": 5000,
+          "events": 160
+        },
+        "verdict": "APPROVED",
+        "medal": "gold",
+        "metrics": {
+          "ticks": 32,
+          "instructions": 18,
+          "computeTicks": 32,
+          "gameplayTicks": 0,
+          "apiCalls": 0,
+          "invalidActions": 0,
+          "validActions": 0,
+          "events": 0
+        },
+        "actors": [
+          {
+            "id": 1,
+            "instructions": 18,
+            "computeTicks": 32,
+            "gameplayTicks": 0,
+            "apiCalls": 0
+          }
+        ],
+        "publicCases": [
+          {
+            "verdict": "APPROVED"
+          }
+        ],
+        "hidden": {
+          "passed": 3,
+          "total": 3,
+          "verdicts": {}
+        },
+        "reward": 4
+      },
+      {
+        "id": 2,
+        "tick": 5900,
+        "contract": "dobro",
+        "version": 1,
+        "engine": "impl10:a4c6d594",
+        "language": "python",
+        "hashes": ["1f2ef8c7"],
+        "configuration": "dobro@1",
+        "scripts": ["def dobrar(n):\n    return n * 2"],
+        "limits": {
+          "ticks": 5000,
+          "instructions": 5000,
+          "events": 160
+        },
+        "verdict": "APPROVED",
+        "medal": "gold",
+        "metrics": {
+          "ticks": 24,
+          "instructions": 12,
+          "computeTicks": 24,
+          "gameplayTicks": 0,
+          "apiCalls": 0,
+          "invalidActions": 0,
+          "validActions": 0,
+          "events": 0
+        },
+        "actors": [
+          {
+            "id": 1,
+            "instructions": 12,
+            "computeTicks": 24,
+            "gameplayTicks": 0,
+            "apiCalls": 0
+          }
+        ],
+        "publicCases": [
+          {
+            "verdict": "APPROVED"
+          }
+        ],
+        "hidden": {
+          "passed": 3,
+          "total": 3,
+          "verdicts": {}
+        },
+        "reward": 4
+      },
+      {
+        "id": 1,
+        "tick": 5900,
+        "contract": "dobro",
+        "version": 1,
+        "engine": "impl10:a4c6d594",
+        "language": "python",
+        "hashes": ["499eaaad"],
+        "configuration": "dobro@1",
+        "scripts": ["def resolver(n):\n    return 8"],
+        "limits": {
+          "ticks": 5000,
+          "instructions": 5000,
+          "events": 160
+        },
+        "verdict": "PARTIALLY_APPROVED",
+        "metrics": {
+          "ticks": 20,
+          "instructions": 12,
+          "computeTicks": 20,
+          "gameplayTicks": 0,
+          "apiCalls": 0,
+          "invalidActions": 0,
+          "validActions": 0,
+          "events": 0
+        },
+        "actors": [
+          {
+            "id": 1,
+            "instructions": 12,
+            "computeTicks": 20,
+            "gameplayTicks": 0,
+            "apiCalls": 0
+          }
+        ],
+        "publicCases": [
+          {
+            "verdict": "APPROVED"
+          }
+        ],
+        "hidden": {
+          "passed": 0,
+          "total": 3,
+          "verdicts": {
+            "WRONG_ANSWER": 3
+          }
+        },
+        "reward": 0
+      }
+    ]
+  }
+}

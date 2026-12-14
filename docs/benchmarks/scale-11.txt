@@ -1,0 +1,10 @@
+
+ RUN  v3.2.7 C:/dev/dungeon-exe
+
+-·
+
+ Test Files  1 passed (1)
+      Tests  1 passed | 1 skipped (2)
+   Start at  02:56:43
+   Duration  3.77s (transform 355ms, setup 0ms, collect 532ms, tests 2.95s, environment 0ms, prepare 108ms)
+

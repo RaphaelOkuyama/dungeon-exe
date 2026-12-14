@@ -1,0 +1,108 @@
+{
+  "T": 12000,
+  "variants": 6,
+  "rows": {
+    "producao": {
+      "tick": 12000,
+      "members": 1,
+      "instructions": 523,
+      "frames": 240
+    },
+    "criaturas": {
+      "tick": 3506,
+      "members": 1,
+      "instructions": 111,
+      "frames": 71
+    },
+    "fabricacao": {
+      "tick": 12000,
+      "members": 1,
+      "instructions": 521,
+      "frames": 240
+    },
+    "magia_rei": {
+      "tick": 1400,
+      "members": 1,
+      "instructions": 980,
+      "frames": 29
+    },
+    "magia_imperador": {
+      "tick": 2736,
+      "members": 1,
+      "instructions": 2004,
+      "frames": 55
+    },
+    "magia_hidra": {
+      "tick": 2558,
+      "members": 1,
+      "instructions": 2056,
+      "frames": 52
+    },
+    "defesa_rei": {
+      "tick": 3533,
+      "members": 1,
+      "instructions": 2583,
+      "frames": 71
+    },
+    "defesa_imperador": {
+      "tick": 7223,
+      "members": 1,
+      "instructions": 5043,
+      "frames": 145
+    },
+    "hibrido_hidra": {
+      "tick": 2558,
+      "members": 1,
+      "instructions": 2074,
+      "frames": 52
+    },
+    "labirinto": {
+      "tick": 3812,
+      "members": 1,
+      "instructions": 2950,
+      "frames": 77
+    },
+    "cripta": {
+      "tick": 12000,
+      "members": 1,
+      "instructions": 10121,
+      "frames": 240
+    },
+    "cristal": {
+      "tick": 488,
+      "members": 1,
+      "instructions": 273,
+      "frames": 10
+    },
+    "abismo": {
+      "tick": 1076573,
+      "members": 1,
+      "instructions": 8679,
+      "frames": 240
+    },
+    "arena": {
+      "tick": 353,
+      "members": 1,
+      "instructions": 274,
+      "frames": 8
+    },
+    "rush": {
+      "tick": 6525,
+      "members": 1,
+      "instructions": 4973,
+      "frames": 131
+    },
+    "guilda_mensagens": {
+      "tick": 1962,
+      "members": 2,
+      "instructions": 259,
+      "frames": 40
+    },
+    "guilda_tarefas": {
+      "tick": 12000,
+      "members": 3,
+      "instructions": 1344,
+      "frames": 240
+    }
+  }
+}

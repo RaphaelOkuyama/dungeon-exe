@@ -1,0 +1,9 @@
+node_modules
+dist
+playwright-report
+test-results
+.pnpm-store
+pnpm-lock.yaml
+tools/ref/
+docs/benchmarks/pre-14.1-behavior.json
+tests/test262/cases/

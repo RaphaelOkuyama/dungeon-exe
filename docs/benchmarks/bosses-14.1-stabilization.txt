@@ -1,0 +1,11 @@
+
+ RUN  v3.2.7 C:/dev/dungeon-exe
+
+ ✓ apps/game/src/balance/bossesJavaScript.balance.test.ts (5 tests) 2636ms
+   ✓ matriz de chefes Python × JavaScript > compara as quatro famílias nas dez sementes  2162ms
+
+ Test Files  1 passed (1)
+      Tests  5 passed (5)
+   Start at  21:16:16
+   Duration  4.96s (transform 888ms, setup 0ms, collect 1.25s, tests 2.64s, environment 0ms, prepare 292ms)
+

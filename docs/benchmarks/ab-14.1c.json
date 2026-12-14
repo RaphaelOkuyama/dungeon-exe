@@ -1,0 +1,145 @@
+{
+  "node": "v24.13.1",
+  "rounds": 4,
+  "repetitions": 5,
+  "sampleTargetMs": 300,
+  "processTimesMs": {
+    "before": [21722, 21720, 21722, 21714],
+    "after": [21712, 21711, 21713, 21712],
+    "historical": []
+  },
+  "results": {
+    "cpu_loop_1x1": {
+      "ref": 6170217,
+      "novo": 6025050,
+      "variacaoPercent": -2.4,
+      "refMin": 5233079,
+      "refMax": 6323235,
+      "novoMin": 5298287,
+      "novoMax": 6270248,
+      "refInstr": 4113479,
+      "novoInstr": 4016702
+    },
+    "slime_1x1": {
+      "ref": 31372476,
+      "novo": 31897427,
+      "variacaoPercent": 1.7,
+      "refMin": 26938114,
+      "refMax": 32387860,
+      "novoMin": 28798493,
+      "novoMax": 33342577,
+      "refInstr": 1034262,
+      "novoInstr": 1051572
+    },
+    "patrol_3x3": {
+      "ref": 11405108,
+      "novo": 11472546,
+      "variacaoPercent": 0.6,
+      "refMin": 10617600,
+      "refMax": 11646484,
+      "novoMin": 10230087,
+      "novoMax": 11611197,
+      "refInstr": 733273,
+      "novoInstr": 737606
+    },
+    "patrol_8x8": {
+      "ref": 8614871,
+      "novo": 8648706,
+      "variacaoPercent": 0.4,
+      "refMin": 7761182,
+      "refMax": 8776314,
+      "novoMin": 8141193,
+      "novoMax": 8744320,
+      "refInstr": 570087,
+      "novoInstr": 572327
+    },
+    "collections_8x8": {
+      "ref": 2091730,
+      "novo": 2138936,
+      "variacaoPercent": 2.3,
+      "refMin": 1992362,
+      "refMax": 2141187,
+      "novoMin": 1816501,
+      "novoMax": 2187360,
+      "refInstr": 516807,
+      "novoInstr": 528470
+    },
+    "economia_agua_1x1": {
+      "ref": 47519065,
+      "novo": 47533345,
+      "variacaoPercent": 0,
+      "refMin": 44760534,
+      "refMax": 48162252,
+      "novoMin": 44425215,
+      "novoMax": 48855098,
+      "refInstr": 879989,
+      "novoInstr": 880243
+    },
+    "economia_energia_3x3": {
+      "ref": 15555582,
+      "novo": 15801347,
+      "variacaoPercent": 1.6,
+      "refMin": 14756129,
+      "refMax": 15764586,
+      "novoMin": 13998361,
+      "novoMax": 15997904,
+      "refInstr": 751463,
+      "novoInstr": 763316
+    },
+    "economia_criaturas_2x2": {
+      "ref": 6190726,
+      "novo": 6174507,
+      "variacaoPercent": -0.3,
+      "refMin": 5956357,
+      "refMax": 6263898,
+      "novoMin": 5844483,
+      "novoMax": 6244942,
+      "refInstr": 1009524,
+      "novoInstr": 1004859
+    },
+    "treino_slime": {
+      "ref": 16035360,
+      "novo": 16102367,
+      "variacaoPercent": 0.4,
+      "refMin": 15217494,
+      "refMax": 16460357,
+      "novoMin": 15520438,
+      "novoMax": 16527747,
+      "refInstr": 1363579,
+      "novoInstr": 1369298
+    },
+    "habilidades_treino": {
+      "ref": 9458077,
+      "novo": 9615859,
+      "variacaoPercent": 1.7,
+      "refMin": 8496027,
+      "refMax": 9646422,
+      "novoMin": 9335699,
+      "novoMax": 9760791,
+      "refInstr": 936756,
+      "novoInstr": 952387
+    },
+    "efeitos_periodicos": {
+      "ref": 28045040,
+      "novo": 28774715,
+      "variacaoPercent": 2.6,
+      "refMin": 24622448,
+      "refMax": 28458255,
+      "novoMin": 25063074,
+      "novoMax": 29014671,
+      "refInstr": 992816,
+      "novoInstr": 1018646
+    },
+    "crafting_ciclo": {
+      "ref": 16967932,
+      "novo": 16943814,
+      "variacaoPercent": -0.1,
+      "refMin": 15983193,
+      "refMax": 17352171,
+      "novoMin": 15541662,
+      "novoMax": 17205193,
+      "refInstr": 692476,
+      "novoInstr": 691487
+    }
+  }
+}

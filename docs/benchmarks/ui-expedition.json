@@ -1,0 +1,12 @@
+{
+  "label": "expedition",
+  "method": "Chromium headless (Playwright), arena 8×8, patrulha modular, velocidade 16x, 5 pausas",
+  "displayedTicksPerSec": 1600,
+  "pauseLatencyMs": {
+    "min": 62,
+    "max": 71,
+    "all": [66, 71, 66, 64, 62]
+  },
+  "longTasksOver50ms": 0,
+  "longestTaskMs": 0
+}

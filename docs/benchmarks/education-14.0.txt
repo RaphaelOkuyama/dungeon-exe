@@ -1,0 +1,16 @@
+
+ RUN  v3.2.7 C:/dev/dungeon-exe
+
+ ✓ apps/game/src/education/performance.test.ts (1 test) 2855ms
+   ✓ mede escala, avaliações leves, cancelamento e histórico  2854ms
+ ✓ apps/game/src/education/judge.test.ts (58 tests) 3335ms
+   ✓ Academia e Torre da Computação > aprova a referência do contrato cartografia-criptas  731ms
+   ✓ Academia e Torre da Computação > aprova a referência do contrato cadeia-renovavel  506ms
+   ✓ Academia e Torre da Computação > aprova a referência do contrato desafio-sokoban  423ms
+   ✓ Academia e Torre da Computação > valida estratégias estocásticas do juiz em sementes independentes  806ms
+
+ Test Files  2 passed (2)
+      Tests  59 passed (59)
+   Start at  15:28:41
+   Duration  4.72s (transform 698ms, setup 0ms, collect 1.90s, tests 6.19s, environment 0ms, prepare 350ms)
+

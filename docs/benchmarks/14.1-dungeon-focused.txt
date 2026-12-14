@@ -1,0 +1,98 @@
+
+ RUN  v3.2.7 C:/dev/dungeon-exe
+
+ ❯ apps/game/src/education/javascript.test.ts (51 tests | 2 failed | 48 skipped) 2288ms
+   ↓ aprova a referência JavaScript de 'dobro'
+   ↓ aprova a referência JavaScript de 'sinal'
+   ↓ aprova a referência JavaScript de 'soma-ate'
+   ↓ aprova a referência JavaScript de 'custo'
+   ↓ aprova a referência JavaScript de 'prova-fundamentos'
+   ↓ aprova a referência JavaScript de 'positivos'
+   ↓ aprova a referência JavaScript de 'frequencias'
+   ↓ aprova a referência JavaScript de 'distintos'
+   ↓ aprova a referência JavaScript de 'pilha'
+   ↓ aprova a referência JavaScript de 'prova-estruturas'
+   ↓ aprova a referência JavaScript de 'ordenar'
+   ↓ aprova a referência JavaScript de 'busca'
+   ↓ aprova a referência JavaScript de 'alcance'
+   ↓ aprova a referência JavaScript de 'distancia'
+   ↓ aprova a referência JavaScript de 'prova-algoritmos'
+   ↓ aprova a referência JavaScript de 'estado-slime'
+   ↓ aprova a referência JavaScript de 'combate-limpo'
+   ↓ aprova a referência JavaScript de 'priorizar'
+   ↓ aprova a referência JavaScript de 'patrulha'
+   ↓ aprova a referência JavaScript de 'prova-estrategia'
+   ↓ aprova a referência JavaScript de 'contador'
+   ↓ aprova a referência JavaScript de 'sinal-guilda'
+   ↓ aprova a referência JavaScript de 'fila-guilda'
+   ↓ aprova a referência JavaScript de 'refinaria'
+   ↓ aprova a referência JavaScript de 'prova-sistemas'
+   ↓ aprova a referência JavaScript de 'testes-custo'
+   ↓ aprova a referência JavaScript de 'corrigir'
+   ↓ aprova a referência JavaScript de 'otimizar'
+   ↓ aprova a referência JavaScript de 'rocket'
+   ↓ aprova a referência JavaScript de 'prova-engenharia'
+   × aprova a referência JavaScript de 'cartografia-criptas' 1595ms
+     → {"contract":"cartografia-criptas","version":1,"language":"javascript","runtimeVersion":"javascript-1","costModel":"javascript-ast-1","engine":"impl10:1e5ac728","hashes":["8757a289"],"configuration":"cartografia-criptas@1","limits":{"ticks":180000,"instructions":125000,"events":10000},"verdict":"PARTIALLY_APPROVED","metrics":{"ticks":247039,"instructions":237013,"computeTicks":211709,"gameplayTicks":35331,"apiCalls":25306,"invalidActions":0,"validActions":866,"events":0},"actors":[{"id":1,"instructions":237013,"computeTicks":211709,"gameplayTicks":35331,"apiCalls":25306}],"publicCases":[{"verdict":"INSTRUCTION_LIMIT","message":"Orçamento de instruções esgotado."}],"hidden":{"passed":2,"total":2,"verdicts":{}}}: expected 'PARTIALLY_APPROVED' to be 'APPROVED' // Object.is equality
+   ✓ aprova a referência JavaScript de 'cavernas-ponderadas' 21ms
+   ↓ aprova a referência JavaScript de 'escaramuca-tatica'
+   ↓ aprova a referência JavaScript de 'capturar-ladrao'
+   ↓ aprova a referência JavaScript de 'vez-da-guilda'
+   ↓ aprova a referência JavaScript de 'mapa-cooperativo'
+   ↓ aprova a referência JavaScript de 'carga-hidraulica'
+   ↓ aprova a referência JavaScript de 'refino-em-cascata'
+   ↓ aprova a referência JavaScript de 'repor-pocoes'
+   ↓ aprova a referência JavaScript de 'orcamento-de-lotes'
+   × aprova a referência JavaScript de 'cadeia-renovavel' 671ms
+     → {"contract":"cadeia-renovavel","version":1,"language":"javascript","runtimeVersion":"javascript-1","costModel":"javascript-ast-1","engine":"impl10:1e5ac728","hashes":["7f7fc35c","650541e3","0f29a37d","90021322","f1c9c3d8","96d7a624","2f6960a2","39ff7bfa"],"configuration":"cadeia-renovavel@1","limits":{"ticks":36000,"instructions":40000,"events":8000},"verdict":"INSTRUCTION_LIMIT","metrics":{"ticks":87049,"instructions":120000,"computeTicks":89267,"gameplayTicks":609697,"apiCalls":30733,"invalidActions":0,"validActions":2385,"events":7607},"actors":[{"id":1,"instructions":8711,"computeTicks":5361,"gameplayTicks":81712,"apiCalls":3350},{"id":2,"instructions":27372,"computeTicks":21293,"gameplayTicks":65795,"apiCalls":6079},{"id":3,"instructions":29272,"computeTicks":22839,"gameplayTicks":64244,"apiCalls":6433},{"id":4,"instructions":28608,"computeTicks":22304,"gameplayTicks":64769,"apiCalls":6304},{"id":5,"instructions":3594,"computeTicks":2418,"gameplayTicks":84862,"apiCalls":1176},{"id":6,"instructions":5597,"computeTicks":3823,"gameplayTicks":83585,"apiCalls":1774},{"id":7,"instructions":4498,"computeTicks":3182,"gameplayTicks":85704,"apiCalls":1316},{"id":8,"instructions":12348,"computeTicks":8047,"gameplayTicks":79026,"apiCalls":4301}],"publicCases":[{"verdict":"INSTRUCTION_LIMIT","message":"Orçamento de instruções esgotado."}],"hidden":{"passed":0,"total":2,"verdicts":{"INSTRUCTION_LIMIT":2}}}: expected 'INSTRUCTION_LIMIT' to be 'APPROVED' // Object.is equality
+   ↓ aprova a referência JavaScript de 'desafio-snake'
+   ↓ aprova a referência JavaScript de 'desafio-sokoban'
+   ↓ aprova a referência JavaScript de 'desafio-tetromino'
+   ↓ aprova a referência JavaScript de 'desafio-runes'
+   ↓ aprova a referência JavaScript de 'desafio-mirrors'
+   ↓ aprova a referência JavaScript de 'desafio-towers'
+   ↓ aprova a referência JavaScript de 'desafio-sudoku'
+   ↓ aprova a referência JavaScript de 'desafio-chess'
+   ↓ aprova a referência JavaScript de 'desafio-life'
+   ↓ chega ao andar 30 da Torre partindo do primeiro slime do Assassino
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  apps/game/src/education/javascript.test.ts > aprova a referência JavaScript de 'cartografia-criptas'
+AssertionError: {"contract":"cartografia-criptas","version":1,"language":"javascript","runtimeVersion":"javascript-1","costModel":"javascript-ast-1","engine":"impl10:1e5ac728","hashes":["8757a289"],"configuration":"cartografia-criptas@1","limits":{"ticks":180000,"instructions":125000,"events":10000},"verdict":"PARTIALLY_APPROVED","metrics":{"ticks":247039,"instructions":237013,"computeTicks":211709,"gameplayTicks":35331,"apiCalls":25306,"invalidActions":0,"validActions":866,"events":0},"actors":[{"id":1,"instructions":237013,"computeTicks":211709,"gameplayTicks":35331,"apiCalls":25306}],"publicCases":[{"verdict":"INSTRUCTION_LIMIT","message":"Orçamento de instruções esgotado."}],"hidden":{"passed":2,"total":2,"verdicts":{}}}: expected 'PARTIALLY_APPROVED' to be 'APPROVED' // Object.is equality
+
+Expected: "APPROVED"
+Received: "PARTIALLY_APPROVED"
+
+ ❯ apps/game/src/education/javascript.test.ts:14:50
+     12|   const scripts = [...JAVASCRIPT_REFERENCES[contract.id]!];
+     13|   const report = await evaluateContract(contract, scripts, options);
+     14|   expect(report.verdict, JSON.stringify(report)).toBe('APPROVED');
+       |                                                  ^
+     15|   expect(report.language).toBe('javascript');
+     16| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  apps/game/src/education/javascript.test.ts > aprova a referência JavaScript de 'cadeia-renovavel'
+AssertionError: {"contract":"cadeia-renovavel","version":1,"language":"javascript","runtimeVersion":"javascript-1","costModel":"javascript-ast-1","engine":"impl10:1e5ac728","hashes":["7f7fc35c","650541e3","0f29a37d","90021322","f1c9c3d8","96d7a624","2f6960a2","39ff7bfa"],"configuration":"cadeia-renovavel@1","limits":{"ticks":36000,"instructions":40000,"events":8000},"verdict":"INSTRUCTION_LIMIT","metrics":{"ticks":87049,"instructions":120000,"computeTicks":89267,"gameplayTicks":609697,"apiCalls":30733,"invalidActions":0,"validActions":2385,"events":7607},"actors":[{"id":1,"instructions":8711,"computeTicks":5361,"gameplayTicks":81712,"apiCalls":3350},{"id":2,"instructions":27372,"computeTicks":21293,"gameplayTicks":65795,"apiCalls":6079},{"id":3,"instructions":29272,"computeTicks":22839,"gameplayTicks":64244,"apiCalls":6433},{"id":4,"instructions":28608,"computeTicks":22304,"gameplayTicks":64769,"apiCalls":6304},{"id":5,"instructions":3594,"computeTicks":2418,"gameplayTicks":84862,"apiCalls":1176},{"id":6,"instructions":5597,"computeTicks":3823,"gameplayTicks":83585,"apiCalls":1774},{"id":7,"instructions":4498,"computeTicks":3182,"gameplayTicks":85704,"apiCalls":1316},{"id":8,"instructions":12348,"computeTicks":8047,"gameplayTicks":79026,"apiCalls":4301}],"publicCases":[{"verdict":"INSTRUCTION_LIMIT","message":"Orçamento de instruções esgotado."}],"hidden":{"passed":0,"total":2,"verdicts":{"INSTRUCTION_LIMIT":2}}}: expected 'INSTRUCTION_LIMIT' to be 'APPROVED' // Object.is equality
+
+Expected: "APPROVED"
+Received: "INSTRUCTION_LIMIT"
+
+ ❯ apps/game/src/education/javascript.test.ts:14:50
+     12|   const scripts = [...JAVASCRIPT_REFERENCES[contract.id]!];
+     13|   const report = await evaluateContract(contract, scripts, options);
+     14|   expect(report.verdict, JSON.stringify(report)).toBe('APPROVED');
+       |                                                  ^
+     15|   expect(report.language).toBe('javascript');
+     16| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 1 passed | 48 skipped (51)
+   Start at  16:29:05
+   Duration  3.56s (transform 587ms, setup 0ms, collect 973ms, tests 2.29s, environment 0ms, prepare 113ms)
+

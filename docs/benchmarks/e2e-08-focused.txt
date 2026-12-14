@@ -1,0 +1,11 @@
+
+Running 2 tests using 1 worker
+
+(node:25240) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 1 tests\e2e\guild08.spec.ts:98:1 › um timeout e um erro preservam a execução do membro que reservou o material (1.9s)
+GUILD08_PAUSE_MS 5.7
+GUILD08_SAVE_MS 12.0
+  ok 2 tests\e2e\guild08.spec.ts:167:3 › acompanha 32 agentes em 1366×768 (2.1s)
+
+  2 passed (7.3s)

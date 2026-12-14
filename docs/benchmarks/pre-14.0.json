@@ -1,0 +1,14 @@
+{
+  "cpu_loop_1x1": { "ticksPerSec": 5755596, "min": 5729753, "max": 5831932, "instrPerSec": 3837070 },
+  "slime_1x1": { "ticksPerSec": 30502735, "min": 28553555, "max": 31252535, "instrPerSec": 1005590 },
+  "patrol_3x3": { "ticksPerSec": 11343852, "min": 11076688, "max": 11387928, "instrPerSec": 729337 },
+  "patrol_8x8": { "ticksPerSec": 8492196, "min": 8102260, "max": 8693804, "instrPerSec": 561963 },
+  "collections_8x8": { "ticksPerSec": 2039757, "min": 2029651, "max": 2079477, "instrPerSec": 503968 },
+  "economia_agua_1x1": { "ticksPerSec": 47058044, "min": 44850582, "max": 48118263, "instrPerSec": 871448 },
+  "economia_energia_3x3": { "ticksPerSec": 6312674, "min": 5065232, "max": 8487676, "instrPerSec": 307055 },
+  "economia_criaturas_2x2": { "ticksPerSec": 5781529, "min": 5730486, "max": 6158861, "instrPerSec": 454370 },
+  "treino_slime": { "ticksPerSec": 6151332, "min": 3939310, "max": 6588510, "instrPerSec": 518994 },
+  "habilidades_treino": { "ticksPerSec": 4369221, "min": 4347437, "max": 4453827, "instrPerSec": 432867 },
+  "efeitos_periodicos": { "ticksPerSec": 11001339, "min": 9918328, "max": 11894440, "instrPerSec": 389548 },
+  "crafting_ciclo": { "ticksPerSec": 6256979, "min": 5893960, "max": 6922771, "instrPerSec": 255217 }
+}

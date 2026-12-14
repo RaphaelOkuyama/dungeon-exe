@@ -1,0 +1,104 @@
+
+ RUN  v3.2.7 C:/dev/dungeon-exe
+
+stdout | apps/game/src/balance/abyss13.balance.test.ts > Abismo 13 — comparação de estratégias (ABYSS13) > D · classic · seed 1
+ABYSS13 {"config":"v2","strategy":"D","seed":1,"difficulty":"classic","result":"extracted","outcome":"target","cleared":8,"stage":8,"coins":224,"ticks":379807,"hpStart":340,"hpEnd":306,"damage":{"trap":218},"items":{},"mods":[["Névoa profunda","Armadilhas afiadas"]],"deathFloor":null,"deathCause":null}
+
+stdout | apps/game/src/balance/abyss13.balance.test.ts > Abismo 13 — comparação de estratégias (ABYSS13) > D · classic · seed 2
+ABYSS13 {"config":"v2","strategy":"D","seed":2,"difficulty":"classic","result":"extracted","outcome":"target","cleared":8,"stage":8,"coins":220,"ticks":545431,"hpStart":340,"hpEnd":340,"damage":{"trap":459,"poison":102,"lava":159},"items":{"antidote":6,"greater_health":1},"mods":[["Armadilhas afiadas"]],"deathFloor":null,"deathCause":null}
+
+stdout | apps/game/src/balance/abyss13.balance.test.ts > Abismo 13 — comparação de estratégias (ABYSS13) > D · classic · seed 3
+ABYSS13 {"config":"v2","strategy":"D","seed":3,"difficulty":"classic","result":"extracted","outcome":"target","cleared":8,"stage":8,"coins":228,"ticks":244464,"hpStart":340,"hpEnd":340,"damage":{"trap":413,"poison":33},"items":{"antidote":2},"mods":[["Névoa profunda","Chão incandescente"]],"deathFloor":null,"deathCause":null}
+
+stdout | apps/game/src/balance/abyss13.balance.test.ts > Abismo 13 — comparação de estratégias (ABYSS13) > D · classic · seed 4
+ABYSS13 {"config":"v2","strategy":"D","seed":4,"difficulty":"classic","result":"abandoned","outcome":"abandon","cleared":7,"stage":8,"coins":0,"ticks":378970,"hpStart":340,"hpEnd":340,"damage":{"trap":147,"poison":27,"Minotauro":57},"items":{"antidote":4},"mods":[["Rotas ponderadas","Caçada"]],"deathFloor":null,"deathCause":null,"stuck":"?:"}
+
+stdout | apps/game/src/balance/abyss13.balance.test.ts > Abismo 13 — comparação de estratégias (ABYSS13) > D · classic · seed 5
+ABYSS13 {"config":"v2","strategy":"D","seed":5,"difficulty":"classic","result":"defeat","outcome":"defeat","cleared":7,"stage":8,"coins":0,"ticks":542111,"hpStart":340,"hpEnd":86,"damage":{"trap":803,"poison":159},"items":{"antidote":9,"greater_health":1},"mods":[["Névoa profunda","Armadilhas afiadas"]],"deathFloor":8,"deathCause":"trap"}
+
+stdout | apps/game/src/balance/abyss13.balance.test.ts > Abismo 13 — comparação de estratégias (ABYSS13) > D · classic · seed 6
+ABYSS13 {"config":"v2","strategy":"D","seed":6,"difficulty":"classic","result":"defeat","outcome":"defeat","cleared":0,"stage":1,"coins":0,"ticks":38496,"hpStart":340,"hpEnd":340,"damage":{"trap":439},"items":{},"mods":[[]],"deathFloor":1,"deathCause":"trap"}
+
+stdout | apps/game/src/balance/abyss13.balance.test.ts > Abismo 13 — comparação de estratégias (ABYSS13) > D · classic · seed 7
+ABYSS13 {"config":"v2","strategy":"D","seed":7,"difficulty":"classic","result":"abandoned","outcome":"abandon","cleared":7,"stage":8,"coins":0,"ticks":583897,"hpStart":340,"hpEnd":340,"damage":{"trap":393,"poison":12},"items":{},"mods":[["Névoa profunda","Rotas ponderadas"]],"deathFloor":null,"deathCause":null,"stuck":"?:"}
+
+stdout | apps/game/src/balance/abyss13.balance.test.ts > Abismo 13 — comparação de estratégias (ABYSS13) > D · classic · seed 8
+ABYSS13 {"config":"v2","strategy":"D","seed":8,"difficulty":"classic","result":"extracted","outcome":"target","cleared":8,"stage":8,"coins":220,"ticks":178815,"hpStart":340,"hpEnd":340,"damage":{"trap":250,"poison":39},"items":{"antidote":3},"mods":[[]],"deathFloor":null,"deathCause":null}
+
+stdout | apps/game/src/balance/abyss13.balance.test.ts > Abismo 13 — comparação de estratégias (ABYSS13) > D · classic · seed 9
+ABYSS13 {"config":"v2","strategy":"D","seed":9,"difficulty":"classic","result":"extracted","outcome":"target","cleared":8,"stage":8,"coins":216,"ticks":307559,"hpStart":340,"hpEnd":262,"damage":{"trap":445,"poison":66},"items":{"antidote":5,"greater_health":1},"mods":[["Névoa profunda"]],"deathFloor":null,"deathCause":null}
+
+stdout | apps/game/src/balance/abyss13.balance.test.ts > Abismo 13 — comparação de estratégias (ABYSS13) > D · classic · seed 10
+ABYSS13 {"config":"v2","strategy":"D","seed":10,"difficulty":"classic","result":"extracted","outcome":"target","cleared":8,"stage":8,"coins":220,"ticks":391714,"hpStart":340,"hpEnd":298,"damage":{"trap":364,"poison":72},"items":{"antidote":6},"mods":[["Rotas ponderadas"]],"deathFloor":null,"deathCause":null}
+
+stdout | apps/game/src/balance/abyss13.balance.test.ts > Abismo 13 — comparação de estratégias (ABYSS13) > D · endurance · seed 1
+ABYSS13 {"config":"v2","strategy":"D","seed":1,"difficulty":"endurance","result":"extracted","outcome":"target","cleared":6,"stage":6,"coins":171,"ticks":242373,"hpStart":340,"hpEnd":340,"damage":{"trap":365,"Minotauro":57},"items":{"greater_health":1},"mods":[["Névoa profunda","Rotas ponderadas","Caçada"]],"deathFloor":null,"deathCause":null}
+
+stdout | apps/game/src/balance/abyss13.balance.test.ts > Abismo 13 — comparação de estratégias (ABYSS13) > D · endurance · seed 2
+ABYSS13 {"config":"v2","strategy":"D","seed":2,"difficulty":"endurance","result":"extracted","outcome":"target","cleared":6,"stage":6,"coins":167,"ticks":384894,"hpStart":340,"hpEnd":340,"damage":{"trap":664,"poison":96,"lava":159},"items":{"antidote":5,"greater_health":3},"mods":[["Energia instável"]],"deathFloor":null,"deathCause":null}
+
+stdout | apps/game/src/balance/abyss13.balance.test.ts > Abismo 13 — comparação de estratégias (ABYSS13) > D · endurance · seed 3
+ABYSS13 {"config":"v2","strategy":"D","seed":3,"difficulty":"endurance","result":"extracted","outcome":"target","cleared":6,"stage":6,"coins":167,"ticks":255442,"hpStart":340,"hpEnd":318,"damage":{"poison":60,"trap":254,"Minotauro":57},"items":{"antidote":4},"mods":[["Névoa profunda","Armadilhas afiadas"]],"deathFloor":null,"deathCause":null}
+
+stdout | apps/game/src/balance/abyss13.balance.test.ts > Abismo 13 — comparação de estratégias (ABYSS13) > D · endurance · seed 4
+ABYSS13 {"config":"v2","strategy":"D","seed":4,"difficulty":"endurance","result":"abandoned","outcome":"abandon","cleared":4,"stage":5,"coins":0,"ticks":226910,"hpStart":340,"hpEnd":340,"damage":{"trap":82,"poison":12,"Minotauro":57},"items":{},"mods":[["Névoa profunda","Rotas ponderadas","Caçada"]],"deathFloor":null,"deathCause":null,"stuck":"?:"}
+
+stdout | apps/game/src/balance/abyss13.balance.test.ts > Abismo 13 — comparação de estratégias (ABYSS13) > D · endurance · seed 5
+ABYSS13 {"config":"v2","strategy":"D","seed":5,"difficulty":"endurance","result":"abandoned","outcome":"abandon","cleared":0,"stage":1,"coins":0,"ticks":21031,"hpStart":340,"hpEnd":340,"damage":{},"items":{},"mods":[[]],"deathFloor":null,"deathCause":null,"stuck":"?:"}
+
+stdout | apps/game/src/balance/abyss13.balance.test.ts > Abismo 13 — comparação de estratégias (ABYSS13) > D · endurance · seed 6
+ABYSS13 {"config":"v2","strategy":"D","seed":6,"difficulty":"endurance","result":"abandoned","outcome":"abandon","cleared":3,"stage":4,"coins":0,"ticks":78126,"hpStart":340,"hpEnd":340,"damage":{"trap":52,"lava":53,"poison":24},"items":{"antidote":1},"mods":[["Rotas ponderadas","Armadilhas afiadas"]],"deathFloor":null,"deathCause":null,"stuck":"?:"}
+
+stdout | apps/game/src/balance/abyss13.balance.test.ts > Abismo 13 — comparação de estratégias (ABYSS13) > D · endurance · seed 7
+ABYSS13 {"config":"v2","strategy":"D","seed":7,"difficulty":"endurance","result":"extracted","outcome":"target","cleared":6,"stage":6,"coins":155,"ticks":405984,"hpStart":340,"hpEnd":328,"damage":{"trap":382,"poison":117},"items":{"antidote":4},"mods":[["Névoa profunda","Rotas ponderadas"]],"deathFloor":null,"deathCause":null}
+
+stdout | apps/game/src/balance/abyss13.balance.test.ts > Abismo 13 — comparação de estratégias (ABYSS13) > D · endurance · seed 8
+ABYSS13 {"config":"v2","strategy":"D","seed":8,"difficulty":"endurance","result":"extracted","outcome":"target","cleared":6,"stage":6,"coins":167,"ticks":150920,"hpStart":340,"hpEnd":340,"damage":{"trap":86,"poison":12},"items":{"antidote":1},"mods":[["Rotas ponderadas","Caçada"]],"deathFloor":null,"deathCause":null}
+
+stdout | apps/game/src/balance/abyss13.balance.test.ts > Abismo 13 — comparação de estratégias (ABYSS13) > D · endurance · seed 9
+ABYSS13 {"config":"v2","strategy":"D","seed":9,"difficulty":"endurance","result":"extracted","outcome":"target","cleared":6,"stage":6,"coins":163,"ticks":172095,"hpStart":340,"hpEnd":340,"damage":{"trap":193,"poison":18},"items":{"antidote":2},"mods":[["Névoa profunda","Rotas ponderadas"]],"deathFloor":null,"deathCause":null}
+
+stdout | apps/game/src/balance/abyss13.balance.test.ts > Abismo 13 — comparação de estratégias (ABYSS13) > D · endurance · seed 10
+ABYSS13 {"config":"v2","strategy":"D","seed":10,"difficulty":"endurance","result":"extracted","outcome":"target","cleared":6,"stage":6,"coins":155,"ticks":188498,"hpStart":340,"hpEnd":278,"damage":{"trap":217,"poison":57},"items":{"antidote":4},"mods":[[]],"deathFloor":null,"deathCause":null}
+
+ ✓ apps/game/src/balance/abyss13.balance.test.ts (20 tests) 82008ms
+   ✓ Abismo 13 — comparação de estratégias (ABYSS13) > D · classic · seed 1  5430ms
+   ✓ Abismo 13 — comparação de estratégias (ABYSS13) > D · classic · seed 2  8634ms
+   ✓ Abismo 13 — comparação de estratégias (ABYSS13) > D · classic · seed 3  3121ms
+   ✓ Abismo 13 — comparação de estratégias (ABYSS13) > D · classic · seed 4  5260ms
+   ✓ Abismo 13 — comparação de estratégias (ABYSS13) > D · classic · seed 5  8581ms
+   ✓ Abismo 13 — comparação de estratégias (ABYSS13) > D · classic · seed 6  488ms
+   ✓ Abismo 13 — comparação de estratégias (ABYSS13) > D · classic · seed 7  8606ms
+   ✓ Abismo 13 — comparação de estratégias (ABYSS13) > D · classic · seed 8  2070ms
+   ✓ Abismo 13 — comparação de estratégias (ABYSS13) > D · classic · seed 9  4242ms
+   ✓ Abismo 13 — comparação de estratégias (ABYSS13) > D · classic · seed 10  5898ms
+   ✓ Abismo 13 — comparação de estratégias (ABYSS13) > D · endurance · seed 1  3163ms
+   ✓ Abismo 13 — comparação de estratégias (ABYSS13) > D · endurance · seed 2  6210ms
+   ✓ Abismo 13 — comparação de estratégias (ABYSS13) > D · endurance · seed 3  3520ms
+   ✓ Abismo 13 — comparação de estratégias (ABYSS13) > D · endurance · seed 4  2976ms
+   ✓ Abismo 13 — comparação de estratégias (ABYSS13) > D · endurance · seed 6  817ms
+   ✓ Abismo 13 — comparação de estratégias (ABYSS13) > D · endurance · seed 7  6433ms
+   ✓ Abismo 13 — comparação de estratégias (ABYSS13) > D · endurance · seed 8  1739ms
+   ✓ Abismo 13 — comparação de estratégias (ABYSS13) > D · endurance · seed 9  2233ms
+   ✓ Abismo 13 — comparação de estratégias (ABYSS13) > D · endurance · seed 10  2381ms
+⎯⎯⎯⎯⎯⎯ Unhandled Errors ⎯⎯⎯⎯⎯⎯
+
+Vitest caught 1 unhandled error during the test run.
+This might cause false positive tests. Resolve unhandled errors to make sure your tests are not affected.
+
+⎯⎯⎯⎯⎯⎯ Unhandled Error ⎯⎯⎯⎯⎯⎯⎯
+Error: [vitest-worker]: Timeout calling "onTaskUpdate"
+ ❯ Object.onTimeoutError node_modules/.pnpm/vitest@3.2.7_lightningcss@1.33.0/node_modules/vitest/dist/chunks/rpc.-pEldfrD.js:53:10
+ ❯ Timeout._onTimeout node_modules/.pnpm/vitest@3.2.7_lightningcss@1.33.0/node_modules/vitest/dist/chunks/index.B521nVV-.js:59:62
+ ❯ listOnTimeout node:internal/timers:605:17
+ ❯ processTimers node:internal/timers:541:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+
+
+ Test Files  1 passed (1)
+      Tests  20 passed (20)
+     Errors  1 error
+   Start at  21:11:23
+   Duration  82.95s (transform 419ms, setup 0ms, collect 656ms, tests 82.01s, environment 0ms, prepare 92ms)
+

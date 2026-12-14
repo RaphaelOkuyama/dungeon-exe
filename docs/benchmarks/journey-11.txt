@@ -1,0 +1,13 @@
+
+ RUN  v3.2.7 C:/dev/dungeon-exe
+
+stdout | apps/game/src/challenges/journey11.test.ts > campanha nova conquista a Coroa, usa escamas e compara estratégias num mundo separado
+JOURNEY11 {"tick":549948,"level":54,"techs":31,"artifacts":["snake_crown","hourglass"],"scales":9,"wins":[{"kind":"sokoban","status":"COMPLETED"},{"kind":"snake","status":"COMPLETED"},{"kind":"circuits","status":"COMPLETED"},{"kind":"towers","status":"COMPLETED"}],"comparison":[{"variant":"Reta","version":"411d31f6","seed":7,"status":"PASSED","metrics":{"challengeScore":1,"challengeWins":0,"instructions":9},"realMs":2.451300000000174},{"variant":"Ciclo","version":"1bbf4cdb","seed":7,"status":"PASSED","metrics":{"challengeScore":16,"challengeWins":1,"instructions":527},"realMs":5.012699999999995},{"variant":"Reta","version":"411d31f6","seed":29,"status":"PASSED","metrics":{"challengeScore":1,"challengeWins":0,"instructions":9},"realMs":1.6657999999999902},{"variant":"Ciclo","version":"1bbf4cdb","seed":29,"status":"PASSED","metrics":{"challengeScore":16,"challengeWins":1,"instructions":646},"realMs":5.532899999999927}]}
+
+·
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  02:35:11
+   Duration  1.16s (transform 446ms, setup 0ms, collect 740ms, tests 103ms, environment 0ms, prepare 101ms)
+

@@ -1,0 +1,55 @@
+packages/scripting/src/boundaryValue.ts 72ms
+packages/scripting/src/diagnostic.ts 4ms
+packages/scripting/src/index.ts 3ms (unchanged)
+packages/scripting/src/inspect.ts 44ms (unchanged)
+packages/scripting/src/interp.ts 114ms (unchanged)
+packages/scripting/src/languages.ts 6ms
+packages/scripting/src/pythonRuntime.ts 16ms
+packages/scripting/src/runtime.ts 10ms
+packages/scripting/src/runtimeRegistry.ts 3ms (unchanged)
+packages/scripting/src/types.ts 8ms (unchanged)
+packages/scripting/src/validate.ts 21ms (unchanged)
+apps/game/src/store.ts 39ms (unchanged)
+apps/game/src/components/Editor.tsx 40ms (unchanged)
+apps/game/src/components/Library.tsx 16ms
+apps/game/src/components/TopBar.tsx 16ms
+apps/game/src/education/judge.ts 34ms (unchanged)
+apps/game/src/education/mentor.ts 3ms
+apps/game/src/endgame/genesis.ts 44ms
+apps/game/src/endgame/sandbox.ts 16ms
+apps/game/src/lab/labRun.ts 37ms
+apps/game/src/lab/testing.ts 31ms
+apps/game/src/persistence/db.ts 10ms (unchanged)
+apps/game/src/persistence/library.ts 10ms
+apps/game/src/persistence/schema.ts 108ms (unchanged)
+apps/game/src/runtime/debugger.ts 13ms (unchanged)
+apps/game/src/runtime/gameplayApi.ts 9ms
+apps/game/src/runtime/guildSession.ts 28ms
+apps/game/src/runtime/hostApi.ts 69ms (unchanged)
+apps/game/src/runtime/knowledge.ts 3ms
+apps/game/src/runtime/runtimeContract.test.ts 14ms
+apps/game/src/runtime/session.ts 45ms
+apps/game/src/screens/Academy.tsx 42ms
+apps/game/src/screens/LabScreen.tsx 46ms (unchanged)
+apps/game/src/screens/NewCampaign.tsx 3ms
+apps/game/src/workers/lab.worker.ts 16ms (unchanged)
+apps/game/src/workers/protocol.ts 4ms
+apps/game/src/workers/sim.worker.ts 17ms
+packages/engine/src/education.ts 2ms (unchanged)
+tests/e2e/helpers.ts 7ms
+tests/e2e/language14.spec.ts 7ms
+tools/compare-runtime-behavior.mjs 17ms
+docs/ARCHITECTURE.md 89ms (unchanged)
+docs/GDD.md 31ms (unchanged)
+docs/javascript-readiness.md 6ms
+docs/language-cost-model.md 2ms
+docs/language-equivalence.md 3ms (unchanged)
+docs/language-readiness.md 21ms
+docs/language-semantics.md 5ms
+docs/PROGRESS.md 95ms (unchanged)
+docs/runtime-contract.md 5ms
+docs/benchmarks/api-14.0.json 91ms
+docs/benchmarks/behavior-14.0.json 295ms
+docs/benchmarks/genesis-comparison-14.0.json 4ms
+docs/benchmarks/pre-14.0.json 1ms
+playwright.config.ts 3ms (unchanged)

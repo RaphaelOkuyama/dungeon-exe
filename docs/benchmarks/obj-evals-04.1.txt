@@ -1,0 +1,8 @@
+cpu_loop_1x1: avaliações=1001 puladas=132333
+slime_1x1: avaliações=4729 puladas=1867
+patrol_3x3: avaliações=9646 puladas=3213
+patrol_8x8: avaliações=9555 puladas=3682
+collections_8x8: avaliações=20179 puladas=29236
+economia_agua_1x1: avaliações=3173 puladas=531
+economia_energia_3x3: avaliações=6691 puladas=3435
+economia_criaturas_2x2: avaliações=7972 puladas=567

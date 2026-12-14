@@ -1,0 +1,11 @@
+
+ RUN  v3.2.7 C:/dev/dungeon-exe
+
+ ✓ apps/game/src/runtime/csharp.test.ts (52 tests) 601ms
+ ✓ apps/game/src/runtime/csharp.diff.test.ts (335 tests) 3633ms
+
+ Test Files  2 passed (2)
+      Tests  387 passed (387)
+   Start at  08:11:45
+   Duration  5.06s (transform 969ms, setup 0ms, collect 2.58s, tests 4.23s, environment 0ms, prepare 192ms)
+

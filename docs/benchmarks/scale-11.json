@@ -1,0 +1,62 @@
+[
+  {
+    "facilities": 0,
+    "challenges": false,
+    "median": {
+      "elapsed": 207.5018,
+      "maxSnapshot": 2.7989000000000033,
+      "events": 31837,
+      "instructions": 65924,
+      "ticksPerSecond": 48192.35303019058,
+      "saveBytes": 46762,
+      "heapDeltaBytes": -5065160
+    },
+    "minMs": 202.2573,
+    "maxMs": 222.00049999999987
+  },
+  {
+    "facilities": 0,
+    "challenges": true,
+    "median": {
+      "elapsed": 170.63940000000002,
+      "maxSnapshot": 1.8442999999997483,
+      "events": 23144,
+      "instructions": 49654,
+      "ticksPerSecond": 58603.11276293751,
+      "saveBytes": 51181,
+      "heapDeltaBytes": -22721320
+    },
+    "minMs": 170.56299999999965,
+    "maxMs": 183.2188000000001
+  },
+  {
+    "facilities": 15,
+    "challenges": false,
+    "median": {
+      "elapsed": 174.72119999999995,
+      "maxSnapshot": 2.637000000000171,
+      "events": 21073,
+      "instructions": 47125,
+      "ticksPerSecond": 57234.039143504066,
+      "saveBytes": 75916,
+      "heapDeltaBytes": -30183784
+    },
+    "minMs": 173.6514000000002,
+    "maxMs": 182.82610000000022
+  },
+  {
+    "facilities": 15,
+    "challenges": true,
+    "median": {
+      "elapsed": 145.4417000000003,
+      "maxSnapshot": 1.384099999999762,
+      "events": 13982,
+      "instructions": 34184,
+      "ticksPerSecond": 68756.07202061017,
+      "saveBytes": 80264,
+      "heapDeltaBytes": -2333640
+    },
+    "minMs": 145.26639999999998,
+    "maxMs": 151.98149999999987
+  }
+]

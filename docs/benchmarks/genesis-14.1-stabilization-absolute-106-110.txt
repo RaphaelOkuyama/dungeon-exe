@@ -1,0 +1,30 @@
+
+ RUN  v3.2.7 C:/dev/dungeon-exe
+
+stdout | apps/game/src/endgame/genesisJavaScript.test.ts > Gênesis JavaScript absolute · seed 106
+GENESIS_JS_EVIDENCE {"mode":"absolute","seed":106,"approved":true,"ticks":1130501,"instructions":1076405,"agents":32,"milestones":[{"name":"Origem","reached":true,"tick":2421},{"name":"Automação","reached":true,"tick":230421},{"name":"Economia avançada","reached":true,"tick":600901},{"name":"Guilda","reached":true,"tick":624901},{"name":"Infraestrutura","reached":true,"tick":626901},{"name":"Combate","reached":true,"tick":740901},{"name":"Exploração","reached":true,"tick":766901},{"name":"Autonomia","reached":true,"tick":1130501}],"sustainability":{"window":180000,"start":890501,"activeLate":32,"lateDeliveries":147,"lateByRecipe":{"travel_rations":69,"concentrated_gel":69,"arcane_charge":9},"latePotions":67,"lateTrainingHits":0,"lateTrainingTaken":2376,"lateTrainingKills":0,"lateCollects":7249,"lateHarvests":10,"lateEnergy":{"produced":72,"consumed":69},"minimumEnergy":39,"latePurchases":0,"coinsAtStart":6829,"failures":1,"recovered":1,"sustainable":true},"manual":0}
+
+stdout | apps/game/src/endgame/genesisJavaScript.test.ts > Gênesis JavaScript absolute · seed 107
+GENESIS_JS_EVIDENCE {"mode":"absolute","seed":107,"approved":true,"ticks":1128501,"instructions":1073044,"agents":32,"milestones":[{"name":"Origem","reached":true,"tick":2421},{"name":"Automação","reached":true,"tick":230421},{"name":"Economia avançada","reached":true,"tick":600901},{"name":"Guilda","reached":true,"tick":624901},{"name":"Infraestrutura","reached":true,"tick":626901},{"name":"Combate","reached":true,"tick":738901},{"name":"Exploração","reached":true,"tick":756901},{"name":"Autonomia","reached":true,"tick":1128501}],"sustainability":{"window":180000,"start":888501,"activeLate":32,"lateDeliveries":144,"lateByRecipe":{"travel_rations":68,"concentrated_gel":68,"arcane_charge":8},"latePotions":66,"lateTrainingHits":0,"lateTrainingTaken":2382,"lateTrainingKills":0,"lateCollects":7230,"lateHarvests":11,"lateEnergy":{"produced":64,"consumed":67},"minimumEnergy":39,"latePurchases":0,"coinsAtStart":6385,"failures":1,"recovered":1,"sustainable":true},"manual":0}
+
+stdout | apps/game/src/endgame/genesisJavaScript.test.ts > Gênesis JavaScript absolute · seed 108
+GENESIS_JS_EVIDENCE {"mode":"absolute","seed":108,"approved":true,"ticks":1135701,"instructions":1076416,"agents":32,"milestones":[{"name":"Origem","reached":true,"tick":2421},{"name":"Automação","reached":true,"tick":230421},{"name":"Economia avançada","reached":true,"tick":600901},{"name":"Guilda","reached":true,"tick":628901},{"name":"Infraestrutura","reached":true,"tick":630901},{"name":"Combate","reached":true,"tick":744901},{"name":"Exploração","reached":true,"tick":772901},{"name":"Autonomia","reached":true,"tick":1135701}],"sustainability":{"window":180000,"start":895701,"activeLate":32,"lateDeliveries":147,"lateByRecipe":{"travel_rations":69,"concentrated_gel":69,"arcane_charge":9},"latePotions":67,"lateTrainingHits":0,"lateTrainingTaken":2376,"lateTrainingKills":0,"lateCollects":7256,"lateHarvests":10,"lateEnergy":{"produced":72,"consumed":69},"minimumEnergy":39,"latePurchases":0,"coinsAtStart":6432,"failures":1,"recovered":1,"sustainable":true},"manual":0}
+
+stdout | apps/game/src/endgame/genesisJavaScript.test.ts > Gênesis JavaScript absolute · seed 109
+GENESIS_JS_EVIDENCE {"mode":"absolute","seed":109,"approved":true,"ticks":1135701,"instructions":1077369,"agents":32,"milestones":[{"name":"Origem","reached":true,"tick":2421},{"name":"Automação","reached":true,"tick":230421},{"name":"Economia avançada","reached":true,"tick":600901},{"name":"Guilda","reached":true,"tick":626901},{"name":"Infraestrutura","reached":true,"tick":628901},{"name":"Combate","reached":true,"tick":746901},{"name":"Exploração","reached":true,"tick":772901},{"name":"Autonomia","reached":true,"tick":1135701}],"sustainability":{"window":180000,"start":895701,"activeLate":32,"lateDeliveries":147,"lateByRecipe":{"travel_rations":69,"concentrated_gel":69,"arcane_charge":9},"latePotions":67,"lateTrainingHits":0,"lateTrainingTaken":2376,"lateTrainingKills":0,"lateCollects":7310,"lateHarvests":8,"lateEnergy":{"produced":72,"consumed":69},"minimumEnergy":39,"latePurchases":0,"coinsAtStart":6991,"failures":1,"recovered":1,"sustainable":true},"manual":0}
+
+stdout | apps/game/src/endgame/genesisJavaScript.test.ts > Gênesis JavaScript absolute · seed 110
+GENESIS_JS_EVIDENCE {"mode":"absolute","seed":110,"approved":true,"ticks":1140101,"instructions":1080832,"agents":32,"milestones":[{"name":"Origem","reached":true,"tick":2421},{"name":"Automação","reached":true,"tick":230421},{"name":"Economia avançada","reached":true,"tick":596901},{"name":"Guilda","reached":true,"tick":624901},{"name":"Infraestrutura","reached":true,"tick":628901},{"name":"Combate","reached":true,"tick":744901},{"name":"Exploração","reached":true,"tick":770901},{"name":"Autonomia","reached":true,"tick":1140101}],"sustainability":{"window":180000,"start":900101,"activeLate":32,"lateDeliveries":146,"lateByRecipe":{"travel_rations":69,"concentrated_gel":69,"arcane_charge":8},"latePotions":67,"lateTrainingHits":0,"lateTrainingTaken":2376,"lateTrainingKills":0,"lateCollects":7257,"lateHarvests":10,"lateEnergy":{"produced":64,"consumed":69},"minimumEnergy":39,"latePurchases":0,"coinsAtStart":6807,"failures":1,"recovered":1,"sustainable":true},"manual":0}
+
+ ✓ apps/game/src/endgame/genesisJavaScript.test.ts (5 tests) 37512ms
+   ✓ Gênesis JavaScript absolute · seed 106  8818ms
+   ✓ Gênesis JavaScript absolute · seed 107  7509ms
+   ✓ Gênesis JavaScript absolute · seed 108  7526ms
+   ✓ Gênesis JavaScript absolute · seed 109  7063ms
+   ✓ Gênesis JavaScript absolute · seed 110  6594ms
+
+ Test Files  1 passed (1)
+      Tests  5 passed (5)
+   Start at  21:23:08
+   Duration  39.61s (transform 840ms, setup 0ms, collect 1.35s, tests 37.51s, environment 0ms, prepare 248ms)
+

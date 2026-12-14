@@ -1,0 +1,6 @@
+
+> dungeon-exe@0.1.0 lint C:\dev\dungeon-exe
+> eslint . && prettier --check .
+
+Checking formatting...
+All matched files use Prettier code style!

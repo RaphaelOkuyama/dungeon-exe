@@ -1,0 +1,96 @@
+
+ RUN  v3.2.7 C:/dev/dungeon-exe
+
+stdout | apps/game/src/balance/slimeMelee.balance.test.ts > compara corpo a corpo com relógio simulado e tempo real
+[
+  { entry: 'python', wins: 20 },
+  { entry: 'javascript', wins: 0 },
+  { entry: 'candidate', wins: 20 },
+  { entry: 'java', wins: 20 },
+  { entry: 'csharp', wins: 20 }
+]
+
+ ✓ apps/game/src/balance/slimeMelee.balance.test.ts (1 test) 1824ms
+   ✓ compara corpo a corpo com relógio simulado e tempo real  1823ms
+stdout | apps/game/src/balance/bossesJava.balance.test.ts > matriz de chefes por linguagem > compara as quatro famílias nas dez sementes
+slime_king melee [
+  'python 10/10 hp 93',
+  'javascript 0/10 hp 0',
+  'java 10/10 hp 113',
+  'csharp 10/10 hp 174'
+]
+slime_king defensive [
+  'python 10/10 hp 49',
+  'javascript 10/10 hp 104',
+  'java 10/10 hp 115',
+  'csharp 10/10 hp 174'
+]
+slime_king magic [
+  'python 10/10 hp 114',
+  'javascript 10/10 hp 86',
+  'java 10/10 hp 140',
+  'csharp 10/10 hp 137'
+]
+slime_king hybrid [
+  'python 10/10 hp 116',
+  'javascript 10/10 hp 115',
+  'java 10/10 hp 174',
+  'csharp 10/10 hp 174'
+]
+skeleton_emperor melee [
+  'python 10/10 hp 171',
+  'javascript 10/10 hp 117',
+  'java 10/10 hp 129',
+  'csharp 10/10 hp 168'
+]
+skeleton_emperor defensive [
+  'python 10/10 hp 102',
+  'javascript 10/10 hp 165',
+  'java 10/10 hp 118',
+  'csharp 10/10 hp 168'
+]
+skeleton_emperor magic [
+  'python 10/10 hp 99',
+  'javascript 10/10 hp 93',
+  'java 10/10 hp 171',
+  'csharp 10/10 hp 176'
+]
+skeleton_emperor hybrid [
+  'python 10/10 hp 163',
+  'javascript 10/10 hp 125',
+  'java 10/10 hp 104',
+  'csharp 10/10 hp 179'
+]
+ancient_hydra melee [
+  'python 10/10 hp 23',
+  'javascript 10/10 hp 139',
+  'java 10/10 hp 164',
+  'csharp 10/10 hp 103'
+]
+ancient_hydra defensive [
+  'python 10/10 hp 134',
+  'javascript 10/10 hp 142',
+  'java 10/10 hp 180',
+  'csharp 10/10 hp 103'
+]
+ancient_hydra magic [
+  'python 10/10 hp 198',
+  'javascript 10/10 hp 196',
+  'java 10/10 hp 195',
+  'csharp 10/10 hp 198'
+]
+ancient_hydra hybrid [
+  'python 10/10 hp 64',
+  'javascript 10/10 hp 171',
+  'java 10/10 hp 157',
+  'csharp 10/10 hp 198'
+]
+
+ ✓ apps/game/src/balance/bossesJava.balance.test.ts (4 tests) 5065ms
+   ✓ matriz de chefes por linguagem > compara as quatro famílias nas dez sementes  4423ms
+
+ Test Files  2 passed (2)
+      Tests  5 passed (5)
+   Start at  08:26:26
+   Duration  7.01s (transform 1.19s, setup 0ms, collect 3.11s, tests 6.89s, environment 0ms, prepare 283ms)
+

@@ -1,0 +1,134 @@
+{
+  "campaigns": [
+    {
+      "agents": 1,
+      "facilities": 0,
+      "samples": [
+        {
+          "ticksPerSecond": 391970.86872503586,
+          "instructionsPerSecond": 18736.207525056714,
+          "eventsPerSecond": 26379.639465194916,
+          "medianSnapshotMs": 0.6043999999999414,
+          "maxSnapshotMs": 1.7150000000000318,
+          "heapDeltaBytes": 3153008,
+          "worldBytes": 23450
+        },
+        {
+          "ticksPerSecond": 547309.4268575675,
+          "instructionsPerSecond": 26161.39060379173,
+          "eventsPerSecond": 36833.92442751429,
+          "medianSnapshotMs": 0.6191000000000031,
+          "maxSnapshotMs": 0.7613000000000056,
+          "heapDeltaBytes": 5719808,
+          "worldBytes": 23450
+        },
+        {
+          "ticksPerSecond": 567025.2156113385,
+          "instructionsPerSecond": 27103.80530622198,
+          "eventsPerSecond": 38160.79701064308,
+          "medianSnapshotMs": 0.6238999999999351,
+          "maxSnapshotMs": 0.6938000000000102,
+          "heapDeltaBytes": 4350344,
+          "worldBytes": 23450
+        }
+      ]
+    },
+    {
+      "agents": 32,
+      "facilities": 0,
+      "samples": [
+        {
+          "ticksPerSecond": 29371.439447253015,
+          "instructionsPerSecond": 207309.49390660124,
+          "eventsPerSecond": 108433.48015136868,
+          "medianSnapshotMs": 3.718499999999949,
+          "maxSnapshotMs": 4.685999999999922,
+          "heapDeltaBytes": 13574336,
+          "worldBytes": 43122
+        },
+        {
+          "ticksPerSecond": 38280.97007040636,
+          "instructionsPerSecond": 270194.74295094213,
+          "eventsPerSecond": 141325.6853059262,
+          "medianSnapshotMs": 2.399499999999989,
+          "maxSnapshotMs": 4.358699999999999,
+          "heapDeltaBytes": 14719584,
+          "worldBytes": 43122
+        },
+        {
+          "ticksPerSecond": 38578.63947026897,
+          "instructionsPerSecond": 272295.7531090525,
+          "eventsPerSecond": 142424.621196339,
+          "medianSnapshotMs": 2.279499999999871,
+          "maxSnapshotMs": 4.055100000000039,
+          "heapDeltaBytes": 30845712,
+          "worldBytes": 43122
+        }
+      ]
+    },
+    {
+      "agents": 32,
+      "facilities": 15,
+      "samples": [
+        {
+          "ticksPerSecond": 34795.92191795123,
+          "instructionsPerSecond": 164504.68005149803,
+          "eventsPerSecond": 73401.99728591813,
+          "medianSnapshotMs": 2.094500000000153,
+          "maxSnapshotMs": 3.1191999999998643,
+          "heapDeltaBytes": 9330128,
+          "worldBytes": 75925
+        },
+        {
+          "ticksPerSecond": 33633.41062291092,
+          "instructionsPerSecond": 159008.67540193594,
+          "eventsPerSecond": 70949.67970903058,
+          "medianSnapshotMs": 3.091899999999896,
+          "maxSnapshotMs": 3.670100000000275,
+          "heapDeltaBytes": 14550936,
+          "worldBytes": 75925
+        },
+        {
+          "ticksPerSecond": 42293.27680695912,
+          "instructionsPerSecond": 199949.92476026065,
+          "eventsPerSecond": 89217.66742428027,
+          "medianSnapshotMs": 1.9623000000001412,
+          "maxSnapshotMs": 3.2332000000001244,
+          "heapDeltaBytes": 2197632,
+          "worldBytes": 75925
+        }
+      ]
+    }
+  ],
+  "batches": [
+    {
+      "count": 10,
+      "totalMs": 11.177200000000084,
+      "medianMs": 0.9520999999999731,
+      "maxMs": 2.777299999999741,
+      "heapDeltaBytes": -29929392
+    },
+    {
+      "count": 100,
+      "totalMs": 74.14689999999882,
+      "medianMs": 0.7665000000001783,
+      "maxMs": 0.9106999999999061,
+      "heapDeltaBytes": 29662824
+    },
+    {
+      "count": 1000,
+      "totalMs": 716.0179999999955,
+      "medianMs": 0.7692000000001826,
+      "maxMs": 4.594300000000203,
+      "heapDeltaBytes": 24179448
+    }
+  ],
+  "cancelMs": 2.7418000000002394,
+  "history": {
+    "cloneMs": 0.5452000000000226,
+    "receipts": 80,
+    "emptySaveBytes": 5856,
+    "worldBytes": 54338
+  },
+  "node": "v24.13.1"
+}

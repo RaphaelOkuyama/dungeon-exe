@@ -1,0 +1,13 @@
+
+ RUN  v3.2.7 C:/dev/dungeon-exe
+
+ ✓ apps/game/src/lessons.csharp.test.ts (142 tests) 190ms
+ ✓ apps/game/src/runtime/csharp.test.ts (69 tests | 66 skipped) 841ms
+   ✓ aprova o contrato C# 'cartografia-criptas' em casos públicos e ocultos  441ms
+   ✓ aprova o contrato C# 'cadeia-renovavel' em casos públicos e ocultos  396ms
+
+ Test Files  2 passed (2)
+      Tests  145 passed | 66 skipped (211)
+   Start at  08:36:45
+   Duration  2.65s (transform 1.03s, setup 0ms, collect 2.66s, tests 1.03s, environment 0ms, prepare 239ms)
+

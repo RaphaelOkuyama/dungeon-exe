@@ -1,0 +1,10 @@
+{
+  "cpu_loop_1x1": { "ticksPerSec": 2915323, "min": 2812897, "max": 3101467, "instrPerSec": 1943549 },
+  "slime_1x1": { "ticksPerSec": 24937186, "min": 24467419, "max": 25648051, "instrPerSec": 822107 },
+  "patrol_3x3": { "ticksPerSec": 8367679, "min": 7715773, "max": 8546245, "instrPerSec": 537984 },
+  "patrol_8x8": { "ticksPerSec": 3949323, "min": 3763881, "max": 4085781, "instrPerSec": 261339 },
+  "collections_8x8": { "ticksPerSec": 1716397, "min": 1342332, "max": 1769367, "instrPerSec": 424070 },
+  "economia_agua_1x1": { "ticksPerSec": 33530254, "min": 32061426, "max": 34264194, "instrPerSec": 620931 },
+  "economia_energia_3x3": { "ticksPerSec": 10052762, "min": 9127006, "max": 10216248, "instrPerSec": 485399 },
+  "economia_criaturas_2x2": { "ticksPerSec": 4705439, "min": 4045213, "max": 4839293, "instrPerSec": 929476 }
+}

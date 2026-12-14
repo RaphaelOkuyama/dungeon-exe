@@ -1,0 +1,11 @@
+
+> dungeon-exe@0.1.0 typecheck C:\dev\dungeon-exe
+> pnpm -r typecheck
+
+Scope: 3 of 4 workspace projects
+packages/engine typecheck$ tsc -p .
+packages/scripting typecheck$ tsc -p .
+packages/engine typecheck: Done
+packages/scripting typecheck: Done
+apps/game typecheck$ tsc -p .
+apps/game typecheck: Done

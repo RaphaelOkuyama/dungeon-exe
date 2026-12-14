@@ -1,0 +1,16 @@
+
+ RUN  v3.2.7 C:/dev/dungeon-exe
+
+ ✓ apps/game/src/runtime/javascriptDeterminism.test.ts (51 tests) 5673ms
+   ✓ matriz de determinismo javascript > labirinto: lotes, instrumentação e replay chegam ao mesmo mundo  572ms
+   ✓ matriz de determinismo javascript > abismo: lotes, instrumentação e replay chegam ao mesmo mundo  528ms
+   ✓ matriz de determinismo java > labirinto: lotes, instrumentação e replay chegam ao mesmo mundo  428ms
+   ✓ matriz de determinismo java > cripta: lotes, instrumentação e replay chegam ao mesmo mundo  382ms
+   ✓ matriz de determinismo java > abismo: lotes, instrumentação e replay chegam ao mesmo mundo  407ms
+   ✓ matriz de determinismo csharp > abismo: lotes, instrumentação e replay chegam ao mesmo mundo  359ms
+
+ Test Files  1 passed (1)
+      Tests  51 passed (51)
+   Start at  10:50:12
+   Duration  6.89s (transform 603ms, setup 0ms, collect 917ms, tests 5.67s, environment 0ms, prepare 105ms)
+

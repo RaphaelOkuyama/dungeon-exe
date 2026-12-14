@@ -1,0 +1,136 @@
+{
+  "agents": 32,
+  "ticks": 600000,
+  "windows": [
+    {
+      "tick": 50000,
+      "jelly": 309,
+      "errors": 0,
+      "running": 32,
+      "pendingTasks": 1,
+      "messages": 31,
+      "lockOwners": 1,
+      "ms": 911
+    },
+    {
+      "tick": 100000,
+      "jelly": 307,
+      "errors": 0,
+      "running": 32,
+      "pendingTasks": 0,
+      "messages": 30,
+      "lockOwners": 1,
+      "ms": 811
+    },
+    {
+      "tick": 150000,
+      "jelly": 312,
+      "errors": 0,
+      "running": 32,
+      "pendingTasks": 0,
+      "messages": 32,
+      "lockOwners": 1,
+      "ms": 807
+    },
+    {
+      "tick": 200000,
+      "jelly": 306,
+      "errors": 0,
+      "running": 32,
+      "pendingTasks": 0,
+      "messages": 31,
+      "lockOwners": 1,
+      "ms": 793
+    },
+    {
+      "tick": 250000,
+      "jelly": 311,
+      "errors": 0,
+      "running": 32,
+      "pendingTasks": 0,
+      "messages": 32,
+      "lockOwners": 1,
+      "ms": 791
+    },
+    {
+      "tick": 300000,
+      "jelly": 299,
+      "errors": 0,
+      "running": 32,
+      "pendingTasks": 0,
+      "messages": 31,
+      "lockOwners": 1,
+      "ms": 795
+    },
+    {
+      "tick": 350000,
+      "jelly": 300,
+      "errors": 0,
+      "running": 32,
+      "pendingTasks": 0,
+      "messages": 30,
+      "lockOwners": 1,
+      "ms": 826
+    },
+    {
+      "tick": 400000,
+      "jelly": 307,
+      "errors": 0,
+      "running": 32,
+      "pendingTasks": 0,
+      "messages": 32,
+      "lockOwners": 1,
+      "ms": 807
+    },
+    {
+      "tick": 450000,
+      "jelly": 317,
+      "errors": 0,
+      "running": 32,
+      "pendingTasks": 0,
+      "messages": 31,
+      "lockOwners": 1,
+      "ms": 801
+    },
+    {
+      "tick": 500000,
+      "jelly": 301,
+      "errors": 0,
+      "running": 32,
+      "pendingTasks": 0,
+      "messages": 32,
+      "lockOwners": 1,
+      "ms": 802
+    },
+    {
+      "tick": 550000,
+      "jelly": 298,
+      "errors": 0,
+      "running": 32,
+      "pendingTasks": 0,
+      "messages": 32,
+      "lockOwners": 0,
+      "ms": 816
+    },
+    {
+      "tick": 600000,
+      "jelly": 302,
+      "errors": 0,
+      "running": 32,
+      "pendingTasks": 0,
+      "messages": 32,
+      "lockOwners": 1,
+      "ms": 795
+    }
+  ],
+  "memory": {
+    "feitos": 2600,
+    "mensagens": 61885
+  },
+  "errors": [],
+  "afterStop": {
+    "lockOwners": 0,
+    "claimed": 0,
+    "tiles": 0
+  }
+}

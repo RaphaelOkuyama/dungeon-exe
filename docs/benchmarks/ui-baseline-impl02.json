@@ -1,0 +1,12 @@
+{
+  "label": "baseline-impl02",
+  "method": "Chromium headless (Playwright), arena 8×8, patrulha modular, velocidade 16x, 5 pausas",
+  "displayedTicksPerSec": 1597,
+  "pauseLatencyMs": {
+    "min": 50,
+    "max": 73,
+    "all": [50, 52, 73, 72, 66]
+  },
+  "longTasksOver50ms": 0,
+  "longestTaskMs": 0
+}

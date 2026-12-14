@@ -1,0 +1,872 @@
+{
+  "seeds": [6, 7, 8, 9, 10],
+  "gear": [
+    "crystal_blade:3",
+    "runic_shield:2",
+    "watcher_helm:2",
+    "crystal_armor:3",
+    "arcane_boots:2",
+    "regen_ring:2"
+  ],
+  "bag": { "greater_health": 3, "antidote": 2, "greater_mana": 2 },
+  "bosses": [
+    {
+      "boss": "slime_king",
+      "level": 8,
+      "results": [
+        {
+          "strategy": "naive",
+          "wins": 0,
+          "results": [
+            {
+              "enc": "slime_king",
+              "result": "DEFEAT",
+              "ticks": 1473,
+              "instructions": 306,
+              "taken": 156,
+              "dealt": 205,
+              "hpLeft": 0,
+              "maxHp": 174
+            },
+            {
+              "enc": "slime_king",
+              "result": "DEFEAT",
+              "ticks": 1473,
+              "instructions": 306,
+              "taken": 156,
+              "dealt": 205,
+              "hpLeft": 0,
+              "maxHp": 174
+            },
+            {
+              "enc": "slime_king",
+              "result": "DEFEAT",
+              "ticks": 1473,
+              "instructions": 306,
+              "taken": 156,
+              "dealt": 205,
+              "hpLeft": 0,
+              "maxHp": 174
+            },
+            {
+              "enc": "slime_king",
+              "result": "DEFEAT",
+              "ticks": 1473,
+              "instructions": 306,
+              "taken": 156,
+              "dealt": 205,
+              "hpLeft": 0,
+              "maxHp": 174
+            },
+            {
+              "enc": "slime_king",
+              "result": "DEFEAT",
+              "ticks": 1473,
+              "instructions": 306,
+              "taken": 156,
+              "dealt": 205,
+              "hpLeft": 0,
+              "maxHp": 174
+            }
+          ]
+        },
+        {
+          "strategy": "melee",
+          "wins": 0,
+          "results": [
+            {
+              "enc": "slime_king",
+              "result": "DEFEAT",
+              "ticks": 3759,
+              "instructions": 1318,
+              "taken": 519,
+              "dealt": 280,
+              "hpLeft": 0,
+              "maxHp": 174
+            },
+            {
+              "enc": "slime_king",
+              "result": "DEFEAT",
+              "ticks": 3759,
+              "instructions": 1318,
+              "taken": 519,
+              "dealt": 280,
+              "hpLeft": 0,
+              "maxHp": 174
+            },
+            {
+              "enc": "slime_king",
+              "result": "DEFEAT",
+              "ticks": 3759,
+              "instructions": 1318,
+              "taken": 519,
+              "dealt": 280,
+              "hpLeft": 0,
+              "maxHp": 174
+            },
+            {
+              "enc": "slime_king",
+              "result": "DEFEAT",
+              "ticks": 3759,
+              "instructions": 1318,
+              "taken": 519,
+              "dealt": 280,
+              "hpLeft": 0,
+              "maxHp": 174
+            },
+            {
+              "enc": "slime_king",
+              "result": "DEFEAT",
+              "ticks": 3759,
+              "instructions": 1318,
+              "taken": 519,
+              "dealt": 280,
+              "hpLeft": 0,
+              "maxHp": 174
+            }
+          ]
+        },
+        {
+          "strategy": "defensive",
+          "wins": 0,
+          "results": [
+            {
+              "enc": "slime_king",
+              "result": "DEFEAT",
+              "ticks": 5345,
+              "instructions": 1864,
+              "taken": 537,
+              "dealt": 342,
+              "hpLeft": 0,
+              "maxHp": 174
+            },
+            {
+              "enc": "slime_king",
+              "result": "DEFEAT",
+              "ticks": 5345,
+              "instructions": 1864,
+              "taken": 537,
+              "dealt": 342,
+              "hpLeft": 0,
+              "maxHp": 174
+            },
+            {
+              "enc": "slime_king",
+              "result": "DEFEAT",
+              "ticks": 5345,
+              "instructions": 1864,
+              "taken": 537,
+              "dealt": 342,
+              "hpLeft": 0,
+              "maxHp": 174
+            },
+            {
+              "enc": "slime_king",
+              "result": "DEFEAT",
+              "ticks": 5345,
+              "instructions": 1864,
+              "taken": 537,
+              "dealt": 342,
+              "hpLeft": 0,
+              "maxHp": 174
+            },
+            {
+              "enc": "slime_king",
+              "result": "DEFEAT",
+              "ticks": 5345,
+              "instructions": 1864,
+              "taken": 537,
+              "dealt": 342,
+              "hpLeft": 0,
+              "maxHp": 174
+            }
+          ]
+        },
+        {
+          "strategy": "magic",
+          "wins": 5,
+          "results": [
+            {
+              "enc": "slime_king",
+              "result": "VICTORY",
+              "ticks": 1940,
+              "instructions": 656,
+              "taken": 176,
+              "dealt": 366,
+              "hpLeft": 114,
+              "maxHp": 198
+            },
+            {
+              "enc": "slime_king",
+              "result": "VICTORY",
+              "ticks": 1940,
+              "instructions": 656,
+              "taken": 176,
+              "dealt": 366,
+              "hpLeft": 114,
+              "maxHp": 198
+            },
+            {
+              "enc": "slime_king",
+              "result": "VICTORY",
+              "ticks": 1940,
+              "instructions": 656,
+              "taken": 176,
+              "dealt": 366,
+              "hpLeft": 114,
+              "maxHp": 198
+            },
+            {
+              "enc": "slime_king",
+              "result": "VICTORY",
+              "ticks": 1940,
+              "instructions": 656,
+              "taken": 176,
+              "dealt": 366,
+              "hpLeft": 114,
+              "maxHp": 198
+            },
+            {
+              "enc": "slime_king",
+              "result": "VICTORY",
+              "ticks": 1940,
+              "instructions": 656,
+              "taken": 176,
+              "dealt": 366,
+              "hpLeft": 114,
+              "maxHp": 198
+            }
+          ]
+        },
+        {
+          "strategy": "hybrid",
+          "wins": 5,
+          "results": [
+            {
+              "enc": "slime_king",
+              "result": "VICTORY",
+              "ticks": 2087,
+              "instructions": 715,
+              "taken": 176,
+              "dealt": 363,
+              "hpLeft": 116,
+              "maxHp": 198
+            },
+            {
+              "enc": "slime_king",
+              "result": "VICTORY",
+              "ticks": 2087,
+              "instructions": 715,
+              "taken": 176,
+              "dealt": 363,
+              "hpLeft": 116,
+              "maxHp": 198
+            },
+            {
+              "enc": "slime_king",
+              "result": "VICTORY",
+              "ticks": 2087,
+              "instructions": 715,
+              "taken": 176,
+              "dealt": 363,
+              "hpLeft": 116,
+              "maxHp": 198
+            },
+            {
+              "enc": "slime_king",
+              "result": "VICTORY",
+              "ticks": 2087,
+              "instructions": 715,
+              "taken": 176,
+              "dealt": 363,
+              "hpLeft": 116,
+              "maxHp": 198
+            },
+            {
+              "enc": "slime_king",
+              "result": "VICTORY",
+              "ticks": 2087,
+              "instructions": 715,
+              "taken": 176,
+              "dealt": 363,
+              "hpLeft": 116,
+              "maxHp": 198
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "boss": "skeleton_emperor",
+      "level": 10,
+      "results": [
+        {
+          "strategy": "naive",
+          "wins": 0,
+          "results": [
+            {
+              "enc": "skeleton_emperor",
+              "result": "DEFEAT",
+              "ticks": 1794,
+              "instructions": 385,
+              "taken": 175,
+              "dealt": 227,
+              "hpLeft": 0,
+              "maxHp": 190
+            },
+            {
+              "enc": "skeleton_emperor",
+              "result": "DEFEAT",
+              "ticks": 1794,
+              "instructions": 385,
+              "taken": 175,
+              "dealt": 227,
+              "hpLeft": 0,
+              "maxHp": 190
+            },
+            {
+              "enc": "skeleton_emperor",
+              "result": "DEFEAT",
+              "ticks": 1794,
+              "instructions": 385,
+              "taken": 175,
+              "dealt": 227,
+              "hpLeft": 0,
+              "maxHp": 190
+            },
+            {
+              "enc": "skeleton_emperor",
+              "result": "DEFEAT",
+              "ticks": 1794,
+              "instructions": 385,
+              "taken": 175,
+              "dealt": 227,
+              "hpLeft": 0,
+              "maxHp": 190
+            },
+            {
+              "enc": "skeleton_emperor",
+              "result": "DEFEAT",
+              "ticks": 1794,
+              "instructions": 385,
+              "taken": 175,
+              "dealt": 227,
+              "hpLeft": 0,
+              "maxHp": 190
+            }
+          ]
+        },
+        {
+          "strategy": "melee",
+          "wins": 0,
+          "results": [
+            {
+              "enc": "skeleton_emperor",
+              "result": "DEFEAT",
+              "ticks": 4157,
+              "instructions": 1501,
+              "taken": 503,
+              "dealt": 221,
+              "hpLeft": 0,
+              "maxHp": 190
+            },
+            {
+              "enc": "skeleton_emperor",
+              "result": "DEFEAT",
+              "ticks": 4157,
+              "instructions": 1501,
+              "taken": 503,
+              "dealt": 221,
+              "hpLeft": 0,
+              "maxHp": 190
+            },
+            {
+              "enc": "skeleton_emperor",
+              "result": "DEFEAT",
+              "ticks": 4157,
+              "instructions": 1501,
+              "taken": 503,
+              "dealt": 221,
+              "hpLeft": 0,
+              "maxHp": 190
+            },
+            {
+              "enc": "skeleton_emperor",
+              "result": "DEFEAT",
+              "ticks": 4157,
+              "instructions": 1501,
+              "taken": 503,
+              "dealt": 221,
+              "hpLeft": 0,
+              "maxHp": 190
+            },
+            {
+              "enc": "skeleton_emperor",
+              "result": "DEFEAT",
+              "ticks": 4157,
+              "instructions": 1501,
+              "taken": 503,
+              "dealt": 221,
+              "hpLeft": 0,
+              "maxHp": 190
+            }
+          ]
+        },
+        {
+          "strategy": "defensive",
+          "wins": 0,
+          "results": [
+            {
+              "enc": "skeleton_emperor",
+              "result": "DEFEAT",
+              "ticks": 5428,
+              "instructions": 1628,
+              "taken": 532,
+              "dealt": 544,
+              "hpLeft": 0,
+              "maxHp": 190
+            },
+            {
+              "enc": "skeleton_emperor",
+              "result": "DEFEAT",
+              "ticks": 5428,
+              "instructions": 1628,
+              "taken": 532,
+              "dealt": 544,
+              "hpLeft": 0,
+              "maxHp": 190
+            },
+            {
+              "enc": "skeleton_emperor",
+              "result": "DEFEAT",
+              "ticks": 5428,
+              "instructions": 1628,
+              "taken": 532,
+              "dealt": 544,
+              "hpLeft": 0,
+              "maxHp": 190
+            },
+            {
+              "enc": "skeleton_emperor",
+              "result": "DEFEAT",
+              "ticks": 5428,
+              "instructions": 1628,
+              "taken": 532,
+              "dealt": 544,
+              "hpLeft": 0,
+              "maxHp": 190
+            },
+            {
+              "enc": "skeleton_emperor",
+              "result": "DEFEAT",
+              "ticks": 5428,
+              "instructions": 1628,
+              "taken": 532,
+              "dealt": 544,
+              "hpLeft": 0,
+              "maxHp": 190
+            }
+          ]
+        },
+        {
+          "strategy": "magic",
+          "wins": 5,
+          "results": [
+            {
+              "enc": "skeleton_emperor",
+              "result": "VICTORY",
+              "ticks": 5658,
+              "instructions": 2039,
+              "taken": 337,
+              "dealt": 867,
+              "hpLeft": 112,
+              "maxHp": 222
+            },
+            {
+              "enc": "skeleton_emperor",
+              "result": "VICTORY",
+              "ticks": 5658,
+              "instructions": 2039,
+              "taken": 337,
+              "dealt": 867,
+              "hpLeft": 112,
+              "maxHp": 222
+            },
+            {
+              "enc": "skeleton_emperor",
+              "result": "VICTORY",
+              "ticks": 5658,
+              "instructions": 2039,
+              "taken": 337,
+              "dealt": 867,
+              "hpLeft": 112,
+              "maxHp": 222
+            },
+            {
+              "enc": "skeleton_emperor",
+              "result": "VICTORY",
+              "ticks": 5658,
+              "instructions": 2039,
+              "taken": 337,
+              "dealt": 867,
+              "hpLeft": 112,
+              "maxHp": 222
+            },
+            {
+              "enc": "skeleton_emperor",
+              "result": "VICTORY",
+              "ticks": 5658,
+              "instructions": 2039,
+              "taken": 337,
+              "dealt": 867,
+              "hpLeft": 112,
+              "maxHp": 222
+            }
+          ]
+        },
+        {
+          "strategy": "hybrid",
+          "wins": 0,
+          "results": [
+            {
+              "enc": "skeleton_emperor",
+              "result": "DEFEAT",
+              "ticks": 4754,
+              "instructions": 1667,
+              "taken": 560,
+              "dealt": 538,
+              "hpLeft": 0,
+              "maxHp": 190
+            },
+            {
+              "enc": "skeleton_emperor",
+              "result": "DEFEAT",
+              "ticks": 4754,
+              "instructions": 1667,
+              "taken": 560,
+              "dealt": 538,
+              "hpLeft": 0,
+              "maxHp": 190
+            },
+            {
+              "enc": "skeleton_emperor",
+              "result": "DEFEAT",
+              "ticks": 4754,
+              "instructions": 1667,
+              "taken": 560,
+              "dealt": 538,
+              "hpLeft": 0,
+              "maxHp": 190
+            },
+            {
+              "enc": "skeleton_emperor",
+              "result": "DEFEAT",
+              "ticks": 4754,
+              "instructions": 1667,
+              "taken": 560,
+              "dealt": 538,
+              "hpLeft": 0,
+              "maxHp": 190
+            },
+            {
+              "enc": "skeleton_emperor",
+              "result": "DEFEAT",
+              "ticks": 4754,
+              "instructions": 1667,
+              "taken": 560,
+              "dealt": 538,
+              "hpLeft": 0,
+              "maxHp": 190
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "boss": "ancient_hydra",
+      "level": 10,
+      "results": [
+        {
+          "strategy": "naive",
+          "wins": 0,
+          "results": [
+            {
+              "enc": "ancient_hydra",
+              "result": "DEFEAT",
+              "ticks": 2497,
+              "instructions": 756,
+              "taken": 205,
+              "dealt": 0,
+              "hpLeft": 0,
+              "maxHp": 190
+            },
+            {
+              "enc": "ancient_hydra",
+              "result": "DEFEAT",
+              "ticks": 2497,
+              "instructions": 756,
+              "taken": 205,
+              "dealt": 0,
+              "hpLeft": 0,
+              "maxHp": 190
+            },
+            {
+              "enc": "ancient_hydra",
+              "result": "DEFEAT",
+              "ticks": 2497,
+              "instructions": 756,
+              "taken": 205,
+              "dealt": 0,
+              "hpLeft": 0,
+              "maxHp": 190
+            },
+            {
+              "enc": "ancient_hydra",
+              "result": "DEFEAT",
+              "ticks": 2497,
+              "instructions": 756,
+              "taken": 205,
+              "dealt": 0,
+              "hpLeft": 0,
+              "maxHp": 190
+            },
+            {
+              "enc": "ancient_hydra",
+              "result": "DEFEAT",
+              "ticks": 2497,
+              "instructions": 756,
+              "taken": 205,
+              "dealt": 0,
+              "hpLeft": 0,
+              "maxHp": 190
+            }
+          ]
+        },
+        {
+          "strategy": "melee",
+          "wins": 0,
+          "results": [
+            {
+              "enc": "ancient_hydra",
+              "result": "DEFEAT",
+              "ticks": 11183,
+              "instructions": 4209,
+              "taken": 820,
+              "dealt": 34,
+              "hpLeft": 0,
+              "maxHp": 190
+            },
+            {
+              "enc": "ancient_hydra",
+              "result": "DEFEAT",
+              "ticks": 11183,
+              "instructions": 4209,
+              "taken": 820,
+              "dealt": 34,
+              "hpLeft": 0,
+              "maxHp": 190
+            },
+            {
+              "enc": "ancient_hydra",
+              "result": "DEFEAT",
+              "ticks": 11183,
+              "instructions": 4209,
+              "taken": 820,
+              "dealt": 34,
+              "hpLeft": 0,
+              "maxHp": 190
+            },
+            {
+              "enc": "ancient_hydra",
+              "result": "DEFEAT",
+              "ticks": 11183,
+              "instructions": 4209,
+              "taken": 820,
+              "dealt": 34,
+              "hpLeft": 0,
+              "maxHp": 190
+            },
+            {
+              "enc": "ancient_hydra",
+              "result": "DEFEAT",
+              "ticks": 11183,
+              "instructions": 4209,
+              "taken": 820,
+              "dealt": 34,
+              "hpLeft": 0,
+              "maxHp": 190
+            }
+          ]
+        },
+        {
+          "strategy": "defensive",
+          "wins": 0,
+          "results": [
+            {
+              "enc": "ancient_hydra",
+              "result": "DEFEAT",
+              "ticks": 7623,
+              "instructions": 2590,
+              "taken": 615,
+              "dealt": 556,
+              "hpLeft": 0,
+              "maxHp": 198
+            },
+            {
+              "enc": "ancient_hydra",
+              "result": "DEFEAT",
+              "ticks": 7623,
+              "instructions": 2590,
+              "taken": 615,
+              "dealt": 556,
+              "hpLeft": 0,
+              "maxHp": 198
+            },
+            {
+              "enc": "ancient_hydra",
+              "result": "DEFEAT",
+              "ticks": 7623,
+              "instructions": 2590,
+              "taken": 615,
+              "dealt": 556,
+              "hpLeft": 0,
+              "maxHp": 198
+            },
+            {
+              "enc": "ancient_hydra",
+              "result": "DEFEAT",
+              "ticks": 7623,
+              "instructions": 2590,
+              "taken": 615,
+              "dealt": 556,
+              "hpLeft": 0,
+              "maxHp": 198
+            },
+            {
+              "enc": "ancient_hydra",
+              "result": "DEFEAT",
+              "ticks": 7623,
+              "instructions": 2590,
+              "taken": 615,
+              "dealt": 556,
+              "hpLeft": 0,
+              "maxHp": 198
+            }
+          ]
+        },
+        {
+          "strategy": "magic",
+          "wins": 5,
+          "results": [
+            {
+              "enc": "ancient_hydra",
+              "result": "VICTORY",
+              "ticks": 4213,
+              "instructions": 1377,
+              "taken": 0,
+              "dealt": 601,
+              "hpLeft": 198,
+              "maxHp": 238
+            },
+            {
+              "enc": "ancient_hydra",
+              "result": "VICTORY",
+              "ticks": 4213,
+              "instructions": 1377,
+              "taken": 0,
+              "dealt": 601,
+              "hpLeft": 198,
+              "maxHp": 238
+            },
+            {
+              "enc": "ancient_hydra",
+              "result": "VICTORY",
+              "ticks": 4213,
+              "instructions": 1377,
+              "taken": 0,
+              "dealt": 601,
+              "hpLeft": 198,
+              "maxHp": 238
+            },
+            {
+              "enc": "ancient_hydra",
+              "result": "VICTORY",
+              "ticks": 4213,
+              "instructions": 1377,
+              "taken": 0,
+              "dealt": 601,
+              "hpLeft": 198,
+              "maxHp": 238
+            },
+            {
+              "enc": "ancient_hydra",
+              "result": "VICTORY",
+              "ticks": 4213,
+              "instructions": 1377,
+              "taken": 0,
+              "dealt": 601,
+              "hpLeft": 198,
+              "maxHp": 238
+            }
+          ]
+        },
+        {
+          "strategy": "hybrid",
+          "wins": 0,
+          "results": [
+            {
+              "enc": "ancient_hydra",
+              "result": "DEFEAT",
+              "ticks": 6798,
+              "instructions": 2354,
+              "taken": 574,
+              "dealt": 417,
+              "hpLeft": 0,
+              "maxHp": 198
+            },
+            {
+              "enc": "ancient_hydra",
+              "result": "DEFEAT",
+              "ticks": 6798,
+              "instructions": 2354,
+              "taken": 574,
+              "dealt": 417,
+              "hpLeft": 0,
+              "maxHp": 198
+            },
+            {
+              "enc": "ancient_hydra",
+              "result": "DEFEAT",
+              "ticks": 6798,
+              "instructions": 2354,
+              "taken": 574,
+              "dealt": 417,
+              "hpLeft": 0,
+              "maxHp": 198
+            },
+            {
+              "enc": "ancient_hydra",
+              "result": "DEFEAT",
+              "ticks": 6798,
+              "instructions": 2354,
+              "taken": 574,
+              "dealt": 417,
+              "hpLeft": 0,
+              "maxHp": 198
+            },
+            {
+              "enc": "ancient_hydra",
+              "result": "DEFEAT",
+              "ticks": 6798,
+              "instructions": 2354,
+              "taken": 574,
+              "dealt": 417,
+              "hpLeft": 0,
+              "maxHp": 198
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

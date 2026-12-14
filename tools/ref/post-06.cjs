@@ -1,0 +1,10423 @@
+"use strict";
+
+// packages/engine/src/config.ts
+var CONFIG = {
+  ticksPerSecond: 100,
+  costs: {
+    // duração das ações do aventureiro
+    attack: 100,
+    collect: 50,
+    move: 20,
+    /** golpe no vazio: o guerreiro gasta tempo e não ganha nada. Sensores existem para evitar isso. */
+    attackMiss: 40,
+    /** ação inválida sem gasto físico (nada para coletar...): mínimo para nunca haver loop de custo zero */
+    invalid: 1,
+    // custo lógico de instruções e sensores
+    sense: 1,
+    condition: 1,
+    iteration: 1,
+    statement: 1,
+    assign: 1,
+    op: 1,
+    call: 2,
+    return: 1,
+    collectionOp: 1,
+    print: 1,
+    // implementação 03: invocações, sensores de criaturas
+    prepareCircle: 100,
+    summon: 150,
+    clearTile: 50,
+    useWater: 30,
+    unlock: 100,
+    measure: 2,
+    swap: 100,
+    enemyState: 1,
+    synergy: 2,
+    getCost: 2,
+    enterTraining: 20
+  },
+  slime: { hp: 10, originRespawn: 90, otherRespawnMin: 100, otherRespawnSpread: 400, introRespawn: 30 },
+  /** Criaturas invocadas (implementação 03). Valores de balanceamento ficam aqui. */
+  enemies: {
+    skeleton: {
+      hp: 20,
+      materialization: 50,
+      /** cada vizinho cardinal reduz o dano em 1/(1+0.5n) */
+      resistPerNeighbor: 0.5
+    },
+    crystal: { hp: 30, materialization: 200 },
+    golem: { hp: 20, materialization: 100, failChance: 0.15, maxFusion: 6 },
+    energy: {
+      hp: 10,
+      materialization: 150,
+      minIntensity: 7,
+      maxIntensity: 15,
+      minEligible: 4,
+      multiplier: 4
+    },
+    rune: { hp: 10, materialization: 120, values: 10, multipliers: [1, 1, 2, 3, 4, 5, 6, 6, 6] },
+    resonanceMultiplier: 3
+  },
+  /** Dano do guerreiro na ARENA DE PRODUÇÃO: fixo, não escala com nível (preserva a economia das implementações 01–04). */
+  warrior: { damage: 10, health: 100 },
+  /**
+   * Campo de treinamento (implementação 05-B): combate de risco, separado da arena de produção.
+   * Resistências em milésimos (negativa = vulnerável). Os inimigos usam as famílias existentes; só o treino ataca.
+   */
+  training: {
+    /** ticks entre a derrota de um inimigo e o próximo */
+    respawn: 160,
+    /** vida restaurada ao se recuperar de uma derrota (fração da vida máxima, em milésimos) */
+    recoverFraction: 250,
+    /** ticks fora de combate depois de uma derrota */
+    downTicks: 300,
+    rest: { ticks: 100, healFraction: 100 },
+    enemies: {
+      Slime: { hp: 30, damage: 6, type: "physical", interval: 150, xp: 6, res: {} },
+      Skeleton: { hp: 50, damage: 9, type: "physical", interval: 200, xp: 9, res: { physical: 250 } },
+      CrystalElemental: {
+        hp: 60,
+        damage: 8,
+        type: "arcane",
+        interval: 220,
+        xp: 12,
+        res: { arcane: 500, physical: -250 }
+      },
+      EnergyElemental: {
+        hp: 45,
+        damage: 7,
+        type: "lightning",
+        interval: 180,
+        xp: 10,
+        res: { lightning: 750, ice: -500 }
+      }
+    }
+  },
+  /** Equipamentos (implementação 05-C). */
+  gear: { equipTicks: 50, maxProdDamage: 5 },
+  /** Aventureiro (implementação 05). Ratios em milésimos. Regeneração em pontos por 1000 ticks. */
+  hero: {
+    health: 100,
+    healthPerLevel: 8,
+    mana: 30,
+    manaPerLevel: 2,
+    /** punhos: com a Espada do Aprendiz (+6) o ataque total no nível 1 continua 10 */
+    attack: 4,
+    attackPerLevel: 1,
+    magic: 5,
+    magicPerLevel: 1,
+    defensePerLevel: 1,
+    magicDefensePerLevel: 1,
+    healthRegen: 5,
+    manaRegen: 10,
+    critMultiplier: 1500,
+    /** o bônus de nível para de crescer no nível 31 */
+    levelCap: 30,
+    limits: {
+      maxHealth: 5e3,
+      maxMana: 2e3,
+      power: 500,
+      defense: 400,
+      regen: 100,
+      critChance: 750,
+      critMultiplier: 3e3,
+      minResist: -500,
+      maxResist: 750
+    }
+  },
+  /** Recompensa por derrota. A célula (0,0) paga menos que as demais: explorar compensa. */
+  rewards: {
+    intro: { coins: 1, jelly: 0 },
+    origin: { coins: 1, jelly: 1 },
+    other: { coins: 3, jelly: 1 },
+    xp: 4
+  },
+  /** XP necessário para sair do nível `level`. */
+  xpToNext: (level) => 10 * level,
+  /** Água sagrada (implementação 04). Bênção em milésimos: 1000 = 100%. */
+  holy: {
+    baseCapacity: 100,
+    capacityStep: 50,
+    interval: 200,
+    minInterval: 40,
+    fountainStep: 0.88,
+    applyBonus: 250,
+    decayEvery: 100,
+    decayAmount: 10,
+    /** velocidade de materialização = 1 + maxBonus × bênção (100% → 5×) */
+    maxBonus: 4
+  },
+  /** Catalisadores e corrupção (implementação 04). */
+  catalyst: {
+    /** receita: por fabricação */
+    recipe: { jelly: 4, bones: 2, crystals: 1 },
+    yield: 3,
+    craftTicks: 100,
+    maxBatch: 20,
+    /** fração do trabalho BASE de materialização removida (aditivo; no máximo um catalisador por criatura) */
+    workCut: 0.2,
+    /** cada uso soma 1; ao atingir o limiar a criatura tratada é corrompida e o contador zera */
+    corruptionThreshold: 5,
+    useTicks: 30,
+    /** essência por criatura corrompida derrotada */
+    essence: { Skeleton: 1, CrystalElemental: 2, Golem: 3, EnergyElemental: 2, RuneGuardian: 2 }
+  },
+  /** Energia arcana (implementação 04). */
+  energy: {
+    baseCapacity: 200,
+    storageStep: 100,
+    /** duração de ação energizada = duração × speed (2×) */
+    speed: 0.5,
+    /** 1 unidade de energia por 100 ticks nominais de ação elegível */
+    milliPerTick: 10,
+    efficiencyStep: 0.08,
+    minConsumption: 0.6,
+    speedStep: 0.92,
+    minSpeed: 0.3
+  },
+  /** Melhorias de velocidade multiplicam o custo das ações (swift1, swift2). */
+  swift: { swift1: 0.8, swift2: 0.6 }
+};
+
+// packages/engine/src/api.ts
+var c = CONFIG.costs;
+var API = [
+  {
+    name: "attack",
+    signature: "attack()  |  attack(id)",
+    category: "a\xE7\xE3o",
+    summary: "Golpeia o inimigo da c\xE9lula atual. Em encontros golpeia o alvo adjacente (dist\xE2ncia 1): sem id, o mais pr\xF3ximo; com attack(id) (exige Sele\xE7\xE3o de alvos), o escolhido.",
+    params: "id (opcional): inteiro de get_enemies()",
+    returns: "bool: True se a a\xE7\xE3o aconteceu",
+    cost: `${c.attack} ticks; ${c.attackMiss} se n\xE3o houver inimigo`,
+    example: "attack()"
+  },
+  {
+    name: "collect",
+    signature: "collect()",
+    category: "a\xE7\xE3o",
+    summary: "Recolhe moedas e gelatina no ch\xE3o da c\xE9lula atual.",
+    params: "nenhum",
+    returns: "bool: True se a a\xE7\xE3o aconteceu",
+    cost: `${c.collect} ticks; ${c.invalid} se n\xE3o houver nada`,
+    example: "collect()"
+  },
+  {
+    name: "move",
+    signature: "move(dire\xE7\xE3o)",
+    category: "movimento",
+    summary: "Move o guerreiro uma c\xE9lula. Bordas s\xE3o circulares: sair pelo leste volta pelo oeste.",
+    params: "dire\xE7\xE3o: North, South, East ou West",
+    returns: "bool: True se a a\xE7\xE3o aconteceu",
+    cost: `${c.move} ticks`,
+    example: "move(East)"
+  },
+  {
+    name: "can_move",
+    signature: "can_move(dire\xE7\xE3o)",
+    category: "sensor de ambiente",
+    summary: "Diz se mover naquela dire\xE7\xE3o levaria a outra c\xE9lula.",
+    params: "dire\xE7\xE3o",
+    returns: "bool",
+    cost: `${c.sense} tick`,
+    example: "if can_move(East):\n    move(East)"
+  },
+  {
+    name: "get_position",
+    signature: "get_position()",
+    category: "sensor de posi\xE7\xE3o",
+    summary: "Posi\xE7\xE3o atual como tupla (x, y). A origem \xE9 (0, 0); East aumenta x e North aumenta y.",
+    params: "nenhum",
+    returns: "tupla (x, y)",
+    cost: `${c.sense} tick`,
+    example: "x, y = get_position()"
+  },
+  {
+    name: "get_pos_x",
+    signature: "get_pos_x()",
+    category: "sensor de posi\xE7\xE3o",
+    summary: "Coordenada x atual.",
+    params: "nenhum",
+    returns: "int",
+    cost: `${c.sense} tick`,
+    example: "x = get_pos_x()"
+  },
+  {
+    name: "get_pos_y",
+    signature: "get_pos_y()",
+    category: "sensor de posi\xE7\xE3o",
+    summary: "Coordenada y atual.",
+    params: "nenhum",
+    returns: "int",
+    cost: `${c.sense} tick`,
+    example: "y = get_pos_y()"
+  },
+  {
+    name: "get_width",
+    signature: "get_width()",
+    category: "sensor de posi\xE7\xE3o",
+    summary: "Largura da arena em c\xE9lulas.",
+    params: "nenhum",
+    returns: "int",
+    cost: `${c.sense} tick`,
+    example: "w = get_width()"
+  },
+  {
+    name: "get_height",
+    signature: "get_height()",
+    category: "sensor de posi\xE7\xE3o",
+    summary: "Altura da arena em c\xE9lulas.",
+    params: "nenhum",
+    returns: "int",
+    cost: `${c.sense} tick`,
+    example: "h = get_height()"
+  },
+  {
+    name: "enemy_nearby",
+    signature: "enemy_nearby()",
+    category: "sensor de ambiente",
+    summary: "H\xE1 um inimigo vivo na c\xE9lula atual?",
+    params: "nenhum",
+    returns: "bool",
+    cost: `${c.sense} tick`,
+    example: "if enemy_nearby():\n    attack()"
+  },
+  {
+    name: "get_enemy_type",
+    signature: "get_enemy_type()",
+    category: "sensor de ambiente",
+    summary: "Tipo do inimigo da c\xE9lula atual.",
+    params: "nenhum",
+    returns: "Enemy.* ou None (ex.: Enemy.Slime, Enemy.Skeleton)",
+    cost: `${c.sense} tick`,
+    example: "if get_enemy_type() == Enemy.Slime:\n    attack()"
+  },
+  {
+    name: "can_attack",
+    signature: "can_attack()",
+    category: "sensor de ambiente",
+    summary: "Um ataque agora acertaria algu\xE9m?",
+    params: "nenhum",
+    returns: "bool",
+    cost: `${c.sense} tick`,
+    example: "if can_attack():\n    attack()"
+  },
+  {
+    name: "can_collect",
+    signature: "can_collect()",
+    category: "sensor de ambiente",
+    summary: "H\xE1 algo no ch\xE3o para coletar na c\xE9lula atual?",
+    params: "nenhum",
+    returns: "bool",
+    cost: `${c.sense} tick`,
+    example: "if can_collect():\n    collect()"
+  },
+  {
+    name: "get_enemy_health",
+    signature: "get_enemy_health()",
+    category: "combate",
+    summary: "Vida do inimigo da c\xE9lula atual.",
+    params: "nenhum",
+    returns: "int ou None (sem inimigo)",
+    cost: `${c.sense} tick`,
+    example: "hp = get_enemy_health()"
+  },
+  {
+    name: "get_health",
+    signature: "get_health()",
+    category: "combate",
+    summary: "Vida atual do aventureiro (regenera com o tempo simulado).",
+    params: "nenhum",
+    returns: "int",
+    cost: `${c.sense} tick`,
+    example: "hp = get_health()"
+  },
+  {
+    name: "get_max_health",
+    signature: "get_max_health()",
+    category: "combate",
+    summary: "Vida m\xE1xima do guerreiro.",
+    params: "nenhum",
+    returns: "int",
+    cost: `${c.sense} tick`,
+    example: "top = get_max_health()"
+  },
+  {
+    name: "is_alive",
+    signature: "is_alive()",
+    category: "combate",
+    summary: "True enquanto a vida do aventureiro for maior que zero.",
+    params: "nenhum",
+    returns: "bool",
+    cost: `${c.sense} tick`,
+    example: "while is_alive():\n    attack()"
+  },
+  {
+    name: "get_mana",
+    signature: "get_mana()",
+    category: "combate",
+    summary: "Mana atual. Habilidades gastam mana; ela regenera com o tempo simulado. N\xE3o \xE9 energia arcana.",
+    params: "nenhum",
+    returns: "int",
+    cost: `${c.sense} tick`,
+    example: "mp = get_mana()"
+  },
+  {
+    name: "get_max_mana",
+    signature: "get_max_mana()",
+    category: "combate",
+    summary: "Mana m\xE1xima do aventureiro.",
+    params: "nenhum",
+    returns: "int",
+    cost: `${c.sense} tick`,
+    example: "top = get_max_mana()"
+  },
+  {
+    name: "get_stat",
+    signature: "get_stat(Stat.Attack)",
+    category: "combate",
+    summary: "Valor efetivo de um atributo (base + n\xEDvel). Chance cr\xEDtica, multiplicador e resist\xEAncias devolvem decimais (0.25 = 25%).",
+    params: "atributo: Stat.Attack, Stat.Defense, Stat.MagicPower, Stat.MaxHealth\u2026",
+    returns: "int ou float",
+    cost: `${c.sense} tick`,
+    example: "atk = get_stat(Stat.Attack)"
+  },
+  {
+    name: "enter_training",
+    signature: "enter_training(Enemy.Skeleton)",
+    category: "combate",
+    summary: "Entra no campo de treinamento diante de uma variante da criatura (Slime, Skeleton, CrystalElemental ou EnergyElemental). L\xE1 o inimigo ataca de volta; a arena de produ\xE7\xE3o fica pausada, nada se perde.",
+    params: "criatura: Enemy.*",
+    returns: "bool",
+    cost: `${c.enterTraining} ticks; ${c.invalid} se falhar`,
+    example: "enter_training(Enemy.Slime)"
+  },
+  {
+    name: "leave_training",
+    signature: "leave_training()",
+    category: "combate",
+    summary: "Sai do campo de treinamento e volta \xE0 arena de produ\xE7\xE3o.",
+    params: "nenhum",
+    returns: "bool",
+    cost: `${c.enterTraining} ticks; ${c.invalid} se falhar`,
+    example: "leave_training()"
+  },
+  {
+    name: "is_training",
+    signature: "is_training()",
+    category: "combate",
+    summary: "True enquanto estiver no campo de treinamento.",
+    params: "nenhum",
+    returns: "bool",
+    cost: `${c.sense} tick`,
+    example: "if is_training():\n    attack()"
+  },
+  {
+    name: "rest",
+    signature: "rest()",
+    category: "combate",
+    summary: "Fora do treino, descansa: recupera 10% da vida e da mana m\xE1ximas.",
+    params: "nenhum",
+    returns: "bool",
+    cost: "100 ticks; 1 se falhar (no treino ou ca\xEDdo)",
+    example: "if get_health() < 50:\n    rest()"
+  },
+  {
+    name: "get_enemy_max_health",
+    signature: "get_enemy_max_health()",
+    category: "combate",
+    summary: "Vida m\xE1xima do inimigo da c\xE9lula (ou do treino).",
+    params: "nenhum",
+    returns: "int ou None",
+    cost: `${c.sense} tick`,
+    example: "top = get_enemy_max_health()"
+  },
+  {
+    name: "get_enemy_attack",
+    signature: "get_enemy_attack()",
+    category: "combate",
+    summary: "Dano base do ataque do inimigo (0 na arena de produ\xE7\xE3o, onde ningu\xE9m ataca).",
+    params: "nenhum",
+    returns: "int ou None",
+    cost: `${c.sense} tick`,
+    example: "dmg = get_enemy_attack()"
+  },
+  {
+    name: "get_enemy_resistance",
+    signature: "get_enemy_resistance(DamageType.Fire)  |  get_enemy_resistance(DamageType.Fire, id)",
+    category: "combate",
+    summary: "Resist\xEAncia do inimigo a um tipo de dano: 0.25 = 25% menos dano; negativo = vulner\xE1vel. 1.0 = imune.",
+    params: "tipo: DamageType.Physical, Arcane, Fire, Ice ou Lightning; id (opcional, em encontros): alvo de get_enemies() \u2014 exige An\xE1lise de vulnerabilidades",
+    returns: "float ou None",
+    cost: `${c.sense} tick`,
+    example: "r = get_enemy_resistance(DamageType.Physical)"
+  },
+  {
+    name: "DamageType",
+    signature: "DamageType.Physical | Arcane | Fire | Ice | Lightning",
+    category: "constante",
+    summary: "Tipos de dano aceitos por get_enemy_resistance().",
+    params: "-",
+    returns: "tipo de dano",
+    cost: "0",
+    example: "get_enemy_resistance(DamageType.Ice)"
+  },
+  {
+    name: "equip",
+    signature: "equip(item_id)",
+    category: "combate",
+    summary: "Equipa a pe\xE7a com esse id. Falha (1 tick) se o conhecimento n\xE3o existir, o n\xEDvel for baixo, a pe\xE7a j\xE1 estiver equipada ou houver conflito com arma de duas m\xE3os. A pe\xE7a antiga volta ao invent\xE1rio.",
+    params: "item_id: inteiro devolvido por get_items()",
+    returns: "bool",
+    cost: "50 ticks; 1 se falhar",
+    example: "equip(get_items(Slot.Weapon)[0])"
+  },
+  {
+    name: "unequip",
+    signature: "unequip(Slot.Weapon)",
+    category: "combate",
+    summary: "Tira a pe\xE7a do slot e a devolve ao invent\xE1rio.",
+    params: "slot: Slot.Weapon, Offhand, Helm, Armor, Boots, Ring ou Amulet",
+    returns: "bool",
+    cost: "50 ticks; 1 se falhar",
+    example: "unequip(Slot.Offhand)"
+  },
+  {
+    name: "get_equipped",
+    signature: "get_equipped(Slot.Weapon)",
+    category: "combate",
+    summary: "Id da pe\xE7a equipada no slot, ou None.",
+    params: "slot: Slot.*",
+    returns: "int ou None",
+    cost: `${c.sense} tick`,
+    example: "arma = get_equipped(Slot.Weapon)"
+  },
+  {
+    name: "get_equipment",
+    signature: "get_equipment()",
+    category: "combate",
+    summary: "Dicion\xE1rio {Slot.*: id} s\xF3 com os slots ocupados (uma c\xF3pia).",
+    params: "nenhum",
+    returns: "dicion\xE1rio",
+    cost: `${c.sense} tick`,
+    example: "eq = get_equipment()"
+  },
+  {
+    name: "get_items",
+    signature: "get_items(Slot.Weapon)",
+    category: "combate",
+    summary: "Lista de ids das pe\xE7as que voc\xEA possui (equipadas ou n\xE3o). Com slot, s\xF3 as desse slot.",
+    params: "slot opcional: Slot.*",
+    returns: "lista de int",
+    cost: `${c.sense} tick`,
+    example: "armas = get_items(Slot.Weapon)"
+  },
+  {
+    name: "get_item_type",
+    signature: "get_item_type(item_id)",
+    category: "combate",
+    summary: "Tipo da pe\xE7a (Gear.BoneSword\u2026), ou None se o id n\xE3o existe.",
+    params: "item_id: int",
+    returns: "Gear ou None",
+    cost: `${c.sense} tick`,
+    example: "get_item_type(id) == Gear.BoneSword"
+  },
+  {
+    name: "get_item_stat",
+    signature: "get_item_stat(item_id, Stat.Attack)",
+    category: "combate",
+    summary: "Quanto essa pe\xE7a soma a um atributo (0 se n\xE3o afeta). \xDAtil para comparar antes de equipar.",
+    params: "item_id: int; atributo: Stat.*",
+    returns: "int ou float",
+    cost: `${c.sense} tick`,
+    example: "get_item_stat(id, Stat.Defense)"
+  },
+  {
+    name: "Slot",
+    signature: "Slot.Weapon | Offhand | Helm | Armor | Boots | Ring | Amulet",
+    category: "constante",
+    summary: "Slots de equipamento.",
+    params: "-",
+    returns: "slot",
+    cost: "0",
+    example: "get_equipped(Slot.Helm)"
+  },
+  {
+    name: "Gear",
+    signature: "Gear.ApprenticeSword | BoneSword | CrystalBlade | \u2026",
+    category: "constante",
+    summary: "Tipos de equipamento, devolvidos por get_item_type().",
+    params: "-",
+    returns: "tipo de equipamento",
+    cost: "0",
+    example: "get_item_type(id) == Gear.RunicShield"
+  },
+  {
+    name: "cast",
+    signature: "cast(Skill.PowerStrike)  |  cast(Skill.Charge, id)",
+    category: "combate",
+    summary: "Lan\xE7a a habilidade: gasta mana, inicia a recarga e aplica o efeito. Falha (1 tick, nada \xE9 gasto) se faltar mana, a recarga n\xE3o terminou, o conhecimento n\xE3o existir ou n\xE3o houver inimigo para uma habilidade de dano.",
+    params: "habilidade: Skill.*; id (opcional, em encontros): alvo de get_enemies(). Investida (Skill.Charge) exige o alvo alinhado na linha ou coluna, a 2\u20133 c\xE9lulas, com o caminho livre.",
+    returns: "bool",
+    cost: "tempo da habilidade (20 a 40 ticks); 1 se falhar",
+    example: "if can_cast(Skill.Heal):\n    cast(Skill.Heal)"
+  },
+  {
+    name: "can_cast",
+    signature: "can_cast(Skill.PowerStrike)",
+    category: "combate",
+    summary: "Diz se cast() daria certo agora, sem gastar nada.",
+    params: "habilidade: Skill.*",
+    returns: "bool",
+    cost: "1 tick",
+    example: "can_cast(Skill.Guard)"
+  },
+  {
+    name: "get_cooldown",
+    signature: "get_cooldown(Skill.PowerStrike)",
+    category: "combate",
+    summary: "Ticks que faltam para a habilidade ficar dispon\xEDvel (0 = pronta).",
+    params: "habilidade: Skill.*",
+    returns: "int",
+    cost: "1 tick",
+    example: "get_cooldown(Skill.Fury)"
+  },
+  {
+    name: "has_effect",
+    signature: "has_effect(Effect.Burning)",
+    category: "combate",
+    summary: "Verdadeiro se o efeito est\xE1 ativo, em voc\xEA (Guard, Fury\u2026) ou no inimigo do treino (Burning, Slow, Vulnerable).",
+    params: "efeito: Effect.*",
+    returns: "bool",
+    cost: "1 tick",
+    example: "has_effect(Effect.Guard)"
+  },
+  {
+    name: "get_effect_duration",
+    signature: "get_effect_duration(Effect.Burning)",
+    category: "combate",
+    summary: "Ticks restantes do efeito (0 se inativo).",
+    params: "efeito: Effect.*",
+    returns: "int",
+    cost: "1 tick",
+    example: "get_effect_duration(Effect.Fury)"
+  },
+  {
+    name: "Skill",
+    signature: "Skill.PowerStrike | Guard | ArcaneSlash | FireBurst | FrostStrike | Shock | Heal | Fury | ArcaneBarrier",
+    category: "constante",
+    summary: "Habilidades do aventureiro.",
+    params: "-",
+    returns: "habilidade",
+    cost: "0",
+    example: "cast(Skill.Shock)"
+  },
+  {
+    name: "Effect",
+    signature: "Effect.Guard | Fury | Barrier | Regeneration | DefenseUp | StrengthUp | Burning | Slow | Vulnerable",
+    category: "constante",
+    summary: "Efeitos tempor\xE1rios.",
+    params: "-",
+    returns: "efeito",
+    cost: "0",
+    example: "has_effect(Effect.Slow)"
+  },
+  {
+    name: "craft",
+    signature: "craft(Recipe.BoneSword, 1)",
+    category: "combate",
+    summary: "Fabrica a receita n vezes (padr\xE3o 1). At\xF4mico: se faltar material, o conhecimento n\xE3o existir ou a mochila estiver cheia, nada \xE9 gasto e custa 1 tick. Cada pe\xE7a fabricada \xE9 uma inst\xE2ncia \xFAnica, que aparece em get_items().",
+    params: "receita: Recipe.*; n: inteiro (m\xE1x. 3 pe\xE7as ou 10 po\xE7\xF5es)",
+    returns: "bool",
+    cost: "tempo da receita \xD7 n (120 por pe\xE7a, 30 a 60 por po\xE7\xE3o)",
+    example: "craft(Recipe.MinorHealthPotion, 5)"
+  },
+  {
+    name: "can_craft",
+    signature: "can_craft(Recipe.BoneSword, 1)",
+    category: "combate",
+    summary: "Diz se craft() daria certo agora, sem gastar nada.",
+    params: "receita: Recipe.*; n opcional",
+    returns: "bool",
+    cost: "1 tick",
+    example: "can_craft(Recipe.StoneHelm)"
+  },
+  {
+    name: "get_recipe_cost",
+    signature: "get_recipe_cost(Recipe.BoneSword, Resource.Bones)",
+    category: "combate",
+    summary: "Quanto de um recurso uma unidade da receita custa.",
+    params: "receita: Recipe.*; recurso: Resource.*",
+    returns: "int",
+    cost: "1 tick",
+    example: "get_recipe_cost(Recipe.BoneSword, Resource.Gelatin)"
+  },
+  {
+    name: "get_item_count",
+    signature: "get_item_count(Item.MinorHealthPotion)",
+    category: "combate",
+    summary: "Quantas unidades do consum\xEDvel voc\xEA tem.",
+    params: "item: Item.*",
+    returns: "int",
+    cost: "1 tick",
+    example: "get_item_count(Item.GreaterManaPotion)"
+  },
+  {
+    name: "can_use_item",
+    signature: "can_use_item(Item.MinorHealthPotion)",
+    category: "combate",
+    summary: "Verdadeiro se use_item() daria certo: tem unidade, a recarga das po\xE7\xF5es (100 ticks) acabou e a vida/mana n\xE3o est\xE1 cheia.",
+    params: "item: Item.*",
+    returns: "bool",
+    cost: "1 tick",
+    example: "can_use_item(Item.MinorManaPotion)"
+  },
+  {
+    name: "use_item",
+    signature: "use_item(Item.MinorHealthPotion)",
+    category: "combate",
+    summary: "Consome 1 unidade. Nunca cura acima do m\xE1ximo; se falhar nada \xE9 consumido. Po\xE7\xF5es s\xE3o sempre manuais: nada as usa sozinho.",
+    params: "item: Item.*",
+    returns: "bool",
+    cost: "15 ticks; 1 se falhar",
+    example: "use_item(Item.StrengthElixir)"
+  },
+  {
+    name: "upgrade_item",
+    signature: "upgrade_item(item_id)",
+    category: "combate",
+    summary: "Aprimora a pe\xE7a em +1 (m\xE1ximo +5), pagando o custo do n\xEDvel. +12% em cada atributo da pe\xE7a por n\xEDvel. N\xE3o h\xE1 risco de perder a pe\xE7a.",
+    params: "item_id: inteiro",
+    returns: "bool",
+    cost: "80 ticks; 1 se falhar",
+    example: "upgrade_item(get_equipped(Slot.Weapon))"
+  },
+  {
+    name: "get_item_level",
+    signature: "get_item_level(item_id)",
+    category: "combate",
+    summary: "N\xEDvel de aprimoramento (+0 a +5), ou None se o id n\xE3o existe.",
+    params: "item_id: inteiro",
+    returns: "int ou None",
+    cost: "1 tick",
+    example: "get_item_level(id)"
+  },
+  {
+    name: "recycle_item",
+    signature: "recycle_item(item_id)",
+    category: "combate",
+    summary: "Desmonta a pe\xE7a e devolve metade do custo de fabrica\xE7\xE3o (e 30% das melhorias). A inst\xE2ncia deixa de existir. Pe\xE7as equipadas n\xE3o podem ser recicladas.",
+    params: "item_id: inteiro",
+    returns: "bool",
+    cost: "60 ticks; 1 se falhar",
+    example: "recycle_item(id)"
+  },
+  {
+    name: "enchant",
+    signature: "enchant(item_id, Enchant.Power)",
+    category: "combate",
+    summary: "Adiciona um encantamento (m\xE1ximo 2 por pe\xE7a, sem repetir), pagando runas e ess\xEAncia.",
+    params: "item_id: inteiro; encantamento: Enchant.*",
+    returns: "bool",
+    cost: "100 ticks; 1 se falhar",
+    example: "enchant(id, Enchant.Focus)"
+  },
+  {
+    name: "Recipe",
+    signature: "Recipe.BoneSword | StoneHelm | MinorHealthPotion | \u2026",
+    category: "constante",
+    summary: "Receitas de fabrica\xE7\xE3o (uma por pe\xE7a fabric\xE1vel e por po\xE7\xE3o/elixir).",
+    params: "-",
+    returns: "receita",
+    cost: "0",
+    example: "craft(Recipe.RunicShield)"
+  },
+  {
+    name: "Item",
+    signature: "Item.MinorHealthPotion | MinorManaPotion | GreaterHealthPotion | GreaterManaPotion | DefenseElixir | StrengthElixir",
+    category: "constante",
+    summary: "Consum\xEDveis.",
+    params: "-",
+    returns: "item",
+    cost: "0",
+    example: "use_item(Item.DefenseElixir)"
+  },
+  {
+    name: "Enchant",
+    signature: "Enchant.Power | Warding | Vigor | Focus | Dynamo",
+    category: "constante",
+    summary: "Encantamentos dispon\xEDveis.",
+    params: "-",
+    returns: "encantamento",
+    cost: "0",
+    example: "enchant(id, Enchant.Warding)"
+  },
+  {
+    name: "get_gold",
+    signature: "get_gold()",
+    category: "recursos",
+    summary: "Moedas que voc\xEA tem.",
+    params: "nenhum",
+    returns: "int",
+    cost: `${c.sense} tick`,
+    example: "coins = get_gold()"
+  },
+  {
+    name: "get_resource",
+    signature: "get_resource(recurso)",
+    category: "recursos",
+    summary: "Quantidade de um recurso.",
+    params: "recurso: Resource.Coins, Resource.Gelatin, Resource.Energy, Resource.HolyWater, Resource.Catalyst, Resource.Essence...",
+    returns: "int",
+    cost: `${c.sense} tick`,
+    example: "jelly = get_resource(Resource.Gelatin)"
+  },
+  {
+    name: "get_capacity",
+    signature: "get_capacity(recurso)",
+    category: "recursos",
+    summary: "Capacidade m\xE1xima de armazenamento (energia e \xE1gua sagrada). Devolve None para recursos sem limite.",
+    params: "recurso: Resource.Energy ou Resource.HolyWater",
+    returns: "int ou None",
+    cost: `${c.sense} tick`,
+    example: "free = get_capacity(Resource.Energy) - get_resource(Resource.Energy)"
+  },
+  {
+    name: "is_energy_active",
+    signature: "is_energy_active()",
+    category: "recursos",
+    summary: "True se a \xFAltima a\xE7\xE3o eleg\xEDvel foi energizada (mais r\xE1pida, gastando energia).",
+    params: "nenhum",
+    returns: "bool",
+    cost: `${c.sense} tick`,
+    example: "if is_energy_active():\n    attack()"
+  },
+  {
+    name: "set_energy_mode",
+    signature: "set_energy_mode(modo)",
+    category: "recursos",
+    summary: "Define quando a energia \xE9 gasta: EnergyMode.Off, Auto ou Reserve (respeita set_energy_reserve).",
+    params: "modo: EnergyMode.Off, EnergyMode.Auto ou EnergyMode.Reserve",
+    returns: "None",
+    cost: `${c.sense} tick`,
+    example: "set_energy_mode(EnergyMode.Auto)"
+  },
+  {
+    name: "set_energy_reserve",
+    signature: "set_energy_reserve(quantidade)",
+    category: "recursos",
+    summary: "Reserva m\xEDnima de energia que o modo EnergyMode.Reserve nunca gasta.",
+    params: "quantidade: inteiro >= 0",
+    returns: "None",
+    cost: `${c.sense} tick`,
+    example: "set_energy_reserve(100)"
+  },
+  {
+    name: "use_holy_water",
+    signature: "use_holy_water()",
+    category: "recursos",
+    summary: "Aplica 1 \xE1gua sagrada na c\xE9lula atual (+25% de b\xEAn\xE7\xE3o). Falha sem \xE1gua ou com a c\xE9lula j\xE1 em 100%.",
+    params: "nenhum",
+    returns: "bool",
+    cost: `${c.useWater} ticks`,
+    example: "if get_resource(Resource.HolyWater) > 0:\n    use_holy_water()"
+  },
+  {
+    name: "get_blessing",
+    signature: "get_blessing()",
+    category: "recursos",
+    summary: "B\xEAn\xE7\xE3o da c\xE9lula atual, de 0.0 a 1.0. A b\xEAn\xE7\xE3o decai com o tempo.",
+    params: "nenhum",
+    returns: "float",
+    cost: `${c.sense} tick`,
+    example: "if get_blessing() < 0.5:\n    use_holy_water()"
+  },
+  {
+    name: "craft_catalyst",
+    signature: "craft_catalyst(quantidade)",
+    category: "recursos",
+    summary: "Fabrica catalisadores: cada fabrica\xE7\xE3o gasta 4 gelatina, 2 ossos e 1 cristal e rende 3 catalisadores. Leva 100 ticks por fabrica\xE7\xE3o. Falha, sem custo, se faltar material, se passar do limite ou se a quantidade n\xE3o estiver entre 1 e 20.",
+    params: "quantidade: n\xFAmero de fabrica\xE7\xF5es (1 a 20)",
+    returns: "bool",
+    cost: "100 ticks por fabrica\xE7\xE3o",
+    example: "if craft_catalyst(2):\n    print(get_resource(Resource.Catalyst))"
+  },
+  {
+    name: "use_catalyst",
+    signature: "use_catalyst()",
+    category: "recursos",
+    summary: "Gasta 1 catalisador na criatura que est\xE1 materializando na c\xE9lula atual: remove 20% do trabalho base (uma vez por criatura). Cada uso acumula corrup\xE7\xE3o; ao chegar a 5 a criatura fica corrompida.",
+    params: "nenhum",
+    returns: "bool",
+    cost: "30 ticks",
+    example: "summon(Enemy.Skeleton)\nuse_catalyst()"
+  },
+  {
+    name: "is_corrupted",
+    signature: "is_corrupted()",
+    category: "recursos",
+    summary: "True se a criatura na c\xE9lula atual est\xE1 corrompida.",
+    params: "nenhum",
+    returns: "bool",
+    cost: `${c.sense} tick`,
+    example: "if is_corrupted():\n    attack()"
+  },
+  {
+    name: "get_corruption",
+    signature: "get_corruption()",
+    category: "recursos",
+    summary: "Corrup\xE7\xE3o acumulada (0 a 4). Ao chegar a 5, a pr\xF3xima criatura tratada se corrompe e o contador zera.",
+    params: "nenhum",
+    returns: "int",
+    cost: `${c.sense} tick`,
+    example: "print(get_corruption())"
+  },
+  {
+    name: "is_unlocked",
+    signature: "is_unlocked(tecnologia)",
+    category: "recursos",
+    summary: "True se o conhecimento j\xE1 foi adquirido.",
+    params: "tecnologia: Technology.NomeDaTecnologia (em PascalCase: energy_control vira Technology.EnergyControl)",
+    returns: "bool",
+    cost: `${c.sense} tick`,
+    example: "if is_unlocked(Technology.EnergyControl):\n    set_energy_mode(EnergyMode.Auto)"
+  },
+  {
+    name: "can_unlock",
+    signature: "can_unlock(tecnologia)",
+    category: "recursos",
+    summary: "True se o conhecimento pode ser comprado agora: n\xE3o adquirido, pr\xE9-requisitos, n\xEDvel e todos os custos.",
+    params: "tecnologia: Technology.*",
+    returns: "bool",
+    cost: `${c.sense} tick`,
+    example: "if can_unlock(Technology.HolySpring):\n    unlock(Technology.HolySpring)"
+  },
+  {
+    name: "get_unlock_cost",
+    signature: "get_unlock_cost(tecnologia)",
+    category: "recursos",
+    summary: "Custo em moedas do conhecimento (os demais materiais s\xE3o checados por can_unlock).",
+    params: "tecnologia: Technology.*",
+    returns: "int",
+    cost: `${c.sense} tick`,
+    example: "cost = get_unlock_cost(Technology.HolySpring)"
+  },
+  {
+    name: "unlock",
+    signature: "unlock(tecnologia)",
+    category: "recursos",
+    summary: "Compra o conhecimento, com a mesma valida\xE7\xE3o e o mesmo custo da \xC1rvore. Devolve False, sem custo, se n\xE3o puder. O que for adquirido durante a execu\xE7\xE3o s\xF3 vale para c\xF3digos validados depois.",
+    params: "tecnologia: Technology.*",
+    returns: "bool",
+    cost: "100 ticks",
+    example: "if can_unlock(Technology.HolySpring):\n    unlock(Technology.HolySpring)"
+  },
+  {
+    name: "Technology",
+    signature: "Technology.NomeDaTecnologia",
+    category: "constante",
+    summary: "Uma constante para cada conhecimento da \xC1rvore, em PascalCase.",
+    params: "-",
+    returns: "tecnologia",
+    cost: "0",
+    example: "is_unlocked(Technology.Skeleton)"
+  },
+  {
+    name: "get_level",
+    signature: "get_level()",
+    category: "recursos",
+    summary: "N\xEDvel do guerreiro.",
+    params: "nenhum",
+    returns: "int",
+    cost: `${c.sense} tick`,
+    example: "lv = get_level()"
+  },
+  {
+    name: "get_experience",
+    signature: "get_experience()",
+    category: "recursos",
+    summary: "Experi\xEAncia acumulada no n\xEDvel atual.",
+    params: "nenhum",
+    returns: "int",
+    cost: `${c.sense} tick`,
+    example: "xp = get_experience()"
+  },
+  {
+    name: "get_tick",
+    signature: "get_tick()",
+    category: "tempo",
+    summary: "Rel\xF3gio simulado em ticks (100 ticks = 1 s). N\xE3o depende da velocidade da anima\xE7\xE3o.",
+    params: "nenhum",
+    returns: "int",
+    cost: `${c.sense} tick`,
+    example: "t = get_tick()"
+  },
+  {
+    name: "wait",
+    signature: "wait(n)",
+    category: "tempo",
+    summary: "Espera n ticks sem fazer nada. \xDAtil para esperar um slime renascer.",
+    params: "n: inteiro de 1 a 1000",
+    returns: "None",
+    cost: "n ticks",
+    example: "wait(50)"
+  },
+  {
+    name: "print",
+    signature: "print(valor, ...)",
+    category: "diagn\xF3stico",
+    summary: "Escreve no console. M\xE1ximo de 200 caracteres por linha e 200 linhas guardadas.",
+    params: "um ou mais valores",
+    returns: "None",
+    cost: `${c.print} tick`,
+    example: 'print("x =", x)'
+  },
+  {
+    name: "range",
+    signature: "range(fim) | range(in\xEDcio, fim) | range(in\xEDcio, fim, passo)",
+    category: "estrutura",
+    summary: "Sequ\xEAncia de inteiros, calculada sob demanda. Passo 0 \xE9 erro.",
+    params: "inteiros",
+    returns: "range",
+    cost: `${c.call} ticks`,
+    example: "for i in range(3):\n    attack()"
+  },
+  {
+    name: "len",
+    signature: "len(cole\xE7\xE3o)",
+    category: "estrutura",
+    summary: "Quantidade de itens de uma lista, tupla, dicion\xE1rio, conjunto, range ou texto.",
+    params: "cole\xE7\xE3o",
+    returns: "int",
+    cost: `${c.call} ticks`,
+    example: "n = len(items)"
+  },
+  {
+    name: "set",
+    signature: "set() | set(cole\xE7\xE3o)",
+    category: "estrutura",
+    summary: "Cria um conjunto, vazio ou a partir de uma cole\xE7\xE3o.",
+    params: "cole\xE7\xE3o opcional",
+    returns: "set",
+    cost: `${c.call} ticks`,
+    example: "seen = set()"
+  },
+  {
+    name: "North",
+    signature: "North",
+    category: "constante",
+    summary: "Dire\xE7\xE3o +y.",
+    params: "-",
+    returns: "dire\xE7\xE3o",
+    cost: "0",
+    example: "move(North)"
+  },
+  {
+    name: "East",
+    signature: "East",
+    category: "constante",
+    summary: "Dire\xE7\xE3o +x.",
+    params: "-",
+    returns: "dire\xE7\xE3o",
+    cost: "0",
+    example: "move(East)"
+  },
+  {
+    name: "South",
+    signature: "South",
+    category: "constante",
+    summary: "Dire\xE7\xE3o \u2212y.",
+    params: "-",
+    returns: "dire\xE7\xE3o",
+    cost: "0",
+    example: "move(South)"
+  },
+  {
+    name: "West",
+    signature: "West",
+    category: "constante",
+    summary: "Dire\xE7\xE3o \u2212x.",
+    params: "-",
+    returns: "dire\xE7\xE3o",
+    cost: "0",
+    example: "move(West)"
+  },
+  {
+    name: "Resource",
+    signature: "Resource.Coins | Gelatin | Bones | Crystals | Cores | Energy | Runes",
+    category: "constante",
+    summary: "Tipos de recurso aceitos por get_resource(). Moedas, gelatina, ossos, cristais, n\xFAcleos de pedra, energia arcana e runas.",
+    params: "-",
+    returns: "recurso",
+    cost: "0",
+    example: "get_resource(Resource.Gelatin)"
+  },
+  {
+    name: "clear_tile",
+    signature: "clear_tile()",
+    category: "invoca\xE7\xE3o",
+    summary: "Limpa a c\xE9lula atual, sem reembolso. C\xE9lula de slime vira c\xE9lula de invoca\xE7\xE3o (o slime some); criatura \xE9 removida; c\xE9lula de invoca\xE7\xE3o vazia volta a produzir slimes. Membros de fus\xE3o n\xE3o podem ser limpos.",
+    params: "nenhum",
+    returns: "None",
+    cost: `${c.clearTile} ticks; ${c.invalid} se inv\xE1lido (membro de fus\xE3o)`,
+    example: "clear_tile()\nsummon(Enemy.Skeleton)"
+  },
+  {
+    name: "summon",
+    signature: "summon(criatura)",
+    category: "invoca\xE7\xE3o",
+    summary: "Invoca uma criatura na c\xE9lula atual, cobrando os materiais de uma s\xF3 vez. Falha sem cobrar nada se faltar tecnologia, c\xEDrculo, material ou espa\xE7o.",
+    params: "criatura: Enemy.Skeleton, Enemy.CrystalElemental, Enemy.Golem, Enemy.EnergyElemental ou Enemy.RuneGuardian",
+    returns: "bool: True se a invoca\xE7\xE3o come\xE7ou",
+    cost: `${c.summon} ticks; ${c.invalid} se falhar`,
+    example: "if can_summon(Enemy.Skeleton):\n    summon(Enemy.Skeleton)"
+  },
+  {
+    name: "can_summon",
+    signature: "can_summon(criatura)",
+    category: "invoca\xE7\xE3o",
+    summary: "Pergunta se summon(criatura) funcionaria agora: tecnologia, superf\xEDcie, espa\xE7o e materiais.",
+    params: "criatura: Enemy.*",
+    returns: "bool",
+    cost: `${c.sense} tick`,
+    example: "if can_summon(Enemy.Skeleton):\n    summon(Enemy.Skeleton)"
+  },
+  {
+    name: "prepare_circle",
+    signature: "prepare_circle()",
+    category: "invoca\xE7\xE3o",
+    summary: "Prepara um c\xEDrculo m\xE1gico na c\xE9lula atual, exigido por elementais e construtos. Repetir n\xE3o faz nada.",
+    params: "nenhum",
+    returns: "None",
+    cost: `${c.prepareCircle} ticks; ${c.invalid} se j\xE1 houver c\xEDrculo`,
+    example: "prepare_circle()"
+  },
+  {
+    name: "get_tile_type",
+    signature: "get_tile_type()",
+    category: "sensor de ambiente",
+    summary: "Tipo de superf\xEDcie da c\xE9lula atual.",
+    params: "nenhum",
+    returns: "Tile.Stone ou Tile.Circle",
+    cost: `${c.sense} tick`,
+    example: "if get_tile_type() == Tile.Stone:\n    prepare_circle()"
+  },
+  {
+    name: "get_enemy_state",
+    signature: "get_enemy_state()",
+    category: "criaturas",
+    summary: "Estado da criatura da c\xE9lula atual: Empty, Materializing, Ready, Failed, Defeated ou FusionMember.",
+    params: "nenhum",
+    returns: "EnemyState.*",
+    cost: `${c.enemyState} tick`,
+    example: "if get_enemy_state() == EnemyState.Failed:\n    clear_tile()"
+  },
+  {
+    name: "measure",
+    signature: "measure()  |  measure(dire\xE7\xE3o)",
+    category: "criaturas",
+    summary: "Mede a intensidade de um Elemental de Energia ou o valor r\xFAnico de um Guardi\xE3o pronto. Com dire\xE7\xE3o (exige Medi\xE7\xE3o adjacente) mede o vizinho f\xEDsico: n\xE3o atravessa as bordas.",
+    params: "dire\xE7\xE3o (opcional)",
+    returns: "int, ou None se n\xE3o houver o que medir",
+    cost: `${c.measure} ticks`,
+    example: "v = measure()\nif v != None:\n    print(v)"
+  },
+  {
+    name: "swap",
+    signature: "swap(dire\xE7\xE3o)",
+    category: "criaturas",
+    summary: "Troca o guardi\xE3o atual com o vizinho f\xEDsico naquela dire\xE7\xE3o. Os dois precisam estar prontos; as identidades s\xE3o preservadas.",
+    params: "dire\xE7\xE3o: North, South, East ou West",
+    returns: "None",
+    cost: `${c.swap} ticks; ${c.invalid} se inv\xE1lida (sem guardi\xE3o, n\xE3o pronto ou borda)`,
+    example: "swap(East)"
+  },
+  {
+    name: "get_synergy",
+    signature: "get_synergy()",
+    category: "criaturas",
+    summary: "Resson\xE2ncia pedida pelo Elemental de Cristal da c\xE9lula: qual criatura deve estar em qual posi\xE7\xE3o quando ele for derrotado.",
+    params: "nenhum",
+    returns: "(Enemy.*, (x, y)) ou None",
+    cost: `${c.synergy} ticks`,
+    example: "s = get_synergy()\nif s != None:\n    kind, pos = s\n    x, y = pos"
+  },
+  {
+    name: "is_fused",
+    signature: "is_fused()",
+    category: "criaturas",
+    summary: "O golem desta c\xE9lula faz parte de uma fus\xE3o?",
+    params: "nenhum",
+    returns: "bool",
+    cost: `${c.sense} tick`,
+    example: "if is_fused():\n    attack()"
+  },
+  {
+    name: "get_fusion_size",
+    signature: "get_fusion_size()",
+    category: "criaturas",
+    summary: "Lado do quadrado da fus\xE3o da c\xE9lula atual (0 se n\xE3o houver).",
+    params: "nenhum",
+    returns: "int",
+    cost: `${c.sense} tick`,
+    example: "n = get_fusion_size()"
+  },
+  {
+    name: "get_cost",
+    signature: "get_cost(criatura)",
+    category: "invoca\xE7\xE3o",
+    summary: "Custo de invoca\xE7\xE3o como dicion\xE1rio {Resource.*: quantidade}.",
+    params: "criatura: Enemy.*",
+    returns: "dicion\xE1rio",
+    cost: `${c.getCost} ticks`,
+    example: "cost = get_cost(Enemy.Skeleton)\nneed = cost[Resource.Gelatin]"
+  },
+  {
+    name: "Stat",
+    signature: "Stat.Attack | MagicPower | Defense | MagicDefense | MaxHealth | MaxMana | CritChance | \u2026",
+    category: "constante",
+    summary: "Atributos aceitos por get_stat(): Attack, MagicPower, Defense, MagicDefense, MaxHealth, MaxMana, HealthRegen, ManaRegen, CritChance, CritMultiplier, FireResistance, IceResistance, LightningResistance, ArcaneResistance.",
+    params: "-",
+    returns: "atributo",
+    cost: "0",
+    example: "get_stat(Stat.Defense)"
+  },
+  {
+    name: "Enemy",
+    signature: "Enemy.Slime | Skeleton | CrystalElemental | Golem | EnergyElemental | RuneGuardian",
+    category: "constante",
+    summary: "Tipos de criatura aceitos por summon(), can_summon(), get_cost() e devolvidos por get_enemy_type().",
+    params: "-",
+    returns: "criatura",
+    cost: "0",
+    example: "summon(Enemy.Skeleton)"
+  },
+  {
+    name: "EnemyState",
+    signature: "EnemyState.Empty | Materializing | Ready | Failed | Defeated | FusionMember",
+    category: "constante",
+    summary: "Estados devolvidos por get_enemy_state().",
+    params: "-",
+    returns: "estado",
+    cost: "0",
+    example: "get_enemy_state() == EnemyState.Ready"
+  },
+  {
+    name: "EnergyMode",
+    signature: "EnergyMode.Off | Auto | Reserve",
+    category: "constante",
+    summary: "Modos de consumo de energia aceitos por set_energy_mode().",
+    params: "-",
+    returns: "modo",
+    cost: "0",
+    example: "set_energy_mode(EnergyMode.Reserve)"
+  },
+  {
+    name: "Tile",
+    signature: "Tile.Stone | Tile.Circle",
+    category: "constante",
+    summary: "Superf\xEDcies devolvidas por get_tile_type().",
+    params: "-",
+    returns: "superf\xEDcie",
+    cost: "0",
+    example: "get_tile_type() == Tile.Circle"
+  },
+  {
+    name: "enter_encounter",
+    signature: "enter_encounter(Encounter.Skirmish)",
+    category: "encontro",
+    summary: "Entra numa arena de combate com paredes. Enquanto durar, move/attack/cast/dodge agem na arena do encontro; produ\xE7\xE3o, fabrica\xE7\xE3o e treino ficam bloqueados. Falha (1 tick) se o encontro estiver bloqueado, se o aventureiro estiver ca\xEDdo ou em treino.",
+    params: "encontro: Encounter.Skirmish, GoblinRaid, ShadowRange, WolfPack, SlimeSplit, ChameleonTrial, VampireCrypt, SpiderNest, MirrorHall, HydraPit, SlimeKing, SkeletonEmperor ou AncientHydra",
+    returns: "bool",
+    cost: `${c.enterTraining} ticks`,
+    example: "enter_encounter(Encounter.Skirmish)"
+  },
+  {
+    name: "leave_encounter",
+    signature: "leave_encounter()",
+    category: "encontro",
+    summary: "Sai do encontro atual sem vit\xF3ria nem derrota (sem recompensa). Falha (1 tick) fora de um encontro.",
+    params: "nenhum",
+    returns: "bool",
+    cost: `${c.enterTraining} ticks`,
+    example: "leave_encounter()"
+  },
+  {
+    name: "get_encounter_state",
+    signature: "get_encounter_state()",
+    category: "encontro",
+    summary: "Estado do encontro: EncounterState.NotStarted fora de encontros, Active ou PhaseTransition durante.",
+    params: "nenhum",
+    returns: "EncounterState",
+    cost: `${c.sense} tick`,
+    example: "get_encounter_state() == EncounterState.Active"
+  },
+  {
+    name: "Encounter",
+    signature: "Encounter.Skirmish | GoblinRaid | ShadowRange | WolfPack | SlimeSplit | ChameleonTrial | VampireCrypt | SpiderNest | MirrorHall | HydraPit | SlimeKing | SkeletonEmperor | AncientHydra",
+    category: "constante",
+    summary: "Encontros de combate aceitos por enter_encounter(). Chefes exigem a vit\xF3ria sobre o chefe anterior.",
+    params: "-",
+    returns: "encontro",
+    cost: "0",
+    example: "enter_encounter(Encounter.WolfPack)"
+  },
+  {
+    name: "EncounterState",
+    signature: "EncounterState.NotStarted | Active | PhaseTransition | Victory | Defeat | RewardClaimed",
+    category: "constante",
+    summary: "Estados devolvidos por get_encounter_state().",
+    params: "-",
+    returns: "estado",
+    cost: "0",
+    example: "get_encounter_state() == EncounterState.PhaseTransition"
+  },
+  {
+    name: "get_enemies",
+    signature: "get_enemies()",
+    category: "encontro",
+    summary: "Lista os ids (inteiros est\xE1veis) dos inimigos vivos do encontro, em ordem crescente. Vazia fora de encontros. Esses ids valem para attack(id), cast(habilidade, id) e os sensores com id.",
+    params: "nenhum",
+    returns: "lista de int",
+    cost: `${c.sense} tick`,
+    example: "ids = get_enemies()"
+  },
+  {
+    name: "get_enemy_position",
+    signature: "get_enemy_position(id)",
+    category: "encontro",
+    summary: "Posi\xE7\xE3o (x, y) do inimigo com esse id. None se o id n\xE3o existe.",
+    params: "id: inteiro de get_enemies()",
+    returns: "tupla ou None",
+    cost: `${c.sense} tick`,
+    example: "x, y = get_enemy_position(id)"
+  },
+  {
+    name: "get_enemy_distance",
+    signature: "get_enemy_distance(id)",
+    category: "encontro",
+    summary: "Dist\xE2ncia de Manhattan entre o aventureiro e o inimigo. None se o id n\xE3o existe. Ataques corpo a corpo alcan\xE7am dist\xE2ncia 1; magias, 4.",
+    params: "id: inteiro de get_enemies()",
+    returns: "int ou None",
+    cost: `${c.sense} tick`,
+    example: "d = get_enemy_distance(id)"
+  },
+  {
+    name: "get_enemy_behavior",
+    signature: "get_enemy_behavior(id)",
+    category: "encontro",
+    summary: "O que o monstro est\xE1 fazendo agora: Behavior.Idle, Patrolling, Alert, Chasing, Attacking, Telegraphing (anunciando um golpe), Recovering, Defending, Retreating, Casting, Summoning, Stunned ou Defeated.",
+    params: "id: inteiro de get_enemies()",
+    returns: "Behavior ou None",
+    cost: `${c.sense} tick`,
+    example: "get_enemy_behavior(id) == Behavior.Telegraphing"
+  },
+  {
+    name: "Behavior",
+    signature: "Behavior.Idle | Patrolling | Alert | Chasing | Attacking | Telegraphing | Recovering | Defending | Retreating | Casting | Summoning | Stunned | Defeated",
+    category: "constante",
+    summary: "Estados de comportamento devolvidos por get_enemy_behavior().",
+    params: "-",
+    returns: "comportamento",
+    cost: "0",
+    example: "get_enemy_behavior(id) == Behavior.Recovering"
+  },
+  {
+    name: "dodge",
+    signature: "dodge(dire\xE7\xE3o)",
+    category: "encontro",
+    summary: "Esquiva: desloca at\xE9 2 c\xE9lulas na dire\xE7\xE3o (parando antes de paredes ou ocupantes) e fica protegido por 40 ticks. Recarga de 120 ticks. Falha (1 tick) fora de encontros, em recarga ou sem espa\xE7o para sair do lugar.",
+    params: "dire\xE7\xE3o: North, South, East ou West",
+    returns: "bool",
+    cost: `15 ticks`,
+    example: "dodge(East)"
+  },
+  {
+    name: "get_incoming_attacks",
+    signature: "get_incoming_attacks()",
+    category: "encontro",
+    summary: "Ids dos ataques j\xE1 anunciados e ainda n\xE3o resolvidos, do mais pr\xF3ximo do impacto ao mais distante. Combine com get_attack_cells() e get_attack_impact_tick().",
+    params: "nenhum",
+    returns: "lista de int",
+    cost: `${c.sense} tick`,
+    example: "for a in get_incoming_attacks():\n    t = get_attack_impact_tick(a)"
+  },
+  {
+    name: "get_attack_cells",
+    signature: "get_attack_cells(ataque)",
+    category: "encontro",
+    summary: "C\xE9lulas (x, y) que o ataque anunciado vai atingir. None se o ataque n\xE3o existe mais.",
+    params: "ataque: id de get_incoming_attacks()",
+    returns: "lista de tuplas ou None",
+    cost: `${c.sense} tick`,
+    example: "cells = get_attack_cells(a)"
+  },
+  {
+    name: "get_attack_impact_tick",
+    signature: "get_attack_impact_tick(ataque)",
+    category: "encontro",
+    summary: "Tick (de get_tick()) em que o ataque anunciado vai atingir. None se n\xE3o existe mais.",
+    params: "ataque: id de get_incoming_attacks()",
+    returns: "int ou None",
+    cost: `${c.sense} tick`,
+    example: "t = get_attack_impact_tick(a)"
+  },
+  {
+    name: "get_recent_actions",
+    signature: "get_recent_actions()",
+    category: "encontro",
+    summary: 'Suas \xFAltimas a\xE7\xF5es neste encontro (no m\xE1ximo 8), da mais antiga \xE0 mais nova: "attack", "move", "dodge", "item" ou o id da habilidade. \xC9 o que o Espelho Sombrio tamb\xE9m observa.',
+    params: "nenhum",
+    returns: "lista de str",
+    cost: `${c.sense} tick`,
+    example: "recent = get_recent_actions()"
+  },
+  {
+    name: "get_damage_taken",
+    signature: "get_damage_taken()",
+    category: "encontro",
+    summary: "Dano total que o aventureiro sofreu neste encontro. 0 fora de encontros.",
+    params: "nenhum",
+    returns: "int",
+    cost: `${c.sense} tick`,
+    example: "taken = get_damage_taken()"
+  },
+  {
+    name: "get_boss_phase",
+    signature: "get_boss_phase()",
+    category: "encontro",
+    summary: "Fase atual do chefe (1 a 3). None se n\xE3o h\xE1 chefe no encontro.",
+    params: "nenhum",
+    returns: "int ou None",
+    cost: `${c.sense} tick`,
+    example: "phase = get_boss_phase()"
+  },
+  {
+    name: "get_boss_health",
+    signature: "get_boss_health()",
+    category: "encontro",
+    summary: "Vida do chefe; na Hidra Ancestral, a soma da vida das cabe\xE7as vivas. None se n\xE3o h\xE1 chefe.",
+    params: "nenhum",
+    returns: "int ou None",
+    cost: `${c.sense} tick`,
+    example: "hp = get_boss_health()"
+  },
+  {
+    name: "get_boss_parts",
+    signature: "get_boss_parts()",
+    category: "encontro",
+    summary: "Ids das partes do chefe que podem ser atacadas separadamente (as cabe\xE7as da Hidra). Vazia se n\xE3o h\xE1 partes.",
+    params: "nenhum",
+    returns: "lista de int",
+    cost: `${c.sense} tick`,
+    example: "heads = get_boss_parts()"
+  }
+];
+
+// packages/engine/src/objectives.ts
+var emptyStats = () => ({
+  ticks: 0,
+  moves: 0,
+  validAttacks: 0,
+  invalidAttacks: 0,
+  validCollects: 0,
+  invalidCollects: 0,
+  kills: 0,
+  senses: 0,
+  idleTicks: 0,
+  userCalls: 0,
+  visited: [],
+  killedAt: [],
+  storedPositions: 0,
+  arena: 1,
+  summons: 0,
+  monsterKills: {},
+  isolatedSkeletons: 0,
+  crystalsCollected: 0,
+  maxFusionDefeated: 0,
+  replacedFailed: 0,
+  energyBonuses: 0,
+  energyStreak: 0,
+  maxEnergyStreak: 0,
+  chainReactions: 0,
+  resonanceBonuses: 0,
+  waterApplied: 0,
+  blessedMaterializations: 0,
+  energizedActions: 0,
+  energyGained: 0,
+  energySpent: 0,
+  reserveActions: 0,
+  waterWasted: 0,
+  wasteTotal: 0,
+  deposits: 0,
+  produced: {},
+  codeUnlocks: 0,
+  catalystsCrafted: 0,
+  catalystsUsed: 0,
+  corruptedKills: 0,
+  trainingHits: 0,
+  skillCasts: 0,
+  casts: {},
+  weaknessKills: 0,
+  potionsUsed: 0,
+  equips: 0,
+  crafts: 0,
+  upgrades: 0,
+  recycles: 0,
+  trainingKills: 0,
+  heroDefeats: 0,
+  restUses: 0,
+  encStarts: 0,
+  encWins: [],
+  bossWins: [],
+  bossNoPotion: [],
+  records: 0,
+  encDamage: 0,
+  encTaken: 0,
+  foeKills: 0,
+  splitSkipped: 0,
+  phases: 0,
+  telegraphs: 0,
+  avoided: 0,
+  stolen: 0,
+  formChanges: 0,
+  adaptBroken: 0,
+  decisions: 0,
+  dodges: 0,
+  charges: 0,
+  cures: 0
+});
+var parity = (key2) => {
+  const [x, y] = key2.split(",").map(Number);
+  return ((x ?? 0) + (y ?? 0)) % 2;
+};
+var OBJECTIVES = [
+  {
+    id: "first_decision",
+    title: "Primeira decis\xE3o",
+    description: "Consulte um sensor e ataque s\xF3 quando houver inimigo: pelo menos 1 ataque v\xE1lido, nenhum ataque no vazio.",
+    hint: "if + enemy_nearby()",
+    reward: 5,
+    check: (s2) => s2.senses >= 1 && s2.validAttacks >= 1 && s2.invalidAttacks === 0
+  },
+  {
+    id: "explorer",
+    title: "Explorador",
+    description: "Visite as 4 c\xE9lulas da arena 2\xD72 em uma \xFAnica execu\xE7\xE3o.",
+    hint: "move() em sequ\xEAncia",
+    reward: 10,
+    check: (s2) => s2.arena >= 2 && s2.visited.length >= 4
+  },
+  {
+    id: "patrol3",
+    title: "Patrulha 3\xD73",
+    description: "Em uma execu\xE7\xE3o, derrote um slime em cada uma das 9 c\xE9lulas da arena 3\xD73.",
+    hint: "for + move() + attack()",
+    reward: 30,
+    check: (s2) => s2.arena >= 3 && new Set(s2.killedAt).size >= 9
+  },
+  {
+    id: "modular",
+    title: "Modulariza\xE7\xE3o",
+    description: "Use fun\xE7\xF5es suas: pelo menos 3 chamadas a fun\xE7\xF5es definidas por voc\xEA, com ataques e movimentos reais.",
+    hint: "def + chamadas",
+    reward: 40,
+    check: (s2) => s2.userCalls >= 3 && s2.validAttacks >= 1 && s2.moves >= 1
+  },
+  {
+    id: "chessboard",
+    title: "Tabuleiro de xadrez",
+    description: "Na arena 3\xD73, derrote slimes somente nas casas onde (x + y) % 2 == 0 \u2014 pelo menos 5 \u2014 sem derrotar nenhum nas outras.",
+    hint: "operador % e posi\xE7\xE3o",
+    reward: 60,
+    check: (s2) => s2.arena >= 3 && s2.killedAt.length >= 5 && s2.killedAt.every((k) => parity(k) === 0) && s2.visited.length >= 6
+  },
+  {
+    id: "record",
+    title: "Registro de posi\xE7\xF5es",
+    description: "Guarde 4 ou mais posi\xE7\xF5es (x, y) distintas em uma cole\xE7\xE3o enquanto explora.",
+    hint: "set ou list de tuplas",
+    reward: 80,
+    check: (s2) => s2.storedPositions >= 4 && s2.visited.length >= 4
+  },
+  {
+    id: "ritual",
+    title: "Primeiro ritual",
+    description: "Invoque e derrote um esqueleto.",
+    hint: "summon(Enemy.Skeleton) e attack()",
+    reward: 40,
+    check: (s2) => (s2.monsterKills["Skeleton"] ?? 0) >= 1
+  },
+  {
+    id: "smart_formation",
+    title: "Forma\xE7\xE3o inteligente",
+    description: "Tenha 3 ou mais esqueletos ao mesmo tempo sem nenhum par cardinalmente adjacente.",
+    hint: "coordenadas e m\xF3dulo",
+    reward: 60,
+    check: (s2) => s2.isolatedSkeletons >= 3
+  },
+  {
+    id: "production_chain",
+    title: "Cadeia de produ\xE7\xE3o",
+    description: "Colete cristais produzidos com materiais de slimes e esqueletos.",
+    hint: "gelatina, ossos, c\xEDrculo m\xE1gico",
+    reward: 90,
+    check: (s2) => s2.crystalsCollected >= 3
+  },
+  {
+    id: "colossus",
+    title: "Colosso",
+    description: "Derrote um Golem de Fus\xE3o de pelo menos 2\xD72.",
+    hint: "quadrado completo de golens",
+    reward: 120,
+    check: (s2) => s2.maxFusionDefeated >= 2
+  },
+  {
+    id: "recovery",
+    title: "Recupera\xE7\xE3o de falhas",
+    description: "Substitua um golem defeituoso e conclua uma fus\xE3o de pelo menos 2\xD72 na mesma execu\xE7\xE3o.",
+    hint: "get_enemy_state() e clear_tile()",
+    reward: 150,
+    check: (s2) => s2.replacedFailed >= 1 && s2.maxFusionDefeated >= 2
+  },
+  {
+    id: "energy_priority",
+    title: "Prioridade energ\xE9tica",
+    description: "Obtenha 2 b\xF4nus de energia seguidos derrotando sempre o elemental mais intenso.",
+    hint: "measure() e busca pelo m\xE1ximo",
+    reward: 150,
+    check: (s2) => s2.maxEnergyStreak >= 2
+  },
+  {
+    id: "order_chaos",
+    title: "Ordem no caos",
+    description: "Ordene uma arena de Guardi\xF5es R\xFAnicos e ative uma rea\xE7\xE3o em cadeia.",
+    hint: "swap() e compara\xE7\xF5es",
+    reward: 200,
+    check: (s2) => s2.chainReactions >= 1
+  },
+  {
+    id: "resonance",
+    title: "Resson\xE2ncia",
+    description: "Receba uma recompensa multiplicada por uma sinergia.",
+    hint: "get_synergy() e tuplas",
+    reward: 150,
+    check: (s2) => s2.resonanceBonuses >= 1
+  },
+  {
+    id: "sustainable_energy",
+    title: "Energia sustent\xE1vel",
+    description: "Execute 20 a\xE7\xF5es energizadas e termine a execu\xE7\xE3o tendo produzido pelo menos tanta energia quanto gastou.",
+    hint: "set_energy_mode() e Elementais de Energia",
+    reward: 250,
+    check: (s2) => s2.energizedActions >= 20 && s2.energyGained >= s2.energySpent
+  },
+  {
+    id: "smart_reserve",
+    title: "Reserva inteligente",
+    description: "Execute 10 a\xE7\xF5es energizadas com o modo de reserva ligado e uma reserva maior que zero.",
+    hint: "set_energy_reserve()",
+    reward: 150,
+    check: (s2) => s2.reserveActions >= 10
+  },
+  {
+    id: "efficient_spring",
+    title: "Fonte eficiente",
+    description: "Aplique \xE1gua sagrada 4 vezes sem nunca deixar a reserva transbordar.",
+    hint: "get_resource(Resource.HolyWater) e get_capacity()",
+    reward: 200,
+    check: (s2) => s2.waterApplied >= 4 && s2.waterWasted === 0
+  },
+  {
+    id: "no_waste",
+    title: "Sem desperd\xEDcio",
+    description: "Fa\xE7a 30 dep\xF3sitos de recursos sem perder nada por excesso de capacidade.",
+    hint: "get_capacity() antes de coletar",
+    reward: 200,
+    check: (s2) => s2.deposits >= 30 && s2.wasteTotal === 0
+  },
+  {
+    id: "alchemist",
+    title: "Alquimista",
+    description: "Fabrique 6 catalisadores e use pelo menos 2.",
+    hint: "craft_catalyst() e use_catalyst()",
+    reward: 200,
+    check: (s2) => s2.catalystsCrafted >= 6 && s2.catalystsUsed >= 2
+  },
+  {
+    id: "corruption_researcher",
+    title: "Pesquisador da corrup\xE7\xE3o",
+    description: "Derrote uma criatura corrompida e receba ess\xEAncia.",
+    hint: "get_corruption() e is_corrupted()",
+    reward: 250,
+    check: (s2) => s2.corruptedKills >= 1
+  },
+  {
+    id: "balanced_economy",
+    title: "Economia equilibrada",
+    description: "Produza 5 tipos diferentes de recurso na mesma execu\xE7\xE3o.",
+    hint: "invoque criaturas diferentes",
+    reward: 200,
+    check: (s2) => {
+      let n = 0;
+      for (const k in s2.produced) if (s2.produced[k] > 0 && ++n >= 5) return true;
+      return false;
+    }
+  },
+  {
+    id: "auto_research",
+    title: "Pesquisa autom\xE1tica",
+    description: "Compre um conhecimento pelo c\xF3digo com unlock().",
+    hint: "can_unlock() e unlock()",
+    reward: 200,
+    check: (s2) => s2.codeUnlocks >= 1
+  },
+  {
+    id: "arcane_engineer",
+    title: "Engenheiro arcano",
+    description: "Use energia, \xE1gua sagrada e catalisador na mesma execu\xE7\xE3o.",
+    hint: "combine os tr\xEAs sistemas",
+    reward: 300,
+    check: (s2) => s2.energizedActions >= 1 && s2.waterApplied >= 1 && s2.catalystsUsed >= 1
+  },
+  {
+    id: "first_gear",
+    rpg: true,
+    title: "Primeira pe\xE7a",
+    description: "Fabrique uma pe\xE7a de equipamento por c\xF3digo e a equipe.",
+    hint: "craft() e equip()",
+    reward: 60,
+    check: (s2) => s2.crafts >= 1 && s2.equips >= 1
+  },
+  {
+    id: "survivor",
+    rpg: true,
+    title: "Sobrevivente",
+    description: "Derrote 5 inimigos no campo de treinamento na mesma execu\xE7\xE3o sem cair nenhuma vez.",
+    hint: "enter_training() e is_alive()",
+    reward: 80,
+    check: (s2) => s2.trainingKills >= 5 && s2.heroDefeats === 0
+  },
+  {
+    id: "medic",
+    rpg: true,
+    title: "M\xE9dico de campo",
+    description: "Lance Cura durante um treino e termine o abate de 3 inimigos sem cair.",
+    hint: "can_cast(Skill.Heal)",
+    reward: 100,
+    check: (s2) => (s2.casts.heal ?? 0) >= 1 && s2.trainingKills >= 3 && s2.heroDefeats === 0
+  },
+  {
+    id: "mana_budget",
+    rpg: true,
+    title: "Or\xE7amento de mana",
+    description: "Lance 6 habilidades na mesma execu\xE7\xE3o sem cair: mana \xE9 um or\xE7amento.",
+    hint: "can_cast() antes de cast()",
+    reward: 100,
+    check: (s2) => s2.skillCasts >= 6 && s2.heroDefeats === 0
+  },
+  {
+    id: "guardian",
+    rpg: true,
+    title: "Guarda erguida",
+    description: "Use Guarda e derrote 2 inimigos de treino sem cair.",
+    hint: "Skill.Guard",
+    reward: 80,
+    check: (s2) => (s2.casts.guard ?? 0) >= 1 && s2.trainingKills >= 2 && s2.heroDefeats === 0
+  },
+  {
+    id: "exploit_weakness",
+    rpg: true,
+    title: "Ponto fraco",
+    description: "D\xEA o golpe final de 2 inimigos com um tipo de dano ao qual eles s\xE3o vulner\xE1veis.",
+    hint: "get_enemy_resistance() < 0",
+    reward: 120,
+    check: (s2) => s2.weaknessKills >= 2
+  },
+  {
+    id: "adaptive_gear",
+    rpg: true,
+    title: "Equipamento adaptativo",
+    description: "Troque de pe\xE7a pelo menos 3 vezes na mesma execu\xE7\xE3o comparando atributos antes.",
+    hint: "get_items() e get_item_stat()",
+    reward: 120,
+    check: (s2) => s2.equips >= 3 && s2.senses >= 3
+  },
+  {
+    id: "improvement",
+    rpg: true,
+    title: "Aprimoramento",
+    description: "Aprimore pe\xE7as por c\xF3digo 2 vezes.",
+    hint: "upgrade_item()",
+    reward: 120,
+    check: (s2) => s2.upgrades >= 2
+  },
+  {
+    id: "recycler",
+    rpg: true,
+    title: "Reciclador",
+    description: "Recicle uma pe\xE7a por c\xF3digo.",
+    hint: "recycle_item()",
+    reward: 60,
+    check: (s2) => s2.recycles >= 1
+  },
+  {
+    id: "sustainable_combat",
+    rpg: true,
+    title: "Combate sustent\xE1vel",
+    description: "Derrote 6 inimigos de treino usando ao menos uma habilidade e uma po\xE7\xE3o, sem cair e sem desperdi\xE7ar uma tentativa de uso.",
+    hint: "can_cast() e can_use_item()",
+    reward: 200,
+    check: (s2) => s2.trainingKills >= 6 && s2.skillCasts >= 1 && s2.potionsUsed >= 1 && s2.heroDefeats === 0
+  },
+  // ---- implementação 06: combate espacial, monstros inteligentes e chefes (as 33 anteriores seguem intactas) ----
+  {
+    id: "first_encounter",
+    rpg: true,
+    title: "Primeiro encontro",
+    description: "Ven\xE7a a Escaramu\xE7a entrando por c\xF3digo e saindo vivo.",
+    hint: "enter_encounter(Encounter.Skirmish)",
+    reward: 120,
+    check: (s2) => s2.encWins.includes("skirmish")
+  },
+  {
+    id: "target_priority",
+    rpg: true,
+    title: "Prioridade de alvos",
+    description: "Derrote 5 inimigos em encontros escolhendo o alvo por id.",
+    hint: "get_enemies() e attack(id)",
+    reward: 140,
+    check: (s2) => s2.foeKills >= 5 && s2.invalidAttacks <= 3
+  },
+  {
+    id: "read_the_telegraph",
+    rpg: true,
+    title: "Leitura do golpe",
+    description: "Evite 3 ataques anunciados na mesma execu\xE7\xE3o, saindo da \xE1rea ou esquivando.",
+    hint: "get_incoming_attacks(), get_attack_cells(), dodge()",
+    reward: 160,
+    check: (s2) => s2.avoided >= 3
+  },
+  {
+    id: "thief_catcher",
+    rpg: true,
+    title: "Pega-ladr\xE3o",
+    description: "Ven\xE7a o Ataque Goblin sem perder nenhuma moeda.",
+    hint: "priorize o Goblin Ladr\xE3o",
+    reward: 160,
+    check: (s2) => s2.encWins.includes("goblin_raid") && s2.stolen === 0
+  },
+  {
+    id: "pack_breaker",
+    rpg: true,
+    title: "Quebra-matilha",
+    description: "Ven\xE7a a Matilha sem cair.",
+    hint: "posicione-se para que s\xF3 um lobo alcance voc\xEA",
+    reward: 200,
+    check: (s2) => s2.encWins.includes("wolf_pack") && s2.heroDefeats === 0
+  },
+  {
+    id: "shape_reader",
+    rpg: true,
+    title: "Leitor de formas",
+    description: "Ven\xE7a o Camale\xE3o Arcano depois de ele mudar de forma pelo menos 2 vezes.",
+    hint: "get_enemy_resistance(tipo, id)",
+    reward: 200,
+    check: (s2) => s2.encWins.includes("chameleon_trial") && s2.formChanges >= 2
+  },
+  {
+    id: "mirror_breaker",
+    rpg: true,
+    title: "Quebra-espelho",
+    description: "Fa\xE7a o Espelho Sombrio esquecer a adapta\xE7\xE3o e ven\xE7a o encontro.",
+    hint: "get_recent_actions(): varie as a\xE7\xF5es",
+    reward: 220,
+    check: (s2) => s2.encWins.includes("mirror_hall") && s2.adaptBroken >= 1
+  },
+  {
+    id: "vaccinated",
+    rpg: true,
+    title: "Vacinado",
+    description: "Cure o veneno da Aranha com um Ant\xEDdoto e ven\xE7a o ninho.",
+    hint: "has_effect(Effect.Poisoned) e use_item(Item.Antidote)",
+    reward: 200,
+    check: (s2) => s2.encWins.includes("spider_nest") && s2.cures >= 1
+  },
+  {
+    id: "slime_regicide",
+    rpg: true,
+    title: "Regicida de gosma",
+    description: "Derrote o Rei dos Slimes.",
+    hint: "get_boss_phase() e get_boss_parts()",
+    reward: 400,
+    check: (s2) => s2.bossWins.includes("slime_king")
+  },
+  {
+    id: "emperor_fall",
+    rpg: true,
+    title: "Queda do Imperador",
+    description: "Derrote o Imperador Esqueleto.",
+    hint: "derrote os guardas e ataque quando ele estiver exposto",
+    reward: 600,
+    check: (s2) => s2.bossWins.includes("skeleton_emperor")
+  },
+  {
+    id: "hydra_slayer",
+    rpg: true,
+    title: "Matador de hidras",
+    description: "Derrote a Hidra Ancestral.",
+    hint: "get_boss_parts() e cabe\xE7as sincronizadas",
+    reward: 800,
+    check: (s2) => s2.bossWins.includes("ancient_hydra")
+  },
+  {
+    id: "no_potions_boss",
+    rpg: true,
+    title: "Sem po\xE7\xF5es",
+    description: "Derrote qualquer chefe sem usar po\xE7\xF5es ou ant\xEDdotos durante o encontro.",
+    hint: "dodge() e vida como recurso",
+    reward: 500,
+    check: (s2) => s2.bossNoPotion.length >= 1
+  },
+  {
+    id: "record_run",
+    rpg: true,
+    title: "Novo recorde",
+    description: "Bata o seu recorde de tempo em algum encontro.",
+    hint: "otimize o roteiro e repita",
+    reward: 150,
+    check: (s2) => s2.records >= 1
+  }
+];
+
+// packages/engine/src/hero.ts
+var STAT_DEFS = [
+  { id: "maxHealth", name: "MaxHealth", label: "Vida m\xE1xima", ratio: false },
+  { id: "maxMana", name: "MaxMana", label: "Mana m\xE1xima", ratio: false },
+  { id: "attack", name: "Attack", label: "Ataque f\xEDsico", ratio: false },
+  { id: "magic", name: "MagicPower", label: "Poder m\xE1gico", ratio: false },
+  { id: "defense", name: "Defense", label: "Defesa f\xEDsica", ratio: false },
+  { id: "magicDefense", name: "MagicDefense", label: "Defesa m\xE1gica", ratio: false },
+  { id: "healthRegen", name: "HealthRegen", label: "Regenera\xE7\xE3o de vida (por 1000 ticks)", ratio: false },
+  { id: "manaRegen", name: "ManaRegen", label: "Regenera\xE7\xE3o de mana (por 1000 ticks)", ratio: false },
+  { id: "critChance", name: "CritChance", label: "Chance cr\xEDtica", ratio: true },
+  { id: "critMultiplier", name: "CritMultiplier", label: "Multiplicador cr\xEDtico", ratio: true },
+  { id: "fireRes", name: "FireResistance", label: "Resist\xEAncia ao fogo", ratio: true },
+  { id: "iceRes", name: "IceResistance", label: "Resist\xEAncia ao gelo", ratio: true },
+  { id: "lightningRes", name: "LightningResistance", label: "Resist\xEAncia el\xE9trica", ratio: true },
+  { id: "arcaneRes", name: "ArcaneResistance", label: "Resist\xEAncia arcana", ratio: true }
+];
+var STAT_NAMES = STAT_DEFS.map((s2) => s2.name);
+var statByName = (name) => STAT_DEFS.find((s2) => s2.name === name);
+var clamp = (n, lo, hi) => Math.min(hi, Math.max(lo, n));
+function computeStats(level, mods = {}) {
+  const H = CONFIG.hero;
+  const n = clamp(level - 1, 0, H.levelCap);
+  const m2 = (k) => mods[k] ?? 0;
+  const raw = {
+    maxHealth: H.health + H.healthPerLevel * n + m2("maxHealth"),
+    maxMana: H.mana + H.manaPerLevel * n + m2("maxMana"),
+    attack: H.attack + H.attackPerLevel * n + m2("attack"),
+    magic: H.magic + H.magicPerLevel * n + m2("magic"),
+    defense: H.defensePerLevel * n + m2("defense"),
+    magicDefense: H.magicDefensePerLevel * n + m2("magicDefense"),
+    healthRegen: H.healthRegen + m2("healthRegen"),
+    manaRegen: H.manaRegen + m2("manaRegen"),
+    critChance: m2("critChance"),
+    critMultiplier: H.critMultiplier + m2("critMultiplier"),
+    fireRes: m2("fireRes"),
+    iceRes: m2("iceRes"),
+    lightningRes: m2("lightningRes"),
+    arcaneRes: m2("arcaneRes")
+  };
+  const L = H.limits;
+  return {
+    maxHealth: clamp(raw.maxHealth, 1, L.maxHealth),
+    maxMana: clamp(raw.maxMana, 0, L.maxMana),
+    attack: clamp(raw.attack, 1, L.power),
+    magic: clamp(raw.magic, 0, L.power),
+    defense: clamp(raw.defense, 0, L.defense),
+    magicDefense: clamp(raw.magicDefense, 0, L.defense),
+    healthRegen: clamp(raw.healthRegen, 0, L.regen),
+    manaRegen: clamp(raw.manaRegen, 0, L.regen),
+    critChance: clamp(raw.critChance, 0, L.critChance),
+    critMultiplier: clamp(raw.critMultiplier, 1e3, L.critMultiplier),
+    fireRes: clamp(raw.fireRes, L.minResist, L.maxResist),
+    iceRes: clamp(raw.iceRes, L.minResist, L.maxResist),
+    lightningRes: clamp(raw.lightningRes, L.minResist, L.maxResist),
+    arcaneRes: clamp(raw.arcaneRes, L.minResist, L.maxResist)
+  };
+}
+function newHero(level, tick) {
+  const st = computeStats(level);
+  return { hp: st.maxHealth, mana: st.maxMana, hpAcc: 0, manaAcc: 0, clock: tick, downUntil: 0 };
+}
+function syncHero(h, tick, st) {
+  const dt = tick - h.clock;
+  if (dt <= 0) return;
+  h.clock = tick;
+  if (h.hp > 0 && h.hp < st.maxHealth) {
+    const total = h.hpAcc + st.healthRegen * dt;
+    h.hp = Math.min(st.maxHealth, h.hp + Math.floor(total / 1e3));
+    h.hpAcc = h.hp >= st.maxHealth ? 0 : total % 1e3;
+  } else h.hpAcc = 0;
+  if (h.mana < st.maxMana) {
+    const total = h.manaAcc + st.manaRegen * dt;
+    h.mana = Math.min(st.maxMana, h.mana + Math.floor(total / 1e3));
+    h.manaAcc = h.mana >= st.maxMana ? 0 : total % 1e3;
+  } else h.manaAcc = 0;
+  if (h.hp > st.maxHealth) h.hp = st.maxHealth;
+  if (h.mana > st.maxMana) h.mana = st.maxMana;
+}
+
+// packages/engine/src/rng.ts
+function nextRandom(state) {
+  const s2 = state + 1831565813 >>> 0;
+  let t2 = s2;
+  t2 = Math.imul(t2 ^ t2 >>> 15, t2 | 1);
+  t2 ^= t2 + Math.imul(t2 ^ t2 >>> 7, t2 | 61);
+  return [((t2 ^ t2 >>> 14) >>> 0) / 4294967296, s2];
+}
+
+// packages/engine/src/combat.ts
+var DAMAGE_TYPES = ["physical", "arcane", "fire", "ice", "lightning"];
+var DAMAGE_ENUM = {
+  physical: "Physical",
+  arcane: "Arcane",
+  fire: "Fire",
+  ice: "Ice",
+  lightning: "Lightning"
+};
+var damageFromEnum = (name) => DAMAGE_TYPES.find((t2) => DAMAGE_ENUM[t2] === name);
+var MIN_RESIST = -1e3;
+function mitigate(raw, defense, resist) {
+  if (!Number.isFinite(raw) || raw <= 0) return 0;
+  if (resist >= 1e3) return 0;
+  const r = Math.max(MIN_RESIST, resist);
+  const d = Math.max(0, defense);
+  return Math.max(1, Math.floor(raw * 100 * (1e3 - r) / ((100 + d) * 1e3)));
+}
+var withCrit = (raw, multiplier) => Math.floor(raw * multiplier / 1e3);
+function rollCrit(chance, rng) {
+  if (chance <= 0) return { crit: false, rng };
+  const [r, next] = nextRandom(rng);
+  return { crit: r * 1e3 < chance, rng: next };
+}
+
+// packages/engine/src/equipment.ts
+var SLOTS = [
+  { id: "weapon", name: "Weapon", label: "Arma" },
+  { id: "offhand", name: "Offhand", label: "M\xE3o secund\xE1ria" },
+  { id: "helm", name: "Helm", label: "Elmo" },
+  { id: "armor", name: "Armor", label: "Armadura" },
+  { id: "boots", name: "Boots", label: "Botas" },
+  { id: "ring", name: "Ring", label: "Anel" },
+  { id: "amulet", name: "Amulet", label: "Amuleto" }
+];
+var SLOT_IDS = SLOTS.map((s2) => s2.id);
+var slotByName = (n) => SLOTS.find((s2) => s2.name === n);
+var emptySpecial = () => ({
+  prodDamage: 0,
+  moveCut: 0,
+  tileCut: 0,
+  summonCut: 0,
+  collectCut: 0,
+  energyEff: 0,
+  lifesteal: 0,
+  reflect: 0,
+  manaCut: 0,
+  switchBonus: 0,
+  lowGuard: 0
+});
+var g = (d) => d;
+var GEAR = [
+  g({
+    id: "apprentice_sword",
+    constant: "ApprenticeSword",
+    name: "Espada do Aprendiz",
+    description: "A l\xE2mina simples com que todo aventureiro come\xE7a. Com ela o ataque total \xE9 10.",
+    slot: "weapon",
+    rarity: "common",
+    minLevel: 1,
+    stats: { attack: 6 },
+    origin: "Inicial",
+    glyph: "sword"
+  }),
+  g({
+    id: "bone_sword",
+    constant: "BoneSword",
+    name: "Espada de Osso",
+    description: "L\xE2mina leve de ossos de esqueleto. Tamb\xE9m ajuda a limpar a arena de produ\xE7\xE3o.",
+    slot: "weapon",
+    rarity: "uncommon",
+    minLevel: 2,
+    stats: { attack: 9 },
+    special: { prodDamage: 1 },
+    origin: "Fabrica\xE7\xE3o",
+    glyph: "sword"
+  }),
+  g({
+    id: "crystal_blade",
+    constant: "CrystalBlade",
+    name: "L\xE2mina de Cristal",
+    description: "Cristal afiado que amplifica a magia: ataque f\xEDsico moderado e muito poder m\xE1gico.",
+    slot: "weapon",
+    rarity: "rare",
+    minLevel: 4,
+    stats: { attack: 7, magic: 8, arcaneRes: 100 },
+    special: { prodDamage: 2 },
+    origin: "Fabrica\xE7\xE3o",
+    glyph: "blade"
+  }),
+  g({
+    id: "vampiric_sword",
+    constant: "VampiricSword",
+    name: "Espada Vamp\xEDrica",
+    description: "Cada inimigo de treino derrotado devolve 4 de vida.",
+    slot: "weapon",
+    rarity: "rare",
+    minLevel: 5,
+    stats: { attack: 8 },
+    special: { lifesteal: 4 },
+    origin: "Fabrica\xE7\xE3o",
+    glyph: "sword"
+  }),
+  g({
+    id: "arcane_staff",
+    constant: "ArcaneStaff",
+    name: "Cajado Arcano",
+    description: "Duas m\xE3os: pouco ataque f\xEDsico, muito poder m\xE1gico. N\xE3o combina com escudo.",
+    slot: "weapon",
+    rarity: "uncommon",
+    minLevel: 3,
+    twoHanded: true,
+    stats: { attack: 2, magic: 14, maxMana: 10 },
+    origin: "Fabrica\xE7\xE3o",
+    glyph: "staff"
+  }),
+  g({
+    id: "runic_shield",
+    constant: "RunicShield",
+    name: "Escudo R\xFAnico",
+    description: "Runas gravadas absorvem parte dos golpes f\xEDsicos.",
+    slot: "offhand",
+    rarity: "uncommon",
+    minLevel: 3,
+    stats: { defense: 8 },
+    origin: "Fabrica\xE7\xE3o",
+    glyph: "shield"
+  }),
+  g({
+    id: "reflective_shield",
+    constant: "ReflectiveShield",
+    name: "Escudo Reflexivo",
+    description: "Devolve 20% do dano recebido ao inimigo de treino (m\xEDnimo 1).",
+    slot: "offhand",
+    rarity: "rare",
+    minLevel: 6,
+    stats: { defense: 4 },
+    special: { reflect: 200 },
+    origin: "Fabrica\xE7\xE3o",
+    glyph: "shield"
+  }),
+  g({
+    id: "stone_helm",
+    constant: "StoneHelm",
+    name: "Elmo de Pedra",
+    description: "Pesado e confi\xE1vel: defesa e um pouco de vida.",
+    slot: "helm",
+    rarity: "common",
+    minLevel: 1,
+    stats: { defense: 3, maxHealth: 8 },
+    origin: "Fabrica\xE7\xE3o",
+    glyph: "helm"
+  }),
+  g({
+    id: "watcher_helm",
+    constant: "WatcherHelm",
+    name: "Elmo do Vigia",
+    description: "Protege a mente: defesa m\xE1gica e vida extra.",
+    slot: "helm",
+    rarity: "uncommon",
+    minLevel: 3,
+    stats: { magicDefense: 5, maxHealth: 14 },
+    origin: "Fabrica\xE7\xE3o",
+    glyph: "helm"
+  }),
+  g({
+    id: "bone_armor",
+    constant: "BoneArmor",
+    name: "Armadura de Osso",
+    description: "Placas de osso: boa defesa f\xEDsica.",
+    slot: "armor",
+    rarity: "uncommon",
+    minLevel: 2,
+    stats: { defense: 9, maxHealth: 10 },
+    origin: "Fabrica\xE7\xE3o",
+    glyph: "armor"
+  }),
+  g({
+    id: "crystal_armor",
+    constant: "CrystalArmor",
+    name: "Armadura Cristalina",
+    description: "Cristais refratam a magia: defesa m\xE1gica e resist\xEAncia arcana.",
+    slot: "armor",
+    rarity: "rare",
+    minLevel: 5,
+    stats: { magicDefense: 10, arcaneRes: 200, defense: 3 },
+    origin: "Fabrica\xE7\xE3o",
+    glyph: "armor"
+  }),
+  g({
+    id: "traveler_boots",
+    constant: "TravelerBoots",
+    name: "Botas do Viajante",
+    description: "Movimento 20% mais r\xE1pido (m\xEDnimo de 1 tick).",
+    slot: "boots",
+    rarity: "uncommon",
+    minLevel: 2,
+    stats: {},
+    special: { moveCut: 200 },
+    origin: "Fabrica\xE7\xE3o",
+    glyph: "boots"
+  }),
+  g({
+    id: "arcane_boots",
+    constant: "ArcaneBoots",
+    name: "Botas Arcanas",
+    description: "Limpar a c\xE9lula e trocar guardi\xF5es 25% mais r\xE1pido.",
+    slot: "boots",
+    rarity: "rare",
+    minLevel: 4,
+    stats: { maxMana: 5 },
+    special: { tileCut: 250 },
+    origin: "Fabrica\xE7\xE3o",
+    glyph: "boots"
+  }),
+  g({
+    id: "energy_ring",
+    constant: "EnergyRing",
+    name: "Anel da Energia",
+    description: "Reduz o consumo de energia arcana em 10 pontos percentuais (o piso de 60% continua valendo).",
+    slot: "ring",
+    rarity: "rare",
+    minLevel: 4,
+    stats: {},
+    special: { energyEff: 100 },
+    origin: "Fabrica\xE7\xE3o",
+    glyph: "ring"
+  }),
+  g({
+    id: "mana_ring",
+    constant: "ManaRing",
+    name: "Anel da Mana",
+    description: "Aumenta a mana m\xE1xima e a regenera\xE7\xE3o de mana.",
+    slot: "ring",
+    rarity: "uncommon",
+    minLevel: 2,
+    stats: { maxMana: 15, manaRegen: 4 },
+    origin: "Fabrica\xE7\xE3o",
+    glyph: "ring"
+  }),
+  g({
+    id: "regen_ring",
+    constant: "RegenRing",
+    name: "Anel de Regenera\xE7\xE3o",
+    description: "Dobra aproximadamente a regenera\xE7\xE3o de vida inicial.",
+    slot: "ring",
+    rarity: "uncommon",
+    minLevel: 3,
+    stats: { healthRegen: 6 },
+    origin: "Fabrica\xE7\xE3o",
+    glyph: "ring"
+  }),
+  g({
+    id: "summon_amulet",
+    constant: "SummonAmulet",
+    name: "Amuleto da Invoca\xE7\xE3o",
+    description: "Invocar leva 15% menos tempo.",
+    slot: "amulet",
+    rarity: "rare",
+    minLevel: 4,
+    stats: {},
+    special: { summonCut: 150 },
+    origin: "Fabrica\xE7\xE3o",
+    glyph: "amulet"
+  }),
+  g({
+    id: "efficiency_amulet",
+    constant: "EfficiencyAmulet",
+    name: "Amuleto da Efici\xEAncia",
+    description: "Coletar leva 20% menos tempo.",
+    slot: "amulet",
+    rarity: "rare",
+    minLevel: 4,
+    stats: {},
+    special: { collectCut: 200 },
+    origin: "Fabrica\xE7\xE3o",
+    glyph: "amulet"
+  }),
+  // ---- lendários: só existem depois da primeira vitória sobre o chefe que libera a receita ----
+  g({
+    id: "slime_crown",
+    constant: "SlimeCrown",
+    name: "Coroa do Rei dos Slimes",
+    description: "Regenera vida continuamente: vale mais em combates longos do que em rajadas.",
+    slot: "helm",
+    rarity: "legendary",
+    minLevel: 6,
+    stats: { maxHealth: 15, defense: 2, healthRegen: 25 },
+    origin: "Receita: derrotar o Rei dos Slimes",
+    glyph: "helm"
+  }),
+  g({
+    id: "emperor_aegis",
+    constant: "EmperorAegis",
+    name: "\xC9gide do Imperador",
+    description: "Defesa elevada; com menos de 35% de vida, reduz em 25% o dano recebido.",
+    slot: "offhand",
+    rarity: "legendary",
+    minLevel: 8,
+    stats: { defense: 5, magicDefense: 3 },
+    special: { lowGuard: 250 },
+    origin: "Receita: derrotar o Imperador Esqueleto",
+    glyph: "shield"
+  }),
+  g({
+    id: "fang_blade",
+    constant: "FangBlade",
+    name: "L\xE2mina das Tr\xEAs Presas",
+    description: "Golpear um alvo diferente do golpe anterior causa 40% de dano extra: recompensa quem alterna alvos.",
+    slot: "weapon",
+    rarity: "legendary",
+    minLevel: 10,
+    stats: { attack: 12, critChance: 30 },
+    special: { switchBonus: 400 },
+    origin: "Receita: derrotar a Hidra Ancestral",
+    glyph: "blade"
+  })
+];
+var byId = new Map(GEAR.map((d) => [d.id, d]));
+var gearDef = (id) => byId.get(id);
+var MAX_ITEMS = 500;
+function newInventory() {
+  return {
+    items: [{ uid: 1, def: "apprentice_sword", level: 0, ench: [] }],
+    equipped: { weapon: 1 },
+    nextItem: 2
+  };
+}
+var MAX_ENCHANTS = 2;
+var MAX_UPGRADE = 5;
+var ENCHANTS = [
+  {
+    id: "power",
+    constant: "Power",
+    name: "Poder",
+    tech: "enchanting",
+    stats: { attack: 3, magic: 3 },
+    cost: { runes: 4, essence: 1 },
+    description: "+3 ataque e +3 magia."
+  },
+  {
+    id: "warding",
+    constant: "Warding",
+    name: "Prote\xE7\xE3o elemental",
+    tech: "enchanting",
+    stats: { fireRes: 100, iceRes: 100, lightningRes: 100, arcaneRes: 100 },
+    cost: { runes: 6, essence: 2 },
+    description: "+10 pontos percentuais de resist\xEAncia a cada elemento."
+  },
+  {
+    id: "vigor",
+    constant: "Vigor",
+    name: "Regenera\xE7\xE3o",
+    tech: "enchanting",
+    stats: { healthRegen: 5, manaRegen: 3 },
+    cost: { runes: 4, essence: 1 },
+    description: "Regenera vida e mana mais r\xE1pido."
+  },
+  {
+    id: "focus",
+    constant: "Focus",
+    name: "Efici\xEAncia de mana",
+    tech: "enchanting",
+    special: { manaCut: 150 },
+    cost: { runes: 5, essence: 2 },
+    description: "Habilidades custam 15% menos mana."
+  },
+  {
+    id: "dynamo",
+    constant: "Dynamo",
+    name: "Efici\xEAncia energ\xE9tica",
+    tech: "enchanting",
+    special: { energyEff: 50 },
+    cost: { runes: 5, essence: 2 },
+    description: "Consome 5 pontos percentuais menos de energia (piso mantido)."
+  }
+];
+var enchantDef = (id) => ENCHANTS.find((e2) => e2.id === id);
+var enchantByConstant = (c2) => ENCHANTS.find((e2) => e2.constant === c2);
+var upgraded = (base, level) => base + Math.ceil(Math.abs(base) * 12 * level / 100) * Math.sign(base);
+function itemStats(inst) {
+  const d = gearDef(inst.def);
+  if (!d) return {};
+  const out2 = {};
+  for (const [k, v] of Object.entries(d.stats)) out2[k] = upgraded(v ?? 0, inst.level);
+  for (const id of inst.ench)
+    for (const [k, v] of Object.entries(enchantDef(id)?.stats ?? {})) out2[k] = (out2[k] ?? 0) + (v ?? 0);
+  return out2;
+}
+function itemSpecial(inst) {
+  const out2 = { ...gearDef(inst.def)?.special ?? {} };
+  for (const id of inst.ench)
+    for (const [k, v] of Object.entries(enchantDef(id)?.special ?? {}))
+      out2[k] = (out2[k] ?? 0) + (v ?? 0);
+  return out2;
+}
+function equipmentTotals(inv) {
+  const stats = {};
+  const special = emptySpecial();
+  for (const slot of SLOT_IDS) {
+    const uid = inv.equipped[slot];
+    const inst = uid === void 0 ? void 0 : inv.items.find((i) => i.uid === uid);
+    if (!inst) continue;
+    for (const [k, v] of Object.entries(itemStats(inst))) stats[k] = (stats[k] ?? 0) + (v ?? 0);
+    for (const [k, v] of Object.entries(itemSpecial(inst))) special[k] += v ?? 0;
+  }
+  return { stats, special };
+}
+
+// packages/engine/src/recipes.ts
+var ITEM_COOLDOWN = 100;
+var ITEM_USE_TICKS = 15;
+var ITEMS = [
+  {
+    id: "minor_health",
+    constant: "MinorHealthPotion",
+    name: "Po\xE7\xE3o de Vida Menor",
+    description: "Recupera 40 de vida.",
+    heal: 40,
+    cap: 30
+  },
+  {
+    id: "minor_mana",
+    constant: "MinorManaPotion",
+    name: "Po\xE7\xE3o de Mana Menor",
+    description: "Recupera 15 de mana.",
+    mana: 15,
+    cap: 30
+  },
+  {
+    id: "greater_health",
+    constant: "GreaterHealthPotion",
+    name: "Po\xE7\xE3o de Vida Superior",
+    description: "Recupera 100 de vida.",
+    heal: 100,
+    cap: 20
+  },
+  {
+    id: "greater_mana",
+    constant: "GreaterManaPotion",
+    name: "Po\xE7\xE3o de Mana Superior",
+    description: "Recupera 40 de mana.",
+    mana: 40,
+    cap: 20
+  },
+  {
+    id: "defense_elixir",
+    constant: "DefenseElixir",
+    name: "Elixir de Defesa",
+    description: "+6 de defesa por 600 ticks.",
+    effect: { id: "defense_up", power: 6 },
+    cap: 10
+  },
+  {
+    id: "strength_elixir",
+    constant: "StrengthElixir",
+    name: "Elixir de For\xE7a",
+    description: "+6 de ataque por 600 ticks.",
+    effect: { id: "strength_up", power: 6 },
+    cap: 10
+  }
+];
+ITEMS.push({
+  id: "antidote",
+  constant: "Antidote",
+  name: "Ant\xEDdoto",
+  description: "Remove o veneno.",
+  cure: ["poisoned"],
+  cap: 10
+});
+var itemDef = (id) => ITEMS.find((i) => i.id === id);
+var itemByConstant = (c2) => ITEMS.find((i) => i.constant === c2);
+var potion = (id, constant, name, cost, ticks) => ({
+  id,
+  constant,
+  name,
+  tech: "alchemy",
+  cost,
+  ticks,
+  out: { kind: "item", id },
+  maxBatch: 10
+});
+var gearCost = {
+  bone_sword: { jelly: 20, bones: 8 },
+  crystal_blade: { jelly: 40, bones: 10, crystals: 8 },
+  vampiric_sword: { jelly: 50, bones: 15, cores: 2 },
+  arcane_staff: { jelly: 30, bones: 6, crystals: 10 },
+  runic_shield: { jelly: 30, bones: 10, runes: 3 },
+  reflective_shield: { jelly: 60, bones: 12, runes: 5, crystals: 6 },
+  stone_helm: { jelly: 15, bones: 4 },
+  watcher_helm: { jelly: 25, bones: 8, crystals: 4 },
+  bone_armor: { jelly: 25, bones: 14 },
+  crystal_armor: { jelly: 50, bones: 10, crystals: 14 },
+  traveler_boots: { jelly: 20, bones: 6 },
+  arcane_boots: { jelly: 35, crystals: 8, runes: 2 },
+  energy_ring: { jelly: 40, crystals: 8, cores: 2 },
+  mana_ring: { jelly: 25, crystals: 6 },
+  regen_ring: { jelly: 25, bones: 6, essence: 1 },
+  summon_amulet: { jelly: 45, bones: 8, cores: 2, runes: 2 },
+  efficiency_amulet: { jelly: 45, crystals: 8, cores: 2 }
+};
+var RECIPES = [
+  potion("minor_health", "MinorHealthPotion", "Po\xE7\xE3o de Vida Menor", { jelly: 4 }, 30),
+  potion("minor_mana", "MinorManaPotion", "Po\xE7\xE3o de Mana Menor", { jelly: 3, crystals: 1 }, 30),
+  potion(
+    "greater_health",
+    "GreaterHealthPotion",
+    "Po\xE7\xE3o de Vida Superior",
+    { jelly: 10, bones: 2, crystals: 1 },
+    50
+  ),
+  potion("greater_mana", "GreaterManaPotion", "Po\xE7\xE3o de Mana Superior", { jelly: 8, crystals: 4 }, 50),
+  potion("defense_elixir", "DefenseElixir", "Elixir de Defesa", { jelly: 8, bones: 6 }, 60),
+  potion("strength_elixir", "StrengthElixir", "Elixir de For\xE7a", { jelly: 8, bones: 3, crystals: 2 }, 60),
+  { ...potion("antidote", "Antidote", "Ant\xEDdoto", { jelly: 5, bones: 2 }, 40), tech: "antidote" },
+  ...GEAR.filter((g2) => gearCost[g2.id]).map((g2) => ({
+    id: g2.id,
+    constant: g2.constant,
+    name: g2.name,
+    tech: "crafting",
+    cost: gearCost[g2.id],
+    ticks: 120,
+    out: { kind: "gear", def: g2.id },
+    maxBatch: 3
+  }))
+];
+var legendary = (id, cost) => {
+  const g2 = GEAR.find((x) => x.id === id);
+  return {
+    id,
+    constant: g2.constant,
+    name: g2.name,
+    tech: "crafting",
+    cost,
+    ticks: 240,
+    out: { kind: "gear", def: id },
+    maxBatch: 1,
+    unlock: id
+  };
+};
+RECIPES.push(
+  legendary("slime_crown", { jelly: 120, crystals: 20, cores: 4 }),
+  legendary("emperor_aegis", { bones: 80, crystals: 20, cores: 6, runes: 8 }),
+  legendary("fang_blade", { crystals: 40, cores: 10, runes: 12, bones: 40 })
+);
+var recipeDef = (id) => RECIPES.find((r) => r.id === id);
+var recipeByConstant = (c2) => RECIPES.find((r) => r.constant === c2);
+var UPGRADE_COST = [
+  { jelly: 20, bones: 5 },
+  { jelly: 40, bones: 10 },
+  { jelly: 60, bones: 10, crystals: 5 },
+  { jelly: 90, bones: 15, crystals: 10 },
+  { jelly: 130, bones: 20, crystals: 15 }
+];
+var UPGRADE_TICKS = 80;
+var ENCHANT_TICKS = 100;
+var RECYCLE_RETURN = 500;
+var RECYCLE_UPGRADE_RETURN = 300;
+var RECYCLE_TICKS = 60;
+
+// packages/engine/src/skills.ts
+var EFFECTS = [
+  {
+    id: "guard",
+    constant: "Guard",
+    name: "Guarda",
+    target: "hero",
+    duration: 150,
+    period: 0,
+    description: "Reduz o dano recebido em 50% (mil\xE9simos em `power`)."
+  },
+  {
+    id: "fury",
+    constant: "Fury",
+    name: "F\xFAria",
+    target: "hero",
+    duration: 300,
+    period: 0,
+    description: "Soma ataque enquanto durar."
+  },
+  {
+    id: "barrier",
+    constant: "Barrier",
+    name: "Barreira Arcana",
+    target: "hero",
+    duration: 400,
+    period: 0,
+    description: "Absorve dano at\xE9 esgotar os pontos."
+  },
+  {
+    id: "regen",
+    constant: "Regeneration",
+    name: "Regenera\xE7\xE3o",
+    target: "hero",
+    duration: 200,
+    period: 20,
+    description: "Cura um pouco a cada 20 ticks."
+  },
+  {
+    id: "defense_up",
+    constant: "DefenseUp",
+    name: "Defesa elevada",
+    target: "hero",
+    duration: 600,
+    period: 0,
+    description: "Soma defesa enquanto durar."
+  },
+  {
+    id: "strength_up",
+    constant: "StrengthUp",
+    name: "For\xE7a elevada",
+    target: "hero",
+    duration: 600,
+    period: 0,
+    description: "Soma ataque enquanto durar."
+  },
+  {
+    id: "poisoned",
+    constant: "Poisoned",
+    name: "Envenenado",
+    target: "hero",
+    duration: 500,
+    period: 50,
+    description: "Dano peri\xF3dico que ignora a defesa. Um ant\xEDdoto remove."
+  },
+  {
+    id: "burning",
+    constant: "Burning",
+    name: "Queimadura",
+    target: "enemy",
+    duration: 100,
+    period: 20,
+    description: "Dano de fogo peri\xF3dico no inimigo."
+  },
+  {
+    id: "slow",
+    constant: "Slow",
+    name: "Lentid\xE3o",
+    target: "enemy",
+    duration: 300,
+    period: 0,
+    description: "Os ataques do inimigo ficam 50% mais espa\xE7ados."
+  },
+  {
+    id: "vulnerable",
+    constant: "Vulnerable",
+    name: "Vulnerabilidade",
+    target: "enemy",
+    duration: 200,
+    period: 0,
+    description: "Resist\xEAncias do inimigo caem 30 pontos percentuais."
+  }
+];
+var eById = new Map(EFFECTS.map((e2) => [e2.id, e2]));
+var effectDef = (id) => eById.get(id);
+var effectByConstant = (c2) => EFFECTS.find((e2) => e2.constant === c2);
+var newSkills = () => ({ cd: {}, fx: [] });
+var s = (d) => d;
+var SKILLS = [
+  s({
+    id: "power_strike",
+    constant: "PowerStrike",
+    name: "Golpe Poderoso",
+    description: "Golpe f\xEDsico com 220% do ataque.",
+    tech: "skill_basics",
+    mana: 8,
+    cooldown: 150,
+    ticks: 40,
+    damage: { type: "physical", scale: "attack", mult: 2200 },
+    needsEnemy: true
+  }),
+  s({
+    id: "guard",
+    constant: "Guard",
+    name: "Guarda",
+    description: "Reduz o dano recebido em 50% por 150 ticks.",
+    tech: "skill_basics",
+    mana: 6,
+    cooldown: 300,
+    ticks: 20,
+    apply: { effect: "guard", power: 500 },
+    needsEnemy: false
+  }),
+  s({
+    id: "arcane_slash",
+    constant: "ArcaneSlash",
+    name: "Corte Arcano",
+    description: "Dano arcano com 240% da magia; deixa o inimigo vulner\xE1vel por 200 ticks.",
+    tech: "skill_magic",
+    mana: 10,
+    cooldown: 150,
+    ticks: 40,
+    damage: { type: "arcane", scale: "magic", mult: 2400 },
+    apply: { effect: "vulnerable", power: 300 },
+    needsEnemy: true
+  }),
+  s({
+    id: "fire_burst",
+    constant: "FireBurst",
+    name: "Impacto de Fogo",
+    description: "Dano de fogo (220% da magia) e queimadura.",
+    tech: "skill_magic",
+    mana: 10,
+    cooldown: 200,
+    ticks: 40,
+    damage: { type: "fire", scale: "magic", mult: 2200 },
+    apply: { effect: "burning", power: 3 },
+    needsEnemy: true
+  }),
+  s({
+    id: "frost_strike",
+    constant: "FrostStrike",
+    name: "Golpe Congelante",
+    description: "Dano de gelo (200% da magia) e lentid\xE3o.",
+    tech: "skill_magic",
+    mana: 10,
+    cooldown: 200,
+    ticks: 40,
+    damage: { type: "ice", scale: "magic", mult: 2e3 },
+    apply: { effect: "slow", power: 500 },
+    needsEnemy: true
+  }),
+  s({
+    id: "shock",
+    constant: "Shock",
+    name: "Descarga El\xE9trica",
+    description: "Dano el\xE9trico (280% da magia).",
+    tech: "skill_magic",
+    mana: 10,
+    cooldown: 160,
+    ticks: 40,
+    damage: { type: "lightning", scale: "magic", mult: 2800 },
+    needsEnemy: true
+  }),
+  s({
+    id: "charge",
+    constant: "Charge",
+    name: "Investida",
+    description: "Avan\xE7a em linha reta (at\xE9 3 c\xE9lulas) at\xE9 ficar ao lado do alvo e o golpeia com 150% do ataque.",
+    tech: "charge",
+    mana: 8,
+    cooldown: 300,
+    ticks: 30,
+    damage: { type: "physical", scale: "attack", mult: 1500 },
+    needsEnemy: true,
+    charge: true
+  }),
+  s({
+    id: "heal",
+    constant: "Heal",
+    name: "Cura",
+    description: "Recupera 30 de vida.",
+    tech: "skill_support",
+    mana: 12,
+    cooldown: 250,
+    ticks: 30,
+    heal: 30,
+    needsEnemy: false
+  }),
+  s({
+    id: "fury",
+    constant: "Fury",
+    name: "F\xFAria",
+    description: "Soma 8 de ataque por 300 ticks.",
+    tech: "skill_support",
+    mana: 8,
+    cooldown: 500,
+    ticks: 20,
+    apply: { effect: "fury", power: 8 },
+    needsEnemy: false
+  }),
+  s({
+    id: "arcane_barrier",
+    constant: "ArcaneBarrier",
+    name: "Barreira Arcana",
+    description: "Absorve 25 pontos de dano por 400 ticks.",
+    tech: "skill_support",
+    mana: 14,
+    cooldown: 500,
+    ticks: 30,
+    apply: { effect: "barrier", power: 25 },
+    needsEnemy: false
+  })
+];
+var kById = new Map(SKILLS.map((x) => [x.id, x]));
+var skillDef = (id) => kById.get(id);
+var skillByConstant = (c2) => SKILLS.find((x) => x.constant === c2);
+
+// packages/engine/src/encounters.ts
+var e = (d) => d;
+var ENCOUNTERS = [
+  e({
+    id: "skirmish",
+    constant: "Skirmish",
+    name: "Escaramu\xE7a",
+    description: "Tr\xEAs slimes menores em uma arena 5\xD75. O primeiro problema de sele\xE7\xE3o de alvos.",
+    w: 5,
+    h: 5,
+    hero: [0, 0],
+    spawn: [
+      { type: "slime_small", x: 3, y: 3 },
+      { type: "slime_small", x: 4, y: 1 },
+      { type: "slime_small", x: 1, y: 4 }
+    ],
+    tech: "encounters",
+    win: "clear",
+    concept: "Listas e sele\xE7\xE3o do alvo mais fr\xE1gil",
+    first: { resources: { coins: 25 }, xp: 20 }
+  }),
+  e({
+    id: "goblin_raid",
+    constant: "GoblinRaid",
+    name: "Ladr\xE3o na arena",
+    description: "Um Goblin Ladr\xE3o rouba moedas ao acertar e foge quando ferido.",
+    w: 5,
+    h: 5,
+    hero: [0, 0],
+    spawn: [{ type: "goblin", x: 4, y: 4 }],
+    tech: "encounters",
+    win: "clear",
+    concept: "M\xE1quinas de estados e persegui\xE7\xE3o",
+    first: { resources: { coins: 25 }, xp: 25 }
+  }),
+  e({
+    id: "shadow_range",
+    constant: "ShadowRange",
+    name: "Campo de tiro",
+    description: "Um Arqueiro Sombrio mant\xE9m dist\xE2ncia e dispara flechas anunciadas.",
+    w: 5,
+    h: 5,
+    hero: [0, 0],
+    spawn: [{ type: "archer", x: 4, y: 4 }],
+    tech: "encounters",
+    win: "clear",
+    concept: "Dist\xE2ncia e posicionamento",
+    first: { resources: { coins: 30 }, xp: 30 }
+  }),
+  e({
+    id: "wolf_pack",
+    constant: "WolfPack",
+    name: "Matilha",
+    description: "O Lobo Alfa lidera dois lobos menores. Separado deles, o alfa perde a vantagem.",
+    w: 5,
+    h: 5,
+    hero: [0, 0],
+    spawn: [
+      { type: "alpha_wolf", x: 4, y: 4 },
+      { type: "wolf", x: 3, y: 4 },
+      { type: "wolf", x: 4, y: 3 }
+    ],
+    tech: "encounters",
+    win: "clear",
+    concept: "Prioridades e quebra de forma\xE7\xF5es",
+    first: { resources: { coins: 35, bones: 4 }, xp: 40 }
+  }),
+  e({
+    id: "slime_split",
+    constant: "SlimeSplit",
+    name: "Divis\xE3o",
+    description: "Um Slime Divisor se divide duas vezes: sete criaturas no total.",
+    w: 5,
+    h: 5,
+    hero: [0, 0],
+    spawn: [{ type: "splitter_large", x: 3, y: 3 }],
+    tech: "encounters",
+    win: "clear",
+    concept: "Filas, pilhas e \xE1rvores",
+    first: { resources: { coins: 30, jelly: 5 }, xp: 35 }
+  }),
+  e({
+    id: "chameleon_trial",
+    constant: "ChameleonTrial",
+    name: "Prova do Camale\xE3o",
+    description: "O Camale\xE3o Arcano troca de elemento a cada 400 ticks. Descubra a fraqueza do momento.",
+    w: 5,
+    h: 5,
+    hero: [0, 0],
+    spawn: [{ type: "chameleon", x: 4, y: 4 }],
+    tech: "encounters",
+    win: "clear",
+    concept: "M\xE1quinas de estados e dicion\xE1rios",
+    first: { resources: { coins: 40, crystals: 3 }, xp: 50 }
+  }),
+  e({
+    id: "vampire_crypt",
+    constant: "VampireCrypt",
+    name: "Cripta do Vampiro",
+    description: "O Vampiro regenera quando est\xE1 em paz. Concentre o dano nas janelas em que ele est\xE1 exposto.",
+    w: 5,
+    h: 5,
+    hero: [0, 0],
+    spawn: [{ type: "vampire", x: 4, y: 4 }],
+    tech: "encounters",
+    win: "clear",
+    concept: "Temporiza\xE7\xE3o e cooldowns",
+    first: { resources: { coins: 45, bones: 5 }, xp: 55 }
+  }),
+  e({
+    id: "spider_nest",
+    constant: "SpiderNest",
+    name: "Ninho da Aranha",
+    description: "A Aranha Venenosa envenena e recua. Leve um ant\xEDdoto.",
+    w: 5,
+    h: 5,
+    hero: [0, 0],
+    spawn: [{ type: "spider", x: 4, y: 4 }],
+    tech: "antidote",
+    win: "clear",
+    concept: "Dano peri\xF3dico e estados",
+    first: { resources: { coins: 40, jelly: 6 }, xp: 45 }
+  }),
+  e({
+    id: "mirror_hall",
+    constant: "MirrorHall",
+    name: "Sal\xE3o do Espelho",
+    description: "O Espelho Sombrio se adapta a quem repete o mesmo padr\xE3o.",
+    w: 5,
+    h: 5,
+    hero: [0, 0],
+    spawn: [{ type: "mirror", x: 4, y: 4 }],
+    tech: "combat_memory",
+    win: "clear",
+    concept: "Hist\xF3ricos e estrat\xE9gias adaptativas",
+    first: { resources: { coins: 55, crystals: 4 }, xp: 65 }
+  }),
+  e({
+    id: "hydra_pit",
+    constant: "HydraPit",
+    name: "Po\xE7o da Hidra",
+    description: "Duas cabe\xE7as que voltam a crescer. Derrube as duas antes que a primeira regenere.",
+    w: 5,
+    h: 5,
+    hero: [0, 0],
+    spawn: [
+      { type: "hydra_head", x: 4, y: 1 },
+      { type: "hydra_head", x: 4, y: 3 }
+    ],
+    tech: "boss_sense",
+    win: "heads",
+    concept: "Filas de prioridade e temporizadores",
+    first: { resources: { coins: 60, crystals: 5 }, xp: 70 }
+  }),
+  // ---- chefes ----
+  e({
+    id: "slime_king",
+    constant: "SlimeKing",
+    name: "Rei dos Slimes",
+    description: "Primeiro chefe: ataca, multiplica-se e libera ondas de choque.",
+    w: 7,
+    h: 7,
+    hero: [0, 0],
+    spawn: [{ type: "slime_king", x: 5, y: 5 }],
+    tech: "boss_sense",
+    win: "boss",
+    boss: true,
+    concept: "Alvos m\xFAltiplos e ataques anunciados",
+    first: {
+      resources: { coins: 150, jelly: 60, crystals: 10 },
+      xp: 150,
+      recipes: ["slime_crown"]
+    }
+  }),
+  e({
+    id: "skeleton_emperor",
+    constant: "SkeletonEmperor",
+    name: "Imperador Esqueleto",
+    description: "Segundo chefe: armadura, guardi\xF5es e magia anunciada.",
+    w: 8,
+    h: 8,
+    hero: [0, 0],
+    spawn: [{ type: "skeleton_emperor", x: 6, y: 6 }],
+    tech: "boss_sense",
+    requiresWin: ["slime_king"],
+    win: "boss",
+    boss: true,
+    concept: "Defesa, invoca\xE7\xF5es e prioridades",
+    first: {
+      resources: { coins: 300, bones: 50, runes: 8, cores: 4 },
+      xp: 300,
+      recipes: ["emperor_aegis"]
+    }
+  }),
+  e({
+    id: "ancient_hydra",
+    constant: "AncientHydra",
+    name: "Hidra Ancestral",
+    description: "Terceiro chefe: tr\xEAs cabe\xE7as com temporizadores pr\xF3prios, regenera\xE7\xE3o e ataques sincronizados.",
+    w: 8,
+    h: 8,
+    hero: [0, 0],
+    spawn: [
+      { type: "ancient_head", x: 7, y: 2 },
+      { type: "ancient_head", x: 7, y: 4 },
+      { type: "ancient_head", x: 7, y: 6 }
+    ],
+    tech: "boss_sense",
+    requiresWin: ["skeleton_emperor"],
+    win: "heads",
+    boss: true,
+    concept: "Temporizadores e prioridade de alvos",
+    first: {
+      resources: { coins: 500, crystals: 30, cores: 8, runes: 12 },
+      xp: 600,
+      recipes: ["fang_blade"]
+    }
+  })
+];
+var byId2 = new Map(ENCOUNTERS.map((x) => [x.id, x]));
+var encounterDef = (id) => byId2.get(id);
+var encounterByConstant = (c2) => ENCOUNTERS.find((x) => x.constant === c2);
+var ENC_LIMITS = {
+  maxFoes: 12,
+  history: 16,
+  /** pontos de vida percentuais (milésimos) em que um chefe de vida única troca de fase */
+  bossThresholds: [660, 330],
+  transitionTicks: 60,
+  dodge: { distance: 2, ticks: 15, invulnerable: 40, cooldown: 120 },
+  charge: { reach: 3 }
+};
+
+// packages/engine/src/creatures.ts
+var RESOURCE_IDS = [
+  "coins",
+  "jelly",
+  "bones",
+  "crystals",
+  "cores",
+  "energy",
+  "runes",
+  "water",
+  "catalyst",
+  "essence"
+];
+var RESOURCE_ENUM = {
+  coins: "Coins",
+  jelly: "Gelatin",
+  bones: "Bones",
+  crystals: "Crystals",
+  cores: "Cores",
+  energy: "Energy",
+  runes: "Runes",
+  water: "HolyWater",
+  catalyst: "Catalyst",
+  essence: "Essence"
+};
+var RESOURCE_NAMES = {
+  coins: "Moedas",
+  jelly: "Gelatina",
+  bones: "Ossos",
+  crystals: "Cristais",
+  cores: "N\xFAcleos de pedra",
+  energy: "Energia arcana",
+  runes: "Runas ancestrais",
+  water: "\xC1gua sagrada",
+  catalyst: "Catalisador arcano",
+  essence: "Ess\xEAncia corrompida"
+};
+var emptyStock = () => ({
+  coins: 0,
+  jelly: 0,
+  bones: 0,
+  crystals: 0,
+  cores: 0,
+  energy: 0,
+  runes: 0,
+  water: 0,
+  catalyst: 0,
+  essence: 0
+});
+var STATE_NAME = {
+  MATERIALIZING: "Materializing",
+  READY: "Ready",
+  FAILED: "Failed",
+  DEFEATED: "Defeated",
+  FUSION_MEMBER: "FusionMember"
+};
+var E = CONFIG.enemies;
+var ENEMIES = [
+  {
+    id: "Slime",
+    name: "Slime",
+    description: "Gosma verde que reaparece sozinha. Fonte gratuita e recuper\xE1vel de gelatina.",
+    family: "Gosmas",
+    maxHealth: CONFIG.slime.hp,
+    materializationTicks: 0,
+    summonCost: {},
+    rewards: { coins: 1, jelly: 1 },
+    xp: CONFIG.rewards.xp,
+    requiresCircle: false,
+    behaviorId: "slime",
+    concept: "Loops e sensores",
+    color: 4906624
+  },
+  {
+    id: "Skeleton",
+    name: "Esqueleto",
+    description: "Esqueletos vizinhos compartilham energia necrom\xE2ntica e ficam mais resistentes.",
+    family: "Mortos-vivos",
+    maxHealth: E.skeleton.hp,
+    materializationTicks: E.skeleton.materialization,
+    summonCost: { jelly: 2 },
+    rewards: { bones: 3, coins: 2 },
+    xp: 6,
+    requiredTechnology: "skeleton",
+    requiresCircle: false,
+    behaviorId: "adjacency",
+    concept: "Coordenadas, m\xF3dulo e planejamento espacial",
+    color: 15196364
+  },
+  {
+    id: "CrystalElemental",
+    name: "Elemental de Cristal",
+    description: "Exige um c\xEDrculo m\xE1gico e materiais de outras criaturas. Pode ter uma resson\xE2ncia.",
+    family: "Elementais",
+    maxHealth: E.crystal.hp,
+    materializationTicks: E.crystal.materialization,
+    summonCost: { jelly: 3, bones: 2 },
+    rewards: { crystals: 3, coins: 3 },
+    xp: 10,
+    requiredTechnology: "crystal",
+    requiresCircle: true,
+    behaviorId: "plain",
+    concept: "Depend\xEAncias, estoque e condicionais",
+    color: 9141247
+  },
+  {
+    id: "Golem",
+    name: "Golem de Fus\xE3o",
+    description: "Golens podem falhar ao materializar. Um quadrado completo de golens se funde em um colosso.",
+    family: "Construtos",
+    maxHealth: E.golem.hp,
+    materializationTicks: E.golem.materialization,
+    summonCost: { jelly: 2, crystals: 1 },
+    rewards: { cores: 1, coins: 2 },
+    xp: 8,
+    requiredTechnology: "golem",
+    requiresCircle: true,
+    behaviorId: "fusion",
+    concept: "Matrizes, valida\xE7\xE3o e recupera\xE7\xE3o de falhas",
+    color: 10129280
+  },
+  {
+    id: "EnergyElemental",
+    name: "Elemental de Energia",
+    description: "Cada um tem uma intensidade arcana. Derrotar o mais intenso primeiro rende b\xF4nus.",
+    family: "Elementais",
+    maxHealth: E.energy.hp,
+    materializationTicks: E.energy.materialization,
+    summonCost: { jelly: 2, crystals: 2 },
+    rewards: { coins: 4 },
+    xp: 10,
+    requiredTechnology: "energy",
+    requiresCircle: true,
+    behaviorId: "intensity",
+    concept: "Busca pelo m\xE1ximo, listas e prioridades",
+    color: 16498468
+  },
+  {
+    id: "RuneGuardian",
+    name: "Guardi\xE3o R\xFAnico",
+    description: "Cada guardi\xE3o carrega uma runa de 0 a 9. Um tabuleiro ordenado dispara uma rea\xE7\xE3o em cadeia.",
+    family: "Construtos",
+    maxHealth: E.rune.hp,
+    materializationTicks: E.rune.materialization,
+    summonCost: { jelly: 2, crystals: 2 },
+    rewards: { runes: 1, coins: 1 },
+    xp: 10,
+    requiredTechnology: "rune",
+    requiresCircle: true,
+    behaviorId: "sorting",
+    concept: "Ordena\xE7\xE3o bidimensional e trocas",
+    color: 7153881
+  }
+];
+var byId3 = new Map(ENEMIES.map((e2) => [e2.id, e2]));
+var enemyDef = (id) => byId3.get(id);
+var isEnemyId = (id) => byId3.has(id);
+var fusionCores = (n) => n * n * n;
+var runeMultiplier = (size) => E.rune.multipliers[Math.min(size, E.rune.multipliers.length - 1)] ?? 1;
+
+// packages/engine/src/monsters.ts
+var m = (d) => d;
+var MONSTERS = [
+  m({
+    id: "slime_small",
+    name: "Slime menor",
+    description: "Fragmento de gosma agressivo. Ataca de perto e \xE9 fr\xE1gil.",
+    hp: 29,
+    damage: 15,
+    dtype: "physical",
+    range: 1,
+    windup: 70,
+    recover: 80,
+    moveEvery: 50,
+    perception: 8,
+    armor: 0,
+    res: {},
+    ai: "melee",
+    xp: 3,
+    loot: { jelly: 1 },
+    concept: "La\xE7os e condi\xE7\xF5es",
+    shape: "blob",
+    color: 4906624,
+    params: {}
+  }),
+  m({
+    id: "goblin",
+    name: "Goblin Ladr\xE3o",
+    description: "R\xE1pido e oportunista. Rouba algumas moedas ao acertar e foge quando ferido; se morrer, devolve o butim.",
+    hp: 72,
+    damage: 21,
+    dtype: "physical",
+    range: 1,
+    windup: 50,
+    recover: 70,
+    moveEvery: 45,
+    perception: 8,
+    armor: 0,
+    res: {},
+    ai: "goblin",
+    xp: 12,
+    loot: { coins: 4, jelly: 2 },
+    concept: "M\xE1quinas de estados e persegui\xE7\xE3o",
+    shape: "goblin",
+    color: 8702998,
+    // steal: moedas por golpe (limitado a 25% das suas); fleeAt: vida (milésimos) que dispara a fuga; fleeMax: golpes roubados no máximo
+    params: { steal: 5, stealCap: 10, fleeAt: 350 }
+  }),
+  m({
+    id: "archer",
+    name: "Arqueiro Sombrio",
+    description: "Mant\xE9m dist\xE2ncia e dispara flechas anunciadas. Encurralado, trope\xE7a e fica exposto.",
+    hp: 64,
+    damage: 27,
+    dtype: "physical",
+    range: 5,
+    windup: 90,
+    recover: 100,
+    moveEvery: 40,
+    perception: 10,
+    armor: 0,
+    res: {},
+    ai: "archer",
+    xp: 14,
+    loot: { coins: 3, bones: 2 },
+    concept: "Dist\xE2ncia e posicionamento",
+    shape: "archer",
+    color: 6514417,
+    // keep: distância ideal mínima; stumble: ticks de tropeço quando encurralado
+    params: { keep: 3, stumble: 60 }
+  }),
+  m({
+    id: "wolf",
+    name: "Lobo",
+    description: "Lobo menor que acompanha o alfa e ataca pelos flancos.",
+    hp: 40,
+    damage: 18,
+    dtype: "physical",
+    range: 1,
+    windup: 60,
+    recover: 70,
+    moveEvery: 35,
+    perception: 8,
+    armor: 0,
+    res: {},
+    ai: "melee",
+    xp: 5,
+    loot: { bones: 1 },
+    concept: "Sele\xE7\xE3o de prioridades",
+    shape: "wolf",
+    color: 9741240,
+    params: {}
+  }),
+  m({
+    id: "alpha_wolf",
+    name: "Lobo Alfa",
+    description: "L\xEDder da matilha. Forte e veloz enquanto os lobos menores est\xE3o por perto; separado deles, perde a vantagem.",
+    hp: 112,
+    damage: 30,
+    dtype: "physical",
+    range: 1,
+    windup: 70,
+    recover: 90,
+    moveEvery: 40,
+    perception: 9,
+    armor: 1,
+    res: {},
+    ai: "alpha",
+    xp: 22,
+    loot: { bones: 3, coins: 4 },
+    concept: "Coordena\xE7\xE3o e quebra de forma\xE7\xF5es",
+    shape: "alpha",
+    color: 13358561,
+    // formation: raio da formação; bonus: dano extra (milésimos) em formação; alone: dano extra (negativo) isolado
+    params: { formation: 3, bonus: 300, alone: -300 }
+  }),
+  m({
+    id: "splitter_large",
+    name: "Slime Divisor",
+    description: "Ao ser derrotado, divide-se em dois slimes menores, at\xE9 a terceira gera\xE7\xE3o.",
+    hp: 77,
+    damage: 18,
+    dtype: "physical",
+    range: 1,
+    windup: 80,
+    recover: 90,
+    moveEvery: 60,
+    perception: 8,
+    armor: 0,
+    res: {},
+    ai: "splitter",
+    xp: 10,
+    loot: { jelly: 2, coins: 1 },
+    concept: "Filas, pilhas e \xE1rvores",
+    shape: "blob_big",
+    color: 2278750,
+    params: { depth: 0, child: 1 }
+  }),
+  m({
+    id: "splitter_medium",
+    name: "Slime Divisor m\xE9dio",
+    description: "Segunda gera\xE7\xE3o do Slime Divisor.",
+    hp: 38,
+    damage: 15,
+    dtype: "physical",
+    range: 1,
+    windup: 70,
+    recover: 80,
+    moveEvery: 55,
+    perception: 8,
+    armor: 0,
+    res: {},
+    ai: "splitter",
+    xp: 6,
+    loot: { jelly: 1 },
+    concept: "Filas, pilhas e \xE1rvores",
+    shape: "blob",
+    color: 4906624,
+    params: { depth: 1, child: 2 }
+  }),
+  m({
+    id: "splitter_small",
+    name: "Slime Divisor pequeno",
+    description: "Terceira gera\xE7\xE3o: n\xE3o se divide mais.",
+    hp: 19,
+    damage: 12,
+    dtype: "physical",
+    range: 1,
+    windup: 60,
+    recover: 70,
+    moveEvery: 45,
+    perception: 8,
+    armor: 0,
+    res: {},
+    ai: "splitter",
+    xp: 3,
+    loot: { jelly: 1 },
+    concept: "Filas, pilhas e \xE1rvores",
+    shape: "blob_small",
+    color: 8843180,
+    params: { depth: 2, child: 0 }
+  }),
+  m({
+    id: "chameleon",
+    name: "Camale\xE3o Arcano",
+    description: "Muda de elemento a cada 400 ticks: \xEDgneo, glacial, tempestuoso ou arcano. Cada forma resiste a um elemento e \xE9 vulner\xE1vel a outro.",
+    hp: 144,
+    damage: 27,
+    dtype: "fire",
+    range: 1,
+    windup: 90,
+    recover: 100,
+    moveEvery: 50,
+    perception: 9,
+    armor: 0,
+    res: {},
+    ai: "chameleon",
+    xp: 24,
+    loot: { crystals: 2, coins: 3 },
+    concept: "M\xE1quinas de estados e dicion\xE1rios",
+    shape: "chameleon",
+    color: 16347926,
+    params: { period: 400 }
+  }),
+  m({
+    id: "vampire",
+    name: "Vampiro",
+    description: "Regenera vida quando ningu\xE9m o fere e rouba a vida de quem morde. Depois de morder, fica exposto.",
+    hp: 160,
+    damage: 30,
+    dtype: "physical",
+    range: 1,
+    windup: 70,
+    recover: 150,
+    moveEvery: 45,
+    perception: 9,
+    armor: 0,
+    res: { arcane: 250 },
+    ai: "vampire",
+    xp: 26,
+    loot: { bones: 4, crystals: 1 },
+    concept: "Temporiza\xE7\xE3o e cooldowns",
+    shape: "vampire",
+    color: 12131356,
+    // regen: pontos por intervalo; regenEvery; calm: ticks sem ser ferido para regenerar; exposeBonus: dano extra (milésimos) depois de morder
+    params: { regen: 3, regenEvery: 50, calm: 120, exposeBonus: 500, drain: 1e3 }
+  }),
+  m({
+    id: "spider",
+    name: "Aranha Venenosa",
+    description: "Morde e envenena, depois recua. O veneno causa dano peri\xF3dico at\xE9 acabar ou ser curado.",
+    hp: 96,
+    damage: 15,
+    dtype: "physical",
+    range: 1,
+    windup: 60,
+    recover: 40,
+    moveEvery: 40,
+    perception: 9,
+    armor: 0,
+    res: { fire: -250 },
+    ai: "spider",
+    xp: 18,
+    loot: { bones: 2, jelly: 2 },
+    concept: "Dano peri\xF3dico e estados",
+    shape: "spider",
+    color: 8141549,
+    // poison: dano por pulso; retreat: ticks recuando depois da mordida
+    params: { poison: 3, retreat: 150 }
+  }),
+  m({
+    id: "mirror",
+    name: "Espelho Sombrio",
+    description: "Observa suas \xFAltimas a\xE7\xF5es. Se voc\xEA repete um padr\xE3o, ele se adapta; se voc\xEA alterna, a adapta\xE7\xE3o some.",
+    hp: 176,
+    damage: 24,
+    dtype: "physical",
+    range: 1,
+    windup: 80,
+    recover: 100,
+    moveEvery: 50,
+    perception: 9,
+    armor: 0,
+    res: {},
+    ai: "mirror",
+    xp: 28,
+    loot: { crystals: 3, cores: 1 },
+    concept: "Hist\xF3ricos, filas e frequ\xEAncias",
+    shape: "mirror",
+    color: 6583435,
+    // window: ações observadas; need: repetições para adaptar; boost: resistência (milésimos); lasts: duração
+    params: { window: 8, need: 5, boost: 500, lasts: 300 }
+  }),
+  m({
+    id: "hydra_head",
+    name: "Cabe\xE7a de Hidra",
+    description: "Cabe\xE7a presa ao pesco\xE7o da Hidra. Ataca quem estiver perto e volta a crescer depois de cortada.",
+    hp: 64,
+    damage: 24,
+    dtype: "physical",
+    range: 3,
+    windup: 100,
+    recover: 80,
+    moveEvery: 0,
+    perception: 10,
+    armor: 0,
+    res: { ice: -250 },
+    ai: "head",
+    xp: 15,
+    loot: { crystals: 1 },
+    concept: "Filas de prioridade e temporizadores",
+    shape: "head",
+    color: 1483594,
+    params: { regrow: 600, regrowHp: 500 }
+  }),
+  // ---- chefes e seus auxiliares ----
+  m({
+    id: "slime_king",
+    name: "Rei dos Slimes",
+    description: "Gosma coroada. Ataca, se multiplica e, ferido, libera ondas de choque.",
+    hp: 420,
+    damage: 48,
+    dtype: "physical",
+    range: 1,
+    windup: 90,
+    recover: 80,
+    moveEvery: 70,
+    perception: 20,
+    armor: 0,
+    res: { fire: -250 },
+    ai: "slime_king",
+    xp: 120,
+    loot: { coins: 40, jelly: 20 },
+    concept: "Alvos m\xFAltiplos e ataques anunciados",
+    shape: "king",
+    color: 1483594,
+    boss: true,
+    // adds: slimes por convocação; summonEvery; shockRadius; shockWindup
+    params: { adds: 2, addCap: 4, summonEvery: 500, shockRadius: 2, shockWindup: 200, shockRecover: 150 }
+  }),
+  m({
+    id: "skeleton_guard",
+    name: "Guardi\xE3o Esqueleto",
+    description: "Soldado do Imperador. Enquanto algum est\xE1 de p\xE9, o Imperador sofre menos dano.",
+    hp: 72,
+    damage: 18,
+    dtype: "physical",
+    range: 1,
+    windup: 80,
+    recover: 90,
+    moveEvery: 55,
+    perception: 20,
+    armor: 1,
+    res: { physical: 250, fire: -250 },
+    ai: "melee",
+    xp: 8,
+    loot: { bones: 2 },
+    concept: "Prioriza\xE7\xE3o de alvos",
+    shape: "guard",
+    color: 15065296,
+    params: {}
+  }),
+  m({
+    id: "skeleton_emperor",
+    name: "Imperador Esqueleto",
+    description: "Soberano de ossos. Defende-se com armadura, convoca guardi\xF5es e, coroado, lan\xE7a magia anunciada.",
+    hp: 650,
+    damage: 44,
+    dtype: "physical",
+    range: 1,
+    windup: 90,
+    recover: 90,
+    moveEvery: 65,
+    perception: 20,
+    armor: 2,
+    res: { physical: 400, fire: -250 },
+    ai: "skeleton_emperor",
+    xp: 220,
+    loot: { bones: 30, coins: 60, runes: 4 },
+    concept: "Defesa, invoca\xE7\xF5es e prioridades",
+    shape: "emperor",
+    color: 14078916,
+    boss: true,
+    // guardReduce: redução do dano (milésimos) com guardiões vivos; exposeFor: ticks de vulnerabilidade depois de atacar
+    params: {
+      guards: 2,
+      guardReduce: 500,
+      exposeFor: 120,
+      boltWindup: 220,
+      shieldEvery: 700,
+      shieldFor: 200
+    }
+  }),
+  m({
+    id: "ancient_head",
+    name: "Cabe\xE7a da Hidra Ancestral",
+    description: "Uma das tr\xEAs cabe\xE7as da Hidra Ancestral. Cada uma tem vida, ataque e temporizador pr\xF3prios.",
+    hp: 190,
+    damage: 52,
+    dtype: "physical",
+    range: 3,
+    windup: 110,
+    recover: 80,
+    moveEvery: 0,
+    perception: 20,
+    armor: 0,
+    res: { ice: -250 },
+    ai: "hydra_boss",
+    xp: 60,
+    loot: { crystals: 6, cores: 1 },
+    concept: "Temporizadores e prioridade",
+    shape: "head",
+    color: 1013358,
+    boss: true,
+    params: { regrow: 1500, regrowHp: 400, syncEvery: 800, syncWindup: 240 }
+  })
+];
+var byId4 = new Map(MONSTERS.map((x) => [x.id, x]));
+var monsterDef = (id) => byId4.get(id);
+var CHAMELEON_FORMS = [
+  { id: "igneous", name: "\xCDgneo", dtype: "fire", res: { fire: 750, ice: -500 } },
+  { id: "glacial", name: "Glacial", dtype: "ice", res: { ice: 750, fire: -500 } },
+  { id: "stormy", name: "Tempestuoso", dtype: "lightning", res: { lightning: 750, arcane: -500 } },
+  { id: "arcane", name: "Arcano", dtype: "arcane", res: { arcane: 750, physical: -500 } }
+];
+
+// packages/engine/src/encounter.ts
+var BEHAVIOR_NAMES = {
+  IDLE: "Idle",
+  PATROLLING: "Patrolling",
+  ALERT: "Alert",
+  CHASING: "Chasing",
+  ATTACKING: "Attacking",
+  TELEGRAPHING: "Telegraphing",
+  RECOVERING: "Recovering",
+  DEFENDING: "Defending",
+  RETREATING: "Retreating",
+  CASTING: "Casting",
+  SUMMONING: "Summoning",
+  STUNNED: "Stunned",
+  DEFEATED: "Defeated"
+};
+var ENC_STATUS_NAMES = {
+  NOT_STARTED: "NotStarted",
+  ACTIVE: "Active",
+  PHASE_TRANSITION: "PhaseTransition",
+  VICTORY: "Victory",
+  DEFEAT: "Defeat",
+  REWARD_CLAIMED: "RewardClaimed"
+};
+var newEncMeta = () => ({ done: {}, recipes: [] });
+var emptyRun = () => ({
+  dealt: 0,
+  taken: 0,
+  casts: 0,
+  potions: 0,
+  moves: 0,
+  dodges: 0,
+  avoided: 0,
+  invalid: 0,
+  hits: 0,
+  kills: 0,
+  skills: {}
+});
+var DIRS = {
+  North: [0, 1],
+  East: [1, 0],
+  South: [0, -1],
+  West: [-1, 0]
+};
+var MAX_RES = 900;
+var manhattan = (ax, ay, bx, by) => Math.abs(ax - bx) + Math.abs(ay - by);
+var skillRange = (scale) => scale === "attack" ? 1 : 4;
+var EncounterSystem = class {
+  constructor(w) {
+    this.w = w;
+  }
+  w;
+  get s() {
+    return this.w.state;
+  }
+  get enc() {
+    const e2 = this.s.enc;
+    return e2?.active ? e2 : null;
+  }
+  get tick() {
+    return this.s.tick;
+  }
+  // ---------- consultas ----------
+  def() {
+    const e2 = this.enc;
+    return e2 ? encounterDef(e2.id) : void 0;
+  }
+  foe(id) {
+    return this.enc?.foes.find((f) => f.id === id);
+  }
+  ids() {
+    return this.enc ? this.enc.foes.map((f) => f.id).sort((a, b) => a - b) : [];
+  }
+  dist(f) {
+    const e2 = this.enc;
+    return manhattan(f.x, f.y, e2.hx, e2.hy);
+  }
+  enterBlock(id) {
+    const d = encounterDef(id);
+    if (!d) return "Esse encontro n\xE3o existe.";
+    if (!this.w.has(d.tech)) return "O conhecimento necess\xE1rio ainda n\xE3o foi adquirido.";
+    for (const r of d.requiresWin ?? [])
+      if (!((this.s.encMeta.done[r]?.wins ?? 0) > 0)) return `Derrote antes: ${encounterDef(r)?.name ?? r}.`;
+    if (this.s.enc?.active) return "J\xE1 existe um encontro ativo.";
+    if (this.s.training.active) return "Saia do campo de treinamento primeiro.";
+    if (this.s.hero.hp <= 0 || this.s.hero.downUntil !== 0) return "O aventureiro est\xE1 ca\xEDdo.";
+    return null;
+  }
+  // ---------- ciclo de vida ----------
+  enter(id) {
+    if (this.enterBlock(id) !== null) return { ok: false, ticks: CONFIG.costs.invalid };
+    const d = encounterDef(id);
+    const s2 = this.s;
+    const [r, rng] = nextRandom(s2.rng);
+    s2.rng = rng;
+    void r;
+    const e2 = {
+      active: true,
+      id,
+      since: s2.tick,
+      w: d.w,
+      h: d.h,
+      hx: d.hero[0],
+      hy: d.hero[1],
+      foes: [],
+      nextFoe: 1,
+      tele: [],
+      nextTele: 1,
+      timers: [],
+      nextTimer: 1,
+      phase: 1,
+      status: "ACTIVE",
+      until: 0,
+      rng: nextRandom((s2.rng ^ 2246822507) >>> 0)[1],
+      hist: [],
+      invulnUntil: 0,
+      lastTarget: 0,
+      kills: 0,
+      lost: 0,
+      run: emptyRun()
+    };
+    s2.enc = e2;
+    const meta = this.meta(id);
+    meta.state = "ACTIVE";
+    for (const sp of d.spawn) this.spawn(sp.type, sp.x, sp.y, 60);
+    this.w.stats.encStarts++;
+    this.w.rpgTouch();
+    this.w.emit({ type: "ENC_STARTED", tick: s2.tick, id });
+    this.w.refreshRpg();
+    return { ok: true, ticks: CONFIG.costs.enterTraining };
+  }
+  leave() {
+    if (!this.enc) return { ok: false, ticks: CONFIG.costs.invalid };
+    this.finish("LEFT");
+    return { ok: true, ticks: CONFIG.costs.enterTraining };
+  }
+  meta(id) {
+    const m2 = this.s.encMeta.done;
+    return m2[id] ??= { state: "NOT_STARTED", wins: 0, defeats: 0, claimed: false, best: null, last: null };
+  }
+  /** Encerra o encontro (vitória, derrota ou saída). Recompensas únicas só uma vez por campanha. */
+  finish(result) {
+    const e2 = this.enc;
+    if (!e2) return;
+    const s2 = this.s;
+    const d = encounterDef(e2.id);
+    const meta = this.meta(e2.id);
+    const ticks = s2.tick - e2.since;
+    let back = Math.floor(e2.lost / 2);
+    for (const f of e2.foes) back += Math.floor((f.mem.stolen ?? 0) / 2);
+    if (back > 0) this.w.deposit("coins", back);
+    const rewards = {};
+    let xp = 0;
+    const recipes = [];
+    let record2 = false;
+    if (result === "VICTORY") {
+      meta.wins++;
+      meta.state = "VICTORY";
+      if (!meta.claimed) {
+        meta.claimed = true;
+        for (const k of RESOURCE_IDS) {
+          const v = d.first.resources?.[k] ?? 0;
+          if (v > 0) {
+            this.w.deposit(k, v);
+            rewards[k] = v;
+          }
+        }
+        xp = d.first.xp ?? 0;
+        for (const r of d.first.recipes ?? []) {
+          if (!s2.encMeta.recipes.includes(r)) {
+            s2.encMeta.recipes = [...s2.encMeta.recipes, r];
+            recipes.push(r);
+          }
+        }
+        meta.state = "REWARD_CLAIMED";
+      }
+      if (!meta.best || ticks < meta.best.ticks) {
+        record2 = meta.best !== null;
+        meta.best = { ticks, taken: e2.run.taken };
+      }
+      if (d.boss) this.w.stats.bossWins = [.../* @__PURE__ */ new Set([...this.w.stats.bossWins, e2.id])];
+      this.w.stats.encWins = [.../* @__PURE__ */ new Set([...this.w.stats.encWins, e2.id])];
+      if (e2.run.potions === 0 && d.boss)
+        this.w.stats.bossNoPotion = [.../* @__PURE__ */ new Set([...this.w.stats.bossNoPotion, e2.id])];
+      if (record2) this.w.stats.records++;
+    } else if (result === "DEFEAT") {
+      meta.defeats++;
+      meta.state = "DEFEAT";
+    } else if (meta.state === "ACTIVE") {
+      meta.state = meta.claimed ? "REWARD_CLAIMED" : "NOT_STARTED";
+    }
+    meta.last = {
+      result,
+      ticks,
+      dealt: e2.run.dealt,
+      taken: e2.run.taken,
+      casts: e2.run.casts,
+      potions: e2.run.potions,
+      dodges: e2.run.dodges,
+      avoided: e2.run.avoided,
+      kills: e2.run.kills,
+      rewards,
+      xp,
+      recipes,
+      record: record2
+    };
+    e2.active = false;
+    s2.enc = null;
+    if (xp > 0) this.w.gainXp(xp);
+    this.w.rpgTouch();
+    this.w.refreshRpg();
+    this.w.emit({ type: "ENC_ENDED", tick: s2.tick, id: e2.id, result, ticks });
+  }
+  // ---------- entidades ----------
+  spawn(type, x, y, delay) {
+    const e2 = this.enc;
+    const d = monsterDef(type);
+    if (!d || e2.foes.length >= ENC_LIMITS.maxFoes) return null;
+    const f = {
+      id: e2.nextFoe++,
+      type,
+      x,
+      y,
+      hp: d.hp,
+      maxHp: d.hp,
+      state: "IDLE",
+      since: this.tick,
+      next: this.tick + delay,
+      fx: [],
+      mem: { act: this.tick + delay }
+    };
+    if (d.ai === "chameleon") {
+      const [r, rng] = nextRandom(e2.rng);
+      e2.rng = rng;
+      f.mem.form = Math.floor(r * CHAMELEON_FORMS.length);
+      f.mem.formNext = this.tick + (d.params.period ?? 400);
+    }
+    if (d.ai === "vampire") f.mem.regenNext = this.tick + (d.params.regenEvery ?? 50);
+    e2.foes.push(f);
+    this.w.emit({ type: "FOE_SPAWN", tick: this.tick, foe: f.id, kind: type, x, y, hp: f.hp });
+    return f;
+  }
+  free(x, y) {
+    const e2 = this.enc;
+    if (x < 0 || y < 0 || x >= e2.w || y >= e2.h) return false;
+    if (e2.hx === x && e2.hy === y) return false;
+    return !e2.foes.some((f) => f.x === x && f.y === y);
+  }
+  /** Células livres perto de (x,y), em ordem fixa (anel por distância, depois N, L, S, O). */
+  nearFree(x, y, n) {
+    const out2 = [];
+    for (let r = 1; r <= 3 && out2.length < n; r++)
+      for (const [dx, dy] of [
+        [0, r],
+        [r, 0],
+        [0, -r],
+        [-r, 0],
+        [r, r],
+        [r, -r],
+        [-r, -r],
+        [-r, r]
+      ]) {
+        if (out2.length >= n) break;
+        if (this.free(x + dx, y + dy) && !out2.some((c2) => c2[0] === x + dx && c2[1] === y + dy))
+          out2.push([x + dx, y + dy]);
+      }
+    return out2;
+  }
+  setState(f, st) {
+    if (f.state === st) return;
+    f.state = st;
+    f.since = this.tick;
+    this.w.emit({ type: "FOE_STATE", tick: this.tick, foe: f.id, state: BEHAVIOR_NAMES[st] });
+  }
+  slowed(f) {
+    return f.fx.some((x) => x.id === "slow" && x.until > this.tick);
+  }
+  slow(f, n) {
+    return this.slowed(f) ? Math.floor(n * 3 / 2) : n;
+  }
+  effect(f, id) {
+    return f.fx.find((x) => x.id === id && x.until > this.tick);
+  }
+  // ---------- resistências e dano ao monstro ----------
+  /** Resistência efetiva (milésimos; negativa = vulnerável). É a mesma usada pelo sensor, pelo dano e pela interface. */
+  resistance(f, type) {
+    const d = monsterDef(f.type);
+    let r = d.res[type] ?? 0;
+    if (d.ai === "chameleon") r = CHAMELEON_FORMS[f.mem.form ?? 0].res[type] ?? 0;
+    if (d.ai === "skeleton_emperor") {
+      if (type === "physical" && this.exposed(f)) r = 0;
+      if ((f.mem.shieldUntil ?? 0) > this.tick) r += 600;
+    }
+    if (d.ai === "mirror" && (f.mem.adaptUntil ?? 0) > this.tick && DAMAGE_TYPES[f.mem.adaptType ?? 0] === type)
+      r += d.params.boost ?? 500;
+    if (this.effect(f, "vulnerable")) r -= this.effect(f, "vulnerable").power;
+    return Math.max(-1e3, Math.min(MAX_RES, r));
+  }
+  exposed(f) {
+    return (f.mem.exposedUntil ?? 0) > this.tick;
+  }
+  aliveOf(type) {
+    return this.enc.foes.filter((f) => f.type === type).length;
+  }
+  /** Aplica dano do aventureiro. Devolve o dano realmente causado. */
+  hitFoe(f, raw, dtype, crit, byHero = true) {
+    const e2 = this.enc;
+    const d = monsterDef(f.type);
+    if (e2.status === "PHASE_TRANSITION" && d.boss) {
+      this.w.emit({
+        type: "FOE_HIT",
+        tick: this.tick,
+        foe: f.id,
+        damage: 0,
+        damageType: dtype,
+        crit: false,
+        hp: f.hp,
+        maxHp: f.maxHp
+      });
+      return 0;
+    }
+    let dmg = mitigate(raw, d.armor, this.resistance(f, dtype));
+    if (dmg > 0) {
+      if (this.exposed(f)) dmg = Math.floor(dmg * (1e3 + (d.params.exposeBonus ?? 500)) / 1e3);
+      if (d.ai === "skeleton_emperor" && this.aliveOf("skeleton_guard") > 0)
+        dmg = Math.max(1, Math.floor(dmg * (1e3 - (d.params.guardReduce ?? 0)) / 1e3));
+      if (byHero && this.w.gear.switchBonus > 0 && e2.lastTarget !== 0 && e2.lastTarget !== f.id)
+        dmg = Math.floor(dmg * (1e3 + this.w.gear.switchBonus) / 1e3);
+    }
+    let dealt = Math.min(dmg, f.hp);
+    let hit = 0;
+    if (d.boss && (d.ai === "slime_king" || d.ai === "skeleton_emperor") && e2.phase <= 2) {
+      const thr = Math.ceil(f.maxHp * ENC_LIMITS.bossThresholds[e2.phase - 1] / 1e3);
+      if (f.hp - dealt <= thr && f.hp > thr) {
+        dealt = f.hp - thr;
+        hit = 1;
+      }
+    }
+    f.hp -= dealt;
+    f.mem.hitAt = this.tick;
+    f.mem.lastWeak = this.resistance(f, dtype) < 0 ? 1 : 0;
+    if (byHero) {
+      e2.run.dealt += dealt;
+      e2.run.hits++;
+      this.w.stats.encDamage += dealt;
+    }
+    this.w.emit({
+      type: "FOE_HIT",
+      tick: this.tick,
+      foe: f.id,
+      damage: dealt,
+      damageType: dtype,
+      crit,
+      hp: f.hp,
+      maxHp: f.maxHp
+    });
+    this.w.objDirty = true;
+    if (hit === 1) this.phaseTo(f, e2.phase + 1);
+    else if (f.hp <= 0) this.kill(f);
+    return dealt;
+  }
+  kill(f) {
+    const e2 = this.enc;
+    const d = monsterDef(f.type);
+    e2.foes = e2.foes.filter((x) => x !== f);
+    e2.tele = e2.tele.filter((t2) => t2.foe !== f.id);
+    e2.run.kills++;
+    this.w.stats.foeKills++;
+    if (f.mem.lastWeak) this.w.stats.weaknessKills++;
+    this.w.rpgTouch();
+    this.w.emit({ type: "FOE_DEFEATED", tick: this.tick, foe: f.id, kind: f.type, x: f.x, y: f.y });
+    for (const k of RESOURCE_IDS) {
+      const v = d.loot[k] ?? 0;
+      if (v > 0) this.w.deposit(k, v);
+    }
+    if (f.mem.stolen) this.w.deposit("coins", f.mem.stolen);
+    if (d.xp > 0) this.w.gainXp(d.xp);
+    if (d.ai === "splitter") this.split(f, d);
+    if (d.ai === "head" || d.ai === "hydra_boss") {
+      e2.kills++;
+      const at2 = this.tick + (d.params.regrow ?? 600);
+      e2.timers.push({ at: at2, seq: e2.nextTimer++, type: f.type, x: f.x, y: f.y });
+      if (d.ai === "hydra_boss") this.hydraPhase();
+    }
+    this.checkWin();
+  }
+  split(f, d) {
+    const childId = d.params.child ?? 0;
+    if (childId <= 0) return;
+    const type = childId === 1 ? "splitter_medium" : "splitter_small";
+    const spots = this.nearFree(f.x, f.y, 2);
+    const kids = [];
+    for (const [x, y] of spots) {
+      const k = this.spawn(type, x, y, 80);
+      if (k) kids.push(k.id);
+    }
+    if (kids.length < 2) this.w.stats.splitSkipped += 2 - kids.length;
+    this.w.emit({ type: "FOE_SPLIT", tick: this.tick, foe: f.id, children: kids });
+  }
+  escape(f) {
+    const e2 = this.enc;
+    e2.foes = e2.foes.filter((x) => x !== f);
+    e2.tele = e2.tele.filter((t2) => t2.foe !== f.id);
+    e2.lost += f.mem.stolen ?? 0;
+    this.w.emit({ type: "FOE_ESCAPED", tick: this.tick, foe: f.id });
+    this.checkWin();
+  }
+  // ---------- fases ----------
+  phaseTo(f, phase) {
+    const e2 = this.enc;
+    e2.phase = phase;
+    e2.status = "PHASE_TRANSITION";
+    e2.until = this.tick + ENC_LIMITS.transitionTicks;
+    e2.tele = e2.tele.filter((t2) => t2.foe !== f.id);
+    this.setState(f, "STUNNED");
+    f.mem.act = e2.until + 20;
+    f.next = e2.until;
+    this.w.stats.phases++;
+    this.w.emit({ type: "PHASE_CHANGED", tick: this.tick, phase, boss: f.type });
+  }
+  hydraPhase() {
+    const e2 = this.enc;
+    const want = e2.kills >= 3 ? 3 : e2.kills >= 1 ? 2 : 1;
+    if (want <= e2.phase) return;
+    e2.phase = want;
+    e2.status = "PHASE_TRANSITION";
+    e2.until = this.tick + ENC_LIMITS.transitionTicks;
+    for (const f of e2.foes) {
+      f.mem.act = Math.max(f.mem.act ?? 0, e2.until);
+      if (want === 3) f.mem.syncNext = e2.until + (monsterDef(f.type).params.syncEvery ?? 800);
+    }
+    this.w.stats.phases++;
+    this.w.emit({ type: "PHASE_CHANGED", tick: this.tick, phase: want, boss: "ancient_head" });
+  }
+  endTransition() {
+    const e2 = this.enc;
+    e2.status = "ACTIVE";
+    for (const f of e2.foes) {
+      const d = monsterDef(f.type);
+      if (f.state === "STUNNED") this.setState(f, "IDLE");
+      f.mem.act = Math.max(f.mem.act ?? 0, this.tick + 20);
+      if (d.ai === "slime_king" && e2.phase === 2) f.mem.summonNext = this.tick + 30;
+      if (d.ai === "skeleton_emperor") {
+        if (e2.phase === 2) f.mem.guardNext = this.tick + 30;
+        if (e2.phase === 3) f.mem.shieldNext = this.tick + 150;
+      }
+      f.next = this.nextOf(f);
+    }
+  }
+  // ---------- vitória ----------
+  checkWin() {
+    const e2 = this.enc;
+    if (!e2) return;
+    const d = encounterDef(e2.id);
+    const won = d.win === "clear" ? e2.foes.length === 0 : d.win === "heads" ? !e2.foes.some((f) => monsterDef(f.type).ai === "head" || monsterDef(f.type).ai === "hydra_boss") : !e2.foes.some((f) => monsterDef(f.type).boss);
+    if (won) this.finish("VICTORY");
+  }
+  // ---------- ataques anunciados ----------
+  announce(f, name, cells, windup, damage, dtype, extra = {}) {
+    const e2 = this.enc;
+    const inb = cells.filter(([x, y]) => x >= 0 && y >= 0 && x < e2.w && y < e2.h);
+    const t2 = {
+      id: e2.nextTele++,
+      foe: f.id,
+      name,
+      cells: inb,
+      start: this.tick,
+      impact: this.tick + this.slow(f, windup),
+      damage,
+      dtype,
+      threat: inb.some(([x, y]) => x === e2.hx && y === e2.hy),
+      poison: extra.poison ?? 0,
+      steal: extra.steal ?? 0,
+      drain: extra.drain ?? 0
+    };
+    e2.tele.push(t2);
+    this.setState(f, "TELEGRAPHING");
+    f.mem.act = t2.impact + 1;
+    this.w.stats.telegraphs++;
+    this.w.emit({
+      type: "TELEGRAPH",
+      tick: this.tick,
+      id: t2.id,
+      foe: f.id,
+      cells: inb,
+      impact: t2.impact,
+      damage,
+      damageType: dtype,
+      name
+    });
+    return t2;
+  }
+  resolve(t2) {
+    const e2 = this.enc;
+    const f = e2.foes.find((x) => x.id === t2.foe);
+    e2.tele = e2.tele.filter((x) => x !== t2);
+    if (!f) return;
+    const d = monsterDef(f.type);
+    const inside = t2.cells.some(([x, y]) => x === e2.hx && y === e2.hy);
+    const shielded = e2.invulnUntil > this.tick;
+    const hit = inside && !shielded;
+    const avoided = t2.threat && !hit;
+    this.w.emit({
+      type: "TELEGRAPH_RESOLVED",
+      tick: this.tick,
+      id: t2.id,
+      foe: f.id,
+      hit,
+      avoided,
+      damage: t2.damage
+    });
+    if (avoided) {
+      e2.run.avoided++;
+      this.w.stats.avoided++;
+      this.w.rpgTouch();
+    }
+    this.setState(f, "RECOVERING");
+    const recover = this.slow(f, f.mem.recoverOverride || d.recover);
+    f.mem.recoverOverride = 0;
+    f.mem.act = this.tick + recover;
+    if (d.ai === "vampire") f.mem.exposedUntil = this.tick + recover;
+    else if (d.ai === "skeleton_emperor") f.mem.exposedUntil = this.tick + (d.params.exposeFor ?? 120);
+    else if (f.mem.exposeNext) {
+      f.mem.exposedUntil = this.tick + recover;
+      f.mem.exposeNext = 0;
+    }
+    if (hit) {
+      const before = this.s.hero.hp;
+      const dealt = this.w.damageHero(t2.damage, t2.dtype, d.name);
+      e2.run.taken += dealt;
+      this.w.stats.encTaken += dealt;
+      if (!this.enc || this.s.hero.hp <= 0) return;
+      void before;
+      if (t2.poison > 0) this.w.applyEffect("poisoned", t2.poison, 500);
+      if (t2.steal > 0) this.steal(f, d);
+      if (t2.drain > 0 && dealt > 0) {
+        const heal = Math.min(f.maxHp - f.hp, Math.floor(dealt * t2.drain / 1e3));
+        if (heal > 0) {
+          f.hp += heal;
+          this.w.emit({ type: "FOE_HEAL", tick: this.tick, foe: f.id, amount: heal, hp: f.hp });
+        }
+      }
+    }
+    if (d.ai === "spider") {
+      f.mem.retreatUntil = this.tick + (d.params.retreat ?? 150);
+      this.setState(f, "RETREATING");
+      f.mem.act = this.tick + this.slow(f, d.moveEvery);
+    }
+    if (d.ai === "goblin" && (f.mem.fleeing ?? 0) === 0) f.mem.fleeSteps = 0;
+    this.refreshNext(f);
+  }
+  steal(f, d) {
+    const cap = d.params.stealCap ?? 10;
+    const room = cap - (f.mem.stolen ?? 0);
+    const amt = Math.max(0, Math.min(d.params.steal ?? 0, Math.floor(this.s.coins / 4), room));
+    if (amt <= 0) return;
+    this.s.coins -= amt;
+    f.mem.stolen = (f.mem.stolen ?? 0) + amt;
+    this.w.stats.stolen += amt;
+    this.w.emit({ type: "STOLEN", tick: this.tick, foe: f.id, amount: amt });
+  }
+  // ---------- movimento dos monstros ----------
+  stepToward(f) {
+    const e2 = this.enc;
+    const dx = e2.hx - f.x;
+    const dy = e2.hy - f.y;
+    const opts = [];
+    const sx = Math.sign(dx);
+    const sy = Math.sign(dy);
+    if (Math.abs(dx) >= Math.abs(dy)) {
+      if (sx) opts.push([sx, 0]);
+      if (sy) opts.push([0, sy]);
+    } else {
+      if (sy) opts.push([0, sy]);
+      if (sx) opts.push([sx, 0]);
+    }
+    return this.tryMove(f, opts);
+  }
+  stepAway(f) {
+    const e2 = this.enc;
+    const dx = f.x - e2.hx;
+    const dy = f.y - e2.hy;
+    const opts = [];
+    const sx = dx === 0 ? 0 : Math.sign(dx);
+    const sy = dy === 0 ? 0 : Math.sign(dy);
+    const horiz = sx ? [[sx, 0]] : [
+      [1, 0],
+      [-1, 0]
+    ];
+    const vert = sy ? [[0, sy]] : [
+      [0, 1],
+      [0, -1]
+    ];
+    if (Math.abs(dx) >= Math.abs(dy)) opts.push(...horiz, ...vert);
+    else opts.push(...vert, ...horiz);
+    const here = this.dist(f);
+    return this.tryMove(
+      f,
+      opts.filter(([ox, oy]) => manhattan(f.x + ox, f.y + oy, e2.hx, e2.hy) > here)
+    );
+  }
+  tryMove(f, opts) {
+    for (const [ox, oy] of opts) {
+      const nx = f.x + ox;
+      const ny = f.y + oy;
+      if (!this.free(nx, ny)) continue;
+      const from = { x: f.x, y: f.y };
+      f.x = nx;
+      f.y = ny;
+      this.w.emit({ type: "FOE_MOVED", tick: this.tick, foe: f.id, from, to: { x: nx, y: ny } });
+      return true;
+    }
+    return false;
+  }
+  // ---------- inteligência: decisões ----------
+  /** próximo evento do monstro = o mais cedo entre a próxima ação e seus temporizadores próprios */
+  nextOf(f) {
+    const d = monsterDef(f.type);
+    let n = f.mem.act ?? this.tick + 1;
+    if (d.ai === "chameleon") n = Math.min(n, f.mem.formNext ?? n);
+    if (d.ai === "vampire") n = Math.min(n, f.mem.regenNext ?? n);
+    if (d.ai === "slime_king" && this.enc.phase === 2) n = Math.min(n, f.mem.summonNext ?? n);
+    if (d.ai === "skeleton_emperor") {
+      if (this.enc.phase === 2) n = Math.min(n, f.mem.guardNext ?? n);
+      if (this.enc.phase === 3)
+        n = Math.min(
+          n,
+          f.mem.shieldNext ?? n,
+          f.mem.shieldUntil && f.mem.shieldUntil > this.tick ? f.mem.shieldUntil : n
+        );
+    }
+    if (d.ai === "hydra_boss" && this.enc.phase === 3 && f.mem.syncNext) n = Math.min(n, f.mem.syncNext);
+    for (const x of f.fx) {
+      n = Math.min(n, x.until, x.next || Infinity);
+    }
+    if (f.state === "STUNNED") n = Math.min(n, this.enc.until);
+    return Math.max(n, this.tick + 1);
+  }
+  refreshNext(f) {
+    f.next = this.nextOf(f);
+  }
+  runFoe(f) {
+    const e2 = this.enc;
+    const d = monsterDef(f.type);
+    this.side(f, d);
+    if (!this.enc || !e2.foes.includes(f)) return;
+    if (e2.status === "PHASE_TRANSITION") {
+      f.next = Math.max(this.tick + 1, e2.until);
+      return;
+    }
+    if (this.tick >= (f.mem.act ?? 0) && f.state !== "TELEGRAPHING" && f.state !== "STUNNED")
+      this.decide(f, d);
+    if (this.enc && e2.foes.includes(f)) this.refreshNext(f);
+  }
+  /** Temporizadores independentes da ação (determinísticos, em ticks). */
+  side(f, d) {
+    const e2 = this.enc;
+    if (d.ai === "chameleon" && this.tick >= (f.mem.formNext ?? Infinity)) {
+      f.mem.form = ((f.mem.form ?? 0) + 1) % CHAMELEON_FORMS.length;
+      f.mem.formNext = this.tick + (d.params.period ?? 400);
+      this.w.stats.formChanges++;
+      this.w.emit({ type: "FOE_FORM", tick: this.tick, foe: f.id, form: CHAMELEON_FORMS[f.mem.form].id });
+    }
+    if (d.ai === "vampire" && this.tick >= (f.mem.regenNext ?? Infinity)) {
+      f.mem.regenNext = this.tick + (d.params.regenEvery ?? 50);
+      if (f.hp < f.maxHp && this.tick - (f.mem.hitAt ?? -9999) >= (d.params.calm ?? 120)) {
+        const heal = Math.min(f.maxHp - f.hp, d.params.regen ?? 3);
+        f.hp += heal;
+        this.w.emit({ type: "FOE_HEAL", tick: this.tick, foe: f.id, amount: heal, hp: f.hp });
+      }
+    }
+    if (d.ai === "slime_king" && e2.phase === 2 && this.tick >= (f.mem.summonNext ?? Infinity)) {
+      f.mem.summonNext = this.tick + (d.params.summonEvery ?? 500);
+      const room = (d.params.addCap ?? 4) - this.aliveOf("slime_small");
+      const n = Math.min(d.params.adds ?? 2, room);
+      if (n > 0 && f.state !== "TELEGRAPHING") {
+        this.setState(f, "SUMMONING");
+        for (const [x, y] of this.nearFree(f.x, f.y, n)) this.spawn("slime_small", x, y, 60);
+        f.mem.act = Math.max(f.mem.act ?? 0, this.tick + 40);
+      }
+    }
+    if (d.ai === "skeleton_emperor") {
+      if (e2.phase === 2 && this.tick >= (f.mem.guardNext ?? Infinity)) {
+        f.mem.guardNext = this.tick + 1100;
+        const n = (d.params.guards ?? 2) - this.aliveOf("skeleton_guard");
+        if (n > 0) {
+          this.setState(f, "SUMMONING");
+          for (const [x, y] of this.nearFree(f.x, f.y, n)) this.spawn("skeleton_guard", x, y, 70);
+          f.mem.act = Math.max(f.mem.act ?? 0, this.tick + 40);
+        }
+      }
+      if (e2.phase === 3 && this.tick >= (f.mem.shieldNext ?? Infinity)) {
+        f.mem.shieldUntil = this.tick + (d.params.shieldFor ?? 200);
+        f.mem.shieldNext = f.mem.shieldUntil + (d.params.shieldEvery ?? 700);
+        this.w.emit({ type: "FOE_ADAPT", tick: this.tick, foe: f.id, adapt: "shield", on: true });
+      }
+      if ((f.mem.shieldUntil ?? 0) !== 0 && this.tick >= f.mem.shieldUntil) {
+        f.mem.shieldUntil = 0;
+        this.w.emit({ type: "FOE_ADAPT", tick: this.tick, foe: f.id, adapt: "shield", on: false });
+      }
+    }
+    if (d.ai === "hydra_boss" && e2.phase === 3 && this.tick >= (f.mem.syncNext ?? Infinity)) {
+      f.mem.syncNext = this.tick + (d.params.syncEvery ?? 800);
+      if (f.state !== "TELEGRAPHING") {
+        const cells = this.cross(e2.hx, e2.hy);
+        this.announce(
+          f,
+          "Ataque sincronizado",
+          cells,
+          d.params.syncWindup ?? 240,
+          Math.floor(d.damage * 12 / 10),
+          d.dtype
+        );
+        f.mem.act = this.tick + (d.params.syncWindup ?? 240) + d.recover;
+      }
+    }
+    if (d.ai === "mirror") this.mirrorWatch(f, d);
+    for (const fx of f.fx) {
+      while (fx.next !== 0 && fx.next <= this.tick && fx.next <= fx.until) {
+        fx.next += effectDef(fx.id).period;
+        if (fx.id === "burning") this.hitFoe(f, fx.power, "fire", false, false);
+        if (!this.enc?.foes.includes(f)) return;
+      }
+    }
+    if (f.fx.some((x) => x.until <= this.tick)) f.fx = f.fx.filter((x) => x.until > this.tick);
+  }
+  cross(x, y) {
+    return [
+      [x, y],
+      [x + 1, y],
+      [x - 1, y],
+      [x, y + 1],
+      [x, y - 1]
+    ];
+  }
+  /** Espelho Sombrio: reage só ao histórico recente (limitado) do que o aventureiro JÁ fez. */
+  mirrorWatch(f, d) {
+    const e2 = this.enc;
+    const win = d.params.window ?? 8;
+    const h = e2.hist.slice(-win);
+    const counts = /* @__PURE__ */ new Map();
+    for (const k of h) counts.set(k, (counts.get(k) ?? 0) + 1);
+    const active = (f.mem.adaptUntil ?? 0) > this.tick;
+    const distinct = new Set(h.slice(-4)).size;
+    if (active && distinct >= 3) {
+      f.mem.adaptUntil = 0;
+      f.mem.adaptCd = this.tick + 200;
+      this.w.stats.adaptBroken++;
+      this.w.rpgTouch();
+      this.w.emit({ type: "FOE_ADAPT", tick: this.tick, foe: f.id, adapt: "none", on: false });
+      return;
+    }
+    if (active || this.tick < (f.mem.adaptCd ?? 0)) return;
+    const need = d.params.need ?? 5;
+    let kind = null;
+    let type = "physical";
+    for (const [k, n] of counts) {
+      if (k === "attack" && n >= need) {
+        kind = "physical";
+        type = "physical";
+      } else if (k.startsWith("skill:") && n >= 3) {
+        const sk = k.slice(6);
+        const dm = this.w.skillDamageType(sk);
+        if (dm) {
+          kind = dm;
+          type = dm;
+        }
+      }
+    }
+    if (kind) {
+      f.mem.adaptType = DAMAGE_TYPES.indexOf(type);
+      f.mem.adaptUntil = this.tick + (d.params.lasts ?? 300);
+      this.w.emit({ type: "FOE_ADAPT", tick: this.tick, foe: f.id, adapt: type, on: true });
+    }
+  }
+  decide(f, d) {
+    const e2 = this.enc;
+    this.w.stats.decisions++;
+    const dist = this.dist(f);
+    const heroCell = [e2.hx, e2.hy];
+    const wait = (n, st = "IDLE") => {
+      this.setState(f, st);
+      f.mem.act = this.tick + n;
+    };
+    const chase = () => {
+      if (this.stepToward(f)) {
+        this.setState(f, "CHASING");
+        f.mem.act = this.tick + this.slow(f, d.moveEvery);
+      } else wait(20, "ALERT");
+    };
+    const melee = (cells = [heroCell], mult = 1e3, windup = d.windup) => {
+      if (dist > d.perception) return wait(50);
+      if (dist <= d.range) {
+        this.announce(f, "Ataque", cells, windup, Math.floor(d.damage * mult / 1e3), d.dtype);
+      } else chase();
+    };
+    switch (d.ai) {
+      case "melee":
+      case "splitter":
+        return melee();
+      case "chameleon": {
+        const form = CHAMELEON_FORMS[f.mem.form ?? 0];
+        if (dist > d.perception) return wait(50);
+        if (dist <= d.range)
+          this.announce(f, `Ataque ${form.name}`, [heroCell], d.windup, d.damage, form.dtype);
+        else chase();
+        return;
+      }
+      case "goblin": {
+        if (f.hp * 1e3 < f.maxHp * (d.params.fleeAt ?? 350)) f.mem.fleeing = 1;
+        if (f.mem.fleeing) {
+          this.setState(f, "RETREATING");
+          f.mem.fleeSteps = (f.mem.fleeSteps ?? 0) + 1;
+          const edge = f.x === 0 || f.y === 0 || f.x === e2.w - 1 || f.y === e2.h - 1;
+          if (f.mem.fleeSteps >= 4 && edge) return this.escape(f);
+          if (this.stepAway(f)) f.mem.act = this.tick + this.slow(f, d.moveEvery);
+          else if (dist <= d.range)
+            this.announce(f, "Desespero", [heroCell], d.windup, d.damage, d.dtype, { steal: 0 });
+          else f.mem.act = this.tick + this.slow(f, d.moveEvery);
+          return;
+        }
+        if (dist > d.perception) return wait(50);
+        if (dist <= d.range)
+          this.announce(f, "Facada", [heroCell], d.windup, d.damage, d.dtype, { steal: d.params.steal ?? 0 });
+        else chase();
+        return;
+      }
+      case "archer": {
+        const keep = d.params.keep ?? 3;
+        if (dist > d.perception) return wait(50);
+        if (dist < keep) {
+          if (this.stepAway(f)) {
+            this.setState(f, "RETREATING");
+            f.mem.act = this.tick + this.slow(f, d.moveEvery);
+          } else {
+            this.setState(f, "RECOVERING");
+            f.mem.act = this.tick + (d.params.stumble ?? 60);
+          }
+        } else if (dist <= d.range) this.announce(f, "Flecha", [heroCell], d.windup, d.damage, d.dtype);
+        else chase();
+        return;
+      }
+      case "alpha": {
+        const near = e2.foes.filter(
+          (x) => x.type === "wolf" && manhattan(x.x, x.y, f.x, f.y) <= (d.params.formation ?? 3)
+        ).length;
+        const inForm = near > 0 ? 1 : 0;
+        if ((f.mem.form ?? -1) !== inForm) {
+          f.mem.form = inForm;
+          this.w.emit({
+            type: "FOE_ADAPT",
+            tick: this.tick,
+            foe: f.id,
+            adapt: "formation",
+            on: inForm === 1
+          });
+        }
+        const mult = inForm ? 1e3 + (d.params.bonus ?? 0) : 1e3 + (d.params.alone ?? 0);
+        const windup = inForm ? Math.floor(d.windup * 8 / 10) : d.windup;
+        return melee([heroCell], mult, windup);
+      }
+      case "vampire": {
+        if (dist > d.perception) return wait(50);
+        if (dist <= d.range)
+          this.announce(f, "Mordida", [heroCell], d.windup, d.damage, d.dtype, {
+            drain: d.params.drain ?? 1e3
+          });
+        else chase();
+        return;
+      }
+      case "spider": {
+        if (this.tick < (f.mem.retreatUntil ?? 0)) {
+          if (this.stepAway(f)) {
+            this.setState(f, "RETREATING");
+            f.mem.act = this.tick + this.slow(f, d.moveEvery);
+          } else wait(30, "RETREATING");
+          return;
+        }
+        if (dist > d.perception) return wait(50);
+        if (dist <= d.range)
+          this.announce(f, "Mordida venenosa", [heroCell], d.windup, d.damage, d.dtype, {
+            poison: d.params.poison ?? 3
+          });
+        else chase();
+        return;
+      }
+      case "mirror":
+        return melee();
+      case "head":
+      case "hydra_boss": {
+        if (dist <= d.range) this.announce(f, "Mordida da Hidra", [heroCell], d.windup, d.damage, d.dtype);
+        else wait(50);
+        return;
+      }
+      case "slime_king": {
+        if (e2.phase === 3) {
+          f.mem.cyc = (f.mem.cyc ?? 0) + 1;
+          if (f.mem.cyc % 3 === 0) {
+            const r = d.params.shockRadius ?? 2;
+            const cells = [];
+            for (let x = f.x - r; x <= f.x + r; x++)
+              for (let y = f.y - r; y <= f.y + r; y++) if (manhattan(x, y, f.x, f.y) <= r) cells.push([x, y]);
+            f.mem.recoverOverride = d.params.shockRecover ?? 150;
+            f.mem.exposeNext = 1;
+            this.announce(
+              f,
+              "Onda de choque",
+              cells,
+              d.params.shockWindup ?? 200,
+              Math.floor(d.damage * 15 / 10),
+              "physical"
+            );
+            return;
+          }
+        }
+        return melee();
+      }
+      case "skeleton_emperor": {
+        if (e2.phase === 3) {
+          const cells = [];
+          for (let x = 0; x < e2.w; x++) cells.push([x, e2.hy]);
+          for (let y = 0; y < e2.h; y++) if (y !== e2.hy) cells.push([e2.hx, y]);
+          f.mem.recoverOverride = 120;
+          this.announce(
+            f,
+            "Raio necrom\xE2ntico",
+            cells,
+            d.params.boltWindup ?? 220,
+            Math.floor(d.damage * 12 / 10),
+            "arcane"
+          );
+          return;
+        }
+        return melee();
+      }
+    }
+  }
+  // ---------- passo do relógio ----------
+  /** Próximo tick em que algo acontece neste encontro (Infinity se nada). */
+  due() {
+    const e2 = this.enc;
+    if (!e2) return Infinity;
+    let n = Infinity;
+    for (const f of e2.foes) n = Math.min(n, f.next);
+    for (const t2 of e2.tele) n = Math.min(n, t2.impact);
+    for (const t2 of e2.timers) n = Math.min(n, t2.at);
+    if (e2.status === "PHASE_TRANSITION") n = Math.min(n, e2.until);
+    return n;
+  }
+  step() {
+    let e2 = this.enc;
+    if (!e2) return;
+    const tick = this.tick;
+    if (e2.status === "PHASE_TRANSITION" && tick >= e2.until) this.endTransition();
+    const due = e2.timers.filter((t2) => t2.at <= tick).sort((a, b) => a.at - b.at || a.seq - b.seq);
+    for (const t2 of due) {
+      if (!this.enc) return;
+      if (!this.free(t2.x, t2.y)) {
+        t2.at = tick + 20;
+        continue;
+      }
+      e2.timers = e2.timers.filter((x) => x !== t2);
+      const d = monsterDef(t2.type);
+      const f = this.spawn(t2.type, t2.x, t2.y, 60);
+      if (f) {
+        f.hp = Math.max(1, Math.floor(f.maxHp * (d.params.regrowHp ?? 500) / 1e3));
+        if (d.ai === "hydra_boss" && e2.phase === 3) f.mem.syncNext = tick + (d.params.syncEvery ?? 800);
+        this.w.emit({ type: "FOE_HEAL", tick, foe: f.id, amount: f.hp, hp: f.hp });
+      }
+    }
+    const hits = e2.tele.filter((t2) => t2.impact <= tick).sort((a, b) => a.impact - b.impact || a.id - b.id);
+    for (const t2 of hits) {
+      if (!this.enc) return;
+      if (e2.tele.includes(t2)) this.resolve(t2);
+    }
+    for (const id of e2.foes.map((f) => f.id).sort((a, b) => a - b)) {
+      if (!this.enc) return;
+      const f = e2.foes.find((x) => x.id === id);
+      if (f && f.next <= tick) this.runFoe(f);
+    }
+    e2 = this.enc ?? void 0;
+    if (e2) this.checkWin();
+  }
+  // ---------- ações do aventureiro ----------
+  note(kind) {
+    const e2 = this.enc;
+    e2.hist.push(kind);
+    if (e2.hist.length > ENC_LIMITS.history) e2.hist.shift();
+  }
+  fail(ticks) {
+    this.enc.run.invalid++;
+    this.w.stats.invalidAttacks++;
+    return { ok: false, ticks };
+  }
+  /** Alvo nomeado ou, sem nome, o mais próximo dentro do alcance (empate: menor id). */
+  pick(range, id) {
+    const e2 = this.enc;
+    if (!e2) return null;
+    if (id !== void 0) {
+      const f = this.foe(id);
+      return f && this.dist(f) <= range ? f : null;
+    }
+    let best = null;
+    for (const f of [...e2.foes].sort((a, b) => a.id - b.id))
+      if (this.dist(f) <= range && (!best || this.dist(f) < this.dist(best))) best = f;
+    return best;
+  }
+  attack(id) {
+    const e2 = this.enc;
+    const f = this.pick(1, id);
+    if (!f) {
+      this.w.emit({ type: "ATTACK_FAILED", tick: this.tick, x: e2.hx, y: e2.hy });
+      return this.fail(this.w.scale(CONFIG.costs.attackMiss));
+    }
+    const roll = rollCrit(this.w.stat("critChance"), e2.rng);
+    e2.rng = roll.rng;
+    const base = this.w.stat("attack");
+    const raw = roll.crit ? withCrit(base, this.w.stat("critMultiplier")) : base;
+    this.note("attack");
+    this.w.emit({ type: "HERO_STRIKE", tick: this.tick, foe: f.id, skill: "" });
+    this.hitFoe(f, raw, "physical", roll.crit);
+    e2.lastTarget = f.id;
+    this.w.refreshRpg();
+    return { ok: true, ticks: this.w.act(CONFIG.costs.attack) };
+  }
+  move(dir) {
+    const e2 = this.enc;
+    const [dx, dy] = DIRS[dir];
+    const nx = e2.hx + dx;
+    const ny = e2.hy + dy;
+    if (!this.free(nx, ny)) return this.fail(CONFIG.costs.invalid);
+    const from = { x: e2.hx, y: e2.hy };
+    e2.hx = nx;
+    e2.hy = ny;
+    e2.run.moves++;
+    this.note("move");
+    this.w.emit({ type: "HERO_MOVED", tick: this.tick, from, to: { x: nx, y: ny }, kind: "move" });
+    return { ok: true, ticks: this.w.act(CONFIG.costs.move, this.w.gear.moveCut) };
+  }
+  canMove(dir) {
+    const e2 = this.enc;
+    if (!e2) return false;
+    const [dx, dy] = DIRS[dir];
+    return this.free(e2.hx + dx, e2.hy + dy);
+  }
+  dodgeBlock() {
+    if (!this.enc) return "no_encounter";
+    if (!this.w.has("dodge")) return "locked";
+    if (this.w.cooldownLeft("dodge") > 0) return "cooldown";
+    return null;
+  }
+  dodge(dir) {
+    if (this.dodgeBlock() !== null) return { ok: false, ticks: CONFIG.costs.invalid };
+    const e2 = this.enc;
+    const D = ENC_LIMITS.dodge;
+    const [dx, dy] = DIRS[dir];
+    let n = 0;
+    while (n < D.distance && this.free(e2.hx + dx * (n + 1), e2.hy + dy * (n + 1))) n++;
+    if (n === 0) return this.fail(CONFIG.costs.invalid);
+    const from = { x: e2.hx, y: e2.hy };
+    e2.hx += dx * n;
+    e2.hy += dy * n;
+    e2.invulnUntil = this.tick + D.invulnerable;
+    this.s.skills.cd.dodge = this.tick + D.cooldown;
+    e2.run.dodges++;
+    this.w.stats.dodges++;
+    this.w.rpgTouch();
+    this.note("dodge");
+    this.w.emit({ type: "HERO_MOVED", tick: this.tick, from, to: { x: e2.hx, y: e2.hy }, kind: "dodge" });
+    return { ok: true, ticks: D.ticks };
+  }
+  /** Investida: avança em linha reta até ficar ao lado do alvo (alcance 3, caminho livre) e golpeia. */
+  chargeBlock(id) {
+    const e2 = this.enc;
+    if (!e2) return "no_enemy";
+    const f = id !== void 0 ? this.foe(id) : this.pick(99);
+    if (!f) return "no_enemy";
+    const dist = this.dist(f);
+    if (dist < 2 || dist > ENC_LIMITS.charge.reach) return "range";
+    if (f.x !== e2.hx && f.y !== e2.hy) return "range";
+    const sx = Math.sign(f.x - e2.hx);
+    const sy = Math.sign(f.y - e2.hy);
+    for (let i = 1; i < dist; i++) if (!this.free(e2.hx + sx * i, e2.hy + sy * i)) return "path";
+    return null;
+  }
+  charge(id, raw, crit, dtype) {
+    const e2 = this.enc;
+    const f = id !== void 0 ? this.foe(id) : this.pick(ENC_LIMITS.charge.reach);
+    const dist = this.dist(f);
+    const sx = Math.sign(f.x - e2.hx);
+    const sy = Math.sign(f.y - e2.hy);
+    const from = { x: e2.hx, y: e2.hy };
+    e2.hx += sx * (dist - 1);
+    e2.hy += sy * (dist - 1);
+    this.w.stats.charges++;
+    this.note("skill:charge");
+    this.w.emit({ type: "HERO_MOVED", tick: this.tick, from, to: { x: e2.hx, y: e2.hy }, kind: "charge" });
+    this.hitFoe(f, raw, dtype, crit);
+    e2.lastTarget = f.id;
+    this.w.refreshRpg();
+  }
+  /** Habilidade de dano (chamada por World.cast já com mana paga). */
+  castDamage(f, raw, dtype, crit, skill, effect) {
+    const e2 = this.enc;
+    this.note(`skill:${skill}`);
+    e2.run.casts++;
+    e2.run.skills[skill] = (e2.run.skills[skill] ?? 0) + 1;
+    this.w.emit({ type: "HERO_STRIKE", tick: this.tick, foe: f.id, skill });
+    this.hitFoe(f, raw, dtype, crit);
+    e2.lastTarget = f.id;
+    if (effect && this.enc?.foes.includes(f)) this.foeEffect(f, effect.effect, effect.power, effect.duration);
+    this.w.refreshRpg();
+  }
+  noteSelfCast(skill) {
+    const e2 = this.enc;
+    if (!e2) return;
+    this.note(`skill:${skill}`);
+    e2.run.casts++;
+    e2.run.skills[skill] = (e2.run.skills[skill] ?? 0) + 1;
+  }
+  noteItem() {
+    const e2 = this.enc;
+    if (!e2) return;
+    this.note("item");
+    e2.run.potions++;
+  }
+  foeEffect(f, id, power, duration) {
+    const def = effectDef(id);
+    if (!def) return;
+    const until = this.tick + (duration ?? def.duration);
+    const cur = f.fx.find((x) => x.id === id);
+    if (cur) {
+      cur.until = Math.max(cur.until, until);
+      cur.power = Math.max(cur.power, power);
+    } else f.fx.push({ id, until, next: def.period ? this.tick + def.period : 0, power });
+    this.w.emit({ type: "EFFECT_APPLIED", tick: this.tick, effect: id, until });
+    this.refreshNext(f);
+  }
+  // ---------- sensores ----------
+  heads() {
+    const e2 = this.enc;
+    if (!e2) return [];
+    return e2.foes.filter((f) => {
+      const a = monsterDef(f.type).ai;
+      return a === "head" || a === "hydra_boss";
+    });
+  }
+  bossFoe() {
+    const e2 = this.enc;
+    if (!e2) return null;
+    return e2.foes.find((f) => monsterDef(f.type).boss) ?? null;
+  }
+  bossHealth() {
+    const e2 = this.enc;
+    const d = e2 ? encounterDef(e2.id) : void 0;
+    if (!e2 || !d || !d.boss) return null;
+    if (d.win === "heads") return this.heads().reduce((a, f) => a + f.hp, 0);
+    return this.bossFoe()?.hp ?? 0;
+  }
+  incoming() {
+    const e2 = this.enc;
+    return e2 ? [...e2.tele].sort((a, b) => a.impact - b.impact || a.id - b.id) : [];
+  }
+};
+
+// packages/engine/src/tech.ts
+var t = (id, name, category, cost, requires, description, extra = {}) => ({
+  id,
+  name,
+  category,
+  description,
+  requires,
+  cost: { coins: cost, ...extra.jelly ? { jelly: extra.jelly } : {}, ...extra.materials ?? {} },
+  ...extra.minLevel ? { minLevel: extra.minLevel } : {},
+  unlocksFunctions: extra.unlocksFunctions ?? [],
+  unlocksSyntax: extra.unlocksSyntax ?? [],
+  ...extra.arena ? { arena: extra.arena } : {}
+});
+var TECHS = [
+  t("attack", "Ataque", "fundamentos", 0, [], "Ordena que o guerreiro golpeie o inimigo com a espada.", {
+    unlocksFunctions: ["attack"]
+  }),
+  t(
+    "collect",
+    "Coleta",
+    "fundamentos",
+    1,
+    ["attack"],
+    "Recolhe moedas e gelatina deixadas pelos inimigos derrotados.",
+    { unlocksFunctions: ["collect"] }
+  ),
+  t(
+    "while",
+    "Automa\xE7\xE3o b\xE1sica: while",
+    "fundamentos",
+    5,
+    ["collect"],
+    "Repete um bloco de c\xF3digo enquanto a condi\xE7\xE3o for verdadeira.",
+    { unlocksSyntax: ["while"] }
+  ),
+  t(
+    "enemy_sense",
+    "Sensor de inimigo",
+    "exploracao",
+    8,
+    ["while"],
+    "Perguntar antes de agir: h\xE1 um slime aqui? D\xE1 para atacar? H\xE1 algo para coletar?",
+    {
+      unlocksFunctions: [
+        "enemy_nearby",
+        "can_attack",
+        "can_collect",
+        "get_enemy_type",
+        "get_enemy_health",
+        "Enemy"
+      ]
+    }
+  ),
+  t(
+    "if",
+    "Condicional: if",
+    "logica",
+    12,
+    ["enemy_sense"],
+    "Executa um bloco somente quando uma condi\xE7\xE3o \xE9 verdadeira.",
+    { unlocksSyntax: ["if"] }
+  ),
+  t(
+    "movement",
+    "Movimenta\xE7\xE3o",
+    "exploracao",
+    15,
+    ["while"],
+    "Move o guerreiro entre as c\xE9lulas da arena com move(dire\xE7\xE3o).",
+    {
+      unlocksFunctions: ["move", "can_move", "North", "East", "South", "West"]
+    }
+  ),
+  t(
+    "else_elif",
+    "Alternativas: else e elif",
+    "logica",
+    20,
+    ["if", "movement"],
+    "Escolhe entre v\xE1rios caminhos: se n\xE3o for isto, tente aquilo.",
+    { unlocksSyntax: ["else"] }
+  ),
+  t(
+    "arena2",
+    "Arena 2\xD72",
+    "exploracao",
+    25,
+    ["movement"],
+    "Expande a arena para 4 c\xE9lulas, cada uma com seu pr\xF3prio slime.",
+    { arena: 2, jelly: 5 }
+  ),
+  t("variables", "Vari\xE1veis", "logica", 30, ["movement"], "Guarda valores com nome para usar depois.", {
+    unlocksSyntax: ["variables"]
+  }),
+  t(
+    "compare",
+    "Compara\xE7\xF5es",
+    "logica",
+    35,
+    ["variables", "if"],
+    "Compara valores: ==, !=, <, >, <=, >=, in.",
+    { unlocksSyntax: ["compare"] }
+  ),
+  t(
+    "for_range",
+    "Repeti\xE7\xE3o: for e range",
+    "logica",
+    45,
+    ["while"],
+    "Repete um n\xFAmero conhecido de vezes, ou percorre uma sequ\xEAncia.",
+    { unlocksSyntax: ["for"], unlocksFunctions: ["range"] }
+  ),
+  t(
+    "math",
+    "Matem\xE1tica b\xE1sica",
+    "logica",
+    50,
+    ["variables", "for_range"],
+    "Soma, subtra\xE7\xE3o, multiplica\xE7\xE3o, divis\xE3o, m\xF3dulo e pot\xEAncia.",
+    { unlocksSyntax: ["math"] }
+  ),
+  t(
+    "pos_sense",
+    "Sensores de posi\xE7\xE3o",
+    "exploracao",
+    60,
+    ["movement", "compare"],
+    "Descobre onde o guerreiro est\xE1 e qual o tamanho da arena.",
+    {
+      unlocksFunctions: ["get_position", "get_pos_x", "get_pos_y", "get_width", "get_height"]
+    }
+  ),
+  t("arena3", "Arena 3\xD73", "exploracao", 75, ["arena2", "for_range"], "Expande a arena para 9 c\xE9lulas.", {
+    arena: 3,
+    jelly: 15
+  }),
+  t(
+    "bool_ops",
+    "Operadores booleanos",
+    "logica",
+    85,
+    ["if", "compare"],
+    "Combina condi\xE7\xF5es com and, or e not.",
+    { unlocksSyntax: ["bool"] }
+  ),
+  t(
+    "flow",
+    "Controle de fluxo: break e continue",
+    "logica",
+    100,
+    ["if", "for_range"],
+    "Sai de um loop (break) ou pula para a pr\xF3xima volta (continue).",
+    { unlocksSyntax: ["flow"] }
+  ),
+  t(
+    "functions",
+    "Fun\xE7\xF5es",
+    "modularizacao",
+    120,
+    ["variables", "for_range", "if"],
+    "D\xE1 nome a um bloco de c\xF3digo para reutiliz\xE1-lo.",
+    { unlocksSyntax: ["def"] }
+  ),
+  t(
+    "params",
+    "Par\xE2metros",
+    "modularizacao",
+    150,
+    ["functions"],
+    "Entrega valores a uma fun\xE7\xE3o quando ela \xE9 chamada.",
+    { unlocksSyntax: ["params"] }
+  ),
+  t(
+    "returns",
+    "Retornos",
+    "modularizacao",
+    180,
+    ["functions"],
+    "Uma fun\xE7\xE3o devolve um resultado com return.",
+    { unlocksSyntax: ["return"] }
+  ),
+  t("arena4", "Arena 4\xD74", "exploracao", 200, ["arena3"], "Expande a arena para 16 c\xE9lulas.", {
+    arena: 4,
+    jelly: 40,
+    minLevel: 3
+  }),
+  t(
+    "lists",
+    "Listas",
+    "dados",
+    220,
+    ["variables", "for_range"],
+    "Guarda v\xE1rios valores em ordem; cresce com append().",
+    { unlocksSyntax: ["list"], unlocksFunctions: ["len"] }
+  ),
+  t(
+    "tuples",
+    "Tuplas",
+    "dados",
+    250,
+    ["variables"],
+    "Agrupa valores que n\xE3o mudam, como uma posi\xE7\xE3o (x, y).",
+    { unlocksSyntax: ["tuple"] }
+  ),
+  t("dicts", "Dicion\xE1rios", "dados", 300, ["variables", "lists"], "Associa chaves a valores.", {
+    unlocksSyntax: ["dict"]
+  }),
+  t(
+    "sets",
+    "Conjuntos",
+    "dados",
+    350,
+    ["lists", "tuples", "pos_sense"],
+    "Guarda itens \xFAnicos e responde r\xE1pido: j\xE1 vi isto?",
+    { unlocksSyntax: ["set"], unlocksFunctions: ["set"] }
+  ),
+  t("arena5", "Arena 5\xD75", "exploracao", 400, ["arena4"], "Expande a arena para 25 c\xE9lulas.", {
+    arena: 5,
+    jelly: 80,
+    minLevel: 4
+  }),
+  t("arena8", "Arena 8\xD78", "exploracao", 800, ["arena5"], "Expande a arena para 64 c\xE9lulas.", {
+    arena: 8,
+    jelly: 200,
+    minLevel: 6
+  }),
+  t(
+    "print_tech",
+    "Diagn\xF3stico: print",
+    "infra",
+    10,
+    ["while"],
+    "Escreve mensagens no console para entender seu c\xF3digo.",
+    { unlocksFunctions: ["print"] }
+  ),
+  t(
+    "resource_sense",
+    "Sensores de recursos",
+    "infra",
+    30,
+    ["variables", "compare"],
+    "Consulta moedas, gelatina, n\xEDvel, experi\xEAncia e vida.",
+    {
+      unlocksFunctions: [
+        "get_gold",
+        "get_resource",
+        "get_level",
+        "get_experience",
+        "get_health",
+        "get_max_health",
+        "Resource"
+      ]
+    }
+  ),
+  t(
+    "time_sense",
+    "Informa\xE7\xF5es temporais",
+    "infra",
+    40,
+    ["while"],
+    "Consulta o rel\xF3gio simulado e espera sem gastar a\xE7\xF5es.",
+    { unlocksFunctions: ["get_tick", "wait"] }
+  ),
+  t("swift1", "Reflexos I", "infra", 150, ["while"], "Ataque, coleta e movimento 20% mais r\xE1pidos.", {
+    jelly: 20
+  }),
+  t(
+    "swift2",
+    "Reflexos II",
+    "infra",
+    400,
+    ["swift1"],
+    "Ataque, coleta e movimento 40% mais r\xE1pidos no total.",
+    { jelly: 60, minLevel: 3 }
+  ),
+  // ---------- implementação 03: invocação, criaturas e sensores ----------
+  t(
+    "tile_clear",
+    "Limpeza de c\xE9lulas",
+    "invocacao",
+    30,
+    ["if"],
+    "Limpa uma c\xE9lula: tira o slime para abrir espa\xE7o a invoca\xE7\xF5es, ou devolve a c\xE9lula aos slimes.",
+    {
+      jelly: 5,
+      unlocksFunctions: ["clear_tile"]
+    }
+  ),
+  t(
+    "summon_basic",
+    "Invoca\xE7\xE3o b\xE1sica",
+    "invocacao",
+    40,
+    ["tile_clear"],
+    "Invoca criaturas em c\xE9lulas limpas, pagando materiais de outras criaturas.",
+    {
+      jelly: 10,
+      unlocksFunctions: ["summon", "can_summon"]
+    }
+  ),
+  t(
+    "skeleton",
+    "Esqueleto",
+    "invocacao",
+    60,
+    ["summon_basic"],
+    "Invoca Esqueletos: fortes quando juntos, rendem ossos.",
+    { jelly: 15 }
+  ),
+  t(
+    "circle",
+    "C\xEDrculos m\xE1gicos",
+    "invocacao",
+    90,
+    ["skeleton"],
+    "Prepara a c\xE9lula com um c\xEDrculo m\xE1gico, exigido pelos elementais e construtos.",
+    {
+      materials: { bones: 10 },
+      unlocksFunctions: ["prepare_circle"]
+    }
+  ),
+  t(
+    "tile_sense",
+    "Tipo de superf\xEDcie",
+    "exploracao",
+    40,
+    ["circle", "compare"],
+    "Pergunta se a c\xE9lula \xE9 pedra comum ou c\xEDrculo m\xE1gico.",
+    {
+      unlocksFunctions: ["get_tile_type", "Tile"]
+    }
+  ),
+  t(
+    "cost_sense",
+    "Consulta de custos",
+    "exploracao",
+    60,
+    ["summon_basic", "dicts", "resource_sense"],
+    "Descobre quanto custa invocar uma criatura, como um dicion\xE1rio.",
+    {
+      unlocksFunctions: ["get_cost"]
+    }
+  ),
+  t(
+    "crystal",
+    "Elemental de Cristal",
+    "invocacao",
+    120,
+    ["circle"],
+    "Invoca Elementais de Cristal: exigem c\xEDrculo, gelatina e ossos; rendem cristais.",
+    {
+      materials: { bones: 15 }
+    }
+  ),
+  t(
+    "creature_state",
+    "Estado de criatura",
+    "exploracao",
+    100,
+    ["crystal", "compare"],
+    "Consulta o estado da criatura: materializando, pronta, defeituosa, derrotada.",
+    {
+      materials: { crystals: 5 },
+      unlocksFunctions: ["get_enemy_state", "EnemyState"]
+    }
+  ),
+  t(
+    "golem",
+    "Golem de Fus\xE3o",
+    "invocacao",
+    180,
+    ["creature_state", "arena2", "for_range"],
+    "Invoca Golens, que podem falhar ao materializar e se fundir em quadrados completos.",
+    {
+      materials: { crystals: 15 }
+    }
+  ),
+  t(
+    "fusion_sense",
+    "Estado de fus\xE3o",
+    "exploracao",
+    150,
+    ["golem"],
+    "Pergunta se o golem atual \xE9 parte de uma fus\xE3o e qual o tamanho.",
+    {
+      materials: { crystals: 10 },
+      unlocksFunctions: ["is_fused", "get_fusion_size"]
+    }
+  ),
+  t(
+    "measure",
+    "Medi\xE7\xE3o",
+    "exploracao",
+    200,
+    ["creature_state", "compare"],
+    "Mede a intensidade ou o valor r\xFAnico da criatura atual.",
+    {
+      materials: { crystals: 15 },
+      unlocksFunctions: ["measure"]
+    }
+  ),
+  t(
+    "measure_adjacent",
+    "Medi\xE7\xE3o adjacente",
+    "exploracao",
+    200,
+    ["measure"],
+    "Mede a criatura de uma c\xE9lula vizinha: measure(North).",
+    {
+      materials: { crystals: 15 }
+    }
+  ),
+  t(
+    "energy",
+    "Elemental de Energia",
+    "invocacao",
+    250,
+    ["measure", "arena3"],
+    "Invoca Elementais de Energia: cada um com sua intensidade arcana.",
+    {
+      materials: { crystals: 20 }
+    }
+  ),
+  t(
+    "swap",
+    "Troca de criaturas",
+    "exploracao",
+    150,
+    ["measure"],
+    "Troca a criatura atual com a vizinha: swap(dire\xE7\xE3o).",
+    {
+      materials: { crystals: 10 },
+      unlocksFunctions: ["swap"]
+    }
+  ),
+  t(
+    "rune",
+    "Guardi\xE3o R\xFAnico",
+    "invocacao",
+    350,
+    ["swap", "golem"],
+    "Invoca Guardi\xF5es R\xFAnicos. Um tabuleiro ordenado dispara uma rea\xE7\xE3o em cadeia.",
+    {
+      materials: { crystals: 20, cores: 10 }
+    }
+  ),
+  t(
+    "resonance",
+    "Resson\xE2ncia",
+    "exploracao",
+    300,
+    ["crystal", "tuples", "golem"],
+    "Descobre a sinergia exigida por um Elemental de Cristal.",
+    {
+      materials: { crystals: 15, cores: 10 },
+      unlocksFunctions: ["get_synergy"]
+    }
+  ),
+  t(
+    "energy_control",
+    "Controle de energia",
+    "energia",
+    200,
+    ["energy", "resource_sense"],
+    "Gasta energia arcana para agir mais r\xE1pido. Libera o modo de consumo, is_energy_active() e get_capacity().",
+    {
+      materials: { energy: 30 },
+      unlocksFunctions: ["set_energy_mode", "is_energy_active", "get_capacity", "EnergyMode"]
+    }
+  ),
+  t(
+    "energy_reserve",
+    "Reserva energ\xE9tica",
+    "energia",
+    150,
+    ["energy_control", "rune"],
+    "Define uma reserva m\xEDnima que o consumo autom\xE1tico nunca toca: set_energy_reserve(n).",
+    {
+      materials: { runes: 5 },
+      unlocksFunctions: ["set_energy_reserve"]
+    }
+  ),
+  t(
+    "econ_stats",
+    "Estat\xEDsticas econ\xF4micas",
+    "economia",
+    150,
+    ["crystal", "resource_sense"],
+    "Abre o painel de Economia: produ\xE7\xE3o, consumo, saldo, desperd\xEDcio e melhorias repet\xEDveis.",
+    {
+      materials: { crystals: 5 }
+    }
+  ),
+  t(
+    "holy_spring",
+    "Fonte sagrada",
+    "agua",
+    180,
+    ["crystal", "resource_sense"],
+    "Uma fonte gera \xE1gua sagrada sozinha enquanto o tempo simulado corre (1 a cada 200 ticks, at\xE9 a capacidade).",
+    {
+      materials: { crystals: 15 },
+      unlocksFunctions: ["get_capacity"]
+    }
+  ),
+  t(
+    "holy_apply",
+    "Aplica\xE7\xE3o de \xE1gua",
+    "agua",
+    100,
+    ["holy_spring"],
+    "Aplica \xE1gua sagrada na c\xE9lula atual: use_holy_water(). A b\xEAn\xE7\xE3o acelera a materializa\xE7\xE3o.",
+    {
+      materials: { crystals: 5 },
+      unlocksFunctions: ["use_holy_water"]
+    }
+  ),
+  t(
+    "blessing_sense",
+    "Sensor de b\xEAn\xE7\xE3o",
+    "agua",
+    120,
+    ["holy_apply", "golem", "if"],
+    "L\xEA a b\xEAn\xE7\xE3o da c\xE9lula atual: get_blessing().",
+    {
+      materials: { cores: 5 },
+      unlocksFunctions: ["get_blessing"]
+    }
+  ),
+  t(
+    "catalysts",
+    "Catalisadores arcanos",
+    "catalisadores",
+    250,
+    ["skeleton", "crystal"],
+    "Fabrica catalisadores (craft_catalyst) e os usa para acelerar uma materializa\xE7\xE3o (use_catalyst). Cada uso acumula corrup\xE7\xE3o.",
+    {
+      jelly: 20,
+      materials: { bones: 10 },
+      unlocksFunctions: ["craft_catalyst", "use_catalyst"]
+    }
+  ),
+  t(
+    "corruption_sense",
+    "Detec\xE7\xE3o de corrup\xE7\xE3o",
+    "corrupcao",
+    200,
+    ["catalysts", "compare"],
+    "L\xEA a corrup\xE7\xE3o: is_corrupted() e get_corruption().",
+    {
+      materials: { crystals: 10 },
+      unlocksFunctions: ["is_corrupted", "get_corruption"]
+    }
+  ),
+  t(
+    "auto_research",
+    "Pesquisa automatizada",
+    "economia",
+    500,
+    ["econ_stats", "compare", "rune"],
+    "Pesquisa conhecimento pelo c\xF3digo: is_unlocked, can_unlock, get_unlock_cost e unlock, com a mesma valida\xE7\xE3o da \xC1rvore.",
+    {
+      materials: { runes: 20 },
+      unlocksFunctions: ["is_unlocked", "can_unlock", "get_unlock_cost", "unlock", "Technology"]
+    }
+  ),
+  t(
+    "vitals",
+    "Sinais vitais",
+    "rpg",
+    50,
+    ["resource_sense"],
+    "Pergunta se o aventureiro est\xE1 vivo: is_alive(). get_health() e get_max_health() passam a refletir a vida real.",
+    { unlocksFunctions: ["is_alive"] }
+  ),
+  t(
+    "mana_sense",
+    "Sensor de mana",
+    "rpg",
+    80,
+    ["vitals", "if"],
+    "Consulta a mana atual e m\xE1xima: get_mana() e get_max_mana().",
+    { unlocksFunctions: ["get_mana", "get_max_mana"] }
+  ),
+  t(
+    "stat_sense",
+    "Atributos",
+    "rpg",
+    120,
+    ["vitals", "if"],
+    "Consulta qualquer atributo do aventureiro: get_stat(Stat.Attack).",
+    { unlocksFunctions: ["get_stat", "Stat"] }
+  ),
+  t(
+    "training_field",
+    "Campo de treinamento",
+    "rpg",
+    150,
+    ["vitals", "enemy_sense", "if"],
+    "Entra no campo de treinamento (enter_training) e sai dele (leave_training). L\xE1 os inimigos atacam de volta; na arena de produ\xE7\xE3o nada muda.",
+    { unlocksFunctions: ["enter_training", "leave_training", "is_training"] }
+  ),
+  t(
+    "rest",
+    "Descanso",
+    "rpg",
+    120,
+    ["training_field"],
+    "rest(): fora do treino, gasta 100 ticks para recuperar 10% da vida e da mana m\xE1ximas.",
+    { unlocksFunctions: ["rest"] }
+  ),
+  t(
+    "enemy_analysis",
+    "An\xE1lise de inimigo",
+    "rpg",
+    180,
+    ["training_field", "stat_sense"],
+    "L\xEA vida m\xE1xima, ataque e resist\xEAncias do inimigo: get_enemy_max_health(), get_enemy_attack(), get_enemy_resistance(DamageType.X).",
+    {
+      unlocksFunctions: ["get_enemy_max_health", "get_enemy_attack", "get_enemy_resistance", "DamageType"]
+    }
+  ),
+  t(
+    "equipment",
+    "Equipamentos",
+    "rpg",
+    60,
+    ["vitals", "if"],
+    "Equipa e desequipa pe\xE7as: equip(), unequip(), get_equipped(), get_equipment(). Os atributos mudam de verdade.",
+    {
+      unlocksFunctions: ["equip", "unequip", "get_equipped", "get_equipment", "Slot"]
+    }
+  ),
+  t(
+    "skill_basics",
+    "Habilidades b\xE1sicas",
+    "rpg",
+    80,
+    ["mana_sense", "training_field", "if"],
+    "cast(), can_cast(), get_cooldown(): Golpe Poderoso e Guarda. Gastam mana e t\xEAm recarga em ticks.",
+    { unlocksFunctions: ["cast", "can_cast", "get_cooldown", "Skill"] }
+  ),
+  t(
+    "skill_magic",
+    "Habilidades m\xE1gicas",
+    "rpg",
+    120,
+    ["skill_basics", "enemy_analysis"],
+    "Corte Arcano, Impacto de Fogo, Golpe Congelante e Descarga El\xE9trica: dano elemental que depende da resist\xEAncia do inimigo.",
+    {}
+  ),
+  t(
+    "skill_support",
+    "Habilidades de apoio",
+    "rpg",
+    110,
+    ["skill_basics", "rest"],
+    "Cura, F\xFAria e Barreira Arcana: sustentam o aventureiro durante o combate.",
+    {}
+  ),
+  t(
+    "effect_sense",
+    "Sensor de efeitos",
+    "rpg",
+    70,
+    ["skill_basics", "stat_sense"],
+    "has_effect() e get_effect_duration(): saiba o que est\xE1 ativo em voc\xEA e no inimigo.",
+    { unlocksFunctions: ["has_effect", "get_effect_duration", "Effect"] }
+  ),
+  t(
+    "crafting",
+    "Fabrica\xE7\xE3o",
+    "rpg",
+    100,
+    ["equipment", "resource_sense"],
+    "craft(), can_craft(), get_recipe_cost(): fabrica pe\xE7as de equipamento com gelatina, ossos, cristais, n\xFAcleos, runas e ess\xEAncia.",
+    { unlocksFunctions: ["craft", "can_craft", "get_recipe_cost", "Recipe"] }
+  ),
+  t(
+    "alchemy",
+    "Alquimia",
+    "rpg",
+    90,
+    ["crafting", "mana_sense"],
+    "Po\xE7\xF5es e elixires: get_item_count(), can_use_item(), use_item(). S\xF3 s\xE3o consumidos por c\xF3digo.",
+    { unlocksFunctions: ["get_item_count", "can_use_item", "use_item", "Item"] }
+  ),
+  t(
+    "gear_upgrade",
+    "Aprimoramento",
+    "rpg",
+    110,
+    ["crafting", "item_sense"],
+    "upgrade_item() e get_item_level(): +1 a +5, cada n\xEDvel custa mais e d\xE1 +12% nos atributos da pe\xE7a.",
+    { unlocksFunctions: ["upgrade_item", "get_item_level"] }
+  ),
+  t(
+    "recycling",
+    "Reciclagem",
+    "rpg",
+    80,
+    ["crafting", "item_sense"],
+    "recycle_item(): desmonta uma pe\xE7a fora de uso e devolve parte dos materiais.",
+    { unlocksFunctions: ["recycle_item"] }
+  ),
+  t(
+    "enchanting",
+    "Encantamentos",
+    "rpg",
+    140,
+    ["gear_upgrade", "rune"],
+    "enchant(): at\xE9 2 encantamentos por pe\xE7a, com runas e ess\xEAncia corrompida.",
+    { unlocksFunctions: ["enchant", "Enchant"] }
+  ),
+  t(
+    "item_sense",
+    "Consulta de itens",
+    "rpg",
+    90,
+    ["equipment", "lists", "stat_sense"],
+    "Lista e compara pe\xE7as: get_items(), get_item_type(), get_item_stat().",
+    { unlocksFunctions: ["get_items", "get_item_type", "get_item_stat", "Gear"] }
+  ),
+  // ---- implementação 06: combate espacial, inteligência dos monstros e chefes ----
+  t(
+    "encounters",
+    "Encontros de combate",
+    "espacial",
+    200,
+    ["training_field", "lists"],
+    "Entra em arenas de combate com paredes: enter_encounter(), leave_encounter(), get_encounter_state().",
+    {
+      unlocksFunctions: [
+        "enter_encounter",
+        "leave_encounter",
+        "get_encounter_state",
+        "Encounter",
+        "EncounterState"
+      ]
+    }
+  ),
+  t(
+    "target_sense",
+    "Sele\xE7\xE3o de alvos",
+    "espacial",
+    120,
+    ["encounters"],
+    "get_enemies() lista os inimigos; attack(id) e cast(habilidade, id) escolhem o alvo; get_enemy_health(id) e get_enemy_type(id) consultam um alvo.",
+    { unlocksFunctions: ["get_enemies"] }
+  ),
+  t(
+    "position_sense",
+    "Sensores de posi\xE7\xE3o inimiga",
+    "espacial",
+    100,
+    ["target_sense", "pos_sense", "tuples"],
+    "get_enemy_position(id) e get_enemy_distance(id): onde est\xE1 e a que dist\xE2ncia (Manhattan).",
+    { unlocksFunctions: ["get_enemy_position", "get_enemy_distance"] }
+  ),
+  t(
+    "dodge",
+    "Esquiva",
+    "espacial",
+    160,
+    ["encounters", "movement"],
+    "dodge(dire\xE7\xE3o): desloca at\xE9 2 c\xE9lulas e protege por 40 ticks; recarga de 120 ticks.",
+    { unlocksFunctions: ["dodge"] }
+  ),
+  t(
+    "charge",
+    "Investida",
+    "espacial",
+    220,
+    ["skill_basics", "position_sense", "dodge"],
+    "cast(Skill.Charge, id): avan\xE7a at\xE9 3 c\xE9lulas em linha reta at\xE9 o alvo e o golpeia."
+  ),
+  t(
+    "behavior_sense",
+    "Observa\xE7\xE3o de comportamento",
+    "inteligencia",
+    120,
+    ["target_sense"],
+    "get_enemy_behavior(id) devolve o estado atual do monstro (Behavior.Chasing, Behavior.Telegraphing...).",
+    { unlocksFunctions: ["get_enemy_behavior", "Behavior"] }
+  ),
+  t(
+    "combat_memory",
+    "Mem\xF3ria de combate",
+    "inteligencia",
+    150,
+    ["behavior_sense"],
+    "get_recent_actions() e get_damage_taken(): o que voc\xEA fez h\xE1 pouco e quanto j\xE1 sofreu neste encontro.",
+    { unlocksFunctions: ["get_recent_actions", "get_damage_taken"] }
+  ),
+  t(
+    "threat_sense",
+    "Percep\xE7\xE3o de amea\xE7as",
+    "taticas",
+    140,
+    ["encounters", "tuples"],
+    "get_incoming_attacks(), get_attack_cells(ataque) e get_attack_impact_tick(ataque): ataques anunciados, \xE1rea e instante do impacto.",
+    { unlocksFunctions: ["get_incoming_attacks", "get_attack_cells", "get_attack_impact_tick"] }
+  ),
+  t(
+    "weakness_sense",
+    "An\xE1lise de vulnerabilidades",
+    "taticas",
+    130,
+    ["target_sense", "enemy_analysis"],
+    "get_enemy_resistance(tipo, id): a resist\xEAncia atual do alvo escolhido (negativa = vulner\xE1vel); o Camale\xE3o, o Espelho e o Imperador mudam a sua."
+  ),
+  t(
+    "boss_sense",
+    "An\xE1lise de chefes",
+    "chefes",
+    300,
+    ["target_sense", "threat_sense", "behavior_sense"],
+    "Libera os desafios de chefe e get_boss_phase(), get_boss_health(), get_boss_parts().",
+    { unlocksFunctions: ["get_boss_phase", "get_boss_health", "get_boss_parts"] }
+  ),
+  t(
+    "antidote",
+    "Ant\xEDdoto",
+    "rpg",
+    90,
+    ["alchemy", "effect_sense"],
+    "Receita Recipe.Antidote e Item.Antidote: remove Effect.Poisoned."
+  )
+];
+var CONSTANTS = [
+  "North",
+  "East",
+  "South",
+  "West",
+  "Resource",
+  "Enemy",
+  "EnemyState",
+  "Tile",
+  "EnergyMode",
+  "Technology",
+  "Stat",
+  "DamageType",
+  "Slot",
+  "Gear",
+  "Skill",
+  "Effect",
+  "Recipe",
+  "Item",
+  "Enchant",
+  "Encounter",
+  "EncounterState",
+  "Behavior"
+];
+var NAMESPACES = {
+  Resource: [
+    "Coins",
+    "Gelatin",
+    "Bones",
+    "Crystals",
+    "Cores",
+    "Energy",
+    "Runes",
+    "HolyWater",
+    "Catalyst",
+    "Essence"
+  ],
+  EnergyMode: ["Off", "Auto", "Reserve"],
+  Enemy: ["Slime", "Skeleton", "CrystalElemental", "Golem", "EnergyElemental", "RuneGuardian"],
+  EnemyState: ["Empty", "Materializing", "Ready", "Failed", "Defeated", "FusionMember"],
+  Tile: ["Stone", "Circle"],
+  Stat: STAT_NAMES,
+  DamageType: Object.values(DAMAGE_ENUM),
+  Slot: SLOTS.map((x) => x.name),
+  Gear: GEAR.map((x) => x.constant),
+  Skill: SKILLS.map((x) => x.constant),
+  Effect: EFFECTS.map((x) => x.constant),
+  Recipe: RECIPES.map((x) => x.constant),
+  Item: ITEMS.map((x) => x.constant),
+  Enchant: ENCHANTS.map((x) => x.constant),
+  Encounter: ENCOUNTERS.map((x) => x.constant),
+  EncounterState: Object.values(ENC_STATUS_NAMES),
+  Behavior: Object.values(BEHAVIOR_NAMES)
+};
+var techConstant = (id) => id.split("_").map((p) => p.charAt(0).toUpperCase() + p.slice(1)).join("");
+NAMESPACES.Technology = TECHS.map((x) => techConstant(x.id));
+var techFromConstant = (name) => TECHS.find((x) => techConstant(x.id) === name)?.id;
+var ALL_FUNCTIONS = [...new Set(TECHS.flatMap((x) => x.unlocksFunctions))];
+var byId5 = new Map(TECHS.map((x) => [x.id, x]));
+var techById = (id) => byId5.get(id);
+var unlockedFunctions = (techs) => TECHS.filter((x) => techs.includes(x.id)).flatMap((x) => x.unlocksFunctions);
+var unlockedSyntax = (techs) => TECHS.filter((x) => techs.includes(x.id)).flatMap((x) => x.unlocksSyntax);
+var arenaSize = (techs) => Math.max(1, ...TECHS.filter((x) => x.arena && techs.includes(x.id)).map((x) => x.arena));
+
+// packages/engine/src/upgrades.ts
+var UPGRADES = [
+  {
+    id: "energy_storage",
+    name: "Armazenamento arcano",
+    description: "Aumenta a capacidade de energia arcana.",
+    requires: "energy_control",
+    max: 10,
+    base: { coins: 100, crystals: 5 },
+    factor: 1.6,
+    effect: "+100 de capacidade por n\xEDvel (base 200)"
+  },
+  {
+    id: "energy_efficiency",
+    name: "Efici\xEAncia arcana",
+    description: "Reduz o consumo de energia das a\xE7\xF5es energizadas.",
+    requires: "energy_control",
+    max: 5,
+    base: { coins: 150, runes: 2 },
+    factor: 1.8,
+    effect: "\u22128% de consumo por n\xEDvel (m\xEDnimo 60% do consumo base)"
+  },
+  {
+    id: "action_speed",
+    name: "Velocidade de a\xE7\xF5es",
+    description: "A\xE7\xF5es energizadas ficam ainda mais r\xE1pidas.",
+    requires: "energy_control",
+    max: 5,
+    base: { coins: 200, cores: 2 },
+    factor: 1.8,
+    effect: "\xD70,92 na dura\xE7\xE3o energizada por n\xEDvel (m\xEDnimo 30% da dura\xE7\xE3o normal, nunca menos de 1 tick)"
+  },
+  {
+    id: "holy_reservoir",
+    name: "Reservat\xF3rio sagrado",
+    description: "Aumenta a capacidade de \xE1gua sagrada.",
+    requires: "holy_spring",
+    max: 8,
+    base: { coins: 120, crystals: 4 },
+    factor: 1.5,
+    effect: "+50 de capacidade por n\xEDvel (base 100)"
+  },
+  {
+    id: "holy_fountain",
+    name: "Fonte sagrada",
+    description: "Acelera a gera\xE7\xE3o passiva de \xE1gua sagrada.",
+    requires: "holy_spring",
+    max: 6,
+    base: { coins: 150, crystals: 6 },
+    factor: 1.7,
+    effect: "\u221212% no intervalo entre unidades por n\xEDvel (m\xEDnimo 40 ticks)"
+  }
+];
+var upgradeDef = (id) => UPGRADES.find((u) => u.id === id);
+function upgradeCost(def, level) {
+  const out2 = {};
+  for (const [k, v] of Object.entries(def.base)) if (v) out2[k] = Math.ceil(v * Math.pow(def.factor, level));
+  return out2;
+}
+
+// packages/engine/src/economy.ts
+var BUCKET_TICKS = 600;
+var BUCKETS = 60;
+var zero = () => Object.fromEntries(RESOURCE_IDS.map((k) => [k, 0]));
+var createLedger = (start = 0) => ({
+  start,
+  produced: zero(),
+  consumed: zero(),
+  wasted: zero(),
+  ring: {
+    ids: Array.from({ length: BUCKETS }, () => -1),
+    v: Object.fromEntries(
+      RESOURCE_IDS.map((k) => [k, Array.from({ length: BUCKETS * 3 }, () => 0)])
+    )
+  }
+});
+var createEconomy = (tick = 0) => ({
+  caps: { energy: 200, water: 100 },
+  ledger: createLedger(tick),
+  energyMode: "off",
+  energyReserve: 0,
+  energyFrac: 0,
+  energyActive: false,
+  waterProgress: 0,
+  corruption: 0,
+  upgrades: {}
+});
+function record(l, tick, kind, id, n) {
+  if (n <= 0) return;
+  const b = Math.floor(tick / BUCKET_TICKS);
+  const slot = b % BUCKETS;
+  if (l.ring.ids[slot] !== b) {
+    l.ring.ids[slot] = b;
+    for (const k of RESOURCE_IDS) for (let j = 0; j < 3; j++) l.ring.v[k][slot * 3 + j] = 0;
+  }
+  l.ring.v[id][slot * 3 + kind] += n;
+  (kind === 0 ? l.produced : kind === 1 ? l.consumed : l.wasted)[id] += n;
+}
+var validAmount = (n) => typeof n === "number" && Number.isSafeInteger(n) && n >= 0 && n <= 1e9;
+var validCost = (c2) => Object.values(c2).every((v) => v === void 0 || validAmount(v));
+
+// packages/engine/src/world.ts
+var TRAINING_KINDS = ["Slime", "Skeleton", "CrystalElemental", "EnergyElemental"];
+var isTrainingKind = (k) => TRAINING_KINDS.includes(k);
+var trainingDef = (k) => CONFIG.training.enemies[k];
+var DIRECTIONS = {
+  North: { dx: 0, dy: 1 },
+  East: { dx: 1, dy: 0 },
+  South: { dx: 0, dy: -1 },
+  West: { dx: -1, dy: 0 }
+};
+var DIR_LIST = ["North", "East", "South", "West"];
+var NEVER = Number.MAX_SAFE_INTEGER;
+var mod = (n, m2) => (n % m2 + m2) % m2;
+var hasLoot = (l) => l.coins > 0 || l.jelly > 0 || l.bones > 0 || l.crystals > 0 || l.cores > 0 || l.energy > 0 || l.runes > 0 || l.water > 0 || l.catalyst > 0 || l.essence > 0;
+var newCell = (variant, loot = emptyStock()) => ({
+  alive: true,
+  hp: CONFIG.slime.hp,
+  respawnAt: 0,
+  variant,
+  loot,
+  surface: "stone",
+  mode: "slime",
+  mon: null,
+  bless: 0
+});
+function newTraining(seed) {
+  return {
+    active: false,
+    kind: "Slime",
+    present: false,
+    enemyHp: 0,
+    nextAttack: 0,
+    spawnAt: 0,
+    rng: nextRandom((seed ^ 2654435769) >>> 0)[1],
+    kills: 0
+  };
+}
+function createWorldState(seed) {
+  const [variant, rng] = nextRandom(seed >>> 0);
+  return {
+    seed,
+    rng,
+    tick: 0,
+    level: 1,
+    xp: 0,
+    coins: 0,
+    jelly: 0,
+    bones: 0,
+    crystals: 0,
+    cores: 0,
+    energy: 0,
+    runes: 0,
+    water: 0,
+    catalyst: 0,
+    essence: 0,
+    eco: createEconomy(0),
+    techs: ["attack"],
+    introDone: false,
+    w: 1,
+    h: 1,
+    x: 0,
+    y: 0,
+    cells: [newCell(variant)],
+    objectives: [],
+    nextId: 1,
+    fusions: [],
+    hero: newHero(1, 0),
+    training: newTraining(seed),
+    inv: newInventory(),
+    skills: newSkills(),
+    bag: {},
+    enc: null,
+    encMeta: newEncMeta()
+  };
+}
+var World = class _World {
+  constructor(state) {
+    this.state = state;
+    this.recomputeEquipment(false);
+    this.refreshRpg();
+  }
+  state;
+  pending = [];
+  techsRef = null;
+  holyOn = false;
+  /** estatísticas podem ter mudado desde a última avaliação de objetivos */
+  objDirty = true;
+  objEvals = 0;
+  objSkipped = 0;
+  openFor = null;
+  open = [];
+  fountainLvl = 0;
+  waterInterval = CONFIG.holy.interval;
+  /** Estatísticas da execução atual (a Session aponta para as dela). */
+  stats = emptyStats();
+  statsFor = 0;
+  statsCache = null;
+  mods = {};
+  gearMods = {};
+  extraMods = {};
+  /** próximo tick com evento do RPG (ataque do inimigo, aparição, recuperação); Infinity = nenhum */
+  rpgDue = Infinity;
+  /** propriedades especiais somadas dos equipamentos (cache; recalculado ao equipar/desequipar) */
+  gear = emptySpecial();
+  prodBonus = 0;
+  /** combate espacial e inteligência dos monstros (06) */
+  encSys = new EncounterSystem(this);
+  static create(seed) {
+    return new _World(createWorldState(seed));
+  }
+  get cell() {
+    return this.state.cells[this.state.y * this.state.w + this.state.x];
+  }
+  cellAt(x, y) {
+    const s2 = this.state;
+    return x < 0 || y < 0 || x >= s2.w || y >= s2.h ? void 0 : s2.cells[y * s2.w + x];
+  }
+  /** Vizinho cardinal FÍSICO: não atravessa as bordas (diferente do movimento, que é circular). */
+  neighbor(x, y, d) {
+    const { dx, dy } = DIRECTIONS[d];
+    const cell = this.cellAt(x + dx, y + dy);
+    return cell ? { x: x + dx, y: y + dy, cell } : void 0;
+  }
+  neighbors(x, y) {
+    return DIR_LIST.map((d) => this.neighbor(x, y, d)).filter((n) => !!n);
+  }
+  // ---------- aventureiro (vida, mana, atributos) ----------
+  /** Atributos derivados (cache por nível; invalidar ao mudar equipamentos/efeitos). */
+  derived() {
+    const lvl = this.state.level;
+    if (!this.statsCache || this.statsFor !== lvl) {
+      this.statsCache = computeStats(lvl, this.mods);
+      this.statsFor = lvl;
+    }
+    return this.statsCache;
+  }
+  stat(id) {
+    return this.derived()[id];
+  }
+  // ---------- equipamentos ----------
+  /** Recalcula atributos e propriedades especiais a partir do que está equipado. Única porta de entrada dos modificadores. */
+  recomputeEquipment(live = true) {
+    const { stats: mods, special: sp } = equipmentTotals(this.state.inv);
+    this.gear = sp;
+    this.prodBonus = Math.min(sp.prodDamage, CONFIG.gear.maxProdDamage);
+    this.gearMods = mods;
+    if (live) this.applyMods();
+    else this.combineMods();
+  }
+  combineMods() {
+    const all = { ...this.gearMods };
+    for (const [k, v] of Object.entries(this.extraMods)) all[k] = (all[k] ?? 0) + (v ?? 0);
+    for (const e2 of this.state.skills.fx) {
+      const key2 = e2.id === "fury" || e2.id === "strength_up" ? "attack" : e2.id === "defense_up" ? "defense" : null;
+      if (key2) all[key2] = (all[key2] ?? 0) + e2.power;
+    }
+    this.mods = all;
+    this.statsCache = null;
+  }
+  applyMods() {
+    this.syncHero();
+    this.combineMods();
+    this.invalidateStats();
+  }
+  /** Dano na arena de produção: fixo (10) mais o bônus limitado de equipamentos de produção. */
+  prodDamage() {
+    return CONFIG.warrior.damage + this.prodBonus;
+  }
+  item(uid) {
+    return this.state.inv.items.find((i) => i.uid === uid);
+  }
+  /** Concede uma instância nova (origem: fabricação ou migração). Devolve o uid, ou 0 se o limite técnico foi atingido. */
+  grantItem(defId) {
+    const inv = this.state.inv;
+    if (!gearDef(defId) || inv.items.length >= MAX_ITEMS) return 0;
+    const uid = inv.nextItem++;
+    inv.items = [...inv.items, { uid, def: defId, level: 0, ench: [] }];
+    return uid;
+  }
+  equipBlock(uid) {
+    const s2 = this.state;
+    if (!this.has("equipment")) return "locked";
+    if (s2.hero.hp <= 0) return "down";
+    const inst = this.item(uid);
+    const d = inst && gearDef(inst.def);
+    if (!inst || !d) return "unknown";
+    if (s2.level < d.minLevel) return "level";
+    if (SLOT_IDS.some((sl) => s2.inv.equipped[sl] === uid)) return "equipped";
+    if (d.tech && !this.has(d.tech)) return "locked";
+    if (d.slot === "offhand") {
+      const w = s2.inv.equipped.weapon;
+      const wd = w === void 0 ? void 0 : gearDef(this.item(w)?.def ?? "");
+      if (wd?.twoHanded) return "two_handed";
+    }
+    if (d.twoHanded && s2.inv.equipped.offhand !== void 0) return "two_handed";
+    return null;
+  }
+  /** Equipa; se o slot estava ocupado a peça antiga volta ao inventário (continua sendo a mesma instância). */
+  equip(uid) {
+    const why = this.equipBlock(uid);
+    if (why) return { ok: false, ticks: CONFIG.costs.invalid, reason: why };
+    const d = gearDef(this.item(uid).def);
+    this.state.inv.equipped = { ...this.state.inv.equipped, [d.slot]: uid };
+    this.recomputeEquipment();
+    this.stats.equips++;
+    this.rpgTouch();
+    return { ok: true, ticks: CONFIG.gear.equipTicks };
+  }
+  unequip(slot) {
+    const s2 = this.state;
+    if (!this.has("equipment")) return { ok: false, ticks: CONFIG.costs.invalid, reason: "locked" };
+    if (s2.hero.hp <= 0) return { ok: false, ticks: CONFIG.costs.invalid, reason: "down" };
+    if (s2.inv.equipped[slot] === void 0)
+      return { ok: false, ticks: CONFIG.costs.invalid, reason: "empty" };
+    const { [slot]: _removed, ...rest } = s2.inv.equipped;
+    void _removed;
+    s2.inv.equipped = rest;
+    this.recomputeEquipment();
+    this.objDirty = true;
+    return { ok: true, ticks: CONFIG.gear.equipTicks };
+  }
+  /** Bônus aditivos extras (efeitos temporários, testes) somados aos de equipamentos. */
+  setStatMods(mods) {
+    this.extraMods = { ...mods };
+    this.applyMods();
+  }
+  /** Contabiliza a regeneração até o tick atual (idempotente). */
+  syncHero() {
+    syncHero(this.state.hero, this.state.tick, this.derived());
+    return this.state.hero;
+  }
+  /** Muda atributos mantendo a regeneração consistente: contabiliza com os atributos ANTIGOS antes de trocar. */
+  invalidateStats() {
+    this.syncHero();
+    this.statsCache = null;
+    this.derived();
+    const h = this.state.hero;
+    h.hp = Math.min(h.hp, this.stat("maxHealth"));
+    h.mana = Math.min(h.mana, this.stat("maxMana"));
+  }
+  health() {
+    return this.syncHero().hp;
+  }
+  mana() {
+    return this.syncHero().mana;
+  }
+  isAlive() {
+    return this.health() > 0;
+  }
+  /** Cura autorizada: nunca passa da vida máxima; devolve quanto foi realmente curado. Morto não é curado aqui. */
+  heal(n) {
+    if (!validAmount(n) || n === 0) return 0;
+    const h = this.syncHero();
+    if (h.hp <= 0) return 0;
+    const got = Math.min(n, this.stat("maxHealth") - h.hp);
+    h.hp += got;
+    return got;
+  }
+  restoreMana(n) {
+    if (!validAmount(n) || n === 0) return 0;
+    const h = this.syncHero();
+    const got = Math.min(n, this.stat("maxMana") - h.mana);
+    h.mana += got;
+    return got;
+  }
+  /** Gasto atômico de mana: ou paga tudo ou não altera nada. Nunca negativo. */
+  spendMana(n) {
+    if (!validAmount(n)) return false;
+    const h = this.syncHero();
+    if (h.mana < n) return false;
+    h.mana -= n;
+    return true;
+  }
+  /** Custo de uma ação física, reduzido pelas melhorias de reflexo. */
+  scale(base) {
+    const t2 = this.state.techs;
+    const m2 = t2.includes("swift2") ? CONFIG.swift.swift2 : t2.includes("swift1") ? CONFIG.swift.swift1 : 1;
+    return Math.max(1, Math.round(base * m2));
+  }
+  has(tech) {
+    return this.state.techs.includes(tech);
+  }
+  level(id) {
+    return this.state.eco.upgrades[id] ?? 0;
+  }
+  /**
+   * Duração de uma ação elegível (atacar, coletar, mover, limpar, trocar). Cobrança atômica de energia no INÍCIO da ação;
+   * sem energia (ou modo desligado) a ação segue na velocidade normal. O bônus é aplicado uma única vez, sobre a duração já
+   * reduzida pelas melhorias de velocidade. Sensores e instruções puras nunca passam por aqui.
+   */
+  act(base, cut = 0) {
+    const s2 = this.state;
+    const e2 = s2.eco;
+    const scaled = this.scale(cut ? Math.max(1, Math.round(base * (1e3 - cut) / 1e3)) : base);
+    if (e2.energyMode === "off" || !this.has("energy_control")) {
+      e2.energyActive = false;
+      return scaled;
+    }
+    const E2 = CONFIG.energy;
+    const eff = Math.max(
+      E2.minConsumption,
+      1 - E2.efficiencyStep * this.level("energy_efficiency") - this.gear.energyEff / 1e3
+    );
+    const milli = Math.round(scaled * E2.milliPerTick * eff);
+    const reserve = e2.energyMode === "reserve" ? e2.energyReserve * 1e3 : 0;
+    if (s2.energy * 1e3 - e2.energyFrac - reserve < milli) {
+      e2.energyActive = false;
+      return scaled;
+    }
+    const total = e2.energyFrac + milli;
+    const units = Math.floor(total / 1e3);
+    e2.energyFrac = total % 1e3;
+    if (units > 0 && this.spend({ energy: units })) this.stats.energySpent += units;
+    e2.energyActive = true;
+    this.stats.energizedActions++;
+    if (e2.energyMode === "reserve" && e2.energyReserve > 0) this.stats.reserveActions++;
+    const factor = Math.max(E2.minSpeed, E2.speed * Math.pow(E2.speedStep, this.level("action_speed")));
+    return Math.max(1, Math.round(scaled * factor));
+  }
+  setEnergyMode(mode) {
+    this.state.eco.energyMode = mode;
+    if (mode === "off") this.state.eco.energyActive = false;
+  }
+  setEnergyReserve(n) {
+    if (!validAmount(n)) return false;
+    this.state.eco.energyReserve = Math.min(n, this.state.eco.caps.energy);
+    return true;
+  }
+  upgradeBlock(id) {
+    const def = upgradeDef(id);
+    if (!def) return "unknown";
+    if (!this.has(def.requires)) return "locked";
+    const lvl = this.level(id);
+    if (lvl >= def.max) return "max";
+    return this.canAfford(upgradeCost(def, lvl)) ? null : "poor";
+  }
+  /** Melhoria repetível: validada e cobrada pelo motor (mesma regra para interface e scripts). */
+  upgrade(id) {
+    const why = this.upgradeBlock(id);
+    if (why) return { ok: false, reason: why };
+    const def = upgradeDef(id);
+    const lvl = this.level(id);
+    this.spend(upgradeCost(def, lvl));
+    const s2 = this.state;
+    s2.eco.upgrades = { ...s2.eco.upgrades, [id]: lvl + 1 };
+    this.recomputeCaps();
+    this.emit({ type: "UPGRADE_BOUGHT", tick: s2.tick, id, level: lvl + 1 });
+    return { ok: true, level: lvl + 1 };
+  }
+  recomputeCaps() {
+    const e2 = this.state.eco;
+    e2.caps.energy = CONFIG.energy.baseCapacity + CONFIG.energy.storageStep * this.level("energy_storage");
+    e2.caps.water = CONFIG.holy.baseCapacity + CONFIG.holy.capacityStep * this.level("holy_reservoir");
+  }
+  /** Geração passiva: avança só com o tempo simulado (pausa congela; nada acumula por tempo real). */
+  /** Intervalo da fonte no nível atual (recalculado só quando o nível muda). */
+  waterIntervalNow() {
+    const lvl = this.state.eco.upgrades["holy_fountain"] ?? 0;
+    if (lvl !== this.fountainLvl) {
+      const H = CONFIG.holy;
+      this.fountainLvl = lvl;
+      this.waterInterval = Math.max(H.minInterval, Math.round(H.interval * Math.pow(H.fountainStep, lvl)));
+    }
+    return this.waterInterval;
+  }
+  passiveWater() {
+    const e2 = this.state.eco;
+    if (++e2.waterProgress >= this.waterIntervalNow()) {
+      e2.waterProgress = 0;
+      this.deposit("water", 1);
+    }
+  }
+  /** Fabrica catalisadores: n fabricações, cada uma 4 gelatina + 2 ossos + 1 cristal → 3 catalisadores. Atômico. */
+  craftCatalyst(n) {
+    const K = CONFIG.catalyst;
+    if (!this.has("catalysts") || !Number.isSafeInteger(n) || n < 1 || n > K.maxBatch)
+      return { ok: false, ticks: CONFIG.costs.invalid };
+    const cost = {};
+    for (const [k, v] of Object.entries(K.recipe)) cost[k] = v * n;
+    if (!this.canAfford(cost) || this.state.catalyst + K.yield * n > this.capacity("catalyst"))
+      return { ok: false, ticks: CONFIG.costs.invalid };
+    this.spend(cost);
+    this.deposit("catalyst", K.yield * n);
+    this.stats.catalystsCrafted += K.yield * n;
+    this.emit({ type: "CATALYST_CRAFTED", tick: this.state.tick, crafts: n, produced: K.yield * n });
+    return { ok: true, ticks: K.craftTicks * n };
+  }
+  /** Usa 1 catalisador na criatura em materialização da célula: remove 20% do trabalho base (1× por criatura) e soma corrupção. */
+  useCatalyst() {
+    const K = CONFIG.catalyst;
+    const s2 = this.state;
+    if (this.blocked()) return { ok: false, ticks: CONFIG.costs.invalid };
+    const m2 = this.cell.mon;
+    if (!this.has("catalysts") || !m2 || m2.state !== "MATERIALIZING" || m2.cat || !this.spend({ catalyst: 1 }))
+      return { ok: false, ticks: CONFIG.costs.invalid };
+    m2.cat = true;
+    m2.work = Math.max(0, m2.work - Math.round(enemyDef(m2.type).materializationTicks * 1e3 * K.workCut));
+    s2.eco.corruption++;
+    const corrupted = s2.eco.corruption >= K.corruptionThreshold;
+    if (corrupted) {
+      m2.corrupt = true;
+      s2.eco.corruption = 0;
+    }
+    this.stats.catalystsUsed++;
+    this.emit({ type: "CATALYST_USED", tick: s2.tick, x: s2.x, y: s2.y, corrupted });
+    return { ok: true, ticks: K.useTicks };
+  }
+  /** Aplica água sagrada na célula atual: +25% de bênção, custo de 1 água. Inválido se vazio ou já em 100%. */
+  useHolyWater() {
+    const s2 = this.state;
+    if (this.blocked()) return { ok: false, ticks: CONFIG.costs.invalid };
+    if (!this.has("holy_apply")) return { ok: false, ticks: CONFIG.costs.invalid };
+    const c2 = this.cell;
+    if (c2.bless >= 1e3 || !this.spend({ water: 1 })) return { ok: false, ticks: CONFIG.costs.invalid };
+    c2.bless = Math.min(1e3, c2.bless + CONFIG.holy.applyBonus);
+    this.stats.waterApplied++;
+    this.emit({ type: "WATER_APPLIED", tick: s2.tick, x: s2.x, y: s2.y, bless: c2.bless });
+    return { ok: true, ticks: CONFIG.costs.useWater };
+  }
+  /** Capacidade de armazenamento do recurso (Infinity quando não há limite). */
+  capacity(id) {
+    if (id === "energy") return this.state.eco.caps.energy;
+    if (id === "water") return this.state.eco.caps.water;
+    return Infinity;
+  }
+  /** Entrada de recurso (autoridade única): respeita capacidade, registra produção e desperdício. Devolve o que coube. */
+  deposit(id, n) {
+    const s2 = this.state;
+    if (!validAmount(n) || n === 0) return 0;
+    const room = Math.max(0, this.capacity(id) - s2[id]);
+    const stored = Math.min(n, room);
+    s2[id] += stored;
+    record(s2.eco.ledger, s2.tick, 0, id, n);
+    const st = this.stats;
+    this.objDirty = true;
+    st.deposits++;
+    st.produced[id] = (st.produced[id] ?? 0) + stored;
+    if (id === "energy") st.energyGained += stored;
+    if (n > stored) {
+      record(s2.eco.ledger, s2.tick, 2, id, n - stored);
+      st.wasteTotal += n - stored;
+      if (id === "water") st.waterWasted += n - stored;
+    }
+    return stored;
+  }
+  /** Custo atômico: ou paga tudo ou não altera nada. Nunca deixa estoque negativo. */
+  canAfford(cost) {
+    if (!validCost(cost)) return false;
+    return RESOURCE_IDS.every((k) => this.state[k] >= (cost[k] ?? 0));
+  }
+  spend(cost) {
+    const s2 = this.state;
+    if (!this.canAfford(cost)) return false;
+    for (const k of RESOURCE_IDS) {
+      const v = cost[k] ?? 0;
+      if (v === 0) continue;
+      s2[k] -= v;
+      record(s2.eco.ledger, s2.tick, 1, k, v);
+    }
+    return true;
+  }
+  stock(id) {
+    return this.state[id];
+  }
+  /** Avança 1 tick de tempo simulado. Ordem estável: células por índice. */
+  /**
+   * Avança até `max` ticks em que, comprovadamente, `tick()` não faria nada além de acumular progresso
+   * (nenhum respawn, materialização concluída, decaimento de bênção ou produção de água). Equivale exatamente a chamar
+   * `tick()` esse número de vezes; os eventos continuam acontecendo no mesmo tick, via `tick()`. Devolve quantos ticks pulou.
+   */
+  skipIdle(max) {
+    const s2 = this.state;
+    if (max <= 0) return 0;
+    if (this.techsRef !== s2.techs) {
+      this.techsRef = s2.techs;
+      this.holyOn = s2.techs.includes("holy_spring");
+    }
+    const t0 = s2.tick;
+    let first = t0 + max + 1;
+    if (this.holyOn) {
+      const left = Math.max(1, this.waterIntervalNow() - s2.eco.waterProgress);
+      first = Math.min(first, t0 + left);
+    }
+    if (this.rpgDue !== Infinity) first = Math.min(first, this.rpgDue);
+    let blessed = false;
+    for (const c2 of s2.cells) {
+      if (c2.bless > 0) blessed = true;
+      const m2 = c2.mon;
+      if (m2 === null) {
+        if (!c2.alive && c2.mode === "slime") first = Math.min(first, Math.max(c2.respawnAt, t0 + 1));
+      } else if (m2.state === "MATERIALIZING") {
+        const rate = 1e3 + CONFIG.holy.maxBonus * c2.bless;
+        first = Math.min(first, t0 + Math.max(1, Math.ceil(m2.work / rate)));
+      }
+    }
+    if (blessed)
+      first = Math.min(first, (Math.floor(t0 / CONFIG.holy.decayEvery) + 1) * CONFIG.holy.decayEvery);
+    const k = Math.min(max, first - t0 - 1);
+    if (k <= 0) return 0;
+    for (const c2 of s2.cells) {
+      const m2 = c2.mon;
+      if (m2 !== null && m2.state === "MATERIALIZING") {
+        const rate = 1e3 + CONFIG.holy.maxBonus * c2.bless;
+        m2.work -= rate * k;
+        m2.readyAt = t0 + k + Math.ceil(m2.work / rate);
+      }
+    }
+    if (this.holyOn) s2.eco.waterProgress += k;
+    s2.tick = t0 + k;
+    return k;
+  }
+  tick() {
+    const s2 = this.state;
+    s2.tick++;
+    const { cells, tick, w } = s2;
+    if (this.techsRef !== s2.techs) {
+      this.techsRef = s2.techs;
+      this.holyOn = s2.techs.includes("holy_spring");
+    }
+    if (this.holyOn) this.passiveWater();
+    if (tick >= this.rpgDue) this.rpgEvents();
+    const decay = tick % CONFIG.holy.decayEvery === 0;
+    for (let i = 0; i < cells.length; i++) {
+      const c2 = cells[i];
+      if (decay && c2.bless > 0) c2.bless = Math.max(0, c2.bless - CONFIG.holy.decayAmount);
+      const m2 = c2.mon;
+      if (m2 === null) {
+        if (c2.alive || c2.mode !== "slime" || tick < c2.respawnAt) continue;
+        const [variant, rng] = nextRandom(s2.rng);
+        s2.rng = rng;
+        const fresh = newCell(variant, c2.loot);
+        fresh.surface = c2.surface;
+        cells[i] = fresh;
+        this.emit({ type: "ENEMY_RESPAWNED", tick, x: i % w, y: Math.floor(i / w) });
+      } else if (m2.state === "MATERIALIZING") {
+        const rate = 1e3 + CONFIG.holy.maxBonus * c2.bless;
+        m2.work -= rate;
+        if (m2.work > 0) {
+          m2.readyAt = tick + Math.ceil(m2.work / rate);
+          continue;
+        }
+        m2.work = 0;
+        m2.readyAt = tick;
+        if (c2.bless > 0) {
+          this.stats.blessedMaterializations++;
+          this.objDirty = true;
+        }
+        m2.state = m2.willFail ? "FAILED" : "READY";
+        this.emit({
+          type: "MATERIALIZED",
+          tick,
+          x: i % w,
+          y: Math.floor(i / w),
+          enemy: m2.type,
+          ok: !m2.willFail
+        });
+      }
+    }
+  }
+  // ---------- crafting, alquimia, melhorias (05-E) ----------
+  itemCount(id) {
+    return this.state.bag[id] ?? 0;
+  }
+  /** Custo total de n unidades (nulo se a receita não existe ou n é inválido). */
+  recipeCost(id, n = 1) {
+    const r = recipeDef(id);
+    if (!r || !Number.isSafeInteger(n) || n < 1 || n > r.maxBatch) return null;
+    const c2 = {};
+    for (const [k, v] of Object.entries(r.cost)) c2[k] = (v ?? 0) * n;
+    return c2;
+  }
+  craftBlock(id, n) {
+    const r = recipeDef(id);
+    if (!r) return "unknown";
+    if (!this.has(r.tech)) return "locked";
+    if (this.blocked()) return "busy";
+    if (r.unlock && !this.state.encMeta.recipes.includes(r.unlock)) return "locked";
+    const cost = this.recipeCost(id, n);
+    if (!cost) return "quantity";
+    if (r.out.kind === "item") {
+      const d = itemDef(r.out.id);
+      if (!d || this.itemCount(d.id) + n > d.cap) return "full";
+    } else if (this.state.inv.items.length + n > MAX_ITEMS) return "full";
+    return this.canAfford(cost) ? null : "poor";
+  }
+  /** Fabrica n unidades. Atômico: ou paga tudo e entrega tudo, ou não muda nada. */
+  craft(id, n = 1) {
+    if (this.craftBlock(id, n) !== null) return { ok: false, ticks: CONFIG.costs.invalid };
+    const r = recipeDef(id);
+    this.spend(this.recipeCost(id, n));
+    if (r.out.kind === "item")
+      this.state.bag = { ...this.state.bag, [r.out.id]: this.itemCount(r.out.id) + n };
+    else for (let i = 0; i < n; i++) this.grantItem(r.out.def);
+    this.stats.crafts += n;
+    this.rpgTouch();
+    this.emit({ type: "ITEM_CRAFTED", tick: this.state.tick, item: id, count: n });
+    return { ok: true, ticks: r.ticks * n };
+  }
+  itemUseBlock(id) {
+    const d = itemDef(id);
+    if (!d) return "unknown";
+    if (!this.has("alchemy")) return "locked";
+    if (this.state.hero.hp <= 0) return "down";
+    if (this.itemCount(id) < 1) return "none";
+    if (this.cooldownLeft("potion") > 0) return "cooldown";
+    if (d.heal && this.health() >= this.stat("maxHealth")) return "full";
+    if (d.mana && this.mana() >= this.stat("maxMana")) return "full";
+    if (d.cure && !d.cure.some((c2) => this.effect(c2))) return "full";
+    return null;
+  }
+  /** Usa 1 unidade (só por código). Nunca cura acima do máximo; falha não consome nada. */
+  useItem(id) {
+    if (this.itemUseBlock(id) !== null) return { ok: false, ticks: CONFIG.costs.invalid };
+    const d = itemDef(id);
+    this.state.bag = { ...this.state.bag, [id]: this.itemCount(id) - 1 };
+    this.state.skills.cd.potion = this.state.tick + ITEM_COOLDOWN;
+    if (d.heal) this.heal(d.heal);
+    if (d.mana) this.restoreMana(d.mana);
+    if (d.effect) this.applyEffect(d.effect.id, d.effect.power);
+    if (d.cure) {
+      this.state.skills.fx = this.state.skills.fx.filter((e2) => !d.cure.includes(e2.id));
+      this.stats.cures++;
+      this.fxChanged();
+    }
+    this.encSys.noteItem();
+    this.stats.potionsUsed++;
+    this.rpgTouch();
+    this.emit({ type: "ITEM_USED", tick: this.state.tick, item: id });
+    return { ok: true, ticks: ITEM_USE_TICKS };
+  }
+  gearUpgradeBlock(uid) {
+    if (!this.has("gear_upgrade")) return "locked";
+    if (this.blocked()) return "busy";
+    const inst = this.item(uid);
+    if (!inst) return "unknown";
+    if (inst.level >= MAX_UPGRADE) return "max";
+    return this.canAfford(UPGRADE_COST[inst.level]) ? null : "poor";
+  }
+  upgradeItem(uid) {
+    if (this.gearUpgradeBlock(uid) !== null) return { ok: false, ticks: CONFIG.costs.invalid };
+    const inst = this.item(uid);
+    this.spend(UPGRADE_COST[inst.level]);
+    inst.level++;
+    this.recomputeEquipment();
+    this.stats.upgrades++;
+    this.rpgTouch();
+    this.emit({ type: "GEAR_UPGRADED", tick: this.state.tick, uid, level: inst.level });
+    return { ok: true, ticks: UPGRADE_TICKS };
+  }
+  enchantBlock(uid, id) {
+    const e2 = enchantDef(id);
+    if (!e2) return "unknown_enchant";
+    if (!this.has(e2.tech)) return "locked";
+    if (this.blocked()) return "busy";
+    const inst = this.item(uid);
+    if (!inst) return "unknown";
+    if (inst.ench.includes(id)) return "repeated";
+    if (inst.ench.length >= MAX_ENCHANTS) return "max";
+    return this.canAfford(e2.cost) ? null : "poor";
+  }
+  enchantItem(uid, id) {
+    if (this.enchantBlock(uid, id) !== null) return { ok: false, ticks: CONFIG.costs.invalid };
+    this.spend(enchantDef(id).cost);
+    const inst = this.item(uid);
+    inst.ench = [...inst.ench, id];
+    this.recomputeEquipment();
+    this.objDirty = true;
+    return { ok: true, ticks: ENCHANT_TICKS };
+  }
+  /** O que reciclar devolve: metade do custo de fabricação + 30% das melhorias. Sem receita (peça inicial): nada. */
+  recycleRefund(uid) {
+    const inst = this.item(uid);
+    const out2 = {};
+    if (!inst) return out2;
+    const add = (c2, frac) => {
+      for (const [k, v] of Object.entries(c2))
+        out2[k] = (out2[k] ?? 0) + Math.floor((v ?? 0) * frac / 1e3);
+    };
+    const r = recipeDef(inst.def);
+    if (r) add(r.cost, RECYCLE_RETURN);
+    for (let i = 0; i < inst.level; i++) add(UPGRADE_COST[i], RECYCLE_UPGRADE_RETURN);
+    return out2;
+  }
+  recycleBlock(uid) {
+    if (!this.has("recycling")) return "locked";
+    if (this.blocked()) return "busy";
+    if (!this.item(uid)) return "unknown";
+    if (SLOT_IDS.some((sl) => this.state.inv.equipped[sl] === uid)) return "equipped";
+    return null;
+  }
+  recycleItem(uid) {
+    if (this.recycleBlock(uid) !== null) return { ok: false, ticks: CONFIG.costs.invalid };
+    const refund = this.recycleRefund(uid);
+    this.state.inv.items = this.state.inv.items.filter((i) => i.uid !== uid);
+    for (const [k, v] of Object.entries(refund)) if (v) this.deposit(k, v);
+    this.rpgTouch();
+    this.stats.recycles++;
+    this.emit({ type: "GEAR_RECYCLED", tick: this.state.tick, uid });
+    return { ok: true, ticks: RECYCLE_TICKS };
+  }
+  // ---------- efeitos e habilidades (05-D) ----------
+  effect(id) {
+    return this.state.skills.fx.find((e2) => e2.id === id);
+  }
+  effectLeft(id) {
+    const e2 = this.effect(id);
+    return e2 ? Math.max(0, e2.until - this.state.tick) : 0;
+  }
+  /** Aplica ou renova (nunca empilha): duração volta ao máximo e vale o maior `power`. */
+  applyEffect(id, power, duration) {
+    const d = effectDef(id);
+    if (!d) return;
+    const s2 = this.state;
+    const until = s2.tick + (duration ?? d.duration);
+    const cur = this.effect(id);
+    const next = d.period ? s2.tick + d.period : 0;
+    if (cur) {
+      cur.until = until;
+      cur.power = Math.max(cur.power, power);
+      if (d.period && cur.next === 0) cur.next = next;
+    } else s2.skills.fx = [...s2.skills.fx, { id, until, next, power }];
+    this.fxChanged();
+    this.emit({ type: "EFFECT_APPLIED", tick: s2.tick, effect: id, until });
+  }
+  clearEffects(target) {
+    const keep = this.state.skills.fx.filter((e2) => target && effectDef(e2.id)?.target !== target);
+    if (keep.length === this.state.skills.fx.length) return;
+    this.state.skills.fx = keep;
+    this.fxChanged();
+  }
+  /** Efeitos mudaram: atributos derivados e agenda do RPG precisam ser recalculados. */
+  fxChanged() {
+    this.applyMods();
+    this.refreshRpg();
+    this.objDirty = true;
+  }
+  /** Resistência efetiva do inimigo de treino, já com Vulnerabilidade. */
+  enemyRes(type) {
+    const t2 = this.state.training;
+    const base = trainingDef(t2.kind)?.res[type] ?? 0;
+    return this.effect("vulnerable") ? base - 300 : base;
+  }
+  manaCost(base) {
+    return Math.max(1, Math.ceil(base * (1e3 - Math.min(this.gear.manaCut, 500)) / 1e3));
+  }
+  cooldownLeft(id) {
+    return Math.max(0, (this.state.skills.cd[id] ?? 0) - this.state.tick);
+  }
+  /** Motivo pelo qual não dá para lançar agora (ou nulo). */
+  castBlock(id, target) {
+    const d = skillDef(id);
+    if (!d) return "unknown";
+    if (!this.has(d.tech)) return "locked";
+    if (this.state.hero.hp <= 0) return "down";
+    if (this.cooldownLeft(id) > 0) return "cooldown";
+    if (d.needsEnemy) {
+      if (this.state.enc?.active) {
+        if (d.charge) {
+          const r = this.encSys.chargeBlock(target);
+          if (r) return r;
+        } else if (!this.encSys.pick(skillRange(d.damage?.scale ?? "attack"), target))
+          return target !== void 0 && this.encSys.foe(target) ? "range" : "no_enemy";
+      } else if (d.charge || !(this.state.training.active && this.state.training.present)) return "no_enemy";
+    }
+    if (this.mana() < this.manaCost(d.mana)) return "mana";
+    if (d.heal && this.health() >= this.stat("maxHealth")) return "full";
+    return null;
+  }
+  /** Lança: paga mana, inicia a recarga, aplica efeitos. Atômico: se falhar nada muda. */
+  cast(id, target) {
+    const d = skillDef(id);
+    if (!d || this.castBlock(id, target) !== null) return { ok: false, ticks: CONFIG.costs.invalid };
+    const s2 = this.state;
+    const t2 = s2.training;
+    const inEnc = !!s2.enc?.active;
+    this.spendMana(this.manaCost(d.mana));
+    s2.skills.cd[id] = s2.tick + d.cooldown;
+    this.stats.skillCasts++;
+    this.stats.casts[id] = (this.stats.casts[id] ?? 0) + 1;
+    this.rpgTouch();
+    this.emit({ type: "SKILL_CAST", tick: s2.tick, skill: id });
+    if (d.heal) this.heal(d.heal);
+    if (d.apply) {
+      const tg = effectDef(d.apply.effect)?.target;
+      if (tg === "hero" || !inEnc && t2.active && t2.present)
+        this.applyEffect(d.apply.effect, d.apply.power, d.apply.duration);
+    }
+    if (inEnc && d.damage) {
+      const dm = d.damage;
+      const e2 = s2.enc;
+      const f = d.charge ? this.encSys.foe(target ?? -1) ?? this.encSys.pick(3) : this.encSys.pick(skillRange(dm.scale), target);
+      const roll = rollCrit(this.stat("critChance"), e2.rng);
+      e2.rng = roll.rng;
+      const base = Math.floor(this.stat(dm.scale) * dm.mult / 1e3);
+      const raw = roll.crit ? withCrit(base, this.stat("critMultiplier")) : base;
+      if (d.charge) this.encSys.charge(f.id, raw, roll.crit, dm.type);
+      else
+        this.encSys.castDamage(
+          f,
+          raw,
+          dm.type,
+          roll.crit,
+          id,
+          d.apply && effectDef(d.apply.effect)?.target === "enemy" ? d.apply : void 0
+        );
+      return { ok: true, ticks: d.ticks };
+    }
+    if (inEnc) this.encSys.noteSelfCast(id);
+    if (d.damage) {
+      const dm = d.damage;
+      const roll = rollCrit(this.stat("critChance"), t2.rng);
+      t2.rng = roll.rng;
+      const base = Math.floor(this.stat(dm.scale) * dm.mult / 1e3);
+      const raw = roll.crit ? withCrit(base, this.stat("critMultiplier")) : base;
+      this.lastHitWeak = (trainingDef(t2.kind)?.res[dm.type] ?? 0) < 0;
+      const dealt = Math.min(mitigate(raw, 0, this.enemyRes(dm.type)), t2.enemyHp);
+      t2.enemyHp -= dealt;
+      this.emit({
+        type: "ENEMY_HIT",
+        tick: s2.tick,
+        enemy: t2.kind,
+        damage: dealt,
+        damageType: dm.type,
+        crit: roll.crit,
+        hp: t2.enemyHp
+      });
+      if (t2.enemyHp <= 0) this.killTraining();
+    }
+    return { ok: true, ticks: d.ticks };
+  }
+  /** Pulso de veneno: dano fixo que ignora defesa. Pode derrotar o aventureiro. */
+  poisonPulse(n) {
+    const h = this.syncHero();
+    if (h.hp <= 0) return;
+    const dealt = Math.min(n, h.hp);
+    h.hp -= dealt;
+    const e2 = this.state.enc;
+    if (e2?.active) e2.run.taken += dealt;
+    this.emit({
+      type: "HERO_HIT",
+      tick: this.state.tick,
+      enemy: "Veneno",
+      damage: dealt,
+      damageType: "poison",
+      hp: h.hp
+    });
+    if (h.hp <= 0) this.defeatHero("Veneno");
+  }
+  /** Tipo de dano de uma habilidade (para o Espelho Sombrio). */
+  skillDamageType(id) {
+    return skillDef(id)?.damage?.type;
+  }
+  /** Eventos de efeitos vencidos neste tick: disparos periódicos e expirações. */
+  fxEvents() {
+    const s2 = this.state;
+    let changed = false;
+    for (const e2 of s2.skills.fx) {
+      while (e2.next !== 0 && e2.next <= s2.tick && e2.next <= e2.until) {
+        const at2 = e2.next;
+        e2.next += effectDef(e2.id).period;
+        if (e2.id === "regen") this.heal(e2.power);
+        else if (e2.id === "poisoned") this.poisonPulse(e2.power);
+        else if (e2.id === "burning" && s2.training.active && s2.training.present) {
+          const dealt = Math.min(mitigate(e2.power, 0, this.enemyRes("fire")), s2.training.enemyHp);
+          s2.training.enemyHp -= dealt;
+          this.emit({
+            type: "ENEMY_HIT",
+            tick: at2,
+            enemy: s2.training.kind,
+            damage: dealt,
+            damageType: "fire",
+            crit: false,
+            hp: s2.training.enemyHp
+          });
+          if (s2.training.enemyHp <= 0) this.killTraining();
+        }
+      }
+    }
+    if (s2.skills.fx.some((e2) => e2.until <= s2.tick)) {
+      s2.skills.fx = s2.skills.fx.filter((e2) => e2.until > s2.tick);
+      changed = true;
+    }
+    if (changed) this.fxChanged();
+  }
+  // ---------- campo de treinamento (combate de risco) ----------
+  /** Ações da arena de produção ficam bloqueadas no treino e enquanto o aventureiro está caído. */
+  blocked() {
+    return this.state.training.active || this.state.hero.hp <= 0 || !!this.state.enc?.active;
+  }
+  /** Recalcula o próximo evento do RPG (chamar sempre que treino ou recuperação mudar). */
+  refreshRpg() {
+    const s2 = this.state;
+    const t2 = s2.training;
+    let due = Infinity;
+    if (s2.hero.downUntil !== 0) due = s2.hero.downUntil;
+    else if (t2.active) due = t2.present ? t2.nextAttack : t2.spawnAt;
+    for (const e2 of s2.skills.fx) due = Math.min(due, e2.until, e2.next || Infinity);
+    if (s2.enc?.active) due = Math.min(due, this.encSys.due());
+    this.rpgDue = due;
+  }
+  trainingBlock(kind) {
+    const def = enemyDef(kind);
+    if (!this.has("training_field")) return "O campo de treinamento ainda n\xE3o foi adquirido.";
+    if (!def || !isTrainingKind(kind)) return "Essa criatura n\xE3o tem variante de treinamento.";
+    if (def.requiredTechnology && !this.has(def.requiredTechnology))
+      return `${def.name} ainda n\xE3o foi adquirido.`;
+    if (this.state.hero.hp <= 0) return "O aventureiro est\xE1 ca\xEDdo.";
+    if (this.state.enc?.active) return "Saia do encontro primeiro.";
+    return null;
+  }
+  /** Entra no campo de treinamento diante de uma variante de criatura. Sai da produção sem perder nada. */
+  enterTraining(kind) {
+    if (this.trainingBlock(kind) !== null) return { ok: false, ticks: CONFIG.costs.invalid };
+    const s2 = this.state;
+    const t2 = s2.training;
+    t2.active = true;
+    t2.kind = kind;
+    this.spawnTraining();
+    this.emit({ type: "TRAINING_STARTED", tick: s2.tick, enemy: kind });
+    return { ok: true, ticks: CONFIG.costs.enterTraining };
+  }
+  leaveTraining() {
+    const s2 = this.state;
+    const t2 = s2.training;
+    if (!t2.active) return { ok: false, ticks: CONFIG.costs.invalid };
+    t2.active = false;
+    t2.present = false;
+    t2.enemyHp = 0;
+    this.clearEffects("enemy");
+    this.refreshRpg();
+    this.emit({ type: "TRAINING_ENDED", tick: s2.tick });
+    return { ok: true, ticks: CONFIG.costs.enterTraining };
+  }
+  /** Contador de RPG mudou: reavalia também os objetivos de RPG (os demais já são reavaliados por `objDirty`). */
+  rpgTouch() {
+    this.objDirty = true;
+    this.rpgObj = true;
+  }
+  rpgObj = false;
+  openRpg = [];
+  /** o golpe mais recente no inimigo de treino usou um tipo de dano ao qual ele é vulnerável */
+  lastHitWeak = false;
+  enemyInterval(base) {
+    return this.effect("slow") ? Math.floor(base * 3 / 2) : base;
+  }
+  spawnTraining() {
+    const s2 = this.state;
+    const t2 = s2.training;
+    const def = trainingDef(t2.kind);
+    t2.present = true;
+    t2.enemyHp = def.hp;
+    t2.nextAttack = s2.tick + this.enemyInterval(def.interval);
+    this.refreshRpg();
+    this.emit({ type: "TRAINING_SPAWN", tick: s2.tick, enemy: t2.kind, hp: def.hp });
+  }
+  /** Descanso em área segura (fora do treino): paga o tempo e recupera uma fração da vida e da mana. */
+  rest() {
+    const s2 = this.state;
+    if (!this.has("rest") || this.blocked()) return { ok: false, ticks: CONFIG.costs.invalid };
+    const R = CONFIG.training.rest;
+    this.heal(Math.ceil(this.stat("maxHealth") * R.healFraction / 1e3));
+    this.restoreMana(Math.ceil(this.stat("maxMana") * R.healFraction / 1e3));
+    const h = s2.hero;
+    this.stats.restUses++;
+    this.objDirty = true;
+    this.emit({ type: "HERO_RESTED", tick: s2.tick, hp: h.hp, mana: h.mana });
+    return { ok: true, ticks: R.ticks };
+  }
+  /** Atributos do inimigo de treino atual (resistência em milésimos). Nulo se não houver inimigo. */
+  enemyResistance(type) {
+    if (this.state.enc?.active) {
+      const f = this.nearestFoe();
+      return f ? this.encSys.resistance(f, type) : null;
+    }
+    const t2 = this.state.training;
+    if (!t2.active) return this.cell.mon || this.cell.mode === "slime" && this.cell.alive ? 0 : null;
+    return t2.present ? trainingDef(t2.kind).res[type] ?? 0 : null;
+  }
+  enemyMaxHealth() {
+    if (this.state.enc?.active) return this.nearestFoe()?.maxHp ?? null;
+    const t2 = this.state.training;
+    if (t2.active) return t2.present ? trainingDef(t2.kind).hp : null;
+    const type = this.enemyType();
+    return type ? enemyDef(type)?.maxHealth ?? null : null;
+  }
+  /** Dano base do ataque do inimigo (só o treino ataca). */
+  enemyAttackPower() {
+    if (this.state.enc?.active)
+      return this.nearestFoe() ? monsterDef(this.nearestFoe().type)?.damage ?? 0 : null;
+    const t2 = this.state.training;
+    if (t2.active) return t2.present ? trainingDef(t2.kind).damage : null;
+    return this.enemyType() ? 0 : null;
+  }
+  /** Defesa e resistência do aventureiro para um tipo de dano. */
+  heroDefenseFor(type) {
+    return this.stat(type === "physical" ? "defense" : "magicDefense");
+  }
+  heroResistFor(type) {
+    if (type === "physical") return 0;
+    const id = {
+      arcane: "arcaneRes",
+      fire: "fireRes",
+      ice: "iceRes",
+      lightning: "lightningRes"
+    };
+    return this.stat(id[type]);
+  }
+  /** Dano recebido (fórmula central). Devolve o dano aplicado; zero vida inicia a derrota. */
+  damageHero(raw, type, source) {
+    let dmg = mitigate(raw, this.heroDefenseFor(type), this.heroResistFor(type));
+    if (this.gear.lowGuard > 0 && this.health() * 1e3 < this.stat("maxHealth") * 350)
+      dmg = Math.max(1, Math.floor(dmg * (1e3 - this.gear.lowGuard) / 1e3));
+    const guard = this.effect("guard");
+    if (guard) dmg = Math.max(1, Math.floor(dmg * (1e3 - guard.power) / 1e3));
+    const bar = this.effect("barrier");
+    if (bar) {
+      const soak = Math.min(bar.power, dmg);
+      bar.power -= soak;
+      dmg -= soak;
+      if (bar.power <= 0) {
+        this.state.skills.fx = this.state.skills.fx.filter((e2) => e2 !== bar);
+        this.fxChanged();
+      }
+    }
+    const h = this.syncHero();
+    if (h.hp <= 0) return 0;
+    const dealt = Math.min(dmg, h.hp);
+    h.hp -= dealt;
+    this.emit({
+      type: "HERO_HIT",
+      tick: this.state.tick,
+      enemy: source,
+      damage: dealt,
+      damageType: type,
+      hp: h.hp
+    });
+    if (h.hp <= 0) this.defeatHero(source);
+    return dealt;
+  }
+  defeatHero(source) {
+    const s2 = this.state;
+    if (s2.enc?.active) this.encSys.finish("DEFEAT");
+    const t2 = s2.training;
+    t2.active = false;
+    t2.present = false;
+    t2.enemyHp = 0;
+    s2.hero.hp = 0;
+    s2.hero.hpAcc = 0;
+    s2.hero.downUntil = s2.tick + CONFIG.training.downTicks;
+    this.clearEffects();
+    this.stats.heroDefeats++;
+    this.objDirty = true;
+    this.refreshRpg();
+    this.emit({ type: "HERO_DEFEATED", tick: s2.tick, enemy: source });
+  }
+  attackTraining() {
+    const s2 = this.state;
+    const t2 = s2.training;
+    if (!t2.present) {
+      this.emit({ type: "ATTACK_FAILED", tick: s2.tick, x: s2.x, y: s2.y });
+      return { ok: false, ticks: this.scale(CONFIG.costs.attackMiss) };
+    }
+    const ticks = this.act(CONFIG.costs.attack);
+    const roll = rollCrit(this.stat("critChance"), t2.rng);
+    t2.rng = roll.rng;
+    const raw = roll.crit ? withCrit(this.stat("attack"), this.stat("critMultiplier")) : this.stat("attack");
+    this.lastHitWeak = (trainingDef(t2.kind)?.res.physical ?? 0) < 0;
+    const dealt = Math.min(mitigate(raw, 0, this.enemyRes("physical")), t2.enemyHp);
+    t2.enemyHp -= dealt;
+    this.stats.trainingHits++;
+    this.objDirty = true;
+    this.emit({
+      type: "ENEMY_HIT",
+      tick: s2.tick,
+      enemy: t2.kind,
+      damage: dealt,
+      damageType: "physical",
+      crit: roll.crit,
+      hp: t2.enemyHp
+    });
+    if (t2.enemyHp <= 0) this.killTraining();
+    return { ok: true, ticks };
+  }
+  killTraining() {
+    const s2 = this.state;
+    const t2 = s2.training;
+    const def = trainingDef(t2.kind);
+    t2.present = false;
+    this.clearEffects("enemy");
+    t2.kills++;
+    this.rpgTouch();
+    if (this.lastHitWeak) this.stats.weaknessKills++;
+    this.lastHitWeak = false;
+    t2.spawnAt = s2.tick + CONFIG.training.respawn;
+    this.stats.trainingKills++;
+    this.refreshRpg();
+    this.emit({ type: "TRAINING_KILL", tick: s2.tick, enemy: t2.kind, xp: def.xp });
+    if (this.gear.lifesteal > 0) this.heal(this.gear.lifesteal);
+    this.gainXp(def.xp);
+  }
+  /** Eventos agendados do RPG, no tick em que vencem. Empate: recuperação, depois aparição, depois ataque do inimigo. */
+  rpgEvents() {
+    const s2 = this.state;
+    const h = s2.hero;
+    const t2 = s2.training;
+    if (h.downUntil !== 0) {
+      if (s2.tick < h.downUntil) return;
+      h.downUntil = 0;
+      h.clock = s2.tick;
+      h.hp = Math.max(1, Math.ceil(this.stat("maxHealth") * CONFIG.training.recoverFraction / 1e3));
+      this.refreshRpg();
+      this.emit({ type: "HERO_RECOVERED", tick: s2.tick, hp: h.hp });
+      return;
+    }
+    if (s2.enc?.active) {
+      this.fxEvents();
+      if (s2.enc?.active) this.encSys.step();
+      return this.refreshRpg();
+    }
+    if (t2.active && !t2.present && s2.tick >= t2.spawnAt) this.spawnTraining();
+    this.fxEvents();
+    if (!t2.active || !t2.present) return this.refreshRpg();
+    if (s2.tick >= t2.nextAttack) {
+      const def = trainingDef(t2.kind);
+      t2.nextAttack = s2.tick + this.enemyInterval(def.interval);
+      this.objDirty = true;
+      const dealt = this.damageHero(def.damage, def.type, t2.kind);
+      if (this.gear.reflect > 0 && dealt > 0 && t2.active && t2.present) {
+        const back = Math.min(t2.enemyHp, Math.max(1, Math.floor(dealt * this.gear.reflect / 1e3)));
+        t2.enemyHp -= back;
+        this.emit({
+          type: "ENEMY_HIT",
+          tick: s2.tick,
+          enemy: t2.kind,
+          damage: back,
+          damageType: "reflect",
+          crit: false,
+          hp: t2.enemyHp
+        });
+        if (t2.enemyHp <= 0) this.killTraining();
+      }
+      this.refreshRpg();
+    }
+  }
+  // ---------- sensores (puros: não alteram o estado) ----------
+  attackable(c2) {
+    return c2.mon ? c2.mon.state === "READY" || c2.mon.state === "FUSION_MEMBER" : c2.mode === "slime" && c2.alive;
+  }
+  /** Em encontros, os sensores sem argumento falam do inimigo mais próximo (o mesmo alvo padrão de attack()). */
+  nearestFoe() {
+    return this.state.enc?.active ? this.encSys.pick(99) : void 0;
+  }
+  heroPos() {
+    const e2 = this.state.enc;
+    return e2?.active ? { x: e2.hx, y: e2.hy } : { x: this.state.x, y: this.state.y };
+  }
+  arenaDims() {
+    const e2 = this.state.enc;
+    return e2?.active ? { w: e2.w, h: e2.h } : { w: this.state.w, h: this.state.h };
+  }
+  enemyNearby() {
+    if (this.state.enc?.active) return this.encSys.pick(1) !== null;
+    if (this.state.training.active) return this.state.training.present;
+    const c2 = this.cell;
+    return c2.mon ? c2.mon.state !== "DEFEATED" : c2.mode === "slime" && c2.alive;
+  }
+  enemyType() {
+    if (this.state.enc?.active) return null;
+    const t2 = this.state.training;
+    if (t2.active) return t2.present ? t2.kind : null;
+    const c2 = this.cell;
+    if (c2.mon) return c2.mon.state === "DEFEATED" ? null : c2.mon.type;
+    return c2.mode === "slime" && c2.alive ? "Slime" : null;
+  }
+  enemyHealth() {
+    if (this.state.enc?.active) return this.nearestFoe()?.hp ?? null;
+    const t2 = this.state.training;
+    if (t2.active) return t2.present ? t2.enemyHp : null;
+    const c2 = this.cell;
+    if (c2.mon) {
+      if (c2.mon.state === "DEFEATED") return null;
+      return c2.mon.fusion !== null ? this.fusionOf(c2.mon)?.hp ?? c2.mon.hp : c2.mon.hp;
+    }
+    return c2.mode === "slime" && c2.alive ? c2.hp : null;
+  }
+  enemyState() {
+    if (this.state.enc?.active) return this.nearestFoe() ? "Ready" : "Empty";
+    const t2 = this.state.training;
+    if (t2.active) return t2.present ? "Ready" : "Empty";
+    const c2 = this.cell;
+    if (c2.mon) return STATE_NAME[c2.mon.state];
+    if (c2.mode === "slime") return c2.alive ? "Ready" : hasLoot(c2.loot) ? "Defeated" : "Empty";
+    return "Empty";
+  }
+  canAttack() {
+    if (this.state.enc?.active) return this.has("attack") && this.encSys.pick(1) !== null;
+    const t2 = this.state.training;
+    if (t2.active) return this.has("attack") && t2.present && this.state.hero.hp > 0;
+    return this.has("attack") && this.attackable(this.cell);
+  }
+  canCollect() {
+    return this.has("collect") && hasLoot(this.cell.loot);
+  }
+  /** Com bordas circulares, mover só é inútil se o eixo tem tamanho 1. */
+  canMove(d) {
+    if (this.state.enc?.active) return this.encSys.canMove(d);
+    const { dx } = DIRECTIONS[d];
+    return dx !== 0 ? this.state.w > 1 : this.state.h > 1;
+  }
+  tileType() {
+    return this.cell.surface;
+  }
+  /** Intensidade (Elemental de Energia) ou valor rúnico (Guardião). `d` consulta o vizinho físico. */
+  measure(d) {
+    const s2 = this.state;
+    const c2 = d ? this.neighbor(s2.x, s2.y, d)?.cell : this.cell;
+    const m2 = c2?.mon;
+    if (!m2 || m2.state !== "READY") return null;
+    return m2.type === "EnergyElemental" || m2.type === "RuneGuardian" ? m2.power : null;
+  }
+  synergy() {
+    const m2 = this.cell.mon;
+    if (!m2?.syn || m2.syn.used || m2.state === "DEFEATED") return null;
+    return { type: m2.syn.type, x: m2.syn.x, y: m2.syn.y };
+  }
+  fusionOf(m2) {
+    return m2.fusion === null ? void 0 : this.state.fusions.find((f) => f.id === m2.fusion);
+  }
+  isFused() {
+    return this.cell.mon?.state === "FUSION_MEMBER";
+  }
+  fusionSize() {
+    const m2 = this.cell.mon;
+    return m2 ? this.fusionOf(m2)?.size ?? 0 : 0;
+  }
+  summonCost(type) {
+    return { ...enemyDef(type)?.summonCost ?? {} };
+  }
+  /** Motivo pelo qual summon(type) falharia agora (null = pode). Puro. */
+  summonBlock(type) {
+    const def = enemyDef(type);
+    const s2 = this.state;
+    const c2 = this.cell;
+    if (!def || def.id === "Slime") return "Slimes n\xE3o podem ser invocados: eles renascem sozinhos.";
+    if (!this.has("summon_basic")) return "Invoca\xE7\xE3o ainda n\xE3o adquirida.";
+    if (def.requiredTechnology && !this.has(def.requiredTechnology))
+      return `${def.name} ainda n\xE3o foi adquirido.`;
+    if (def.requiresCircle && c2.surface !== "circle")
+      return "Esta criatura exige um c\xEDrculo m\xE1gico na c\xE9lula.";
+    if (c2.mode !== "summon") return "A c\xE9lula ainda tem um slime: limpe-a com clear_tile().";
+    if (c2.mon) return "A c\xE9lula j\xE1 est\xE1 ocupada.";
+    for (const k of RESOURCE_IDS) if (s2[k] < (def.summonCost[k] ?? 0)) return `Faltam ${k}.`;
+    return null;
+  }
+  canSummon(type) {
+    return this.summonBlock(type) === null;
+  }
+  // ---------- ações ----------
+  attack(target) {
+    const s2 = this.state;
+    if (!this.has("attack")) return { ok: false, ticks: CONFIG.costs.invalid };
+    if (this.state.hero.hp <= 0) return { ok: false, ticks: CONFIG.costs.invalid };
+    if (s2.enc?.active) return this.encSys.attack(target);
+    if (this.state.training.active) return this.attackTraining();
+    const c2 = this.cell;
+    if (c2.mon) return this.attackMonster(c2);
+    if (c2.mode !== "slime" || !c2.alive) {
+      this.emit({ type: "ATTACK_FAILED", tick: s2.tick, x: s2.x, y: s2.y });
+      return { ok: false, ticks: this.scale(CONFIG.costs.attackMiss) };
+    }
+    const damage = Math.min(this.prodDamage(), c2.hp);
+    c2.hp -= damage;
+    this.emit({ type: "ENTITY_ATTACKED", tick: s2.tick, x: s2.x, y: s2.y, damage });
+    if (c2.hp <= 0) this.defeat(c2);
+    return { ok: true, ticks: this.act(CONFIG.costs.attack) };
+  }
+  collect() {
+    const s2 = this.state;
+    if (this.blocked()) return { ok: false, ticks: CONFIG.costs.invalid };
+    if (!this.has("collect")) return { ok: false, ticks: CONFIG.costs.invalid };
+    const c2 = this.cell;
+    if (!hasLoot(c2.loot)) {
+      this.emit({ type: "COLLECT_FAILED", tick: s2.tick });
+      return { ok: false, ticks: CONFIG.costs.invalid };
+    }
+    const got = c2.loot;
+    const { coins, jelly } = got;
+    let rest;
+    for (const k of RESOURCE_IDS) {
+      const v = got[k];
+      if (v === 0) continue;
+      got[k] = 0;
+      this.deposit(k, v);
+      if (k !== "coins" && k !== "jelly") (rest ??= {})[k] = v;
+    }
+    this.stats.crystalsCollected += rest?.crystals ?? 0;
+    this.emit({ type: "RESOURCE_COLLECTED", tick: s2.tick, x: s2.x, y: s2.y, coins, jelly, extra: rest });
+    if (c2.mon?.state === "DEFEATED") c2.mon = null;
+    return { ok: true, ticks: this.act(CONFIG.costs.collect, this.gear.collectCut) };
+  }
+  move(d) {
+    const s2 = this.state;
+    if (s2.enc?.active)
+      return this.has("movement") ? this.encSys.move(d) : { ok: false, ticks: CONFIG.costs.invalid };
+    if (this.blocked()) return { ok: false, ticks: CONFIG.costs.invalid };
+    if (!this.has("movement")) return { ok: false, ticks: CONFIG.costs.invalid };
+    const from = { x: s2.x, y: s2.y };
+    const { dx, dy } = DIRECTIONS[d];
+    const nx = mod(s2.x + dx, s2.w);
+    const ny = mod(s2.y + dy, s2.h);
+    const wrapped = s2.x + dx !== nx || s2.y + dy !== ny;
+    s2.x = nx;
+    s2.y = ny;
+    this.emit({ type: "MOVED", tick: s2.tick, from, to: { x: nx, y: ny }, direction: d, wrapped });
+    return { ok: true, ticks: this.act(CONFIG.costs.move, this.gear.moveCut) };
+  }
+  /** Prepara um círculo mágico. Repetir não faz nada (e custa só 1 tick). */
+  prepareCircle() {
+    const s2 = this.state;
+    if (this.blocked()) return { ok: false, ticks: CONFIG.costs.invalid };
+    const c2 = this.cell;
+    if (!this.has("circle") || c2.surface === "circle") return { ok: false, ticks: CONFIG.costs.invalid };
+    c2.surface = "circle";
+    this.emit({ type: "CIRCLE_PREPARED", tick: s2.tick, x: s2.x, y: s2.y });
+    return { ok: true, ticks: CONFIG.costs.prepareCircle };
+  }
+  /**
+   * Invoca uma criatura. Valida tudo ANTES de cobrar (atômico); falha = 1 tick e nenhum material consumido.
+   * O resultado do sorteio (falha de materialização, intensidade, valor, ressonância) nasce aqui e fica no estado.
+   */
+  summon(type) {
+    const s2 = this.state;
+    if (this.blocked()) return { ok: false, ticks: CONFIG.costs.invalid };
+    if (this.summonBlock(type) !== null) return { ok: false, ticks: CONFIG.costs.invalid };
+    const def = enemyDef(type);
+    const c2 = this.cell;
+    this.spend(def.summonCost);
+    const draw = () => {
+      const [r, rng] = nextRandom(s2.rng);
+      s2.rng = rng;
+      return r;
+    };
+    const E2 = CONFIG.enemies;
+    const m2 = {
+      id: s2.nextId++,
+      type,
+      state: def.materializationTicks > 0 ? "MATERIALIZING" : "READY",
+      hp: def.maxHealth,
+      readyAt: s2.tick + def.materializationTicks,
+      work: def.materializationTicks * 1e3,
+      willFail: false,
+      power: 0,
+      fusion: null,
+      cat: false,
+      corrupt: false,
+      syn: null
+    };
+    if (type === "Golem") m2.willFail = draw() < E2.golem.failChance;
+    else if (type === "EnergyElemental")
+      m2.power = E2.energy.minIntensity + Math.floor(draw() * (E2.energy.maxIntensity - E2.energy.minIntensity + 1));
+    else if (type === "RuneGuardian") m2.power = Math.floor(draw() * E2.rune.values);
+    else if (type === "CrystalElemental") {
+      const around = this.neighbors(s2.x, s2.y);
+      if (around.length) {
+        const n = around[Math.floor(draw() * around.length)];
+        m2.syn = { type: "Skeleton", x: n.x, y: n.y, used: false };
+      }
+    }
+    c2.mon = m2;
+    this.stats.summons++;
+    this.emit({ type: "SUMMON_STARTED", tick: s2.tick, x: s2.x, y: s2.y, enemy: type });
+    if (type === "Skeleton") this.noteIsolation();
+    return {
+      ok: true,
+      ticks: Math.max(1, Math.round(CONFIG.costs.summon * (1e3 - this.gear.summonCut) / 1e3))
+    };
+  }
+  /**
+   * Limpa a célula (sem reembolso de materiais, sem recompensas):
+   *  - célula de slime        → vira célula de invocação, vazia (o slime some; o chão fica);
+   *  - criatura (qualquer estado, menos fusão) → removida; célula de invocação vazia;
+   *  - célula de invocação vazia → volta a produzir slimes (o slime renasce em breve).
+   * Membros de uma fusão não podem ser limpos: derrote o colosso.
+   */
+  clearTile() {
+    const s2 = this.state;
+    if (this.blocked()) return { ok: false, ticks: CONFIG.costs.invalid };
+    const c2 = this.cell;
+    if (!this.has("tile_clear") || c2.mon?.state === "FUSION_MEMBER")
+      return { ok: false, ticks: CONFIG.costs.invalid };
+    if (c2.mode === "slime") {
+      c2.mode = "summon";
+      c2.alive = false;
+      c2.respawnAt = NEVER;
+      this.emit({ type: "TILE_CLEARED", tick: s2.tick, x: s2.x, y: s2.y, toSlime: false });
+    } else if (c2.mon) {
+      if (c2.mon.state === "FAILED") this.stats.replacedFailed++;
+      c2.mon = null;
+      this.emit({ type: "TILE_CLEARED", tick: s2.tick, x: s2.x, y: s2.y, toSlime: false });
+    } else {
+      c2.mode = "slime";
+      c2.alive = false;
+      c2.respawnAt = s2.tick + CONFIG.slime.originRespawn;
+      this.emit({ type: "TILE_CLEARED", tick: s2.tick, x: s2.x, y: s2.y, toSlime: true });
+    }
+    return { ok: true, ticks: this.act(CONFIG.costs.clearTile, this.gear.tileCut) };
+  }
+  /** Troca o guardião atual com o vizinho físico. Atômico; preserva as duas identidades. */
+  swap(d) {
+    const s2 = this.state;
+    const bad2 = { ok: false, ticks: CONFIG.costs.invalid };
+    if (!this.has("swap") || this.blocked()) return bad2;
+    const n = this.neighbor(s2.x, s2.y, d);
+    const a = this.cell.mon;
+    const b = n?.cell.mon;
+    if (!n || !a || !b) return bad2;
+    if (a.type !== "RuneGuardian" || b.type !== "RuneGuardian") return bad2;
+    if (a.state !== "READY" || b.state !== "READY") return bad2;
+    this.cell.mon = b;
+    n.cell.mon = a;
+    this.emit({ type: "SWAPPED", tick: s2.tick, a: { x: s2.x, y: s2.y }, b: { x: n.x, y: n.y } });
+    return { ok: true, ticks: this.act(CONFIG.costs.swap, this.gear.tileCut) };
+  }
+  // ---------- combate contra criaturas invocadas ----------
+  attackMonster(c2) {
+    const s2 = this.state;
+    const m2 = c2.mon;
+    if (m2.state !== "READY" && m2.state !== "FUSION_MEMBER") {
+      this.emit({ type: "ATTACK_FAILED", tick: s2.tick, x: s2.x, y: s2.y });
+      return { ok: false, ticks: this.scale(CONFIG.costs.attackMiss) };
+    }
+    const ticks = this.act(CONFIG.costs.attack);
+    if (m2.type === "Golem" && m2.state === "READY") this.tryFuse(s2.x, s2.y);
+    if (m2.state === "FUSION_MEMBER") {
+      this.attackFusion(m2);
+      return { ok: true, ticks };
+    }
+    if (m2.type === "RuneGuardian" && this.boardReady()) {
+      this.chainReaction(c2);
+      return { ok: true, ticks };
+    }
+    const E2 = CONFIG.enemies;
+    const n = m2.type === "Skeleton" ? this.neighbors(s2.x, s2.y).filter(
+      (q) => q.cell.mon?.type === "Skeleton" && q.cell.mon.state === "READY"
+    ).length : 0;
+    const raw = n ? Math.max(1, Math.floor(this.prodDamage() / (1 + E2.skeleton.resistPerNeighbor * n))) : this.prodDamage();
+    const damage = Math.min(raw, m2.hp);
+    m2.hp -= damage;
+    this.emit({ type: "ENTITY_ATTACKED", tick: s2.tick, x: s2.x, y: s2.y, damage });
+    if (m2.hp <= 0) this.defeatMonster(c2, s2.x, s2.y);
+    return { ok: true, ticks };
+  }
+  gain(c2, r) {
+    for (const k of RESOURCE_IDS) c2.loot[k] += r[k] ?? 0;
+  }
+  defeatMonster(c2, x, y) {
+    const s2 = this.state;
+    const m2 = c2.mon;
+    const def = enemyDef(m2.type);
+    const reward = { ...def.rewards };
+    let bonus;
+    if (m2.type === "EnergyElemental") {
+      reward.energy = m2.power;
+      const elig = this.eligibleEnergy();
+      const max = Math.max(...elig.map((e2) => e2.power));
+      if (elig.length >= CONFIG.enemies.energy.minEligible && m2.power === max) {
+        reward.energy = m2.power * CONFIG.enemies.energy.multiplier;
+        bonus = "energy";
+        this.stats.energyBonuses++;
+        this.stats.energyStreak++;
+        this.stats.maxEnergyStreak = Math.max(this.stats.maxEnergyStreak, this.stats.energyStreak);
+      } else this.stats.energyStreak = 0;
+    }
+    if (m2.type === "CrystalElemental" && m2.syn && !m2.syn.used) {
+      const at2 = this.cellAt(m2.syn.x, m2.syn.y)?.mon;
+      m2.syn.used = true;
+      if (at2 && at2.type === m2.syn.type && at2.state === "READY" && !at2.corrupt) {
+        reward.crystals = (reward.crystals ?? 0) * CONFIG.enemies.resonanceMultiplier;
+        bonus = "resonance";
+        this.stats.resonanceBonuses++;
+      }
+    }
+    if (m2.corrupt) {
+      for (const k of Object.keys(reward))
+        if (k !== "coins") reward[k] = Math.floor((reward[k] ?? 0) / 2);
+      reward.essence = CONFIG.catalyst.essence[m2.type] ?? 0;
+      this.stats.corruptedKills++;
+    }
+    m2.state = "DEFEATED";
+    m2.hp = 0;
+    this.gain(c2, reward);
+    this.stats.monsterKills[m2.type] = (this.stats.monsterKills[m2.type] ?? 0) + 1;
+    const { coins, jelly, ...rest } = c2.loot;
+    this.emit({ type: "LOOT_DROPPED", tick: s2.tick, x, y, coins, jelly, extra: rest });
+    this.emit({ type: "MONSTER_DEFEATED", tick: s2.tick, x, y, enemy: m2.type, ...bonus ? { bonus } : {} });
+    this.gainXp(def.xp);
+  }
+  eligibleEnergy() {
+    return this.state.cells.map((c2) => c2.mon).filter((m2) => !!m2 && m2.type === "EnergyElemental" && m2.state === "READY" && !m2.corrupt);
+  }
+  /** Esqueletos vivos sem nenhum par cardinalmente adjacente (objetivo de formação). */
+  noteIsolation() {
+    const s2 = this.state;
+    const live = [];
+    for (let i = 0; i < s2.cells.length; i++) {
+      const m2 = s2.cells[i].mon;
+      if (m2?.type === "Skeleton" && (m2.state === "MATERIALIZING" || m2.state === "READY"))
+        live.push([i % s2.w, Math.floor(i / s2.w)]);
+    }
+    const adj = live.some(([ax, ay]) => live.some(([bx, by]) => Math.abs(ax - bx) + Math.abs(ay - by) === 1));
+    if (!adj) this.stats.isolatedSkeletons = Math.max(this.stats.isolatedSkeletons, live.length);
+  }
+  // ---------- fusão de golens ----------
+  isFusible(x, y) {
+    const m2 = this.cellAt(x, y)?.mon;
+    return !!m2 && m2.type === "Golem" && m2.state === "READY" && m2.fusion === null && !m2.corrupt;
+  }
+  /**
+   * Tenta fundir golens ao redor de (cx, cy). Avaliada só quando um golem é atacado (não a cada tick).
+   * Regra de sobreposição: o MAIOR quadrado que contém a célula e está completo; empate pela menor (y, x) do canto sudoeste.
+   */
+  tryFuse(cx, cy) {
+    const s2 = this.state;
+    const max = Math.min(CONFIG.enemies.golem.maxFusion, s2.w, s2.h);
+    for (let n = max; n >= 2; n--) {
+      for (let y0 = Math.max(0, cy - n + 1); y0 <= Math.min(cy, s2.h - n); y0++) {
+        for (let x0 = Math.max(0, cx - n + 1); x0 <= Math.min(cx, s2.w - n); x0++) {
+          let ok = true;
+          for (let yy = y0; ok && yy < y0 + n; yy++)
+            for (let xx = x0; xx < x0 + n; xx++)
+              if (!this.isFusible(xx, yy)) {
+                ok = false;
+                break;
+              }
+          if (!ok) continue;
+          const f = {
+            id: s2.nextId++,
+            size: n,
+            ax: x0,
+            ay: y0,
+            maxHp: CONFIG.enemies.golem.hp * n * n,
+            hp: CONFIG.enemies.golem.hp * n * n
+          };
+          for (let yy = y0; yy < y0 + n; yy++)
+            for (let xx = x0; xx < x0 + n; xx++) {
+              const m2 = this.cellAt(xx, yy).mon;
+              m2.state = "FUSION_MEMBER";
+              m2.fusion = f.id;
+            }
+          s2.fusions = [...s2.fusions, f];
+          this.emit({ type: "FUSION_FORMED", tick: s2.tick, id: f.id, size: n, ax: x0, ay: y0 });
+          return f;
+        }
+      }
+    }
+    return null;
+  }
+  attackFusion(m2) {
+    const s2 = this.state;
+    const f = this.fusionOf(m2);
+    const damage = Math.min(this.prodDamage(), f.hp);
+    f.hp -= damage;
+    this.emit({ type: "ENTITY_ATTACKED", tick: s2.tick, x: s2.x, y: s2.y, damage });
+    if (f.hp > 0) return;
+    const n = f.size;
+    const cores = fusionCores(n);
+    for (let yy = f.ay; yy < f.ay + n; yy++)
+      for (let xx = f.ax; xx < f.ax + n; xx++) {
+        const c2 = this.cellAt(xx, yy);
+        if (xx === f.ax && yy === f.ay) {
+          c2.mon.state = "DEFEATED";
+          c2.mon.fusion = null;
+          c2.mon.hp = 0;
+          this.gain(c2, { cores, coins: 2 * n * n });
+        } else c2.mon = null;
+      }
+    s2.fusions = s2.fusions.filter((q) => q.id !== f.id);
+    this.stats.maxFusionDefeated = Math.max(this.stats.maxFusionDefeated, n);
+    this.stats.monsterKills["Golem"] = (this.stats.monsterKills["Golem"] ?? 0) + 1;
+    const anchor = this.cellAt(f.ax, f.ay);
+    const { coins, jelly, ...rest } = anchor.loot;
+    this.emit({ type: "LOOT_DROPPED", tick: s2.tick, x: f.ax, y: f.ay, coins, jelly, extra: rest });
+    this.emit({ type: "FUSION_DEFEATED", tick: s2.tick, id: f.id, size: n, ax: f.ax, ay: f.ay, cores });
+    this.gainXp(enemyDef("Golem").xp * n * n);
+  }
+  // ---------- guardiões rúnicos ----------
+  /** Tabuleiro completo (todas as células) de guardiões prontos e ordenado em AMBAS as dimensões. Mínimo 2×2. */
+  boardReady() {
+    const s2 = this.state;
+    if (s2.w < 2 || s2.h < 2) return false;
+    const val = (x, y) => {
+      const m2 = this.cellAt(x, y)?.mon;
+      return m2 && m2.type === "RuneGuardian" && m2.state === "READY" && !m2.corrupt ? m2.power : null;
+    };
+    for (let y = 0; y < s2.h; y++)
+      for (let x = 0; x < s2.w; x++) {
+        const v = val(x, y);
+        if (v === null) return false;
+        const east = x + 1 < s2.w ? val(x + 1, y) : v;
+        const north = y + 1 < s2.h ? val(x, y + 1) : v;
+        if (east === null || north === null || v > east || v > north) return false;
+      }
+    return true;
+  }
+  chainReaction(hit) {
+    const s2 = this.state;
+    const guardians = s2.w * s2.h;
+    const runes = guardians * runeMultiplier(Math.min(s2.w, s2.h));
+    for (const c2 of s2.cells) if (c2 !== hit) c2.mon = null;
+    hit.mon.state = "DEFEATED";
+    hit.mon.hp = 0;
+    this.gain(hit, { runes, coins: guardians });
+    this.stats.chainReactions++;
+    this.stats.monsterKills["RuneGuardian"] = (this.stats.monsterKills["RuneGuardian"] ?? 0) + guardians;
+    this.emit({ type: "CHAIN_REACTION", tick: s2.tick, size: Math.min(s2.w, s2.h), guardians, runes });
+    const { coins, jelly, ...rest } = hit.loot;
+    this.emit({ type: "LOOT_DROPPED", tick: s2.tick, x: s2.x, y: s2.y, coins, jelly, extra: rest });
+    this.gainXp(enemyDef("RuneGuardian").xp * guardians);
+  }
+  /** Compra atômica: valida tudo antes de alterar o estado. */
+  buyBlock(id) {
+    const s2 = this.state;
+    const def = techById(id);
+    if (!def) return "unknown";
+    if (s2.techs.includes(id)) return "owned";
+    if (def.requires.some((r) => !s2.techs.includes(r))) return "locked";
+    if (def.minLevel && s2.level < def.minLevel) return "level";
+    if (s2.coins < def.cost.coins) return "poor";
+    if (s2.jelly < (def.cost.jelly ?? 0)) return "jelly";
+    for (const k of RESOURCE_IDS) if (s2[k] < (def.cost[k] ?? 0)) return "materials";
+    return null;
+  }
+  /** Compra atômica (a mesma validação para a interface e para unlock() no código). */
+  buy(id) {
+    const s2 = this.state;
+    const block = this.buyBlock(id);
+    if (block) return { ok: false, reason: block };
+    const def = techById(id);
+    this.spend({ ...def.cost });
+    s2.techs = [...s2.techs, id];
+    this.emit({ type: "TECHNOLOGY_UNLOCKED", tick: s2.tick, techId: id });
+    const size = arenaSize(s2.techs);
+    if (size > s2.w) this.expand(size);
+    return { ok: true };
+  }
+  /** Expande a arena para n×n preservando células, posição e recursos. Células novas nascem determinísticas, sem recompensa. */
+  expand(n) {
+    const s2 = this.state;
+    if (n <= s2.w && n <= s2.h) return;
+    const cells = [];
+    for (let y = 0; y < n; y++) {
+      for (let x = 0; x < n; x++) {
+        const old = this.cellAt(x, y);
+        if (old) cells.push(old);
+        else {
+          const [variant, rng] = nextRandom(s2.rng);
+          s2.rng = rng;
+          cells.push(newCell(variant));
+        }
+      }
+    }
+    s2.cells = cells;
+    s2.w = n;
+    s2.h = n;
+    this.emit({ type: "ARENA_EXPANDED", tick: s2.tick, w: n, h: n });
+  }
+  /** Avalia objetivos com as estatísticas da execução atual. Retorna os recém-concluídos. */
+  /**
+   * Avaliação incremental. Os critérios são funções puras de `RunStats`, que só muda dentro de chamadas ao host
+   * (ações/sensores), em `tick()` (bênção) e nos contadores do interpretador. Quem muda essas fontes marca
+   * `objDirty`; sem marca, a avaliação seria idêntica à anterior e é pulada. `force` ignora a marca (fim da execução).
+   */
+  checkObjectivesIfDirty(stats) {
+    if (!this.objDirty) {
+      this.objSkipped++;
+      return [];
+    }
+    return this.checkObjectives(stats);
+  }
+  /** Avaliador completo: percorre todos os objetivos pendentes (referência dos testes diferenciais). */
+  checkObjectives(stats) {
+    this.objDirty = false;
+    this.objEvals++;
+    const s2 = this.state;
+    const done = [];
+    if (this.openFor !== s2.objectives) {
+      this.openFor = s2.objectives;
+      this.open = OBJECTIVES.filter((o) => !o.rpg && !s2.objectives.includes(o.id));
+      this.openRpg = OBJECTIVES.filter((o) => o.rpg && !s2.objectives.includes(o.id));
+    }
+    const rpg = this.rpgObj;
+    this.rpgObj = false;
+    for (const o of rpg ? [...this.open, ...this.openRpg] : this.open) {
+      if (s2.objectives.includes(o.id) || !o.check(stats)) continue;
+      s2.objectives = [...s2.objectives, o.id];
+      this.deposit("coins", o.reward);
+      this.emit({ type: "OBJECTIVE_COMPLETED", tick: s2.tick, id: o.id, reward: o.reward });
+      done.push(o.id);
+    }
+    if (done.length) this.objDirty = true;
+    return done;
+  }
+  emit(e2) {
+    this.pending.push(e2);
+  }
+  drainEvents() {
+    const out2 = this.pending;
+    this.pending = [];
+    return out2;
+  }
+  defeat(c2) {
+    const s2 = this.state;
+    const origin = s2.x === 0 && s2.y === 0;
+    c2.alive = false;
+    const intro = origin && !s2.introDone;
+    const respawn = intro ? CONFIG.slime.introRespawn : origin ? CONFIG.slime.originRespawn : this.otherRespawn();
+    c2.respawnAt = s2.tick + respawn;
+    this.emit({ type: "ENEMY_DEFEATED", tick: s2.tick, x: s2.x, y: s2.y, intro });
+    if (intro) {
+      s2.introDone = true;
+      this.deposit("coins", CONFIG.rewards.intro.coins);
+      this.emit({
+        type: "RESOURCE_COLLECTED",
+        tick: s2.tick,
+        x: s2.x,
+        y: s2.y,
+        coins: CONFIG.rewards.intro.coins,
+        jelly: 0
+      });
+    } else {
+      const r = origin ? CONFIG.rewards.origin : CONFIG.rewards.other;
+      c2.loot.coins += r.coins;
+      c2.loot.jelly += r.jelly;
+      this.emit({ type: "LOOT_DROPPED", tick: s2.tick, x: s2.x, y: s2.y, coins: r.coins, jelly: r.jelly });
+    }
+    this.gainXp(CONFIG.rewards.xp);
+  }
+  /** Respawn das demais células: 100..499 ticks, sorteio determinístico guardado no estado. */
+  otherRespawn() {
+    const [r, rng] = nextRandom(this.state.rng);
+    this.state.rng = rng;
+    return CONFIG.slime.otherRespawnMin + Math.floor(r * CONFIG.slime.otherRespawnSpread);
+  }
+  gainXp(amount) {
+    const s2 = this.state;
+    s2.xp += amount;
+    this.emit({ type: "EXPERIENCE_GAINED", tick: s2.tick, amount });
+    while (s2.xp >= CONFIG.xpToNext(s2.level)) {
+      s2.xp -= CONFIG.xpToNext(s2.level);
+      this.syncHero();
+      s2.level++;
+      this.invalidateStats();
+      this.emit({ type: "LEVEL_UP", tick: s2.tick, level: s2.level });
+    }
+  }
+};
+
+// packages/engine/src/resources.ts
+var defs = {
+  coins: {
+    description: "Moeda do reino. Paga conhecimentos.",
+    category: "basico",
+    icon: "\u25CF",
+    origin: "Qualquer criatura derrotada",
+    unit: "moedas",
+    capped: false
+  },
+  jelly: {
+    description: "Gelatina de slime. Base de toda invoca\xE7\xE3o.",
+    category: "material",
+    icon: "\u25CD",
+    origin: "Slimes",
+    unit: "unidades",
+    capped: false
+  },
+  bones: {
+    description: "Ossos de esqueleto.",
+    category: "material",
+    icon: "\u{1F9B4}",
+    origin: "Esqueletos",
+    unit: "unidades",
+    unlockedBy: "skeleton",
+    capped: false
+  },
+  crystals: {
+    description: "Cristais de elementais.",
+    category: "material",
+    icon: "\u25C6",
+    origin: "Elementais de Cristal",
+    unit: "unidades",
+    unlockedBy: "crystal",
+    capped: false
+  },
+  cores: {
+    description: "N\xFAcleos de pedra de golens fundidos.",
+    category: "material",
+    icon: "\u2B22",
+    origin: "Golens",
+    unit: "unidades",
+    unlockedBy: "golem",
+    capped: false
+  },
+  energy: {
+    description: "Energia arcana: acelera a\xE7\xF5es do aventureiro.",
+    category: "arcano",
+    icon: "\u26A1",
+    origin: "Elementais de Energia",
+    unit: "unidades",
+    unlockedBy: "energy",
+    capped: true
+  },
+  runes: {
+    description: "Runas ancestrais de guardi\xF5es ordenados.",
+    category: "arcano",
+    icon: "\u16B1",
+    origin: "Guardi\xF5es R\xFAnicos",
+    unit: "unidades",
+    unlockedBy: "rune",
+    capped: false
+  },
+  water: {
+    description: "\xC1gua sagrada: acelera a materializa\xE7\xE3o.",
+    category: "arcano",
+    icon: "\u{1F4A7}",
+    origin: "Fonte sagrada (passiva)",
+    unit: "unidades",
+    unlockedBy: "holy_spring",
+    capped: true
+  },
+  catalyst: {
+    description: "Catalisador arcano: reduz o trabalho de materializa\xE7\xE3o.",
+    category: "arcano",
+    icon: "\u2726",
+    origin: "Fabrica\xE7\xE3o",
+    unit: "unidades",
+    unlockedBy: "catalysts",
+    capped: false
+  },
+  essence: {
+    description: "Ess\xEAncia corrompida de criaturas inst\xE1veis.",
+    category: "corrompido",
+    icon: "\u2623",
+    origin: "Criaturas corrompidas",
+    unit: "unidades",
+    unlockedBy: "catalysts",
+    capped: false
+  }
+};
+var RESOURCES = RESOURCE_IDS.map((id) => ({
+  id,
+  name: RESOURCE_NAMES[id],
+  constant: RESOURCE_ENUM[id],
+  ...defs[id]
+}));
+
+// packages/scripting/src/types.ts
+var ScriptError = class extends Error {
+  constructor(diagnostic) {
+    super(diagnostic.message);
+    this.diagnostic = diagnostic;
+  }
+  diagnostic;
+};
+var fail = (kind, message, p) => new ScriptError({ kind, message, line: p.line, column: p.column });
+
+// packages/scripting/src/tokenizer.ts
+var MAX_SOURCE_CHARS = 2e4;
+var MAX_LINES = 1e3;
+var OPS = [
+  "**=",
+  "//=",
+  ">>=",
+  "<<=",
+  "==",
+  "!=",
+  "<=",
+  ">=",
+  "+=",
+  "-=",
+  "*=",
+  "/=",
+  "%=",
+  "//",
+  "**",
+  "->",
+  ":=",
+  "<<",
+  ">>"
+];
+var SINGLE = "()[]{}:,.;=+-*/%<>&|^~@!";
+var ESCAPES = { n: "\n", t: "	", "\\": "\\", '"': '"', "'": "'" };
+function tokenize(source) {
+  const at2 = (line, column = 1) => ({ line, column });
+  if (source.length > MAX_SOURCE_CHARS)
+    throw fail("syntax", `O c\xF3digo \xE9 longo demais (m\xE1ximo de ${MAX_SOURCE_CHARS} caracteres).`, at2(1));
+  const lines = source.replace(/\r\n?/g, "\n").split("\n");
+  if (lines.length > MAX_LINES)
+    throw fail("syntax", `O c\xF3digo tem linhas demais (m\xE1ximo de ${MAX_LINES}).`, at2(MAX_LINES));
+  const tokens = [];
+  const indents = [0];
+  let depth = 0;
+  lines.forEach((text, i) => {
+    const line = i + 1;
+    let pos = 0;
+    if (depth === 0) {
+      let width = 0;
+      while (pos < text.length && (text[pos] === " " || text[pos] === "	")) {
+        width = text[pos] === "	" ? width + 4 - width % 4 : width + 1;
+        pos++;
+      }
+      const rest = text.slice(pos);
+      if (rest === "" || rest.startsWith("#")) return;
+      const top = indents[indents.length - 1];
+      if (width > top) {
+        indents.push(width);
+        tokens.push({ type: "INDENT", value: "", line, column: 1 });
+      } else if (width < top) {
+        while (width < indents[indents.length - 1]) {
+          indents.pop();
+          tokens.push({ type: "DEDENT", value: "", line, column: 1 });
+        }
+        if (width !== indents[indents.length - 1])
+          throw fail("syntax", "A indenta\xE7\xE3o desta linha n\xE3o corresponde a nenhum bloco anterior.", at2(line));
+      }
+    }
+    while (pos < text.length) {
+      const c2 = text[pos];
+      const column = pos + 1;
+      if (c2 === " " || c2 === "	") pos++;
+      else if (c2 === "#") break;
+      else if (/[0-9]/.test(c2)) {
+        const m2 = /^[0-9][0-9_]*(\.[0-9]+)?/.exec(text.slice(pos));
+        tokens.push({ type: m2[1] ? "FLOAT" : "INT", value: m2[0].replace(/_/g, ""), line, column });
+        pos += m2[0].length;
+      } else if (/[A-Za-z_]/.test(c2) || c2.charCodeAt(0) > 127) {
+        const m2 = /^[\p{L}\p{N}_]+/u.exec(text.slice(pos));
+        if (!m2) throw fail("syntax", `Caractere inesperado: '${c2}'.`, at2(line, column));
+        tokens.push({ type: "NAME", value: m2[0], line, column });
+        pos += m2[0].length;
+      } else if (c2 === '"' || c2 === "'") {
+        let out2 = "";
+        let j = pos + 1;
+        for (; j < text.length && text[j] !== c2; j++) {
+          if (text[j] === "\\") {
+            j++;
+            const e2 = ESCAPES[text[j] ?? ""];
+            if (e2 === void 0)
+              throw fail("syntax", `Sequ\xEAncia de escape inv\xE1lida: \\${text[j] ?? ""}.`, at2(line, j));
+            out2 += e2;
+          } else out2 += text[j];
+        }
+        if (j >= text.length) throw fail("syntax", "Texto sem aspas de fechamento.", at2(line, column));
+        tokens.push({ type: "STRING", value: out2, line, column });
+        pos = j + 1;
+      } else {
+        const op = OPS.find((o) => text.startsWith(o, pos)) ?? (SINGLE.includes(c2) ? c2 : null);
+        if (!op) throw fail("syntax", `Caractere inesperado: '${c2}'.`, at2(line, column));
+        if ("([{".includes(op)) depth++;
+        if (")]}".includes(op)) depth = Math.max(0, depth - 1);
+        tokens.push({ type: "OP", value: op, line, column });
+        pos += op.length;
+      }
+    }
+    if (depth === 0) tokens.push({ type: "NEWLINE", value: "", line, column: text.length + 1 });
+  });
+  const last = lines.length;
+  if (depth > 0) throw fail("syntax", "Falta fechar um par\xEAntese, colchete ou chave.", at2(last));
+  if (tokens.length && tokens[tokens.length - 1].type !== "NEWLINE")
+    tokens.push({ type: "NEWLINE", value: "", line: last, column: 1 });
+  while (indents.length > 1) {
+    indents.pop();
+    tokens.push({ type: "DEDENT", value: "", line: last, column: 1 });
+  }
+  tokens.push({ type: "EOF", value: "", line: last, column: 1 });
+  return tokens;
+}
+
+// packages/scripting/src/parser.ts
+var MAX_STMT_DEPTH = 20;
+var MAX_EXPR_DEPTH = 40;
+var KEYWORDS = new Set(
+  "False None True and as assert async await break class continue def del elif else except finally for from global if import in is lambda nonlocal not or pass raise return try while with yield".split(
+    " "
+  )
+);
+var UNSUPPORTED_TABLE = {
+  class: "A defini\xE7\xE3o de classes",
+  import: "O comando import",
+  from: "O comando from",
+  try: "A estrutura try",
+  except: "A estrutura except",
+  finally: "A estrutura finally",
+  with: "A estrutura with",
+  lambda: "A express\xE3o lambda",
+  global: "O comando global",
+  nonlocal: "O comando nonlocal",
+  assert: "O comando assert",
+  del: "O comando del",
+  yield: "O comando yield",
+  async: "A palavra async",
+  await: "A palavra await",
+  raise: "O comando raise",
+  is: "O operador is",
+  as: "A palavra as",
+  if: "A express\xE3o condicional (x if c else y)"
+};
+var UNSUPPORTED = new Map(Object.entries(UNSUPPORTED_TABLE));
+var AUG_TABLE = {
+  "+=": "+",
+  "-=": "-",
+  "*=": "*",
+  "/=": "/",
+  "//=": "//",
+  "%=": "%",
+  "**=": "**"
+};
+var AUG = new Map(Object.entries(AUG_TABLE));
+var unsupported = (what, t2) => fail(
+  "unsupported",
+  `${what} \xE9 v\xE1lido em Python, mas ainda n\xE3o est\xE1 dispon\xEDvel nesta vers\xE3o do Dungeon.exe.`,
+  t2
+);
+function parse(source) {
+  const tokens = tokenize(source);
+  let i = 0;
+  let exprDepth = 0;
+  const peek = () => tokens[i];
+  const next = () => tokens[i++];
+  const isOp = (v) => peek().type === "OP" && peek().value === v;
+  const isKw = (v) => peek().type === "NAME" && peek().value === v;
+  const pos = (t2) => ({ line: t2.line, column: t2.column });
+  function parseBlockStatements(depth) {
+    const out2 = [];
+    while (peek().type !== "EOF" && peek().type !== "DEDENT") out2.push(parseStatement(depth));
+    return out2;
+  }
+  function parseStatement(depth) {
+    const t2 = peek();
+    if (t2.type === "INDENT")
+      throw fail("syntax", "Indenta\xE7\xE3o inesperada: esta linha n\xE3o pertence a nenhum bloco.", t2);
+    if (t2.type === "NAME") {
+      if (t2.value === "while") return parseWhile(depth);
+      if (t2.value === "if") return parseIf(depth);
+      if (t2.value === "for") return parseFor(depth);
+      if (t2.value === "def") return parseDef(depth);
+      if (t2.value === "elif" || t2.value === "else")
+        throw fail(
+          "syntax",
+          `Este '${t2.value}' n\xE3o tem um 'if' correspondente logo acima, na mesma indenta\xE7\xE3o.`,
+          t2
+        );
+    }
+    return parseSimple();
+  }
+  function parseHeaderAndBlock(kw, depth) {
+    if (depth >= MAX_STMT_DEPTH) throw fail("syntax", "Blocos aninhados demais.", kw);
+    return finishBlock(kw, depth);
+  }
+  function finishBlock(kw, depth) {
+    if (!isOp(":"))
+      throw fail(
+        "syntax",
+        `Na linha ${kw.line}, falta o caractere ':' ao final da declara\xE7\xE3o ${kw.value}.`,
+        kw
+      );
+    next();
+    if (peek().type !== "NEWLINE") return [parseSimple()];
+    next();
+    if (peek().type !== "INDENT")
+      throw fail(
+        "syntax",
+        `As instru\xE7\xF5es que pertencem ao bloco ${kw.value} precisam estar indentadas.`,
+        peek().type === "EOF" ? kw : peek()
+      );
+    next();
+    const body = parseBlockStatements(depth + 1);
+    if (peek().type === "DEDENT") next();
+    return body;
+  }
+  function parseWhile(depth) {
+    const kw = next();
+    const test = parseExpr();
+    return { type: "While", test, body: parseHeaderAndBlock(kw, depth), ...pos(kw) };
+  }
+  function parseIf(depth) {
+    const kw = next();
+    const test = parseExpr();
+    const body = parseHeaderAndBlock(kw, depth);
+    let orelse = [];
+    let hasElse = false;
+    if (isKw("elif")) {
+      orelse = [parseIf(depth)];
+      hasElse = true;
+      orelse[0].isElif = true;
+    } else if (isKw("else")) {
+      const e2 = next();
+      orelse = parseHeaderAndBlock(e2, depth);
+      hasElse = true;
+    }
+    return { type: "If", test, body, orelse, hasElse, ...pos(kw) };
+  }
+  function parseFor(depth) {
+    const kw = next();
+    const target = parseForTarget();
+    if (!isKw("in"))
+      throw fail("syntax", `Na linha ${kw.line}, falta a palavra 'in' no for (ex.: for i in range(5):).`, kw);
+    next();
+    const iter = parseExprList();
+    return { type: "For", target, iter, body: parseHeaderAndBlock(kw, depth), ...pos(kw) };
+  }
+  function parseForTarget() {
+    const t2 = peek();
+    if (isOp("(")) {
+      next();
+      const items2 = [parseForTarget()];
+      while (isOp(",")) {
+        next();
+        if (isOp(")")) break;
+        items2.push(parseForTarget());
+      }
+      if (!isOp(")")) throw fail("syntax", "Falta fechar o par\xEAntese ')'.", peek());
+      next();
+      return { type: "Tuple", items: items2, ...pos(t2) };
+    }
+    if (t2.type !== "NAME" || KEYWORDS.has(t2.value))
+      throw fail("syntax", "O for precisa de um nome de vari\xE1vel: for i in ...", t2);
+    next();
+    const first = { type: "Name", name: t2.value, ...pos(t2) };
+    if (!isOp(",")) return first;
+    const items = [first];
+    while (isOp(",")) {
+      next();
+      if (isKw("in")) break;
+      items.push(parseForTarget());
+    }
+    return { type: "Tuple", items, ...pos(t2) };
+  }
+  function parseDef(depth) {
+    const kw = next();
+    const name = next();
+    if (name.type !== "NAME") throw fail("syntax", "Depois de def escreva o nome da fun\xE7\xE3o.", name);
+    if (!isOp("("))
+      throw fail(
+        "syntax",
+        `Depois do nome da fun\xE7\xE3o '${name.value}' faltam os par\xEAnteses: def ${name.value}():`,
+        peek()
+      );
+    next();
+    const params = [];
+    while (!isOp(")")) {
+      const p = next();
+      if (p.type === "OP" && (p.value === "*" || p.value === "**"))
+        throw unsupported("Par\xE2metros com * ou **", p);
+      if (p.type !== "NAME") throw fail("syntax", "Esperava o nome de um par\xE2metro.", p);
+      if (isOp("=")) throw unsupported("Valores padr\xE3o de par\xE2metros", peek());
+      if (isOp(":")) throw unsupported("Anota\xE7\xF5es de tipo", peek());
+      params.push(p.value);
+      if (isOp(",")) next();
+      else if (!isOp(")"))
+        throw fail("syntax", "Par\xE2metros s\xE3o separados por v\xEDrgula e a lista termina com ')'.", peek());
+    }
+    next();
+    if (isOp("->")) throw unsupported("Anota\xE7\xF5es de tipo", peek());
+    return { type: "Def", name: name.value, params, body: parseHeaderAndBlock(kw, depth), ...pos(kw) };
+  }
+  function endOfLine() {
+    const t2 = peek();
+    if (t2.type === "NEWLINE") {
+      next();
+      return;
+    }
+    if (t2.type === "OP" && t2.value === ";") throw unsupported("V\xE1rias instru\xE7\xF5es na mesma linha com ;", t2);
+    if (t2.type === "NAME" && UNSUPPORTED.has(t2.value)) throw unsupported(UNSUPPORTED.get(t2.value), t2);
+    if (t2.type === "STRING" || t2.type === "INT" || t2.type === "FLOAT" || t2.type === "NAME")
+      throw fail(
+        "syntax",
+        "Esperava o fim da linha, mas encontrei outra instru\xE7\xE3o. Cada instru\xE7\xE3o fica em uma linha.",
+        t2
+      );
+    throw fail("syntax", `N\xE3o esperava '${t2.value || t2.type}' aqui.`, t2);
+  }
+  function toTarget(e2, at2) {
+    if (e2.type === "Name") return { type: "Name", name: e2.name, line: e2.line, column: e2.column };
+    if (e2.type === "Index")
+      return { type: "Index", target: e2.target, index: e2.index, line: e2.line, column: e2.column };
+    if (e2.type === "Tuple" || e2.type === "List")
+      return { type: "Tuple", items: e2.items.map((x) => toTarget(x, at2)), line: e2.line, column: e2.column };
+    throw fail(
+      "syntax",
+      "S\xF3 \xE9 poss\xEDvel atribuir a uma vari\xE1vel, a um item de lista/dicion\xE1rio ou a um grupo de vari\xE1veis.",
+      e2
+    );
+  }
+  function parseSimple() {
+    const first = peek();
+    const p = pos(first);
+    if (first.type === "NAME") {
+      if (first.value === "break" || first.value === "continue" || first.value === "pass") {
+        next();
+        endOfLine();
+        return {
+          type: first.value === "break" ? "Break" : first.value === "continue" ? "Continue" : "Pass",
+          ...p
+        };
+      }
+      if (first.value === "return") {
+        next();
+        const value = peek().type === "NEWLINE" ? null : parseExprList();
+        endOfLine();
+        return { type: "Return", value, ...p };
+      }
+      if (UNSUPPORTED.has(first.value) && first.value !== "if")
+        throw unsupported(UNSUPPORTED.get(first.value), first);
+    }
+    const e2 = parseExprList();
+    const t2 = peek();
+    if (t2.type === "OP" && t2.value === "=") {
+      const targets = [toTarget(e2, t2)];
+      let value = e2;
+      while (isOp("=")) {
+        next();
+        value = parseExprList();
+        if (isOp("=")) targets.push(toTarget(value, peek()));
+      }
+      endOfLine();
+      return { type: "Assign", targets, value, ...p };
+    }
+    if (t2.type === "OP" && AUG.has(t2.value)) {
+      next();
+      const value = parseExprList();
+      endOfLine();
+      return { type: "AugAssign", target: toTarget(e2, t2), op: AUG.get(t2.value), value, ...p };
+    }
+    endOfLine();
+    return { type: "Expr", expr: e2, ...p };
+  }
+  function parseExprList() {
+    const t2 = peek();
+    const first = parseExpr();
+    if (!isOp(",")) return first;
+    const items = [first];
+    while (isOp(",")) {
+      next();
+      if (peek().type === "NEWLINE" || isOp("=") || isOp(":")) break;
+      items.push(parseExpr());
+    }
+    return { type: "Tuple", items, ...pos(t2) };
+  }
+  function parseExpr() {
+    if (++exprDepth > MAX_EXPR_DEPTH) throw fail("syntax", "Express\xE3o aninhada demais.", peek());
+    try {
+      return parseOr();
+    } finally {
+      exprDepth--;
+    }
+  }
+  function parseOr() {
+    let left = parseAnd();
+    while (isKw("or")) {
+      const t2 = next();
+      left = { type: "BoolOp", op: "or", left, right: parseAnd(), ...pos(t2) };
+    }
+    return left;
+  }
+  function parseAnd() {
+    let left = parseNot();
+    while (isKw("and")) {
+      const t2 = next();
+      left = { type: "BoolOp", op: "and", left, right: parseNot(), ...pos(t2) };
+    }
+    return left;
+  }
+  function parseNot() {
+    if (isKw("not")) {
+      const t2 = next();
+      if (++exprDepth > MAX_EXPR_DEPTH) throw fail("syntax", "Express\xE3o aninhada demais.", t2);
+      try {
+        return { type: "Unary", op: "not", operand: parseNot(), ...pos(t2) };
+      } finally {
+        exprDepth--;
+      }
+    }
+    return parseCompare();
+  }
+  function cmpOp() {
+    const t2 = peek();
+    if (t2.type === "OP" && ["==", "!=", "<", ">", "<=", ">="].includes(t2.value)) return t2.value;
+    if (t2.type === "NAME" && t2.value === "in") return "in";
+    if (t2.type === "NAME" && t2.value === "not" && tokens[i + 1]?.value === "in") return "not in";
+    if (t2.type === "NAME" && t2.value === "is") throw unsupported("O operador is", t2);
+    return null;
+  }
+  function parseCompare() {
+    const left = parseArith();
+    const ops = [];
+    const rights = [];
+    let op;
+    const start = peek();
+    while (op = cmpOp()) {
+      next();
+      if (op === "not in") next();
+      ops.push(op);
+      rights.push(parseArith());
+    }
+    return ops.length ? { type: "Compare", left, ops, rights, ...pos(start) } : left;
+  }
+  function parseArith() {
+    let left = parseTerm();
+    while (isOp("+") || isOp("-")) {
+      const t2 = next();
+      left = { type: "BinOp", op: t2.value, left, right: parseTerm(), ...pos(t2) };
+    }
+    return left;
+  }
+  function parseTerm() {
+    let left = parseFactor();
+    while (isOp("*") || isOp("/") || isOp("//") || isOp("%")) {
+      const t2 = next();
+      left = { type: "BinOp", op: t2.value, left, right: parseFactor(), ...pos(t2) };
+    }
+    return left;
+  }
+  function parseFactor() {
+    if (isOp("-") || isOp("+")) {
+      const t2 = next();
+      if (++exprDepth > MAX_EXPR_DEPTH) throw fail("syntax", "Express\xE3o aninhada demais.", t2);
+      try {
+        const operand = parseFactor();
+        if (t2.value === "-" && operand.type === "Const" && typeof operand.value === "number")
+          return { ...operand, value: -operand.value };
+        return { type: "Unary", op: t2.value, operand, ...pos(t2) };
+      } finally {
+        exprDepth--;
+      }
+    }
+    return parsePower();
+  }
+  function parsePower() {
+    const base = parsePostfix();
+    if (isOp("**")) {
+      const t2 = next();
+      return { type: "BinOp", op: "**", left: base, right: parseFactor(), ...pos(t2) };
+    }
+    return base;
+  }
+  function parseArgs() {
+    const args = [];
+    while (!isOp(")")) {
+      if (peek().type === "NEWLINE" || peek().type === "EOF")
+        throw fail("syntax", "Falta fechar o par\xEAntese ')'.", peek());
+      if (isOp("*") || isOp("**")) throw unsupported("Desempacotar argumentos com * ou **", peek());
+      args.push(parseExpr());
+      if (peek().type === "NAME" && tokens[i + 1]?.value === "=")
+        throw unsupported("Argumentos nomeados", peek());
+      if (isOp("=")) throw unsupported("Argumentos nomeados", peek());
+      if (isOp(",")) next();
+      else if (!isOp(")"))
+        throw fail("syntax", "Argumentos s\xE3o separados por v\xEDrgula e a chamada termina com ')'.", peek());
+    }
+    next();
+    return args;
+  }
+  function parsePostfix() {
+    let e2 = parseAtom();
+    for (; ; ) {
+      const t2 = peek();
+      if (t2.type !== "OP") return e2;
+      if (t2.value === "(") {
+        next();
+        e2 = { type: "Call", func: e2, args: parseArgs(), line: e2.line, column: e2.column };
+      } else if (t2.value === "[") {
+        next();
+        const index = parseExpr();
+        if (isOp(":")) throw unsupported("Fatiamento (slices)", peek());
+        if (!isOp("]")) throw fail("syntax", "Falta fechar o colchete ']'.", peek());
+        next();
+        e2 = { type: "Index", target: e2, index, line: e2.line, column: e2.column };
+      } else if (t2.value === ".") {
+        next();
+        const name = next();
+        if (name.type !== "NAME") throw fail("syntax", "Depois do ponto escreva um nome.", name);
+        if (isOp("(")) {
+          next();
+          e2 = {
+            type: "Method",
+            target: e2,
+            name: name.value,
+            args: parseArgs(),
+            line: name.line,
+            column: name.column
+          };
+        } else e2 = { type: "Attr", target: e2, name: name.value, line: name.line, column: name.column };
+      } else return e2;
+    }
+  }
+  function parseAtom() {
+    const t2 = next();
+    const p = pos(t2);
+    switch (t2.type) {
+      case "INT":
+        return { type: "Const", value: Number(t2.value), ...p };
+      case "FLOAT":
+        return { type: "Const", value: Number(t2.value), isFloat: true, ...p };
+      case "STRING":
+        return { type: "Const", value: t2.value, ...p };
+      case "NAME": {
+        if (t2.value === "True") return { type: "Const", value: true, ...p };
+        if (t2.value === "False") return { type: "Const", value: false, ...p };
+        if (t2.value === "None") return { type: "Const", value: null, ...p };
+        if (UNSUPPORTED.has(t2.value)) throw unsupported(UNSUPPORTED.get(t2.value), t2);
+        if (KEYWORDS.has(t2.value)) throw fail("syntax", `'${t2.value}' n\xE3o pode ser usado aqui.`, t2);
+        if (peek().type === "STRING" && /^[fFrRbBuU]$/.test(t2.value))
+          throw unsupported('Strings com prefixo (f"", r"", b"")', t2);
+        return { type: "Name", name: t2.value, ...p };
+      }
+      case "OP":
+        if (t2.value === "(") return parseParen(t2);
+        if (t2.value === "[") {
+          const items = [];
+          while (!isOp("]")) {
+            if (peek().type === "NEWLINE" || peek().type === "EOF")
+              throw fail("syntax", "Falta fechar o colchete ']'.", peek());
+            items.push(parseExpr());
+            if (isKw("for")) throw unsupported("Compreens\xE3o de listas", peek());
+            if (isOp(",")) next();
+            else if (!isOp("]")) throw fail("syntax", "Itens de lista s\xE3o separados por v\xEDrgula.", peek());
+          }
+          next();
+          return { type: "List", items, ...p };
+        }
+        if (t2.value === "{") return parseBrace(t2);
+        throw unsupported(`O s\xEDmbolo '${t2.value}'`, t2);
+      case "NEWLINE":
+      case "EOF":
+        throw fail("syntax", "Esperava uma express\xE3o aqui, mas a linha terminou.", t2);
+      default:
+        throw fail("syntax", `N\xE3o esperava '${t2.value || t2.type}' aqui.`, t2);
+    }
+  }
+  function parseParen(open) {
+    if (isOp(")")) {
+      next();
+      return { type: "Tuple", items: [], ...pos(open) };
+    }
+    const first = parseExpr();
+    if (isKw("for")) throw unsupported("Express\xF5es geradoras", peek());
+    if (isOp(",")) {
+      const items = [first];
+      while (isOp(",")) {
+        next();
+        if (isOp(")")) break;
+        items.push(parseExpr());
+      }
+      if (!isOp(")")) throw fail("syntax", "Falta fechar o par\xEAntese ')'.", peek());
+      next();
+      return { type: "Tuple", items, ...pos(open) };
+    }
+    if (!isOp(")")) throw fail("syntax", "Falta fechar o par\xEAntese ')'.", peek());
+    next();
+    return first;
+  }
+  function parseBrace(open) {
+    const p = pos(open);
+    if (isOp("}")) {
+      next();
+      return { type: "Dict", keys: [], values: [], ...p };
+    }
+    const first = parseExpr();
+    if (isOp(":")) {
+      const keys = [first];
+      const values = [];
+      next();
+      values.push(parseExpr());
+      while (isOp(",")) {
+        next();
+        if (isOp("}")) break;
+        keys.push(parseExpr());
+        if (!isOp(":")) throw fail("syntax", "Dicion\xE1rios usam 'chave: valor'. Falta o ':'.", peek());
+        next();
+        values.push(parseExpr());
+      }
+      if (!isOp("}")) throw fail("syntax", "Falta fechar a chave '}'.", peek());
+      next();
+      return { type: "Dict", keys, values, ...p };
+    }
+    const items = [first];
+    while (isOp(",")) {
+      next();
+      if (isOp("}")) break;
+      items.push(parseExpr());
+    }
+    if (!isOp("}")) throw fail("syntax", "Falta fechar a chave '}'.", peek());
+    next();
+    return { type: "Set", items, ...p };
+  }
+  const program = parseBlockStatements(0);
+  if (peek().type === "DEDENT") throw fail("syntax", "Indenta\xE7\xE3o inconsistente.", peek());
+  return program;
+}
+
+// packages/scripting/src/values.ts
+var LIMITS = {
+  collection: 1e3,
+  string: 2e3,
+  callDepth: 40,
+  variables: 200,
+  maxInt: Number.MAX_SAFE_INTEGER,
+  maxExponent: 1e3
+};
+var PyFloat = class {
+  constructor(v) {
+    this.v = v;
+  }
+  v;
+};
+var PyList = class {
+  constructor(items) {
+    this.items = items;
+  }
+  items;
+};
+var PyTuple = class {
+  constructor(items) {
+    this.items = items;
+  }
+  items;
+};
+var PyRange = class {
+  constructor(start, stop, step) {
+    this.start = start;
+    this.stop = stop;
+    this.step = step;
+  }
+  start;
+  stop;
+  step;
+};
+var PyDict = class {
+  map = /* @__PURE__ */ new Map();
+};
+var PySet = class {
+  map = /* @__PURE__ */ new Map();
+};
+var PyEnum = class {
+  constructor(type, name) {
+    this.type = type;
+    this.name = name;
+  }
+  type;
+  name;
+};
+var PyFunc = class {
+  constructor(name, params, body) {
+    this.name = name;
+    this.params = params;
+    this.body = body;
+  }
+  name;
+  params;
+  body;
+};
+var ValueError = class extends Error {
+};
+var bad = (m2) => new ValueError(m2);
+function typeName(v) {
+  if (v === null) return "None";
+  switch (typeof v) {
+    case "boolean":
+      return "bool";
+    case "number":
+      return "int";
+    case "string":
+      return "str";
+  }
+  if (v instanceof PyFloat) return "float";
+  if (v instanceof PyList) return "list";
+  if (v instanceof PyTuple) return "tuple";
+  if (v instanceof PyDict) return "dict";
+  if (v instanceof PySet) return "set";
+  if (v instanceof PyRange) return "range";
+  if (v instanceof PyEnum) return v.type;
+  return "fun\xE7\xE3o";
+}
+function truthy(v) {
+  if (v === null) return false;
+  if (typeof v === "boolean") return v;
+  if (typeof v === "number") return v !== 0;
+  if (typeof v === "string") return v.length > 0;
+  if (v instanceof PyFloat) return v.v !== 0;
+  if (v instanceof PyList || v instanceof PyTuple) return v.items.length > 0;
+  if (v instanceof PyDict || v instanceof PySet) return v.map.size > 0;
+  if (v instanceof PyRange) return rangeLen(v) > 0;
+  return true;
+}
+function rangeLen(r) {
+  const n = r.step > 0 ? Math.ceil((r.stop - r.start) / r.step) : Math.ceil((r.start - r.stop) / -r.step);
+  return Math.max(0, n);
+}
+function asNum(v) {
+  if (typeof v === "number") return v;
+  if (typeof v === "boolean") return v ? 1 : 0;
+  if (v instanceof PyFloat) return v.v;
+  return null;
+}
+function floatRepr(n) {
+  if (Number.isInteger(n) && Math.abs(n) < 1e16) return n.toFixed(1);
+  return String(n);
+}
+function quote(s2) {
+  const q = s2.includes("'") && !s2.includes('"') ? '"' : "'";
+  const body = s2.replaceAll("\\", "\\\\").replaceAll("\n", "\\n").replaceAll("	", "\\t");
+  return q + (q === "'" ? body.replaceAll("'", "\\'") : body) + q;
+}
+function repr(v, budget = { n: 200 }) {
+  if (budget.n <= 0) return "\u2026";
+  let out2;
+  if (v === null) out2 = "None";
+  else if (typeof v === "boolean") out2 = v ? "True" : "False";
+  else if (typeof v === "number") out2 = String(v);
+  else if (typeof v === "string") out2 = quote(v);
+  else if (v instanceof PyFloat) out2 = floatRepr(v.v);
+  else if (v instanceof PyList) out2 = "[" + v.items.map((x) => repr(x, budget)).join(", ") + "]";
+  else if (v instanceof PyTuple)
+    out2 = "(" + v.items.map((x) => repr(x, budget)).join(", ") + (v.items.length === 1 ? "," : "") + ")";
+  else if (v instanceof PyDict)
+    out2 = "{" + [...v.map.values()].map(([k, x]) => repr(k, budget) + ": " + repr(x, budget)).join(", ") + "}";
+  else if (v instanceof PySet)
+    out2 = v.map.size ? "{" + [...v.map.values()].map((x) => repr(x, budget)).join(", ") + "}" : "set()";
+  else if (v instanceof PyRange)
+    out2 = v.step === 1 ? `range(${v.start}, ${v.stop})` : `range(${v.start}, ${v.stop}, ${v.step})`;
+  else if (v instanceof PyEnum) out2 = `${v.type}.${v.name}`;
+  else out2 = `<fun\xE7\xE3o ${v.name}>`;
+  budget.n -= out2.length;
+  return out2;
+}
+var str = (v) => typeof v === "string" ? v : repr(v);
+function hashKey(v) {
+  if (v === null) return "N";
+  if (typeof v === "boolean") return "n:" + (v ? 1 : 0);
+  if (typeof v === "number") return "n:" + v;
+  if (typeof v === "string") return "s" + JSON.stringify(v);
+  if (v instanceof PyFloat) return "n:" + v.v;
+  if (v instanceof PyEnum) return `e:${v.type}.${v.name}`;
+  if (v instanceof PyTuple) {
+    const parts = [];
+    for (const x of v.items) {
+      const k = hashKey(x);
+      if (k === null) return null;
+      parts.push(k);
+    }
+    return "t(" + parts.join(",") + ")";
+  }
+  return null;
+}
+function keyOf(v) {
+  const k = hashKey(v);
+  if (k === null)
+    throw bad(
+      `O tipo ${typeName(v)} n\xE3o pode ser chave de dicion\xE1rio nem item de conjunto (n\xE3o \xE9 imut\xE1vel).`
+    );
+  return k;
+}
+var seqEq = (a, b) => a.length === b.length && a.every((x, i) => eq(x, b[i]));
+function eq(a, b) {
+  const x = asNum(a), y = asNum(b);
+  if (x !== null && y !== null) return x === y;
+  if (a === null || b === null) return a === b;
+  if (typeof a === "string" || typeof b === "string") return a === b;
+  if (a instanceof PyList && b instanceof PyList) return seqEq(a.items, b.items);
+  if (a instanceof PyTuple && b instanceof PyTuple) return seqEq(a.items, b.items);
+  if (a instanceof PyDict && b instanceof PyDict) {
+    if (a.map.size !== b.map.size) return false;
+    for (const [k, [, va]] of a.map) {
+      const e2 = b.map.get(k);
+      if (!e2 || !eq(va, e2[1])) return false;
+    }
+    return true;
+  }
+  if (a instanceof PySet && b instanceof PySet) {
+    if (a.map.size !== b.map.size) return false;
+    for (const k of a.map.keys()) if (!b.map.has(k)) return false;
+    return true;
+  }
+  if (a instanceof PyEnum && b instanceof PyEnum) return a.type === b.type && a.name === b.name;
+  return a === b;
+}
+function compare(a, b) {
+  const x = asNum(a), y = asNum(b);
+  if (x !== null && y !== null) return x < y ? -1 : x > y ? 1 : 0;
+  if (typeof a === "string" && typeof b === "string") return a < b ? -1 : a > b ? 1 : 0;
+  if (a instanceof PyList && b instanceof PyList || a instanceof PyTuple && b instanceof PyTuple) {
+    const n = Math.min(a.items.length, b.items.length);
+    for (let i = 0; i < n; i++) {
+      const c2 = compare(a.items[i], b.items[i]);
+      if (c2) return c2;
+    }
+    return a.items.length - b.items.length;
+  }
+  throw bad(`N\xE3o \xE9 poss\xEDvel comparar ${typeName(a)} com ${typeName(b)} usando < ou >.`);
+}
+function contains(container, item) {
+  if (typeof container === "string") {
+    if (typeof item !== "string")
+      throw bad(`Em um texto s\xF3 \xE9 poss\xEDvel procurar outro texto, n\xE3o ${typeName(item)}.`);
+    return container.includes(item);
+  }
+  if (container instanceof PyList || container instanceof PyTuple)
+    return container.items.some((x) => eq(x, item));
+  if (container instanceof PyDict) return container.map.has(keyOf(item));
+  if (container instanceof PySet) return container.map.has(keyOf(item));
+  if (container instanceof PyRange) {
+    const n = asNum(item);
+    if (n === null || !Number.isInteger(n)) return false;
+    const { start, stop, step } = container;
+    return (step > 0 ? n >= start && n < stop : n <= start && n > stop) && (n - start) % step === 0;
+  }
+  throw bad(`O operador 'in' n\xE3o funciona com ${typeName(container)}.`);
+}
+function* iterate(v) {
+  if (v instanceof PyList) {
+    for (let i = 0; i < v.items.length; i++) yield v.items[i];
+  } else if (v instanceof PyTuple) yield* v.items;
+  else if (typeof v === "string") yield* v;
+  else if (v instanceof PyDict) yield* [...v.map.values()].map(([k]) => k);
+  else if (v instanceof PySet) yield* [...v.map.values()];
+  else if (v instanceof PyRange) {
+    const n = rangeLen(v);
+    for (let i = 0; i < n; i++) yield v.start + i * v.step;
+  } else throw bad(`${typeName(v)} n\xE3o pode ser percorrido com for (n\xE3o \xE9 uma cole\xE7\xE3o).`);
+}
+function length(v) {
+  if (typeof v === "string") return v.length;
+  if (v instanceof PyList || v instanceof PyTuple) return v.items.length;
+  if (v instanceof PyDict || v instanceof PySet) return v.map.size;
+  if (v instanceof PyRange) return rangeLen(v);
+  throw bad(`len() n\xE3o funciona com ${typeName(v)}.`);
+}
+
+// packages/scripting/src/interp.ts
+var HostError = class extends Error {
+};
+var PURE_BUILTINS = ["len", "range", "set", "print"];
+var rt = (msg, p) => fail("runtime", msg, p);
+function checkInt(n, p) {
+  if (!Number.isSafeInteger(n))
+    throw rt(`O resultado passou do limite de n\xFAmeros inteiros (\xB1${LIMITS.maxInt}).`, p);
+  return n;
+}
+function checkFloat(n, p) {
+  if (!Number.isFinite(n)) throw rt("O resultado n\xE3o \xE9 um n\xFAmero v\xE1lido (grande demais ou indefinido).", p);
+  return new PyFloat(n);
+}
+function lev(a, b) {
+  const d = Array.from({ length: a.length + 1 }, (_, i) => [i, ...Array(b.length).fill(0)]);
+  for (let j = 1; j <= b.length; j++) d[0][j] = j;
+  for (let i = 1; i <= a.length; i++)
+    for (let j = 1; j <= b.length; j++)
+      d[i][j] = Math.min(
+        d[i - 1][j] + 1,
+        d[i][j - 1] + 1,
+        d[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)
+      );
+  return d[a.length][b.length];
+}
+function suggest(name, options, suffix = "") {
+  let best = null;
+  let bd = 3;
+  for (const o of options) {
+    const d = lev(name, o);
+    if (d < bd) {
+      bd = d;
+      best = o;
+    }
+  }
+  return best ? ` Voc\xEA quis dizer ${best}${suffix}?` : "";
+}
+var wrap = (f, p) => {
+  try {
+    return f();
+  } catch (e2) {
+    throw e2 instanceof ValueError ? rt(e2.message, p) : e2;
+  }
+};
+function createRunner(program, host) {
+  const globals = /* @__PURE__ */ new Map();
+  const frames = [{ fn: null, vars: globals, line: 0 }];
+  const stats = { userCalls: 0 };
+  let pending = 0;
+  const costs = host.costs;
+  const top = () => frames[frames.length - 1];
+  const take = () => {
+    const t2 = Math.max(1, pending);
+    pending = 0;
+    return t2;
+  };
+  function lookup(name, p) {
+    const f = top();
+    if (f.vars.has(name)) return f.vars.get(name);
+    if (f.fn && globals.has(name)) return globals.get(name);
+    const c2 = host.constant(name);
+    if (c2 !== void 0) return c2;
+    throw rt(
+      `A vari\xE1vel '${name}' n\xE3o existe. Atribua um valor a ela antes de usar.${suggest(name, [...f.vars.keys(), ...globals.keys()])}`,
+      p
+    );
+  }
+  function setVar(name, value, p) {
+    const vars = top().vars;
+    if (!vars.has(name) && vars.size >= LIMITS.variables)
+      throw rt(`Vari\xE1veis demais (m\xE1ximo de ${LIMITS.variables}).`, p);
+    vars.set(name, value);
+  }
+  const limitStr = (s2, p) => {
+    if (s2.length > LIMITS.string)
+      throw rt(`O texto ficou grande demais (m\xE1ximo de ${LIMITS.string} caracteres).`, p);
+    return s2;
+  };
+  const limitList = (l, p) => {
+    if (l.items.length > LIMITS.collection)
+      throw rt(`A lista ficou grande demais (m\xE1ximo de ${LIMITS.collection} itens).`, p);
+    return l;
+  };
+  function binop(op, l, r, p) {
+    const bothNum = asNum(l) !== null && asNum(r) !== null;
+    if (op === "+") {
+      if (typeof l === "string" && typeof r === "string") return limitStr(l + r, p);
+      if (l instanceof PyList && r instanceof PyList)
+        return limitList(new PyList([...l.items, ...r.items]), p);
+      if (l instanceof PyTuple && r instanceof PyTuple) return new PyTuple([...l.items, ...r.items]);
+    }
+    if (op === "*" && !bothNum) {
+      const rn = typeof r === "number" ? r : null;
+      const [seq, n] = rn !== null ? [l, rn] : [r, typeof l === "number" ? l : null];
+      if (n !== null) {
+        const k = Math.max(0, n);
+        if (typeof seq === "string") {
+          if (seq.length * k > LIMITS.string) throw rt("O texto ficaria grande demais.", p);
+          return seq.repeat(k);
+        }
+        if (seq instanceof PyList || seq instanceof PyTuple) {
+          if (seq.items.length * k > LIMITS.collection) throw rt("A cole\xE7\xE3o ficaria grande demais.", p);
+          const items = Array.from({ length: k }, () => seq.items).flat();
+          return seq instanceof PyList ? new PyList(items) : new PyTuple(items);
+        }
+      }
+    }
+    if (!bothNum) throw rt(`N\xE3o \xE9 poss\xEDvel usar '${op}' entre ${typeName(l)} e ${typeName(r)}.`, p);
+    const a = asNum(l);
+    const b = asNum(r);
+    const isF = l instanceof PyFloat || r instanceof PyFloat;
+    switch (op) {
+      case "+":
+        return isF ? checkFloat(a + b, p) : checkInt(a + b, p);
+      case "-":
+        return isF ? checkFloat(a - b, p) : checkInt(a - b, p);
+      case "*":
+        return isF ? checkFloat(a * b, p) : checkInt(a * b, p);
+      case "/":
+        if (b === 0) throw rt("Divis\xE3o por zero.", p);
+        return checkFloat(a / b, p);
+      case "//":
+      case "%": {
+        if (b === 0) throw rt(op === "//" ? "Divis\xE3o inteira por zero." : "M\xF3dulo por zero.", p);
+        let m2 = a % b;
+        if (m2 !== 0 && m2 < 0 !== b < 0) m2 += b;
+        if (op === "%") return isF ? checkFloat(m2, p) : m2;
+        return isF ? checkFloat(Math.floor(a / b), p) : checkInt((a - m2) / b, p);
+      }
+      case "**": {
+        if (!isF && b >= 0) {
+          if (Math.abs(a) > 1 && b > LIMITS.maxExponent) throw rt("Pot\xEAncia grande demais.", p);
+          const big = BigInt(a) ** BigInt(b);
+          if (big > BigInt(LIMITS.maxInt) || big < -BigInt(LIMITS.maxInt))
+            throw rt(`O resultado passou do limite de n\xFAmeros inteiros (\xB1${LIMITS.maxInt}).`, p);
+          return Number(big);
+        }
+        if (a === 0 && b < 0) throw rt("Zero n\xE3o pode ser elevado a um expoente negativo.", p);
+        return checkFloat(Math.pow(a, b), p);
+      }
+    }
+  }
+  function cmp(op, l, r, p) {
+    return wrap(() => {
+      switch (op) {
+        case "==":
+          return eq(l, r);
+        case "!=":
+          return !eq(l, r);
+        case "<":
+          return compare(l, r) < 0;
+        case ">":
+          return compare(l, r) > 0;
+        case "<=":
+          return compare(l, r) <= 0;
+        case ">=":
+          return compare(l, r) >= 0;
+        case "in":
+          return contains(r, l);
+        default:
+          return !contains(r, l);
+      }
+    }, p);
+  }
+  const keyAt = (v, p) => wrap(() => keyOf(v), p);
+  function index(target, idx, p) {
+    if (target instanceof PyDict) {
+      const e2 = target.map.get(keyAt(idx, p));
+      if (!e2) throw rt(`A chave ${repr(idx)} n\xE3o existe no dicion\xE1rio.`, p);
+      return e2[1];
+    }
+    const seq = target instanceof PyList || target instanceof PyTuple ? target.items : typeof target === "string" ? [...target] : null;
+    if (seq === null) throw rt(`${typeName(target)} n\xE3o aceita \xEDndice [ ].`, p);
+    if (typeof idx !== "number") throw rt(`O \xEDndice precisa ser um n\xFAmero inteiro, n\xE3o ${typeName(idx)}.`, p);
+    const i = idx < 0 ? seq.length + idx : idx;
+    if (i < 0 || i >= seq.length) throw rt(`\xCDndice ${idx} fora da sequ\xEAncia (tamanho ${seq.length}).`, p);
+    return seq[i];
+  }
+  function method(target, name, args, p) {
+    const need = (min, max = min) => {
+      if (args.length < min || args.length > max)
+        throw rt(
+          `${name}() espera ${min === max ? min : `${min} a ${max}`} argumento(s), recebeu ${args.length}.`,
+          p
+        );
+    };
+    pending += costs.collectionOp;
+    if (target instanceof PyList) {
+      if (name === "append") {
+        need(1);
+        if (target.items.length >= LIMITS.collection)
+          throw rt(`A lista ficou grande demais (m\xE1ximo de ${LIMITS.collection} itens).`, p);
+        target.items.push(args[0]);
+        return null;
+      }
+      if (name === "pop") {
+        need(0, 1);
+        if (!target.items.length) throw rt("pop() em uma lista vazia.", p);
+        const i = args.length ? args[0] : -1;
+        if (typeof i !== "number") throw rt(`O \xEDndice do pop() precisa ser inteiro, n\xE3o ${typeName(i)}.`, p);
+        const j = i < 0 ? target.items.length + i : i;
+        if (j < 0 || j >= target.items.length) throw rt(`\xCDndice ${i} inv\xE1lido para pop().`, p);
+        return target.items.splice(j, 1)[0];
+      }
+    } else if (target instanceof PyDict) {
+      if (name === "get") {
+        need(1, 2);
+        return target.map.get(keyAt(args[0], p))?.[1] ?? args[1] ?? null;
+      }
+      if (name === "keys") {
+        need(0);
+        return new PyList([...target.map.values()].map(([k]) => k));
+      }
+      if (name === "values") {
+        need(0);
+        return new PyList([...target.map.values()].map(([, v]) => v));
+      }
+      if (name === "items") {
+        need(0);
+        return new PyList([...target.map.values()].map(([k, v]) => new PyTuple([k, v])));
+      }
+    } else if (target instanceof PySet) {
+      if (name === "add") {
+        need(1);
+        const k = keyAt(args[0], p);
+        if (!target.map.has(k) && target.map.size >= LIMITS.collection)
+          throw rt(`O conjunto ficou grande demais (m\xE1ximo de ${LIMITS.collection} itens).`, p);
+        target.map.set(k, args[0]);
+        return null;
+      }
+      if (name === "remove") {
+        need(1);
+        if (!target.map.delete(keyAt(args[0], p)))
+          throw rt(`${repr(args[0])} n\xE3o est\xE1 no conjunto (use discard() para n\xE3o dar erro).`, p);
+        return null;
+      }
+      if (name === "discard") {
+        need(1);
+        target.map.delete(keyAt(args[0], p));
+        return null;
+      }
+    }
+    throw rt(`O tipo ${typeName(target)} n\xE3o tem o m\xE9todo ${name}().`, p);
+  }
+  function* evalList(items) {
+    const out2 = [];
+    for (const it of items) out2.push(yield* evalExpr(it));
+    return out2;
+  }
+  function* evalExpr(e2) {
+    switch (e2.type) {
+      case "Const":
+        return e2.isFloat ? new PyFloat(e2.value) : e2.value;
+      case "Name":
+        return lookup(e2.name, e2);
+      case "BinOp": {
+        const l = yield* evalExpr(e2.left);
+        const r = yield* evalExpr(e2.right);
+        pending += costs.op;
+        return binop(e2.op, l, r, e2);
+      }
+      case "Unary": {
+        const v = yield* evalExpr(e2.operand);
+        pending += costs.op;
+        if (e2.op === "not") return !truthy(v);
+        const n = asNum(v);
+        if (n === null) throw rt(`O operador '${e2.op}' n\xE3o funciona com ${typeName(v)}.`, e2);
+        const r = e2.op === "-" ? -n : n;
+        return v instanceof PyFloat ? new PyFloat(r) : r;
+      }
+      case "BoolOp": {
+        const l = yield* evalExpr(e2.left);
+        pending += costs.op;
+        if (e2.op === "and" ? !truthy(l) : truthy(l)) return l;
+        return yield* evalExpr(e2.right);
+      }
+      case "Compare": {
+        let l = yield* evalExpr(e2.left);
+        for (let i = 0; i < e2.ops.length; i++) {
+          const r = yield* evalExpr(e2.rights[i]);
+          pending += costs.op;
+          if (!cmp(e2.ops[i], l, r, e2)) return false;
+          l = r;
+        }
+        return true;
+      }
+      case "List":
+        pending += costs.collectionOp;
+        return limitList(new PyList(yield* evalList(e2.items)), e2);
+      case "Tuple":
+        pending += costs.collectionOp;
+        return new PyTuple(yield* evalList(e2.items));
+      case "Set": {
+        pending += costs.collectionOp;
+        const s2 = new PySet();
+        for (const v of yield* evalList(e2.items)) s2.map.set(keyAt(v, e2), v);
+        return s2;
+      }
+      case "Dict": {
+        pending += costs.collectionOp;
+        const d = new PyDict();
+        for (let i = 0; i < e2.keys.length; i++) {
+          const k = yield* evalExpr(e2.keys[i]);
+          d.map.set(keyAt(k, e2), [k, yield* evalExpr(e2.values[i])]);
+        }
+        return d;
+      }
+      case "Index": {
+        const t2 = yield* evalExpr(e2.target);
+        const i = yield* evalExpr(e2.index);
+        pending += costs.collectionOp;
+        return index(t2, i, e2);
+      }
+      case "Attr": {
+        if (e2.target.type === "Name") {
+          const v = host.attr(e2.target.name, e2.name);
+          if (v !== void 0) return v;
+        }
+        throw rt(`'${e2.name}' n\xE3o existe aqui.`, e2);
+      }
+      case "Method": {
+        const t2 = yield* evalExpr(e2.target);
+        const args = yield* evalList(e2.args);
+        return method(t2, e2.name, args, e2);
+      }
+      case "Call":
+        return yield* evalCall(e2);
+    }
+  }
+  function* evalCall(e2) {
+    const name = e2.func.type === "Name" ? e2.func.name : null;
+    if (name && PURE_BUILTINS.includes(name))
+      return pure(name, yield* evalList(e2.args), e2);
+    if (name && host.isCallable(name)) {
+      const args2 = yield* evalList(e2.args);
+      try {
+        const r = host.call(name, args2);
+        pending += r.ticks;
+        return r.value;
+      } catch (err) {
+        throw err instanceof HostError ? rt(err.message, e2) : err;
+      }
+    }
+    const fn = yield* evalExpr(e2.func);
+    if (!(fn instanceof PyFunc)) throw rt(`${repr(fn)} n\xE3o \xE9 uma fun\xE7\xE3o e n\xE3o pode ser chamado.`, e2);
+    const args = yield* evalList(e2.args);
+    if (args.length !== fn.params.length)
+      throw rt(`${fn.name}() espera ${fn.params.length} argumento(s), mas recebeu ${args.length}.`, e2);
+    if (frames.some((f) => f.fn === fn))
+      throw rt(`${fn.name}() chamou a si mesma: a recurs\xE3o ainda n\xE3o est\xE1 dispon\xEDvel nesta vers\xE3o.`, e2);
+    if (frames.length > LIMITS.callDepth)
+      throw rt(`Chamadas de fun\xE7\xE3o aninhadas demais (m\xE1ximo de ${LIMITS.callDepth}).`, e2);
+    pending += costs.call;
+    stats.userCalls++;
+    const vars = /* @__PURE__ */ new Map();
+    fn.params.forEach((p, i) => vars.set(p, args[i]));
+    frames.push({ fn, vars, line: e2.line });
+    try {
+      const sig = yield* execBlock(fn.body);
+      return sig && typeof sig === "object" ? sig.ret : null;
+    } finally {
+      frames.pop();
+    }
+  }
+  function pure(name, args, p) {
+    pending += name === "print" ? costs.print : costs.collectionOp;
+    const need = (min, max = min) => {
+      if (args.length < min || args.length > max)
+        throw rt(
+          `${name}() espera ${min === max ? min : `${min} a ${max}`} argumento(s), recebeu ${args.length}.`,
+          p
+        );
+    };
+    return wrap(() => {
+      if (name === "print") {
+        host.print(args.map(str).join(" ").slice(0, 200));
+        return null;
+      }
+      if (name === "len") {
+        need(1);
+        return length(args[0]);
+      }
+      if (name === "set") {
+        need(0, 1);
+        const s2 = new PySet();
+        if (args.length)
+          for (const v of iterate(args[0])) {
+            if (s2.map.size >= LIMITS.collection) throw rt("O conjunto ficou grande demais.", p);
+            s2.map.set(keyOf(v), v);
+          }
+        return s2;
+      }
+      need(1, 3);
+      const ints = args.map((a) => {
+        if (typeof a !== "number") throw rt(`range() s\xF3 aceita n\xFAmeros inteiros, n\xE3o ${typeName(a)}.`, p);
+        return a;
+      });
+      const step = ints[2] ?? 1;
+      if (step === 0) throw rt("O passo do range() n\xE3o pode ser zero.", p);
+      return ints.length === 1 ? new PyRange(0, ints[0], 1) : new PyRange(ints[0], ints[1], step);
+    }, p);
+  }
+  function* execBlock(stmts) {
+    for (const s2 of stmts) {
+      const sig = yield* execStmt(s2);
+      if (sig) return sig;
+    }
+    return void 0;
+  }
+  function* execStmt(s2) {
+    top().line = s2.line;
+    switch (s2.type) {
+      case "Expr":
+        yield* evalExpr(s2.expr);
+        yield { line: s2.line, column: s2.column, ticks: take() };
+        return void 0;
+      case "Assign": {
+        const v = yield* evalExpr(s2.value);
+        pending += costs.assign;
+        for (const t2 of s2.targets) yield* assign(t2, v);
+        yield { line: s2.line, column: s2.column, ticks: take() };
+        return void 0;
+      }
+      case "AugAssign": {
+        if (s2.target.type === "Tuple")
+          throw rt("N\xE3o \xE9 poss\xEDvel usar += com v\xE1rias vari\xE1veis ao mesmo tempo.", s2);
+        const cur = s2.target.type === "Name" ? lookup(s2.target.name, s2) : index(yield* evalExpr(s2.target.target), yield* evalExpr(s2.target.index), s2);
+        const r = yield* evalExpr(s2.value);
+        pending += costs.op + costs.assign;
+        if (cur instanceof PyList && s2.op === "+" && r instanceof PyList) {
+          if (cur.items.length + r.items.length > LIMITS.collection)
+            throw rt("A lista ficou grande demais.", s2);
+          cur.items.push(...r.items);
+        } else yield* assign(s2.target, binop(s2.op, cur, r, s2));
+        yield { line: s2.line, column: s2.column, ticks: take() };
+        return void 0;
+      }
+      case "If": {
+        const yes = truthy(yield* evalExpr(s2.test));
+        pending += costs.condition;
+        yield { line: s2.line, column: s2.column, ticks: take() };
+        return yield* execBlock(yes ? s2.body : s2.orelse);
+      }
+      case "While":
+        for (; ; ) {
+          const yes = truthy(yield* evalExpr(s2.test));
+          pending += costs.condition;
+          yield { line: s2.line, column: s2.column, ticks: take() };
+          if (!yes) return void 0;
+          const sig = yield* execBlock(s2.body);
+          if (sig === "break") return void 0;
+          if (sig && sig !== "continue") return sig;
+        }
+      case "For": {
+        const it = yield* evalExpr(s2.iter);
+        const gen2 = iterate(it);
+        for (; ; ) {
+          const next = wrap(() => gen2.next(), s2);
+          pending += costs.iteration;
+          if (next.done) {
+            yield { line: s2.line, column: s2.column, ticks: take() };
+            return void 0;
+          }
+          yield* assign(s2.target, next.value);
+          yield { line: s2.line, column: s2.column, ticks: take() };
+          const sig = yield* execBlock(s2.body);
+          if (sig === "break") return void 0;
+          if (sig && sig !== "continue") return sig;
+        }
+      }
+      case "Def":
+        setVar(s2.name, new PyFunc(s2.name, s2.params, s2.body), s2);
+        pending += costs.statement;
+        yield { line: s2.line, column: s2.column, ticks: take() };
+        return void 0;
+      case "Return": {
+        const v = s2.value ? yield* evalExpr(s2.value) : null;
+        pending += costs.return;
+        yield { line: s2.line, column: s2.column, ticks: take() };
+        return { ret: v };
+      }
+      default:
+        pending += costs.statement;
+        yield { line: s2.line, column: s2.column, ticks: take() };
+        return s2.type === "Break" ? "break" : s2.type === "Continue" ? "continue" : void 0;
+    }
+  }
+  function* assign(t2, v) {
+    if (t2.type === "Name") return setVar(t2.name, v, t2);
+    if (t2.type === "Tuple") {
+      if (!(v instanceof PyTuple || v instanceof PyList))
+        throw rt(`N\xE3o \xE9 poss\xEDvel desempacotar ${typeName(v)} em ${t2.items.length} vari\xE1veis.`, t2);
+      if (v.items.length !== t2.items.length)
+        throw rt(`Esperava ${t2.items.length} valores para desempacotar, mas recebeu ${v.items.length}.`, t2);
+      for (let i = 0; i < t2.items.length; i++) yield* assign(t2.items[i], v.items[i]);
+      return;
+    }
+    const container = yield* evalExpr(t2.target);
+    const idx = yield* evalExpr(t2.index);
+    pending += costs.collectionOp;
+    if (container instanceof PyDict) {
+      const k = keyAt(idx, t2);
+      if (!container.map.has(k) && container.map.size >= LIMITS.collection)
+        throw rt(`O dicion\xE1rio ficou grande demais (m\xE1ximo de ${LIMITS.collection} itens).`, t2);
+      container.map.set(k, [idx, v]);
+    } else if (container instanceof PyList) {
+      if (typeof idx !== "number")
+        throw rt(`O \xEDndice precisa ser um n\xFAmero inteiro, n\xE3o ${typeName(idx)}.`, t2);
+      const i = idx < 0 ? container.items.length + idx : idx;
+      if (i < 0 || i >= container.items.length)
+        throw rt(`\xCDndice ${idx} fora da lista (tamanho ${container.items.length}).`, t2);
+      container.items[i] = v;
+    } else throw rt(`${typeName(container)} n\xE3o permite alterar itens (tuplas e textos s\xE3o imut\xE1veis).`, t2);
+  }
+  const gen = execBlock(program);
+  return {
+    next() {
+      const r = gen.next();
+      return r.done ? { done: true, value: void 0 } : r;
+    },
+    stats,
+    inspect() {
+      return frames.map((f, i) => ({
+        name: i === 0 ? "GLOBAL" : `LOCAL: ${f.fn?.name}`,
+        vars: [...f.vars].slice(0, 40).map(([k, v]) => [k, repr(v, { n: 80 })])
+      }));
+    },
+    storedPositions() {
+      const found = /* @__PURE__ */ new Set();
+      const isPos = (v) => v instanceof PyTuple && v.items.length === 2 && v.items.every((x) => typeof x === "number");
+      const scan = (v) => {
+        const items = v instanceof PyList ? v.items : v instanceof PySet ? [...v.map.values()] : v instanceof PyDict ? [...v.map.values()].map(([k]) => k) : [];
+        for (const it of items) if (isPos(it)) found.add(repr(it));
+      };
+      for (const f of frames) for (const v of f.vars.values()) scan(v);
+      return found;
+    }
+  };
+}
+
+// packages/scripting/src/validate.ts
+var FEATURE_NAMES = {
+  while: "A estrutura while",
+  if: "A estrutura if",
+  else: "As estruturas else e elif",
+  for: "A estrutura for",
+  flow: "Os comandos break e continue",
+  def: "A defini\xE7\xE3o de fun\xE7\xF5es (def)",
+  params: "Os par\xE2metros de fun\xE7\xF5es",
+  return: "O comando return",
+  variables: "As vari\xE1veis",
+  math: "Os operadores matem\xE1ticos",
+  compare: "Os operadores de compara\xE7\xE3o",
+  bool: "Os operadores booleanos (and, or, not)",
+  list: "As listas",
+  tuple: "As tuplas",
+  dict: "Os dicion\xE1rios",
+  set: "Os conjuntos"
+};
+var METHODS_TABLE = {
+  append: "list",
+  pop: "list",
+  get: "dict",
+  keys: "dict",
+  values: "dict",
+  items: "dict",
+  add: "set",
+  remove: "set",
+  discard: "set"
+};
+var METHODS = new Map(Object.entries(METHODS_TABLE));
+function validate(program, caps) {
+  const out2 = [];
+  const seen = /* @__PURE__ */ new Set();
+  const known = /* @__PURE__ */ new Set([...caps.knownFunctions, ...PURE_BUILTINS]);
+  const unlockedFns = new Set(caps.unlockedFunctions);
+  const syntax = new Set(caps.unlockedSyntax);
+  const consts = new Set(caps.constants);
+  const push = (kind, message, p) => {
+    if (out2.length >= 20) return;
+    const key2 = `${kind}|${message}`;
+    if (kind === "locked" && seen.has(key2)) return;
+    seen.add(key2);
+    out2.push({ kind, message, line: p.line, column: p.column });
+  };
+  const feature = (f, p) => {
+    if (!syntax.has(f))
+      push(
+        "locked",
+        `${FEATURE_NAMES[f]} ainda n\xE3o est\xE1 desbloqueado. Consulte a \xC1rvore do Conhecimento.`,
+        p
+      );
+  };
+  const defined = /* @__PURE__ */ new Set();
+  const defs2 = /* @__PURE__ */ new Map();
+  const addTarget = (t2) => {
+    if (t2.type === "Name") defined.add(t2.name);
+    else if (t2.type === "Tuple") t2.items.forEach(addTarget);
+  };
+  const collect = (stmts) => {
+    for (const s2 of stmts) {
+      if (s2.type === "Assign") s2.targets.forEach(addTarget);
+      else if (s2.type === "AugAssign") addTarget(s2.target);
+      else if (s2.type === "For") {
+        addTarget(s2.target);
+        collect(s2.body);
+      } else if (s2.type === "Def") {
+        defined.add(s2.name);
+        s2.params.forEach((p) => defined.add(p));
+        defs2.set(s2.name, s2.params.length);
+        collect(s2.body);
+      } else if (s2.type === "If") {
+        collect(s2.body);
+        collect(s2.orelse);
+      } else if (s2.type === "While") collect(s2.body);
+    }
+  };
+  collect(program);
+  const reserved = (name, p) => {
+    if (KEYWORDS.has(name) || known.has(name))
+      push(
+        "syntax",
+        `O nome '${name}' \xE9 reservado pelo jogo/Python e n\xE3o pode ser usado como vari\xE1vel ou fun\xE7\xE3o.`,
+        p
+      );
+  };
+  const unknownName = (name, p, call) => push(
+    "unknown-name",
+    `${call ? "A fun\xE7\xE3o" : "O nome"} '${name}' n\xE3o existe no jogo.${suggest(name, [...known, ...defined], call ? "()" : "")}`,
+    p
+  );
+  function checkTarget(t2, loopVar = false) {
+    if (t2.type === "Name") {
+      reserved(t2.name, t2);
+      if (!loopVar) feature("variables", t2);
+    } else if (t2.type === "Tuple") {
+      feature("tuple", t2);
+      t2.items.forEach((i) => checkTarget(i, loopVar));
+    } else {
+      feature("variables", t2);
+      expr(t2.target);
+      expr(t2.index);
+    }
+  }
+  function expr(e2) {
+    switch (e2.type) {
+      case "Const":
+        return;
+      case "Name":
+        if (known.has(e2.name)) {
+          if (!consts.has(e2.name))
+            push(
+              "syntax",
+              `'${e2.name}' \xE9 uma fun\xE7\xE3o: para execut\xE1-la escreva ${e2.name}() com par\xEAnteses.`,
+              e2
+            );
+          else if (!unlockedFns.has(e2.name))
+            push("locked", `${e2.name} ainda n\xE3o foi adquirido. Consulte a \xC1rvore do Conhecimento.`, e2);
+        } else if (!defined.has(e2.name)) unknownName(e2.name, e2, false);
+        return;
+      case "BinOp":
+        feature("math", e2);
+        expr(e2.left);
+        expr(e2.right);
+        return;
+      case "Unary":
+        feature(e2.op === "not" ? "bool" : "math", e2);
+        expr(e2.operand);
+        return;
+      case "BoolOp":
+        feature("bool", e2);
+        expr(e2.left);
+        expr(e2.right);
+        return;
+      case "Compare":
+        feature("compare", e2);
+        expr(e2.left);
+        e2.rights.forEach(expr);
+        return;
+      case "Call": {
+        if (e2.func.type === "Name") {
+          const n = e2.func.name;
+          if (known.has(n)) {
+            if (consts.has(n)) push("syntax", `'${n}' \xE9 um valor, n\xE3o uma fun\xE7\xE3o: n\xE3o use par\xEAnteses.`, e2);
+            else if (!unlockedFns.has(n))
+              push(
+                "locked",
+                `A fun\xE7\xE3o ${n}() ainda n\xE3o foi adquirida. Consulte a \xC1rvore do Conhecimento.`,
+                e2
+              );
+          } else if (defined.has(n)) {
+            const arity = defs2.get(n);
+            if (arity !== void 0 && arity !== e2.args.length)
+              push("runtime", `${n}() espera ${arity} argumento(s), mas recebeu ${e2.args.length}.`, e2);
+          } else unknownName(n, e2, true);
+        } else expr(e2.func);
+        e2.args.forEach(expr);
+        return;
+      }
+      case "Method": {
+        const f = METHODS.get(e2.name);
+        if (!f)
+          push(
+            "unknown-name",
+            `O m\xE9todo .${e2.name}() n\xE3o existe. Dispon\xEDveis: ${[...METHODS.keys()].join(", ")}.`,
+            e2
+          );
+        else feature(f, e2);
+        expr(e2.target);
+        e2.args.forEach(expr);
+        return;
+      }
+      case "Attr": {
+        const ns = e2.target.type === "Name" && Object.hasOwn(caps.namespaces, e2.target.name) ? caps.namespaces[e2.target.name] : void 0;
+        if (!ns || e2.target.type !== "Name") {
+          push(
+            "unsupported",
+            "Acessar atributos com ponto s\xF3 funciona com Resource (ex.: Resource.Gelatin) e com m\xE9todos (lista.append(x)).",
+            e2
+          );
+          return;
+        }
+        expr(e2.target);
+        if (!ns.includes(e2.name))
+          push("unknown-name", `${e2.target.name}.${e2.name} n\xE3o existe. Op\xE7\xF5es: ${ns.join(", ")}.`, e2);
+        return;
+      }
+      case "Index":
+        expr(e2.target);
+        expr(e2.index);
+        return;
+      case "List":
+        feature("list", e2);
+        e2.items.forEach(expr);
+        return;
+      case "Tuple":
+        feature("tuple", e2);
+        e2.items.forEach(expr);
+        return;
+      case "Set":
+        feature("set", e2);
+        e2.items.forEach(expr);
+        return;
+      case "Dict":
+        feature("dict", e2);
+        e2.keys.forEach(expr);
+        e2.values.forEach(expr);
+        return;
+    }
+  }
+  function walk(stmts, ctx) {
+    for (const s2 of stmts) {
+      switch (s2.type) {
+        case "Expr":
+          expr(s2.expr);
+          break;
+        case "Assign":
+          s2.targets.forEach((t2) => checkTarget(t2));
+          expr(s2.value);
+          break;
+        case "AugAssign":
+          feature("math", s2);
+          checkTarget(s2.target);
+          expr(s2.value);
+          break;
+        case "If":
+          feature("if", s2);
+          if (s2.hasElse) feature("else", s2);
+          expr(s2.test);
+          walk(s2.body, ctx);
+          walk(s2.orelse, ctx);
+          break;
+        case "While":
+          feature("while", s2);
+          expr(s2.test);
+          walk(s2.body, { ...ctx, loop: true });
+          break;
+        case "For":
+          feature("for", s2);
+          checkTarget(s2.target, true);
+          expr(s2.iter);
+          walk(s2.body, { ...ctx, loop: true });
+          break;
+        case "Def":
+          feature("def", s2);
+          if (s2.params.length) feature("params", s2);
+          reserved(s2.name, s2);
+          s2.params.forEach((p) => reserved(p, s2));
+          if (new Set(s2.params).size !== s2.params.length)
+            push("syntax", "H\xE1 par\xE2metros com o mesmo nome.", s2);
+          if (ctx.fn)
+            push(
+              "unsupported",
+              "Definir uma fun\xE7\xE3o dentro de outra fun\xE7\xE3o \xE9 v\xE1lido em Python, mas ainda n\xE3o est\xE1 dispon\xEDvel nesta vers\xE3o.",
+              s2
+            );
+          walk(s2.body, { loop: false, fn: s2.name });
+          break;
+        case "Return":
+          feature("return", s2);
+          if (!ctx.fn) push("syntax", "O comando return s\xF3 pode ser usado dentro de uma fun\xE7\xE3o (def).", s2);
+          if (s2.value) expr(s2.value);
+          break;
+        case "Break":
+        case "Continue":
+          feature("flow", s2);
+          if (!ctx.loop)
+            push(
+              "syntax",
+              `O comando ${s2.type === "Break" ? "break" : "continue"} s\xF3 pode ser usado dentro de um while ou for.`,
+              s2
+            );
+          break;
+        case "Pass":
+          break;
+      }
+    }
+  }
+  walk(program, { loop: false, fn: null });
+  return out2;
+}
+
+// packages/scripting/src/index.ts
+function compile(source, caps) {
+  try {
+    const program = parse(source);
+    const diagnostics = validate(program, caps);
+    return diagnostics.length ? { ok: false, diagnostics } : { ok: true, program };
+  } catch (e2) {
+    if (e2 instanceof ScriptError) return { ok: false, diagnostics: [e2.diagnostic] };
+    throw e2;
+  }
+}
+
+// apps/game/src/runtime/hostApi.ts
+var DIRS2 = ["North", "East", "South", "West"];
+var CALLABLE = /* @__PURE__ */ new Map([
+  ["attack", [0, 1]],
+  ["collect", [0, 0]],
+  ["move", [1, 1]],
+  ["can_move", [1, 1]],
+  ["get_position", [0, 0]],
+  ["get_pos_x", [0, 0]],
+  ["get_pos_y", [0, 0]],
+  ["get_width", [0, 0]],
+  ["get_height", [0, 0]],
+  ["enemy_nearby", [0, 0]],
+  ["get_enemy_type", [0, 1]],
+  ["can_attack", [0, 0]],
+  ["can_collect", [0, 0]],
+  ["get_enemy_health", [0, 1]],
+  ["get_health", [0, 0]],
+  ["get_max_health", [0, 0]],
+  ["is_alive", [0, 0]],
+  ["get_mana", [0, 0]],
+  ["get_max_mana", [0, 0]],
+  ["get_stat", [1, 1]],
+  ["equip", [1, 1]],
+  ["unequip", [1, 1]],
+  ["get_equipped", [1, 1]],
+  ["get_equipment", [0, 0]],
+  ["get_items", [0, 1]],
+  ["get_item_type", [1, 1]],
+  ["get_item_stat", [2, 2]],
+  ["enter_training", [1, 1]],
+  ["leave_training", [0, 0]],
+  ["is_training", [0, 0]],
+  ["rest", [0, 0]],
+  ["craft", [1, 2]],
+  ["can_craft", [1, 2]],
+  ["get_recipe_cost", [2, 2]],
+  ["get_item_count", [1, 1]],
+  ["can_use_item", [1, 1]],
+  ["use_item", [1, 1]],
+  ["upgrade_item", [1, 1]],
+  ["get_item_level", [1, 1]],
+  ["recycle_item", [1, 1]],
+  ["enchant", [2, 2]],
+  ["cast", [1, 2]],
+  ["can_cast", [1, 2]],
+  ["get_cooldown", [1, 1]],
+  ["has_effect", [1, 1]],
+  ["get_effect_duration", [1, 1]],
+  ["get_enemy_max_health", [0, 1]],
+  ["get_enemy_attack", [0, 1]],
+  ["get_enemy_resistance", [1, 2]],
+  ["enter_encounter", [1, 1]],
+  ["leave_encounter", [0, 0]],
+  ["get_encounter_state", [0, 0]],
+  ["get_enemies", [0, 0]],
+  ["get_enemy_position", [1, 1]],
+  ["get_enemy_distance", [1, 1]],
+  ["get_enemy_behavior", [1, 1]],
+  ["dodge", [1, 1]],
+  ["get_incoming_attacks", [0, 0]],
+  ["get_attack_cells", [1, 1]],
+  ["get_attack_impact_tick", [1, 1]],
+  ["get_recent_actions", [0, 0]],
+  ["get_damage_taken", [0, 0]],
+  ["get_boss_phase", [0, 0]],
+  ["get_boss_health", [0, 0]],
+  ["get_boss_parts", [0, 0]],
+  ["get_gold", [0, 0]],
+  ["get_resource", [1, 1]],
+  ["get_level", [0, 0]],
+  ["get_experience", [0, 0]],
+  ["get_tick", [0, 0]],
+  ["wait", [1, 1]],
+  ["prepare_circle", [0, 0]],
+  ["summon", [1, 1]],
+  ["can_summon", [1, 1]],
+  ["clear_tile", [0, 0]],
+  ["get_tile_type", [0, 0]],
+  ["get_enemy_state", [0, 0]],
+  ["measure", [0, 1]],
+  ["swap", [1, 1]],
+  ["get_synergy", [0, 0]],
+  ["is_fused", [0, 0]],
+  ["get_fusion_size", [0, 0]],
+  ["get_cost", [1, 1]],
+  ["set_energy_mode", [1, 1]],
+  ["set_energy_reserve", [1, 1]],
+  ["is_energy_active", [0, 0]],
+  ["get_capacity", [1, 1]],
+  ["use_holy_water", [0, 0]],
+  ["get_blessing", [0, 0]],
+  ["is_unlocked", [1, 1]],
+  ["can_unlock", [1, 1]],
+  ["get_unlock_cost", [1, 1]],
+  ["unlock", [1, 1]],
+  ["craft_catalyst", [1, 1]],
+  ["use_catalyst", [0, 0]],
+  ["is_corrupted", [0, 0]],
+  ["get_corruption", [0, 0]]
+]);
+var costsFromConfig = () => ({
+  condition: CONFIG.costs.condition,
+  iteration: CONFIG.costs.iteration,
+  assign: CONFIG.costs.assign,
+  op: CONFIG.costs.op,
+  call: CONFIG.costs.call,
+  return: CONFIG.costs.return,
+  statement: CONFIG.costs.statement,
+  collectionOp: CONFIG.costs.collectionOp,
+  print: CONFIG.costs.print
+});
+var key = (x, y) => `${x},${y}`;
+function createHost(world, stats, print) {
+  const s2 = world.state;
+  const sense = (value) => {
+    stats.senses++;
+    return { value, ticks: CONFIG.costs.sense };
+  };
+  const resArg = (name, r) => {
+    const id = r instanceof PyEnum && r.type === "Resource" ? RESOURCE_IDS.find((k) => RESOURCE_ENUM[k] === r.name) : void 0;
+    if (!id) throw new HostError(`${name}() espera um recurso, como Resource.Coins ou Resource.Gelatin.`);
+    return id;
+  };
+  const techArg = (name, v) => {
+    const id = v instanceof PyEnum && v.type === "Technology" ? techFromConstant(v.name) : void 0;
+    if (!id) throw new HostError(`${name}() espera um conhecimento, como Technology.Skeleton.`);
+    return id;
+  };
+  const enemyArg = (name, v) => {
+    if (typeof v === "string" && isEnemyId(v)) return v;
+    throw new HostError(`${name}() espera uma criatura, como Enemy.Skeleton.`);
+  };
+  const act = (r) => {
+    if (!r.ok) stats.idleTicks += r.ticks;
+    return { value: r.ok, ticks: r.ticks };
+  };
+  const recipeArg = (name, v) => {
+    const d = v instanceof PyEnum && v.type === "Recipe" ? recipeByConstant(v.name) : void 0;
+    if (!d) throw new HostError(`${name}() espera uma receita, como Recipe.BoneSword.`);
+    return d.id;
+  };
+  const recipeArgs = (name, a) => {
+    const n = a.length > 1 ? a[1] : 1;
+    if (typeof n !== "number" || !Number.isInteger(n))
+      throw new HostError(`${name}() espera a quantidade como inteiro.`);
+    return [recipeArg(name, a[0]), n];
+  };
+  const itemArg = (name, v) => {
+    const d = v instanceof PyEnum && v.type === "Item" ? itemByConstant(v.name) : void 0;
+    if (!d) throw new HostError(`${name}() espera um item, como Item.MinorHealthPotion.`);
+    return d.id;
+  };
+  const enchantArg = (name, v) => {
+    const d = v instanceof PyEnum && v.type === "Enchant" ? enchantByConstant(v.name) : void 0;
+    if (!d) throw new HostError(`${name}() espera um encantamento, como Enchant.Power.`);
+    return d.id;
+  };
+  const uidArg = (name, v) => {
+    if (typeof v !== "number" || !Number.isInteger(v))
+      throw new HostError(`${name}() espera o id (inteiro) de uma pe\xE7a, como os de get_items().`);
+    return v;
+  };
+  const skillArg = (name, v) => {
+    const d = v instanceof PyEnum && v.type === "Skill" ? skillByConstant(v.name) : void 0;
+    if (!d) throw new HostError(`${name}() espera uma habilidade, como Skill.PowerStrike.`);
+    return d.id;
+  };
+  const effectArg = (name, v) => {
+    const d = v instanceof PyEnum && v.type === "Effect" ? effectByConstant(v.name) : void 0;
+    if (!d) throw new HostError(`${name}() espera um efeito, como Effect.Burning.`);
+    return d.id;
+  };
+  const slotArg = (name, v) => {
+    const d = v instanceof PyEnum && v.type === "Slot" ? slotByName(v.name) : void 0;
+    if (!d) throw new HostError(`${name}() espera um slot, como Slot.Weapon.`);
+    return d.id;
+  };
+  const dirArg = (name, v) => {
+    if (v instanceof PyEnum && v.type === "Direction" && DIRS2.includes(v.name))
+      return v.name;
+    throw new HostError(`${name}() espera uma dire\xE7\xE3o: North, South, East ou West.`);
+  };
+  const enc = () => world.state.enc?.active === true;
+  const foeArg = (name, v) => {
+    if (typeof v !== "number" || !Number.isInteger(v))
+      throw new HostError(`${name}() espera o id (inteiro) de um inimigo, como os de get_enemies().`);
+    if (!world.has("target_sense")) throw new HostError(`${name}(id) exige o conhecimento Sele\xE7\xE3o de alvos.`);
+    return enc() ? world.encSys.foe(v) : void 0;
+  };
+  const foeOpt = (name, a, i) => a.length > i ? foeArg(name, a[i]) : enc() ? world.encSys.pick(99) ?? void 0 : void 0;
+  const pos = () => {
+    const p = world.heroPos();
+    return [p.x, p.y];
+  };
+  const visit = () => {
+    if (enc()) return;
+    const k = key(s2.x, s2.y);
+    if (!stats.visited.includes(k)) stats.visited.push(k);
+    stats.arena = Math.max(stats.arena, s2.w);
+  };
+  return {
+    costs: costsFromConfig(),
+    isCallable: (n) => CALLABLE.has(n),
+    constant: (n) => DIRS2.includes(n) ? new PyEnum("Direction", n) : void 0,
+    attr: (ns, n) => Object.hasOwn(NAMESPACES, ns) && NAMESPACES[ns].includes(n) ? ns === "Enemy" ? n : new PyEnum(ns, n) : void 0,
+    print,
+    call(name, args) {
+      const arity = CALLABLE.get(name);
+      if (!arity) throw new HostError(`A fun\xE7\xE3o ${name}() n\xE3o existe no jogo.`);
+      if (args.length < arity[0] || args.length > arity[1]) {
+        const n = arity[0];
+        throw new HostError(
+          `${name}() ${n === 0 ? "n\xE3o recebe argumentos" : `espera ${n} argumento${n > 1 ? "s" : ""}`}, mas recebeu ${args.length}.`
+        );
+      }
+      switch (name) {
+        case "attack": {
+          const tgt = args.length ? foeArg(name, args[0])?.id ?? -1 : void 0;
+          if (enc()) {
+            const r2 = world.attack(tgt);
+            if (r2.ok) stats.validAttacks++;
+            else {
+              stats.invalidAttacks++;
+              stats.idleTicks += r2.ticks;
+            }
+            return { value: null, ticks: r2.ticks };
+          }
+          const wasAlive = world.cell.alive;
+          const r = world.attack();
+          if (r.ok) {
+            stats.validAttacks++;
+            if (wasAlive && !world.cell.alive) {
+              stats.kills++;
+              stats.killedAt.push(key(s2.x, s2.y));
+            }
+          } else {
+            stats.invalidAttacks++;
+            stats.idleTicks += r.ticks;
+          }
+          return { value: null, ticks: r.ticks };
+        }
+        case "collect": {
+          const r = world.collect();
+          if (r.ok) stats.validCollects++;
+          else {
+            stats.invalidCollects++;
+            stats.idleTicks += r.ticks;
+          }
+          return { value: null, ticks: r.ticks };
+        }
+        case "move": {
+          const r = world.move(dirArg(name, args[0]));
+          if (r.ok) {
+            stats.moves++;
+            visit();
+          }
+          return { value: null, ticks: r.ticks };
+        }
+        case "wait": {
+          const n = args[0];
+          if (typeof n !== "number") throw new HostError("wait() espera um n\xFAmero inteiro de ticks.");
+          if (n < 1 || n > 1e3) throw new HostError("wait() aceita de 1 a 1000 ticks por chamada.");
+          stats.idleTicks += n;
+          return { value: null, ticks: n };
+        }
+        case "prepare_circle":
+          return act(world.prepareCircle());
+        case "clear_tile":
+          return act(world.clearTile());
+        case "use_holy_water":
+          return act(world.useHolyWater());
+        case "is_unlocked":
+          return sense(s2.techs.includes(techArg(name, args[0])));
+        case "can_unlock":
+          return sense(world.buyBlock(techArg(name, args[0])) === null);
+        case "get_unlock_cost":
+          return sense(techById(techArg(name, args[0])).cost.coins);
+        case "unlock": {
+          const r = world.buy(techArg(name, args[0]));
+          if (r.ok) stats.codeUnlocks++;
+          return act({ ok: r.ok, ticks: r.ok ? CONFIG.costs.unlock : CONFIG.costs.invalid });
+        }
+        case "craft_catalyst": {
+          const n = args[0];
+          if (typeof n !== "number" || !Number.isInteger(n))
+            throw new HostError("craft_catalyst() espera um n\xFAmero inteiro de fabrica\xE7\xF5es.");
+          return act(world.craftCatalyst(n));
+        }
+        case "use_catalyst":
+          return act(world.useCatalyst());
+        case "is_corrupted":
+          return sense(!!world.cell.mon?.corrupt);
+        case "get_corruption":
+          return sense(s2.eco.corruption);
+        case "get_blessing":
+          return sense(new PyFloat(world.cell.bless / 1e3));
+        case "summon": {
+          const r = world.summon(enemyArg(name, args[0]));
+          if (r.ok) visit();
+          return act(r);
+        }
+        case "can_summon":
+          return sense(world.canSummon(enemyArg(name, args[0])));
+        case "get_tile_type":
+          return sense(new PyEnum("Tile", world.tileType() === "circle" ? "Circle" : "Stone"));
+        case "get_enemy_state":
+          return { value: new PyEnum("EnemyState", world.enemyState()), ticks: CONFIG.costs.enemyState };
+        case "measure": {
+          stats.senses++;
+          if (args.length) {
+            if (!world.has("measure_adjacent"))
+              throw new HostError("measure(dire\xE7\xE3o) exige o conhecimento Medi\xE7\xE3o adjacente.");
+            return { value: world.measure(dirArg(name, args[0])), ticks: CONFIG.costs.measure };
+          }
+          return { value: world.measure(), ticks: CONFIG.costs.measure };
+        }
+        case "swap":
+          return act(world.swap(dirArg(name, args[0])));
+        case "get_synergy": {
+          stats.senses++;
+          const g2 = world.synergy();
+          return {
+            value: g2 ? new PyTuple([g2.type, new PyTuple([g2.x, g2.y])]) : null,
+            ticks: CONFIG.costs.synergy
+          };
+        }
+        case "is_fused":
+          return sense(world.isFused());
+        case "get_fusion_size":
+          return sense(world.fusionSize());
+        case "get_cost": {
+          stats.senses++;
+          const e2 = enemyArg(name, args[0]);
+          const d = new PyDict();
+          const cost = enemyDef(e2)?.summonCost ?? {};
+          for (const k of RESOURCE_IDS) {
+            const v = cost[k];
+            if (!v) continue;
+            const key2 = new PyEnum("Resource", RESOURCE_ENUM[k]);
+            d.map.set(hashKey(key2), [key2, v]);
+          }
+          return { value: d, ticks: CONFIG.costs.getCost };
+        }
+        case "can_move":
+          return sense(world.canMove(dirArg(name, args[0])));
+        case "get_position":
+          return sense(new PyTuple(pos()));
+        case "get_pos_x":
+          return sense(pos()[0]);
+        case "get_pos_y":
+          return sense(pos()[1]);
+        case "get_width":
+          return sense(world.arenaDims().w);
+        case "get_height":
+          return sense(world.arenaDims().h);
+        case "enemy_nearby":
+          return sense(world.enemyNearby());
+        case "get_enemy_type": {
+          if (args.length && !enc()) {
+            foeArg(name, args[0]);
+            return sense(null);
+          }
+          if (enc()) return sense(foeOpt(name, args, 0)?.type ?? null);
+          const t2 = world.enemyType();
+          return sense(t2 ?? null);
+        }
+        case "can_attack":
+          return sense(world.canAttack());
+        case "can_collect":
+          return sense(world.canCollect());
+        case "get_enemy_health":
+          if (args.length && !enc()) {
+            foeArg(name, args[0]);
+            return sense(null);
+          }
+          return sense(enc() ? foeOpt(name, args, 0)?.hp ?? null : world.enemyHealth());
+        case "get_health":
+          return sense(world.health());
+        case "get_max_health":
+          return sense(world.stat("maxHealth"));
+        case "is_alive":
+          return sense(world.isAlive());
+        case "get_mana":
+          return sense(world.mana());
+        case "get_max_mana":
+          return sense(world.stat("maxMana"));
+        case "enter_training":
+          return act(world.enterTraining(enemyArg(name, args[0])));
+        case "leave_training":
+          return act(world.leaveTraining());
+        case "is_training":
+          return sense(s2.training.active);
+        case "rest":
+          return act(world.rest());
+        case "craft": {
+          const [id, n] = recipeArgs(name, args);
+          return act(world.craft(id, n));
+        }
+        case "can_craft": {
+          const [id, n] = recipeArgs(name, args);
+          return sense(world.craftBlock(id, n) === null);
+        }
+        case "get_recipe_cost": {
+          const key2 = resArg(name, args[1]);
+          const c2 = world.recipeCost(recipeArg(name, args[0]));
+          return sense(key2 && c2 ? c2[key2] ?? 0 : 0);
+        }
+        case "get_item_count":
+          return sense(world.itemCount(itemArg(name, args[0])));
+        case "can_use_item":
+          return sense(world.itemUseBlock(itemArg(name, args[0])) === null);
+        case "use_item":
+          return act(world.useItem(itemArg(name, args[0])));
+        case "upgrade_item":
+          return act(world.upgradeItem(uidArg(name, args[0])));
+        case "get_item_level": {
+          const inst = world.item(uidArg(name, args[0]));
+          return sense(inst ? inst.level : null);
+        }
+        case "recycle_item":
+          return act(world.recycleItem(uidArg(name, args[0])));
+        case "enchant":
+          return act(world.enchantItem(uidArg(name, args[0]), enchantArg(name, args[1])));
+        case "cast": {
+          const tid = args.length > 1 ? foeArg(name, args[1])?.id ?? -1 : void 0;
+          return act(world.cast(skillArg(name, args[0]), tid));
+        }
+        case "can_cast": {
+          const tid = args.length > 1 ? foeArg(name, args[1])?.id ?? -1 : void 0;
+          return sense(world.castBlock(skillArg(name, args[0]), tid) === null);
+        }
+        case "get_cooldown":
+          return sense(world.cooldownLeft(skillArg(name, args[0])));
+        case "has_effect":
+          return sense(world.effectLeft(effectArg(name, args[0])) > 0);
+        case "get_effect_duration":
+          return sense(world.effectLeft(effectArg(name, args[0])));
+        case "get_enemy_max_health":
+          if (args.length && !enc()) {
+            foeArg(name, args[0]);
+            return sense(null);
+          }
+          return sense(enc() ? foeOpt(name, args, 0)?.maxHp ?? null : world.enemyMaxHealth());
+        case "get_enemy_attack": {
+          if (args.length && !enc()) {
+            foeArg(name, args[0]);
+            return sense(null);
+          }
+          if (!enc()) return sense(world.enemyAttackPower());
+          const f = foeOpt(name, args, 0);
+          return sense(f ? monsterDef(f.type)?.damage ?? null : null);
+        }
+        case "get_enemy_resistance": {
+          const a = args[0];
+          const type = a instanceof PyEnum && a.type === "DamageType" ? damageFromEnum(a.name) : void 0;
+          if (!type)
+            throw new HostError("get_enemy_resistance() espera um tipo de dano, como DamageType.Fire.");
+          if (enc()) {
+            const f = foeOpt(name, args, 1);
+            return sense(f ? new PyFloat(world.encSys.resistance(f, type) / 1e3) : null);
+          }
+          const r = world.enemyResistance(type);
+          return sense(r === null ? null : new PyFloat(r / 1e3));
+        }
+        case "enter_encounter": {
+          const a = args[0];
+          const d = a instanceof PyEnum && a.type === "Encounter" ? encounterByConstant(a.name) : void 0;
+          if (!d) throw new HostError("enter_encounter() espera um encontro, como Encounter.Skirmish.");
+          return act(world.encSys.enter(d.id));
+        }
+        case "leave_encounter":
+          return act(world.encSys.leave());
+        case "get_encounter_state": {
+          const e2 = s2.enc;
+          const st = e2 ? e2.status : "NOT_STARTED";
+          return sense(new PyEnum("EncounterState", ENC_STATUS_NAMES[st]));
+        }
+        case "get_enemies":
+          return sense(new PyList(enc() ? world.encSys.ids() : []));
+        case "get_enemy_position": {
+          const f = foeArg(name, args[0]);
+          return sense(f ? new PyTuple([f.x, f.y]) : null);
+        }
+        case "get_enemy_distance": {
+          const f = foeArg(name, args[0]);
+          return sense(f ? world.encSys.dist(f) : null);
+        }
+        case "get_enemy_behavior": {
+          const f = foeArg(name, args[0]);
+          return sense(f ? new PyEnum("Behavior", BEHAVIOR_NAMES[f.state]) : null);
+        }
+        case "dodge": {
+          return act(world.encSys.dodge(dirArg(name, args[0])));
+        }
+        case "get_incoming_attacks":
+          return sense(new PyList(enc() ? world.encSys.incoming().map((t2) => t2.id) : []));
+        case "get_attack_cells": {
+          const t2 = enc() ? world.encSys.incoming().find((x) => x.id === args[0]) : void 0;
+          return sense(t2 ? new PyList(t2.cells.map(([x, y]) => new PyTuple([x, y]))) : null);
+        }
+        case "get_attack_impact_tick": {
+          const t2 = enc() ? world.encSys.incoming().find((x) => x.id === args[0]) : void 0;
+          return sense(t2 ? t2.impact : null);
+        }
+        case "get_recent_actions":
+          return sense(new PyList(enc() ? [...s2.enc.hist] : []));
+        case "get_damage_taken":
+          return sense(enc() ? s2.enc.run.taken : 0);
+        case "get_boss_phase":
+          return sense(enc() && world.encSys.bossFoe() ? s2.enc.phase : null);
+        case "get_boss_health":
+          return sense(enc() ? world.encSys.bossHealth() : null);
+        case "get_boss_parts":
+          return sense(new PyList(enc() ? world.encSys.heads().map((f) => f.id) : []));
+        case "equip": {
+          const id = args[0];
+          if (typeof id !== "number" || !Number.isInteger(id))
+            throw new HostError("equip() espera o id (inteiro) de uma pe\xE7a, como os de get_items().");
+          return act(world.equip(id));
+        }
+        case "unequip":
+          return act(world.unequip(slotArg(name, args[0])));
+        case "get_equipped":
+          return sense(s2.inv.equipped[slotArg(name, args[0])] ?? null);
+        case "get_equipment": {
+          stats.senses++;
+          const d = new PyDict();
+          for (const sl of SLOTS) {
+            const uid = s2.inv.equipped[sl.id];
+            if (uid === void 0) continue;
+            const k = new PyEnum("Slot", sl.name);
+            d.map.set(hashKey(k), [k, uid]);
+          }
+          return { value: d, ticks: CONFIG.costs.sense };
+        }
+        case "get_items": {
+          stats.senses++;
+          const slot = args.length ? slotArg(name, args[0]) : null;
+          const ids = s2.inv.items.filter((i) => slot === null || gearDef(i.def)?.slot === slot).map((i) => i.uid);
+          return { value: new PyList(ids), ticks: CONFIG.costs.sense };
+        }
+        case "get_item_type": {
+          const inst = typeof args[0] === "number" ? world.item(args[0]) : void 0;
+          const d = inst && gearDef(inst.def);
+          return sense(d ? new PyEnum("Gear", d.constant) : null);
+        }
+        case "get_item_stat": {
+          world.rpgTouch();
+          const a = args[1];
+          const def = a instanceof PyEnum && a.type === "Stat" ? statByName(a.name) : void 0;
+          if (!def) throw new HostError("get_item_stat() espera um atributo, como Stat.Attack.");
+          const inst = typeof args[0] === "number" ? world.item(args[0]) : void 0;
+          if (!inst) return sense(null);
+          const v = itemStats(inst)[def.id] ?? 0;
+          return sense(def.ratio ? new PyFloat(v / 1e3) : v);
+        }
+        case "get_stat": {
+          const a = args[0];
+          const def = a instanceof PyEnum && a.type === "Stat" ? statByName(a.name) : void 0;
+          if (!def) throw new HostError("get_stat() espera um atributo, como Stat.Attack.");
+          const v = world.stat(def.id);
+          return sense(def.ratio ? new PyFloat(v / 1e3) : v);
+        }
+        case "get_gold":
+          return sense(s2.coins);
+        case "get_resource":
+          return sense(s2[resArg(name, args[0])]);
+        case "get_capacity": {
+          const cap = world.capacity(resArg(name, args[0]));
+          return sense(Number.isFinite(cap) ? cap : null);
+        }
+        case "is_energy_active":
+          return sense(s2.eco.energyActive);
+        case "set_energy_mode": {
+          const m2 = args[0];
+          const mode = m2 instanceof PyEnum && m2.type === "EnergyMode" ? { Off: "off", Auto: "auto", Reserve: "reserve" }[m2.name] : void 0;
+          if (!mode) throw new HostError("set_energy_mode() espera um modo, como EnergyMode.Auto.");
+          world.setEnergyMode(mode);
+          return sense(null);
+        }
+        case "set_energy_reserve": {
+          const n = args[0];
+          if (typeof n !== "number" || !world.setEnergyReserve(n))
+            throw new HostError("set_energy_reserve() espera um inteiro maior ou igual a zero.");
+          return sense(null);
+        }
+        case "get_level":
+          return sense(s2.level);
+        case "get_experience":
+          return sense(s2.xp);
+        case "get_tick":
+          return sense(s2.tick);
+      }
+      throw new HostError(`A fun\xE7\xE3o ${name}() n\xE3o existe no jogo.`);
+    }
+  };
+}
+var visitCurrent = (world, stats) => {
+  const k = key(world.state.x, world.state.y);
+  if (!stats.visited.includes(k)) stats.visited.push(k);
+  stats.arena = Math.max(stats.arena, world.state.w);
+};
+
+// apps/game/src/runtime/session.ts
+var LOG_LIMITS = { perSnapshot: 200, printsPerRun: 2e3 };
+var Session = class {
+  world;
+  runState = "IDLE";
+  line = null;
+  diagnostics = [];
+  stats = emptyStats();
+  rev = 0;
+  runner = null;
+  gen = null;
+  waitUntil = 0;
+  startTick = 0;
+  stepActive = false;
+  stepDone = false;
+  logs = [];
+  events = [];
+  scopes = [];
+  prints = 0;
+  steps = 0;
+  /** instruções (passos do interpretador) executadas desde a criação; usado por benchmarks */
+  get stepCount() {
+    return this.steps;
+  }
+  snaps = 0;
+  sessionBase;
+  constructor(state, seed = 1) {
+    this.world = state ? new World(structuredClone(state)) : World.create(seed);
+    const l = this.world.state.eco.ledger;
+    this.sessionBase = {
+      startTick: this.world.state.tick,
+      produced: { ...l.produced },
+      consumed: { ...l.consumed },
+      wasted: { ...l.wasted }
+    };
+  }
+  caps() {
+    const t2 = this.world.state.techs;
+    return {
+      knownFunctions: ALL_FUNCTIONS,
+      constants: CONSTANTS,
+      unlockedFunctions: unlockedFunctions(t2),
+      unlockedSyntax: unlockedSyntax(t2),
+      namespaces: NAMESPACES
+    };
+  }
+  fail(d) {
+    this.runState = "ERROR";
+    this.gen = null;
+    this.runner = null;
+    this.stepActive = false;
+    this.line = null;
+    this.diagnostics = [d];
+    this.log("error", `Linha ${d.line}, coluna ${d.column}: ${d.message}`);
+    this.world.emit({
+      type: "SCRIPT_ERROR",
+      tick: this.world.state.tick,
+      message: d.message,
+      line: d.line,
+      column: d.column
+    });
+  }
+  /** Compila e prepara o gerador. Retorna false e marca ERROR se o código for inválido. */
+  start(code) {
+    const r = compile(code, this.caps());
+    this.gen = null;
+    this.runner = null;
+    this.stepActive = this.stepDone = false;
+    this.scopes = [];
+    if (!r.ok) {
+      const [first, ...rest] = r.diagnostics;
+      this.fail(first);
+      this.diagnostics = r.diagnostics;
+      for (const d of rest) this.log("error", `Linha ${d.line}, coluna ${d.column}: ${d.message}`);
+      return false;
+    }
+    this.diagnostics = [];
+    this.stats = emptyStats();
+    this.prints = 0;
+    this.steps = 0;
+    this.world.stats = this.stats;
+    visitCurrent(this.world, this.stats);
+    this.startTick = this.world.state.tick;
+    this.waitUntil = this.startTick;
+    const host = createHost(this.world, this.stats, (t2) => this.print(t2));
+    const call = host.call.bind(host);
+    host.call = (name, args) => {
+      this.world.objDirty = true;
+      return call(name, args);
+    };
+    this.world.objDirty = true;
+    this.runner = createRunner(r.program, host);
+    this.gen = this.runner;
+    return true;
+  }
+  print(text) {
+    this.prints++;
+    if (this.prints === LOG_LIMITS.printsPerRun + 1)
+      this.log(
+        "info",
+        `Limite de ${LOG_LIMITS.printsPerRun} prints por execu\xE7\xE3o atingido; o restante foi descartado.`
+      );
+    else if (this.prints <= LOG_LIMITS.printsPerRun) this.log("print", text);
+  }
+  /** Run: inicia do começo (IDLE/COMPLETED/ERROR) ou continua (PAUSED). */
+  runCode(code) {
+    if (this.runState === "RUNNING") return;
+    if (this.runState === "PAUSED" && this.gen) {
+      this.runState = "RUNNING";
+      this.log("info", "Execu\xE7\xE3o retomada.");
+      return;
+    }
+    if (this.start(code)) {
+      this.runState = "RUNNING";
+      this.log("info", "Executando o script\u2026");
+    }
+  }
+  pause() {
+    if (this.runState !== "RUNNING") return;
+    this.runState = "PAUSED";
+    this.stepActive = false;
+    this.refreshScopes();
+    this.log("info", "Execu\xE7\xE3o pausada.");
+  }
+  stop() {
+    if (this.runState === "IDLE") return;
+    this.gen = null;
+    this.runner = null;
+    this.stepActive = false;
+    this.runState = "IDLE";
+    this.line = null;
+    this.scopes = [];
+    this.log("info", "Execu\xE7\xE3o interrompida.");
+  }
+  /** Executa uma instrução e deixa o tempo simulado dela passar. */
+  step(code) {
+    if (this.runState === "RUNNING") return;
+    if (this.runState !== "PAUSED" || !this.gen) {
+      if (!this.start(code)) return;
+      this.log("info", "Modo passo a passo.");
+    }
+    this.runState = "PAUSED";
+    this.stepActive = true;
+    this.stepDone = false;
+  }
+  buy(id) {
+    const r = this.world.buy(id);
+    const name = techById(id)?.name ?? id;
+    if (r.ok) this.log("success", `Conhecimento adquirido: ${name}.`);
+    else
+      this.log(
+        "error",
+        {
+          poor: `Moedas insuficientes para ${name}.`,
+          jelly: `Gelatina insuficiente para ${name}.`,
+          level: `${name} exige um n\xEDvel maior.`,
+          locked: `${name} exige outro conhecimento antes.`,
+          materials: `Faltam materiais (ossos, cristais ou n\xFAcleos) para ${name}.`,
+          owned: `${name} j\xE1 foi adquirido.`,
+          unknown: "Conhecimento desconhecido."
+        }[r.reason]
+      );
+    return r;
+  }
+  upgrade(id) {
+    const r = this.world.upgrade(id);
+    const name = upgradeDef(id)?.name ?? id;
+    if (r.ok) this.log("success", `Melhoria ${name}: n\xEDvel ${r.level}.`);
+    else
+      this.log(
+        "error",
+        {
+          unknown: "Melhoria desconhecida.",
+          locked: `${name} exige outro conhecimento antes.`,
+          max: `${name} j\xE1 est\xE1 no n\xEDvel m\xE1ximo.`,
+          poor: `Faltam recursos para ${name}.`
+        }[r.reason ?? "unknown"] ?? "Melhoria indispon\xEDvel."
+      );
+    return r;
+  }
+  /** Configuração pela interface (a mesma do código): só vale com Controle de energia adquirido. */
+  setEnergy(mode, reserve) {
+    if (!this.world.has("energy_control")) return;
+    if (mode) this.world.setEnergyMode(mode);
+    if (reserve !== void 0) this.world.setEnergyReserve(reserve);
+  }
+  refreshScopes() {
+    this.scopes = this.runner ? this.runner.inspect() : [];
+    if (this.runner) this.noteStored(this.runner.storedPositions().size);
+  }
+  noteStored(n) {
+    if (n > this.stats.storedPositions) {
+      this.stats.storedPositions = n;
+      this.world.objDirty = true;
+    }
+  }
+  /** Avança até `budget` ticks de tempo simulado. Só avança enquanto há execução ativa. */
+  advance(budget) {
+    const w = this.world;
+    for (let n = 0; n < budget; n++) {
+      const active = this.runState === "RUNNING" || this.runState === "PAUSED" && this.stepActive;
+      if (!active || !this.gen) break;
+      if (this.waitUntil - w.state.tick >= 3) {
+        const k = w.skipIdle(Math.min(this.waitUntil - w.state.tick, budget - n));
+        if (k > 0) {
+          n += k - 1;
+          continue;
+        }
+      }
+      if (w.state.tick >= this.waitUntil) {
+        if (this.stepActive && this.stepDone) {
+          this.stepActive = false;
+          this.refreshScopes();
+          break;
+        }
+        let r;
+        try {
+          r = this.gen.next();
+        } catch (e2) {
+          if (!(e2 instanceof ScriptError)) throw e2;
+          this.refreshScopes();
+          this.finishStats();
+          this.fail(e2.diagnostic);
+          break;
+        }
+        if (r.done) {
+          this.finishStats();
+          this.refreshScopes();
+          this.gen = null;
+          this.runner = null;
+          this.stepActive = false;
+          this.runState = "COMPLETED";
+          this.line = null;
+          this.log("success", "Script conclu\xEDdo.");
+          break;
+        }
+        this.line = r.value.line;
+        this.waitUntil = w.state.tick + r.value.ticks;
+        if (this.stepActive) this.stepDone = true;
+        if (++this.steps % 16 === 0) this.refreshScopes();
+        const uc = this.runner?.stats.userCalls ?? this.stats.userCalls;
+        if (uc !== this.stats.userCalls) {
+          this.stats.userCalls = uc;
+          w.objDirty = true;
+        }
+        this.stats.ticks = w.state.tick - this.startTick;
+        w.checkObjectivesIfDirty(this.stats);
+      }
+      w.tick();
+    }
+    this.stats.ticks = w.state.tick - this.startTick;
+    this.collectEvents();
+  }
+  finishStats() {
+    if (this.runner) {
+      this.stats.userCalls = this.runner.stats.userCalls;
+      this.noteStored(this.runner.storedPositions().size);
+    }
+    this.world.checkObjectives(this.stats);
+  }
+  /** Entrega (e limpa) o que mudou desde o último snapshot. */
+  snapshot() {
+    this.collectEvents();
+    if (this.runState !== "RUNNING" && this.runner && this.snaps % 4 === 0) this.refreshScopes();
+    else if (this.runState === "RUNNING" && this.snaps % 6 === 0) this.refreshScopes();
+    this.snaps++;
+    const logs = this.logs.length > LOG_LIMITS.perSnapshot ? this.logs.slice(-LOG_LIMITS.perSnapshot) : this.logs;
+    const snap = {
+      runState: this.runState,
+      line: this.line,
+      world: this.world.state,
+      events: this.events,
+      logs,
+      diagnostics: this.diagnostics,
+      scopes: this.scopes,
+      stats: this.stats,
+      session: this.sessionBase,
+      rev: ++this.rev
+    };
+    this.events = [];
+    this.logs = [];
+    return snap;
+  }
+  log(kind, text) {
+    this.logs.push({ kind, text });
+  }
+  /**
+   * Eventos autoritativos seguem inteiros para a interface (animações, estatísticas). O texto do console é diagnóstico:
+   * só as últimas `perSnapshot` linhas chegam à tela, então não se gasta formatação com o resto do lote
+   * (erros de script e objetivos concluídos são sempre formatados).
+   */
+  collectEvents() {
+    const batch = this.world.drainEvents();
+    const textFrom = batch.length - LOG_LIMITS.perSnapshot;
+    for (let i = 0; i < batch.length; i++) {
+      const e2 = batch[i];
+      this.events.push(e2);
+      const key2 = e2.type === "SCRIPT_ERROR" || e2.type === "OBJECTIVE_COMPLETED";
+      if (i < textFrom && !key2) continue;
+      const text = describe(e2);
+      if (text)
+        this.log(
+          e2.type === "SCRIPT_ERROR" ? "error" : e2.type === "OBJECTIVE_COMPLETED" ? "success" : "event",
+          text
+        );
+    }
+  }
+};
+var at = (x, y) => `(${x}, ${y})`;
+var extraText = (x) => Object.entries(x ?? {}).filter(([, v]) => v).map(([k, v]) => `, ${v} ${RESOURCE_NAMES[k]?.toLowerCase() ?? k}`).join("");
+function describe(e2) {
+  switch (e2.type) {
+    case "ENC_STARTED":
+      return `Encontro iniciado: ${encounterDef(e2.id)?.name ?? e2.id}.`;
+    case "ENC_ENDED":
+      return `Encontro encerrado (${e2.result === "VICTORY" ? "vit\xF3ria" : e2.result === "DEFEAT" ? "derrota" : "sa\xEDda"}) em ${e2.ticks} ticks.`;
+    case "FOE_SPAWN":
+      return `${monsterDef(e2.kind)?.name ?? e2.kind} #${e2.foe} surgiu em ${at(e2.x, e2.y)}.`;
+    case "FOE_DEFEATED":
+      return `${monsterDef(e2.kind)?.name ?? e2.kind} #${e2.foe} derrotado.`;
+    case "TELEGRAPH":
+      return `#${e2.foe} anuncia ${e2.name}: impacto no tick ${e2.impact}.`;
+    case "TELEGRAPH_RESOLVED":
+      return e2.avoided ? `Golpe de #${e2.foe} evitado.` : e2.hit ? `Golpe de #${e2.foe} acertou: ${e2.damage} de dano.` : null;
+    case "PHASE_CHANGED":
+      return `${monsterDef(e2.boss)?.name ?? e2.boss} entra na fase ${e2.phase}!`;
+    case "STOLEN":
+      return `Goblin #${e2.foe} roubou ${e2.amount} moeda(s)!`;
+    case "FOE_SPLIT":
+      return `Slime #${e2.foe} se dividiu.`;
+    case "FOE_FORM":
+      return `Camale\xE3o #${e2.foe} mudou de forma: ${e2.form}.`;
+    case "FOE_ADAPT":
+      return `Espelho #${e2.foe} ${e2.on ? "adaptou-se a" : "esqueceu"} ${e2.adapt}.`;
+    case "FOE_ESCAPED":
+      return `#${e2.foe} escapou.`;
+    case "FOE_HIT":
+    case "FOE_HEAL":
+    case "FOE_MOVED":
+    case "FOE_STATE":
+    case "HERO_MOVED":
+    case "HERO_STRIKE":
+      return null;
+    case "ENTITY_ATTACKED":
+      return `Guerreiro atacou em ${at(e2.x, e2.y)}: ${e2.damage} de dano.`;
+    case "ATTACK_FAILED":
+      return `attack() falhou em ${at(e2.x, e2.y)}: n\xE3o h\xE1 nada atac\xE1vel aqui agora.`;
+    case "ENEMY_DEFEATED":
+      return `Slime derrotado em ${at(e2.x, e2.y)}!`;
+    case "LOOT_DROPPED":
+      return `Recompensa no ch\xE3o de ${at(e2.x, e2.y)}: ${e2.coins} moeda(s), ${e2.jelly} gelatina(s)${extraText(e2.extra)}. Use collect().`;
+    case "RESOURCE_COLLECTED":
+      return `Coletou ${e2.coins} moeda(s)${e2.jelly ? ` e ${e2.jelly} gelatina(s)` : ""}${extraText(e2.extra)}.`;
+    case "MOVED":
+      return null;
+    case "CIRCLE_PREPARED":
+      return `C\xEDrculo m\xE1gico preparado em ${at(e2.x, e2.y)}.`;
+    case "SUMMON_STARTED":
+      return `Invocando ${enemyDef(e2.enemy)?.name ?? e2.enemy} em ${at(e2.x, e2.y)}\u2026`;
+    case "MATERIALIZED":
+      return e2.ok ? `${enemyDef(e2.enemy)?.name} materializou em ${at(e2.x, e2.y)}.` : `A invoca\xE7\xE3o em ${at(e2.x, e2.y)} falhou: criatura defeituosa. Limpe a c\xE9lula e invoque de novo.`;
+    case "TILE_CLEARED":
+      return e2.toSlime ? `C\xE9lula ${at(e2.x, e2.y)} devolvida aos slimes (eles renascem em breve).` : `C\xE9lula ${at(e2.x, e2.y)} limpa: pronta para invoca\xE7\xF5es.`;
+    case "MONSTER_DEFEATED":
+      return `${enemyDef(e2.enemy)?.name} derrotado em ${at(e2.x, e2.y)}${e2.bonus === "energy" ? " \u2014 b\xF4nus de energia \xD74!" : e2.bonus === "resonance" ? " \u2014 resson\xE2ncia \xD73!" : ""}.`;
+    case "SWAPPED":
+      return `Guardi\xF5es trocados: ${at(e2.a.x, e2.a.y)} \u21C4 ${at(e2.b.x, e2.b.y)}.`;
+    case "FUSION_FORMED":
+      return `Fus\xE3o formada: Golem Colossal ${e2.size}\xD7${e2.size} a partir de ${at(e2.ax, e2.ay)}.`;
+    case "FUSION_DEFEATED":
+      return `Golem Colossal ${e2.size}\xD7${e2.size} derrotado! ${e2.cores} n\xFAcleos em ${at(e2.ax, e2.ay)}.`;
+    case "CHAIN_REACTION":
+      return `Rea\xE7\xE3o em cadeia! ${e2.guardians} guardi\xF5es ordenados renderam ${e2.runes} runas.`;
+    case "ARENA_EXPANDED":
+      return `A arena agora \xE9 ${e2.w}\xD7${e2.h}.`;
+    case "EXPERIENCE_GAINED":
+      return `+${e2.amount} XP.`;
+    case "LEVEL_UP":
+      return `N\xEDvel ${e2.level} alcan\xE7ado!`;
+    case "OBJECTIVE_COMPLETED":
+      return `Objetivo conclu\xEDdo: ${OBJECTIVES.find((o) => o.id === e2.id)?.title ?? e2.id} (+${e2.reward} moedas).`;
+    case "TRAINING_STARTED":
+      return `Campo de treinamento: ${enemyDef(e2.enemy)?.name ?? e2.enemy}. Aqui o inimigo ataca de volta.`;
+    case "TRAINING_ENDED":
+      return "Voc\xEA saiu do campo de treinamento.";
+    case "TRAINING_SPAWN":
+      return `${enemyDef(e2.enemy)?.name ?? e2.enemy} de treino apareceu (${e2.hp} de vida).`;
+    case "ENEMY_HIT":
+      return `Golpe${e2.crit ? " CR\xCDTICO" : ""}: ${e2.damage} de dano (${e2.damageType}). Vida do inimigo: ${e2.hp}.`;
+    case "TRAINING_KILL":
+      return `${enemyDef(e2.enemy)?.name ?? e2.enemy} de treino derrotado: +${e2.xp} XP.`;
+    case "HERO_HIT":
+      return `Voc\xEA recebeu ${e2.damage} de dano (${e2.damageType}). Vida: ${e2.hp}.`;
+    case "HERO_DEFEATED":
+      return "Voc\xEA foi derrotado! O treino acabou e voc\xEA precisa se recuperar na arena.";
+    case "HERO_RECOVERED":
+      return `Recuperado na arena com ${e2.hp} de vida.`;
+    case "HERO_RESTED":
+      return `Descansou: vida ${e2.hp}, mana ${e2.mana}.`;
+    case "SKILL_CAST":
+      return `Habilidade lan\xE7ada: ${skillDef(e2.skill)?.name ?? e2.skill}.`;
+    case "EFFECT_APPLIED":
+      return `Efeito ativo: ${effectDef(e2.effect)?.name ?? e2.effect} (at\xE9 o tick ${e2.until}).`;
+    case "ITEM_CRAFTED":
+      return `Fabricado: ${e2.count}\xD7 ${e2.item}.`;
+    case "ITEM_USED":
+      return `Item usado: ${e2.item}.`;
+    case "GEAR_UPGRADED":
+      return `Pe\xE7a #${e2.uid} aprimorada para +${e2.level}.`;
+    case "GEAR_RECYCLED":
+      return `Pe\xE7a #${e2.uid} reciclada.`;
+    case "ENEMY_RESPAWNED":
+    case "COLLECT_FAILED":
+    case "TECHNOLOGY_UNLOCKED":
+    case "UPGRADE_BOUGHT":
+    case "WATER_APPLIED":
+    case "CATALYST_USED":
+    case "CATALYST_CRAFTED":
+    case "SCRIPT_ERROR":
+      return null;
+  }
+}
+
+// apps/game/src/bench/scenarios.ts
+var RICH = { jelly: 5e3, bones: 500, crystals: 500, cores: 100, runes: 100, coins: 5e4, energy: 200 };
+var SCRIPTS = {
+  cpu_loop_1x1: { code: "x = 0\nwhile True:\n    x = x + 1\n", arena: 1 },
+  slime_1x1: { code: "while True:\n    attack()\n    collect()\n", arena: 1 },
+  patrol_3x3: {
+    code: "while True:\n    for y in range(3):\n        for x in range(3):\n            if enemy_nearby():\n                attack()\n            if can_collect():\n                collect()\n            move(East)\n        move(North)\n",
+    arena: 3
+  },
+  patrol_8x8: {
+    code: "def work():\n    if enemy_nearby():\n        attack()\n    if can_collect():\n        collect()\n\nwhile True:\n    for y in range(8):\n        for x in range(8):\n            work()\n            move(East)\n        move(North)\n",
+    arena: 8
+  },
+  collections_8x8: {
+    code: "seen = set()\nxs = []\nwhile True:\n    for y in range(8):\n        for x in range(8):\n            seen.add(get_position())\n            xs.append(x * y)\n            if len(xs) > 50:\n                xs = []\n            move(East)\n        move(North)\n",
+    arena: 8
+  },
+  economia_agua_1x1: {
+    code: "while True:\n    wait(200)\n    if get_resource(Resource.HolyWater) > 0:\n        use_holy_water()\n    attack()\n    collect()\n",
+    arena: 1
+  },
+  economia_energia_3x3: {
+    code: "set_energy_mode(EnergyMode.Auto)\nwhile True:\n    for y in range(3):\n        for x in range(3):\n            attack()\n            collect()\n            move(East)\n        move(North)\n",
+    arena: 3,
+    res: { energy: 200 }
+  },
+  economia_criaturas_2x2: {
+    code: "while True:\n    if get_enemy_type() == Enemy.Slime:\n        clear_tile()\n    if get_tile_type() == Tile.Stone:\n        prepare_circle()\n    if can_summon(Enemy.Skeleton):\n        summon(Enemy.Skeleton)\n    while get_enemy_state() == EnemyState.Materializing:\n        wait(10)\n    while can_attack():\n        attack()\n    collect()\n    move(East)\n    if get_pos_x() == 0:\n        move(North)\n",
+    arena: 2,
+    res: RICH
+  },
+  // --- implementação 05 (sem referência pré-05: comparados só entre execuções do mesmo bundle) ---
+  treino_slime: {
+    code: "enter_training(Enemy.Slime)\nwhile True:\n    if get_health() < 30:\n        rest()\n    attack()\n",
+    arena: 1
+  },
+  habilidades_treino: {
+    code: "enter_training(Enemy.Skeleton)\nwhile True:\n    if get_health() < 40 and can_cast(Skill.Heal):\n        cast(Skill.Heal)\n    if can_cast(Skill.FireBurst):\n        cast(Skill.FireBurst)\n    elif can_cast(Skill.Guard):\n        cast(Skill.Guard)\n    else:\n        attack()\n",
+    arena: 1
+  },
+  efeitos_periodicos: {
+    code: "enter_training(Enemy.Skeleton)\nwhile True:\n    if can_cast(Skill.FireBurst):\n        cast(Skill.FireBurst)\n    wait(50)\n    attack()\n",
+    arena: 1
+  },
+  crafting_ciclo: {
+    code: "while True:\n    if can_craft(Recipe.MinorHealthPotion, 5):\n        craft(Recipe.MinorHealthPotion, 5)\n    if can_craft(Recipe.StoneHelm):\n        craft(Recipe.StoneHelm)\n    items = get_items(Slot.Helm)\n    if len(items) > 1:\n        recycle_item(items[1])\n    wait(5)\n",
+    arena: 1,
+    res: {
+      jelly: 5e6,
+      bones: 5e5,
+      crystals: 5e5,
+      cores: 1e4,
+      runes: 1e4,
+      coins: 5e4,
+      essence: 1e3
+    }
+  }
+};
+
+// apps/game/src/bench/standalone.ts
+var which = process.argv[2] ?? "all";
+var REPEAT = Number(process.argv[3] ?? 7);
+var MS = Number(process.argv[4] ?? 600);
+var sorted = (xs) => [...xs].sort((a, b) => a - b);
+function once(name, ms) {
+  const sc = SCRIPTS[name];
+  const w = createWorldState(1);
+  w.techs = TECHS.filter((t2) => !/^arena[2-8]$/.test(t2.id) || Number(t2.id.slice(5)) <= sc.arena).map(
+    (t2) => t2.id
+  );
+  Object.assign(w, sc.res ?? {});
+  const s2 = new Session(w, 1);
+  if (sc.arena > 1) s2.world.expand(sc.arena);
+  s2.runCode(sc.code);
+  if (s2.runState === "ERROR") throw new Error(name + ": " + s2.diagnostics[0]?.message);
+  const t0 = performance.now();
+  while (performance.now() - t0 < ms) {
+    s2.advance(2e3);
+    s2.snapshot();
+  }
+  const dt = (performance.now() - t0) / 1e3;
+  return { tps: s2.world.state.tick / dt, ips: s2.stepCount / dt };
+}
+var out = {};
+for (const name of which === "all" ? Object.keys(SCRIPTS) : [which]) {
+  once(name, 300);
+  const runs = Array.from({ length: REPEAT }, () => once(name, MS));
+  const t2 = sorted(runs.map((r) => r.tps));
+  const i = sorted(runs.map((r) => r.ips));
+  out[name] = {
+    ticksPerSec: Math.round(t2[Math.floor(t2.length / 2)]),
+    min: Math.round(t2[0]),
+    max: Math.round(t2.at(-1)),
+    instrPerSec: Math.round(i[Math.floor(i.length / 2)])
+  };
+}
+console.log(JSON.stringify(out));

@@ -1,0 +1,306 @@
+[
+  {
+    "mode": "absolute",
+    "seed": 101,
+    "approved": true,
+    "manual": 0,
+    "ticks": 1080818,
+    "instructions": 838674,
+    "comparedChanges": [],
+    "addedInCurrentCapture": ["lateTrainingTaken", "lateTrainingKills"]
+  },
+  {
+    "mode": "absolute",
+    "seed": 102,
+    "approved": true,
+    "manual": 0,
+    "ticks": 1076418,
+    "instructions": 835771,
+    "comparedChanges": [],
+    "addedInCurrentCapture": ["lateTrainingTaken", "lateTrainingKills"]
+  },
+  {
+    "mode": "absolute",
+    "seed": 103,
+    "approved": true,
+    "manual": 0,
+    "ticks": 1074418,
+    "instructions": 834780,
+    "comparedChanges": [],
+    "addedInCurrentCapture": ["lateTrainingTaken", "lateTrainingKills"]
+  },
+  {
+    "mode": "absolute",
+    "seed": 104,
+    "approved": true,
+    "manual": 0,
+    "ticks": 1064818,
+    "instructions": 834129,
+    "comparedChanges": [],
+    "addedInCurrentCapture": ["lateTrainingTaken", "lateTrainingKills"]
+  },
+  {
+    "mode": "absolute",
+    "seed": 105,
+    "approved": true,
+    "manual": 0,
+    "ticks": 1088818,
+    "instructions": 853760,
+    "comparedChanges": [],
+    "addedInCurrentCapture": ["lateTrainingTaken", "lateTrainingKills"]
+  },
+  {
+    "mode": "absolute",
+    "seed": 106,
+    "approved": true,
+    "manual": 0,
+    "ticks": 1069218,
+    "instructions": 834387,
+    "comparedChanges": [],
+    "addedInCurrentCapture": ["lateTrainingTaken", "lateTrainingKills"]
+  },
+  {
+    "mode": "absolute",
+    "seed": 107,
+    "approved": true,
+    "manual": 0,
+    "ticks": 1070818,
+    "instructions": 833034,
+    "comparedChanges": [],
+    "addedInCurrentCapture": ["lateTrainingTaken", "lateTrainingKills"]
+  },
+  {
+    "mode": "absolute",
+    "seed": 108,
+    "approved": true,
+    "manual": 0,
+    "ticks": 1079618,
+    "instructions": 839484,
+    "comparedChanges": [],
+    "addedInCurrentCapture": ["lateTrainingTaken", "lateTrainingKills"]
+  },
+  {
+    "mode": "absolute",
+    "seed": 109,
+    "approved": true,
+    "manual": 0,
+    "ticks": 1073218,
+    "instructions": 833211,
+    "comparedChanges": [],
+    "addedInCurrentCapture": ["lateTrainingTaken", "lateTrainingKills"]
+  },
+  {
+    "mode": "absolute",
+    "seed": 110,
+    "approved": true,
+    "manual": 0,
+    "ticks": 1073618,
+    "instructions": 832783,
+    "comparedChanges": [],
+    "addedInCurrentCapture": ["lateTrainingTaken", "lateTrainingKills"]
+  },
+  {
+    "mode": "apprentice",
+    "seed": 7,
+    "approved": true,
+    "manual": 0,
+    "ticks": 23600,
+    "instructions": 459,
+    "comparedChanges": [],
+    "addedInCurrentCapture": [
+      "lateByRecipe",
+      "latePotions",
+      "lateTrainingHits",
+      "lateTrainingTaken",
+      "lateTrainingKills",
+      "lateCollects"
+    ]
+  },
+  {
+    "mode": "apprentice",
+    "seed": 11,
+    "approved": true,
+    "manual": 0,
+    "ticks": 23600,
+    "instructions": 459,
+    "comparedChanges": [],
+    "addedInCurrentCapture": [
+      "lateByRecipe",
+      "latePotions",
+      "lateTrainingHits",
+      "lateTrainingTaken",
+      "lateTrainingKills",
+      "lateCollects"
+    ]
+  },
+  {
+    "mode": "apprentice",
+    "seed": 13,
+    "approved": true,
+    "manual": 0,
+    "ticks": 23600,
+    "instructions": 459,
+    "comparedChanges": [],
+    "addedInCurrentCapture": [
+      "lateByRecipe",
+      "latePotions",
+      "lateTrainingHits",
+      "lateTrainingTaken",
+      "lateTrainingKills",
+      "lateCollects"
+    ]
+  },
+  {
+    "mode": "specialist",
+    "seed": 7,
+    "approved": true,
+    "manual": 0,
+    "ticks": 674818,
+    "instructions": 81222,
+    "comparedChanges": [],
+    "addedInCurrentCapture": [
+      "lateByRecipe",
+      "latePotions",
+      "lateTrainingHits",
+      "lateTrainingTaken",
+      "lateTrainingKills",
+      "lateCollects"
+    ]
+  },
+  {
+    "mode": "specialist",
+    "seed": 11,
+    "approved": true,
+    "manual": 0,
+    "ticks": 661618,
+    "instructions": 75805,
+    "comparedChanges": [],
+    "addedInCurrentCapture": [
+      "lateByRecipe",
+      "latePotions",
+      "lateTrainingHits",
+      "lateTrainingTaken",
+      "lateTrainingKills",
+      "lateCollects"
+    ]
+  },
+  {
+    "mode": "specialist",
+    "seed": 13,
+    "approved": true,
+    "manual": 0,
+    "ticks": 680018,
+    "instructions": 82048,
+    "comparedChanges": [],
+    "addedInCurrentCapture": [
+      "lateByRecipe",
+      "latePotions",
+      "lateTrainingHits",
+      "lateTrainingTaken",
+      "lateTrainingKills",
+      "lateCollects"
+    ]
+  },
+  {
+    "mode": "master",
+    "seed": 7,
+    "approved": true,
+    "manual": 0,
+    "ticks": 703618,
+    "instructions": 102593,
+    "comparedChanges": [],
+    "addedInCurrentCapture": [
+      "lateByRecipe",
+      "latePotions",
+      "lateTrainingHits",
+      "lateTrainingTaken",
+      "lateTrainingKills",
+      "lateCollects"
+    ]
+  },
+  {
+    "mode": "master",
+    "seed": 11,
+    "approved": true,
+    "manual": 0,
+    "ticks": 689218,
+    "instructions": 96161,
+    "comparedChanges": [],
+    "addedInCurrentCapture": [
+      "lateByRecipe",
+      "latePotions",
+      "lateTrainingHits",
+      "lateTrainingTaken",
+      "lateTrainingKills",
+      "lateCollects"
+    ]
+  },
+  {
+    "mode": "master",
+    "seed": 13,
+    "approved": true,
+    "manual": 0,
+    "ticks": 708818,
+    "instructions": 103380,
+    "comparedChanges": [],
+    "addedInCurrentCapture": [
+      "lateByRecipe",
+      "latePotions",
+      "lateTrainingHits",
+      "lateTrainingTaken",
+      "lateTrainingKills",
+      "lateCollects"
+    ]
+  },
+  {
+    "mode": "endurance",
+    "seed": 7,
+    "approved": true,
+    "manual": 0,
+    "ticks": 1339029,
+    "instructions": 1264293,
+    "comparedChanges": [],
+    "addedInCurrentCapture": [
+      "lateByRecipe",
+      "latePotions",
+      "lateTrainingHits",
+      "lateTrainingTaken",
+      "lateTrainingKills",
+      "lateCollects"
+    ]
+  },
+  {
+    "mode": "endurance",
+    "seed": 11,
+    "approved": true,
+    "manual": 0,
+    "ticks": 1345429,
+    "instructions": 1270449,
+    "comparedChanges": [],
+    "addedInCurrentCapture": [
+      "lateByRecipe",
+      "latePotions",
+      "lateTrainingHits",
+      "lateTrainingTaken",
+      "lateTrainingKills",
+      "lateCollects"
+    ]
+  },
+  {
+    "mode": "endurance",
+    "seed": 13,
+    "approved": true,
+    "manual": 0,
+    "ticks": 1361829,
+    "instructions": 1292116,
+    "comparedChanges": [],
+    "addedInCurrentCapture": [
+      "lateByRecipe",
+      "latePotions",
+      "lateTrainingHits",
+      "lateTrainingTaken",
+      "lateTrainingKills",
+      "lateCollects"
+    ]
+  }
+]

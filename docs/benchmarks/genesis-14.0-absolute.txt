@@ -1,0 +1,60 @@
+
+ RUN  v3.2.7 C:/dev/dungeon-exe
+
+stdout | apps/game/src/endgame/genesis.refs.test.ts > Gênesis absolute · seed 101
+GENESIS_SEED {"seed":101,"mode":"absolute","approved":true,"ticks":1080818,"instructions":838674,"restarts":0,"agents":32,"milestones":[["Origem",2400],["Automação",166400],["Economia avançada",533218],["Guilda",559218],["Infraestrutura",563218],["Combate",683218],["Exploração",711218],["Autonomia",1080818]],"sustainability":{"window":180000,"start":840818,"activeLate":32,"lateDeliveries":139,"lateByRecipe":{"concentrated_gel":66,"travel_rations":65,"arcane_charge":8},"latePotions":68,"lateTrainingHits":0,"lateTrainingTaken":2466,"lateTrainingKills":0,"lateCollects":7222,"lateHarvests":10,"lateEnergy":{"produced":64,"consumed":65},"minimumEnergy":39,"latePurchases":0,"coinsAtStart":8002,"failures":1,"recovered":1,"sustainable":true},"manual":0}
+
+stdout | apps/game/src/endgame/genesis.refs.test.ts > Gênesis absolute · seed 102
+GENESIS_SEED {"seed":102,"mode":"absolute","approved":true,"ticks":1076418,"instructions":835771,"restarts":0,"agents":32,"milestones":[["Origem",2400],["Automação",166400],["Economia avançada",533218],["Guilda",557218],["Infraestrutura",559218],["Combate",675218],["Exploração",705218],["Autonomia",1076418]],"sustainability":{"window":180000,"start":836418,"activeLate":32,"lateDeliveries":144,"lateByRecipe":{"travel_rations":68,"concentrated_gel":68,"arcane_charge":8},"latePotions":65,"lateTrainingHits":0,"lateTrainingTaken":2370,"lateTrainingKills":0,"lateCollects":7240,"lateHarvests":8,"lateEnergy":{"produced":64,"consumed":68},"minimumEnergy":39,"latePurchases":0,"coinsAtStart":7769,"failures":1,"recovered":1,"sustainable":true},"manual":0}
+
+stdout | apps/game/src/endgame/genesis.refs.test.ts > Gênesis absolute · seed 103
+GENESIS_SEED {"seed":103,"mode":"absolute","approved":true,"ticks":1074418,"instructions":834780,"restarts":0,"agents":32,"milestones":[["Origem",2400],["Automação",166400],["Economia avançada",533218],["Guilda",557218],["Infraestrutura",561218],["Combate",679218],["Exploração",707218],["Autonomia",1074418]],"sustainability":{"window":180000,"start":834418,"activeLate":32,"lateDeliveries":144,"lateByRecipe":{"travel_rations":68,"concentrated_gel":68,"arcane_charge":8},"latePotions":65,"lateTrainingHits":0,"lateTrainingTaken":2370,"lateTrainingKills":0,"lateCollects":7221,"lateHarvests":6,"lateEnergy":{"produced":64,"consumed":68},"minimumEnergy":39,"latePurchases":0,"coinsAtStart":7675,"failures":1,"recovered":1,"sustainable":true},"manual":0}
+
+stdout | apps/game/src/endgame/genesis.refs.test.ts > Gênesis absolute · seed 104
+GENESIS_SEED {"seed":104,"mode":"absolute","approved":true,"ticks":1064818,"instructions":834129,"restarts":0,"agents":32,"milestones":[["Origem",2400],["Automação",166400],["Economia avançada",533218],["Guilda",557218],["Infraestrutura",559218],["Combate",667218],["Exploração",695218],["Autonomia",1064818]],"sustainability":{"window":180000,"start":824818,"activeLate":32,"lateDeliveries":140,"lateByRecipe":{"concentrated_gel":66,"travel_rations":65,"arcane_charge":9},"latePotions":68,"lateTrainingHits":0,"lateTrainingTaken":2466,"lateTrainingKills":0,"lateCollects":7276,"lateHarvests":9,"lateEnergy":{"produced":72,"consumed":65},"minimumEnergy":39,"latePurchases":0,"coinsAtStart":7282,"failures":1,"recovered":1,"sustainable":true},"manual":0}
+
+stdout | apps/game/src/endgame/genesis.refs.test.ts > Gênesis absolute · seed 105
+GENESIS_SEED {"seed":105,"mode":"absolute","approved":true,"ticks":1088818,"instructions":853760,"restarts":0,"agents":32,"milestones":[["Origem",2400],["Automação",166400],["Economia avançada",533218],["Guilda",559218],["Infraestrutura",563218],["Combate",685218],["Exploração",715218],["Autonomia",1088818]],"sustainability":{"window":180000,"start":848818,"activeLate":32,"lateDeliveries":138,"lateByRecipe":{"travel_rations":65,"concentrated_gel":65,"arcane_charge":8},"latePotions":68,"lateTrainingHits":0,"lateTrainingTaken":2466,"lateTrainingKills":0,"lateCollects":7181,"lateHarvests":6,"lateEnergy":{"produced":64,"consumed":65},"minimumEnergy":39,"latePurchases":0,"coinsAtStart":8102,"failures":1,"recovered":1,"sustainable":true},"manual":0}
+
+ ✓ apps/game/src/endgame/genesis.refs.test.ts (8 tests | 3 skipped) 40879ms
+   ✓ Gênesis absolute · seed 101  8385ms
+   ✓ Gênesis absolute · seed 102  8192ms
+   ✓ Gênesis absolute · seed 103  7952ms
+   ✓ Gênesis absolute · seed 104  8338ms
+   ✓ Gênesis absolute · seed 105  8011ms
+
+ Test Files  1 passed (1)
+      Tests  5 passed | 3 skipped (8)
+   Start at  15:34:01
+   Duration  42.13s (transform 537ms, setup 0ms, collect 912ms, tests 40.88s, environment 0ms, prepare 122ms)
+
+
+ RUN  v3.2.7 C:/dev/dungeon-exe
+
+stdout | apps/game/src/endgame/genesis.refs.test.ts > Gênesis absolute · seed 106
+GENESIS_SEED {"seed":106,"mode":"absolute","approved":true,"ticks":1069218,"instructions":834387,"restarts":0,"agents":32,"milestones":[["Origem",2400],["Automação",166400],["Economia avançada",533218],["Guilda",557218],["Infraestrutura",559218],["Combate",671218],["Exploração",703218],["Autonomia",1069218]],"sustainability":{"window":180000,"start":829218,"activeLate":32,"lateDeliveries":147,"lateByRecipe":{"travel_rations":69,"concentrated_gel":69,"arcane_charge":9},"latePotions":65,"lateTrainingHits":0,"lateTrainingTaken":2358,"lateTrainingKills":0,"lateCollects":7216,"lateHarvests":8,"lateEnergy":{"produced":72,"consumed":68},"minimumEnergy":39,"latePurchases":0,"coinsAtStart":7063,"failures":1,"recovered":1,"sustainable":true},"manual":0}
+
+stdout | apps/game/src/endgame/genesis.refs.test.ts > Gênesis absolute · seed 107
+GENESIS_SEED {"seed":107,"mode":"absolute","approved":true,"ticks":1070818,"instructions":833034,"restarts":0,"agents":32,"milestones":[["Origem",2400],["Automação",166400],["Economia avançada",533218],["Guilda",559218],["Infraestrutura",563218],["Combate",679218],["Exploração",701218],["Autonomia",1070818]],"sustainability":{"window":180000,"start":830818,"activeLate":32,"lateDeliveries":138,"lateByRecipe":{"travel_rations":65,"concentrated_gel":65,"arcane_charge":8},"latePotions":68,"lateTrainingHits":0,"lateTrainingTaken":2484,"lateTrainingKills":0,"lateCollects":7237,"lateHarvests":7,"lateEnergy":{"produced":64,"consumed":65},"minimumEnergy":39,"latePurchases":0,"coinsAtStart":6953,"failures":1,"recovered":1,"sustainable":true},"manual":0}
+
+stdout | apps/game/src/endgame/genesis.refs.test.ts > Gênesis absolute · seed 108
+GENESIS_SEED {"seed":108,"mode":"absolute","approved":true,"ticks":1079618,"instructions":839484,"restarts":0,"agents":32,"milestones":[["Origem",2400],["Automação",166400],["Economia avançada",529218],["Guilda",555218],["Infraestrutura",559218],["Combate",673218],["Exploração",707218],["Autonomia",1079618]],"sustainability":{"window":180000,"start":839618,"activeLate":32,"lateDeliveries":145,"lateByRecipe":{"travel_rations":68,"concentrated_gel":68,"arcane_charge":9},"latePotions":65,"lateTrainingHits":0,"lateTrainingTaken":2370,"lateTrainingKills":0,"lateCollects":7244,"lateHarvests":7,"lateEnergy":{"produced":72,"consumed":68},"minimumEnergy":39,"latePurchases":0,"coinsAtStart":8118,"failures":1,"recovered":1,"sustainable":true},"manual":0}
+
+stdout | apps/game/src/endgame/genesis.refs.test.ts > Gênesis absolute · seed 109
+GENESIS_SEED {"seed":109,"mode":"absolute","approved":true,"ticks":1073218,"instructions":833211,"restarts":0,"agents":32,"milestones":[["Origem",2400],["Automação",166400],["Economia avançada",533218],["Guilda",559218],["Infraestrutura",561218],["Combate",673218],["Exploração",701218],["Autonomia",1073218]],"sustainability":{"window":180000,"start":833218,"activeLate":32,"lateDeliveries":145,"lateByRecipe":{"travel_rations":68,"concentrated_gel":68,"arcane_charge":9},"latePotions":65,"lateTrainingHits":0,"lateTrainingTaken":2370,"lateTrainingKills":0,"lateCollects":7261,"lateHarvests":8,"lateEnergy":{"produced":72,"consumed":68},"minimumEnergy":39,"latePurchases":0,"coinsAtStart":7307,"failures":1,"recovered":1,"sustainable":true},"manual":0}
+
+stdout | apps/game/src/endgame/genesis.refs.test.ts > Gênesis absolute · seed 110
+GENESIS_SEED {"seed":110,"mode":"absolute","approved":true,"ticks":1073618,"instructions":832783,"restarts":0,"agents":32,"milestones":[["Origem",2400],["Automação",166400],["Economia avançada",533218],["Guilda",555218],["Infraestrutura",559218],["Combate",671218],["Exploração",703218],["Autonomia",1073618]],"sustainability":{"window":180000,"start":833618,"activeLate":32,"lateDeliveries":147,"lateByRecipe":{"travel_rations":69,"concentrated_gel":69,"arcane_charge":9},"latePotions":65,"lateTrainingHits":0,"lateTrainingTaken":2358,"lateTrainingKills":0,"lateCollects":7188,"lateHarvests":9,"lateEnergy":{"produced":64,"consumed":68},"minimumEnergy":39,"latePurchases":0,"coinsAtStart":7618,"failures":1,"recovered":1,"sustainable":true},"manual":0}
+
+ ✓ apps/game/src/endgame/genesis.refs.test.ts (8 tests | 3 skipped) 41252ms
+   ✓ Gênesis absolute · seed 106  8483ms
+   ✓ Gênesis absolute · seed 107  7968ms
+   ✓ Gênesis absolute · seed 108  8767ms
+   ✓ Gênesis absolute · seed 109  7974ms
+   ✓ Gênesis absolute · seed 110  8059ms
+
+ Test Files  1 passed (1)
+      Tests  5 passed | 3 skipped (8)
+   Start at  15:34:44
+   Duration  42.50s (transform 534ms, setup 0ms, collect 908ms, tests 41.25s, environment 0ms, prepare 118ms)
+

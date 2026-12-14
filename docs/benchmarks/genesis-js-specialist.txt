@@ -1,0 +1,14 @@
+
+ RUN  v3.2.7 C:/dev/dungeon-exe
+
+stdout | apps/game/src/endgame/genesisJavaScript.test.ts > Gênesis JavaScript specialist · seed 7
+GENESIS_JS_EVIDENCE {"mode":"specialist","seed":7,"approved":true,"ticks":742501,"instructions":185919,"agents":8,"milestones":[{"name":"Origem","reached":true,"tick":2421},{"name":"Automação","reached":true,"tick":230421},{"name":"Economia avançada","reached":true,"tick":600901},{"name":"Guilda","reached":true,"tick":624901},{"name":"Infraestrutura","reached":true,"tick":626901},{"name":"Combate","reached":true,"tick":742501},{"name":"Exploração","reached":false,"tick":null},{"name":"Autonomia","reached":false,"tick":null}],"sustainability":{"window":180000,"start":null,"activeLate":0,"lateDeliveries":0,"lateByRecipe":{},"latePotions":0,"lateTrainingHits":0,"lateTrainingTaken":0,"lateTrainingKills":0,"lateCollects":0,"lateHarvests":0,"lateEnergy":{"produced":0,"consumed":0},"minimumEnergy":null,"latePurchases":0,"coinsAtStart":0,"failures":0,"recovered":0,"sustainable":false},"manual":0}
+
+ ✓ apps/game/src/endgame/genesisJavaScript.test.ts (4 tests | 3 skipped) 1809ms
+   ✓ Gênesis JavaScript specialist · seed 7  1808ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed | 3 skipped (4)
+   Start at  16:29:37
+   Duration  3.29s (transform 570ms, setup 0ms, collect 953ms, tests 1.81s, environment 0ms, prepare 120ms)
+

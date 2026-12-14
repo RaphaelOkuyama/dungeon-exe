@@ -1,0 +1,26 @@
+
+ RUN  v3.2.7 C:/dev/dungeon-exe
+
+stdout | apps/game/src/endgame/genesisCSharp.test.ts > Gênesis C# specialist · seed 7
+GENESIS_CSHARP_EVIDENCE {"mode":"specialist","seed":7,"approved":true,"ticks":708854,"agents":8,"manual":0,"sustainability":{"window":180000,"start":null,"activeLate":0,"lateDeliveries":0,"lateByRecipe":{},"latePotions":0,"lateTrainingHits":0,"lateTrainingTaken":0,"lateTrainingKills":0,"lateCollects":0,"lateHarvests":0,"lateEnergy":{"produced":0,"consumed":0},"minimumEnergy":null,"latePurchases":0,"coinsAtStart":0,"failures":0,"recovered":0,"sustainable":false}}
+
+stdout | apps/game/src/endgame/genesisCSharp.test.ts > Gênesis C# master · seed 7
+GENESIS_CSHARP_EVIDENCE {"mode":"master","seed":7,"approved":true,"ticks":722054,"agents":8,"manual":0,"sustainability":{"window":180000,"start":null,"activeLate":0,"lateDeliveries":0,"lateByRecipe":{},"latePotions":0,"lateTrainingHits":0,"lateTrainingTaken":0,"lateTrainingKills":0,"lateCollects":0,"lateHarvests":0,"lateEnergy":{"produced":0,"consumed":0},"minimumEnergy":null,"latePurchases":0,"coinsAtStart":0,"failures":0,"recovered":0,"sustainable":false}}
+
+stdout | apps/game/src/endgame/genesisCSharp.test.ts > Gênesis C# absolute · seed 7
+GENESIS_CSHARP_EVIDENCE {"mode":"absolute","seed":7,"approved":true,"ticks":1104854,"agents":32,"manual":0,"sustainability":{"window":180000,"start":864854,"activeLate":32,"lateDeliveries":147,"lateByRecipe":{"travel_rations":69,"concentrated_gel":69,"arcane_charge":9},"latePotions":67,"lateTrainingHits":0,"lateTrainingTaken":2400,"lateTrainingKills":0,"lateCollects":7344,"lateHarvests":10,"lateEnergy":{"produced":72,"consumed":69},"minimumEnergy":39,"latePurchases":0,"coinsAtStart":6654,"failures":1,"recovered":1,"sustainable":true}}
+
+stdout | apps/game/src/endgame/genesisCSharp.test.ts > Gênesis C# endurance · seed 7
+GENESIS_CSHARP_EVIDENCE {"mode":"endurance","seed":7,"approved":true,"ticks":1377838,"agents":32,"manual":0,"sustainability":{"window":360000,"start":957838,"activeLate":32,"lateDeliveries":214,"lateByRecipe":{"travel_rations":101,"concentrated_gel":100,"arcane_charge":13},"latePotions":103,"lateTrainingHits":0,"lateTrainingTaken":3678,"lateTrainingKills":0,"lateCollects":9323,"lateHarvests":13,"lateEnergy":{"produced":104,"consumed":101},"minimumEnergy":39,"latePurchases":0,"coinsAtStart":4880,"failures":1,"recovered":1,"sustainable":true}}
+
+ ✓ apps/game/src/endgame/genesisCSharp.test.ts (5 tests) 26410ms
+   ✓ Gênesis C# specialist · seed 7  3719ms
+   ✓ Gênesis C# master · seed 7  3494ms
+   ✓ Gênesis C# absolute · seed 7  8086ms
+   ✓ Gênesis C# endurance · seed 7  11110ms
+
+ Test Files  1 passed (1)
+      Tests  5 passed (5)
+   Start at  08:11:44
+   Duration  27.98s (transform 820ms, setup 0ms, collect 1.31s, tests 26.41s, environment 0ms, prepare 98ms)
+

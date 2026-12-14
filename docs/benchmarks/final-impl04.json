@@ -1,0 +1,31 @@
+{
+  "label": "final-impl04",
+  "env": {
+    "node": "v24.13.1",
+    "platform": "win32",
+    "cpus": 16
+  },
+  "method": "mediana de 5 rodadas de 0.4s reais; Session real; seed 1; advance(2000) por lote; sem renderização",
+  "results": {
+    "cpu_loop_1x1": {
+      "ticksPerSec": 2548384,
+      "heapDeltaKB": 3133
+    },
+    "slime_1x1": {
+      "ticksPerSec": 17701907,
+      "heapDeltaKB": 6909
+    },
+    "patrol_3x3": {
+      "ticksPerSec": 7040448,
+      "heapDeltaKB": 13720
+    },
+    "patrol_8x8": {
+      "ticksPerSec": 3548227,
+      "heapDeltaKB": -14391
+    },
+    "collections_8x8": {
+      "ticksPerSec": 1457066,
+      "heapDeltaKB": -1845
+    }
+  }
+}

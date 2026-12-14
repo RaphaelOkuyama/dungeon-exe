@@ -1,0 +1,25 @@
+
+Running 12 tests using 4 workers
+
+(node:24724) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:22384) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:24148) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:26600) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok  3 tests\e2e\challenges11.spec.ts:116:3 › tabuleiro runes responde ao código (2.4s)
+  ok  2 tests\e2e\challenges11.spec.ts:116:3 › tabuleiro tetromino responde ao código (2.5s)
+  ok  1 tests\e2e\challenges11.spec.ts:26:1 › campanha legítima preserva artefatos, escamas e recordes, e equipa a Ampulheta (3.0s)
+  ok  5 tests\e2e\challenges11.spec.ts:116:3 › tabuleiro mirrors responde ao código (1.4s)
+  ok  6 tests\e2e\challenges11.spec.ts:116:3 › tabuleiro towers responde ao código (1.4s)
+  ok  7 tests\e2e\challenges11.spec.ts:116:3 › tabuleiro circuits responde ao código (1.4s)
+  ok  9 tests\e2e\challenges11.spec.ts:116:3 › tabuleiro chess responde ao código (1.3s)
+  ok  8 tests\e2e\challenges11.spec.ts:116:3 › tabuleiro sudoku responde ao código (1.4s)
+  ok 10 tests\e2e\challenges11.spec.ts:116:3 › tabuleiro life responde ao código (1.3s)
+  ok  4 tests\e2e\challenges11.spec.ts:55:1 › campanha antiga vence a Câmara, forja a Coroa, salva a Serpente crescida e registra colisão (6.9s)
+  ok 11 tests\e2e\challenges11.spec.ts:129:1 › laboratório compara estratégias e mostra trajetória registrada sem transferir a recompensa (3.4s)
+  ok 12 tests\e2e\challenges11.spec.ts:171:1 › linha do tempo e grafo registram espera circular, árvore e grimório mostram a Serpente (3.7s)
+
+  12 passed (10.2s)

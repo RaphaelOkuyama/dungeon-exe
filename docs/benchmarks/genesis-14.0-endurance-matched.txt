@@ -1,0 +1,22 @@
+
+ RUN  v3.2.7 C:/dev/dungeon-exe
+
+stdout | apps/game/src/endgame/genesis.refs.test.ts > Gênesis endurance · seed 7
+GENESIS_SEED {"seed":7,"mode":"endurance","approved":true,"ticks":1339029,"instructions":1264293,"restarts":0,"agents":32,"milestones":[["Origem",2245],["Automação",188245],["Economia avançada",598629],["Guilda",626629],["Infraestrutura",628629],["Combate",756629],["Exploração",778629],["Autonomia",1339029]],"sustainability":{"window":360000,"start":919029,"activeLate":32,"lateDeliveries":215,"lateByRecipe":{"travel_rations":101,"concentrated_gel":101,"arcane_charge":13},"latePotions":100,"lateTrainingHits":0,"lateTrainingTaken":3600,"lateTrainingKills":0,"lateCollects":9271,"lateHarvests":12,"lateEnergy":{"produced":104,"consumed":101},"minimumEnergy":39,"latePurchases":0,"coinsAtStart":5060,"failures":1,"recovered":1,"sustainable":true},"manual":0}
+
+stdout | apps/game/src/endgame/genesis.refs.test.ts > Gênesis endurance · seed 11
+GENESIS_SEED {"seed":11,"mode":"endurance","approved":true,"ticks":1345429,"instructions":1270449,"restarts":0,"agents":32,"milestones":[["Origem",2245],["Automação",188245],["Economia avançada",598629],["Guilda",626629],["Infraestrutura",630629],["Combate",756629],["Exploração",784629],["Autonomia",1345429]],"sustainability":{"window":360000,"start":925429,"activeLate":32,"lateDeliveries":215,"lateByRecipe":{"travel_rations":101,"concentrated_gel":101,"arcane_charge":13},"latePotions":100,"lateTrainingHits":0,"lateTrainingTaken":3600,"lateTrainingKills":0,"lateCollects":9199,"lateHarvests":15,"lateEnergy":{"produced":104,"consumed":101},"minimumEnergy":39,"latePurchases":0,"coinsAtStart":5972,"failures":1,"recovered":1,"sustainable":true},"manual":0}
+
+stdout | apps/game/src/endgame/genesis.refs.test.ts > Gênesis endurance · seed 13
+GENESIS_SEED {"seed":13,"mode":"endurance","approved":true,"ticks":1361829,"instructions":1292116,"restarts":0,"agents":32,"milestones":[["Origem",2245],["Automação",188245],["Economia avançada",598629],["Guilda",628629],["Infraestrutura",632629],["Combate",776629],["Exploração",806629],["Autonomia",1361829]],"sustainability":{"window":360000,"start":941829,"activeLate":32,"lateDeliveries":215,"lateByRecipe":{"travel_rations":101,"concentrated_gel":101,"arcane_charge":13},"latePotions":100,"lateTrainingHits":0,"lateTrainingTaken":3600,"lateTrainingKills":0,"lateCollects":9211,"lateHarvests":12,"lateEnergy":{"produced":104,"consumed":101},"minimumEnergy":39,"latePurchases":0,"coinsAtStart":5935,"failures":1,"recovered":1,"sustainable":true},"manual":0}
+
+ ✓ apps/game/src/endgame/genesis.refs.test.ts (6 tests | 3 skipped) 34344ms
+   ✓ Gênesis endurance · seed 7  11850ms
+   ✓ Gênesis endurance · seed 11  11975ms
+   ✓ Gênesis endurance · seed 13  10519ms
+
+ Test Files  1 passed (1)
+      Tests  3 passed | 3 skipped (6)
+   Start at  15:35:43
+   Duration  35.71s (transform 597ms, setup 0ms, collect 1.01s, tests 34.34s, environment 0ms, prepare 129ms)
+

@@ -1,0 +1,430 @@
+[
+  {
+    "policy": "sem coordenação",
+    "seed": 29,
+    "ticks": 180000,
+    "delivered": 0,
+    "lastThird": 0,
+    "coins": 205,
+    "bought": 0,
+    "sold": 0,
+    "purchases": 0,
+    "energyUsed": 0,
+    "blockedSiteTicks": 537000,
+    "driftLastThird": {
+      "coins": 0,
+      "jelly": 0,
+      "bones": 0,
+      "crystals": 0
+    },
+    "sustainable": false,
+    "findings": [
+      "Quartel-general #1: ociosa em 100% do tempo.",
+      "Refinaria #2: 99% do tempo com lote pronto sem espaço de saída (backpressure; 5 no buffer).",
+      "Ferreiro #3: ociosa em 100% do tempo.",
+      "Alquimista #4: ociosa em 100% do tempo.",
+      "Torre Arcana #5: ociosa em 100% do tempo.",
+      "Alquimista #6: ociosa em 100% do tempo."
+    ],
+    "energyEnd": 30,
+    "jobsAtEnd": {
+      "READY": 15,
+      "WAITING_OUTPUT": 3,
+      "QUEUED": 9
+    },
+    "realMs": 215
+  },
+  {
+    "policy": "sem coordenação",
+    "seed": 71,
+    "ticks": 180000,
+    "delivered": 0,
+    "lastThird": 0,
+    "coins": 205,
+    "bought": 0,
+    "sold": 0,
+    "purchases": 0,
+    "energyUsed": 0,
+    "blockedSiteTicks": 537000,
+    "driftLastThird": {
+      "coins": 0,
+      "jelly": 0,
+      "bones": 0,
+      "crystals": 0
+    },
+    "sustainable": false,
+    "findings": [
+      "Quartel-general #1: ociosa em 100% do tempo.",
+      "Refinaria #2: 99% do tempo com lote pronto sem espaço de saída (backpressure; 5 no buffer).",
+      "Ferreiro #3: ociosa em 100% do tempo.",
+      "Alquimista #4: ociosa em 100% do tempo.",
+      "Torre Arcana #5: ociosa em 100% do tempo.",
+      "Alquimista #6: ociosa em 100% do tempo."
+    ],
+    "energyEnd": 30,
+    "jobsAtEnd": {
+      "READY": 15,
+      "WAITING_OUTPUT": 3,
+      "QUEUED": 9
+    },
+    "realMs": 197
+  },
+  {
+    "policy": "demanda e reservas",
+    "seed": 29,
+    "ticks": 180000,
+    "delivered": 42,
+    "lastThird": 0,
+    "coins": 11565,
+    "bought": 0,
+    "sold": 0,
+    "purchases": 0,
+    "energyUsed": 0,
+    "blockedSiteTicks": 0,
+    "driftLastThird": {
+      "coins": 3695,
+      "jelly": 1439,
+      "bones": 0,
+      "crystals": 0
+    },
+    "sustainable": false,
+    "findings": [
+      "Quartel-general #1: ociosa em 100% do tempo.",
+      "Refinaria #2: ociosa em 100% do tempo.",
+      "Ferreiro #3: ociosa em 100% do tempo.",
+      "Alquimista #4: ociosa em 100% do tempo.",
+      "Torre Arcana #5: ociosa em 100% do tempo.",
+      "Alquimista #6: ociosa em 100% do tempo."
+    ],
+    "energyEnd": 30,
+    "jobsAtEnd": {
+      "COMPLETED": 42,
+      "READY": 18
+    },
+    "realMs": 1263
+  },
+  {
+    "policy": "demanda e reservas",
+    "seed": 71,
+    "ticks": 180000,
+    "delivered": 42,
+    "lastThird": 0,
+    "coins": 11705,
+    "bought": 0,
+    "sold": 0,
+    "purchases": 0,
+    "energyUsed": 0,
+    "blockedSiteTicks": 0,
+    "driftLastThird": {
+      "coins": 3766,
+      "jelly": 1466,
+      "bones": 0,
+      "crystals": 0
+    },
+    "sustainable": false,
+    "findings": [
+      "Quartel-general #1: ociosa em 100% do tempo.",
+      "Refinaria #2: ociosa em 100% do tempo.",
+      "Ferreiro #3: ociosa em 100% do tempo.",
+      "Alquimista #4: ociosa em 100% do tempo.",
+      "Torre Arcana #5: ociosa em 100% do tempo.",
+      "Alquimista #6: ociosa em 100% do tempo."
+    ],
+    "energyEnd": 30,
+    "jobsAtEnd": {
+      "COMPLETED": 42,
+      "READY": 18
+    },
+    "realMs": 1363
+  },
+  {
+    "policy": "controle de energia",
+    "seed": 29,
+    "ticks": 180000,
+    "delivered": 303,
+    "lastThird": 0,
+    "coins": 11626,
+    "bought": 0,
+    "sold": 0,
+    "purchases": 0,
+    "energyUsed": 510,
+    "blockedSiteTicks": 309000,
+    "driftLastThird": {
+      "coins": 3725,
+      "jelly": 1451,
+      "bones": 0,
+      "crystals": 0
+    },
+    "sustainable": false,
+    "findings": [
+      "Quartel-general #1: ociosa em 100% do tempo.",
+      "Refinaria #2: ociosa em 100% do tempo.",
+      "Ferreiro #3: 73% do tempo esperando energia.",
+      "Alquimista #4: 99% do tempo com lote pronto sem espaço de saída (backpressure; 2 no buffer).",
+      "Torre Arcana #5: ociosa em 100% do tempo.",
+      "Alquimista #6: ociosa em 100% do tempo."
+    ],
+    "energyEnd": 8,
+    "jobsAtEnd": {
+      "READY": 8,
+      "WAITING_OUTPUT": 1,
+      "QUEUED": 9,
+      "COMPLETED": 101,
+      "WAITING_ENERGY": 9
+    },
+    "realMs": 1841
+  },
+  {
+    "policy": "controle de energia",
+    "seed": 71,
+    "ticks": 180000,
+    "delivered": 303,
+    "lastThird": 0,
+    "coins": 11773,
+    "bought": 0,
+    "sold": 0,
+    "purchases": 0,
+    "energyUsed": 510,
+    "blockedSiteTicks": 309000,
+    "driftLastThird": {
+      "coins": 3789,
+      "jelly": 1463,
+      "bones": 0,
+      "crystals": 0
+    },
+    "sustainable": false,
+    "findings": [
+      "Quartel-general #1: ociosa em 100% do tempo.",
+      "Refinaria #2: ociosa em 100% do tempo.",
+      "Ferreiro #3: 73% do tempo esperando energia.",
+      "Alquimista #4: 99% do tempo com lote pronto sem espaço de saída (backpressure; 2 no buffer).",
+      "Torre Arcana #5: ociosa em 100% do tempo.",
+      "Alquimista #6: ociosa em 100% do tempo."
+    ],
+    "energyEnd": 8,
+    "jobsAtEnd": {
+      "READY": 8,
+      "WAITING_OUTPUT": 1,
+      "QUEUED": 9,
+      "COMPLETED": 101,
+      "WAITING_ENERGY": 9
+    },
+    "realMs": 1346
+  },
+  {
+    "policy": "compra intensiva",
+    "seed": 29,
+    "ticks": 180000,
+    "delivered": 324,
+    "lastThird": 0,
+    "coins": -9688,
+    "bought": 18340,
+    "sold": 3240,
+    "purchases": 2580,
+    "energyUsed": 510,
+    "blockedSiteTicks": 483000,
+    "driftLastThird": {
+      "coins": -3358,
+      "jelly": -430,
+      "bones": 852,
+      "crystals": 0
+    },
+    "sustainable": false,
+    "findings": [
+      "Quartel-general #1: ociosa em 100% do tempo.",
+      "Refinaria #2: 97% do tempo com lote pronto sem espaço de saída (backpressure; 5 no buffer).",
+      "Ferreiro #3: 73% do tempo esperando energia.",
+      "Alquimista #4: 99% do tempo com lote pronto sem espaço de saída (backpressure; 2 no buffer).",
+      "Torre Arcana #5: ociosa em 100% do tempo.",
+      "Alquimista #6: ociosa em 100% do tempo."
+    ],
+    "energyEnd": 8,
+    "jobsAtEnd": {
+      "READY": 13,
+      "WAITING_OUTPUT": 2,
+      "QUEUED": 12,
+      "COMPLETED": 92,
+      "WAITING_ENERGY": 9
+    },
+    "realMs": 670
+  },
+  {
+    "policy": "compra intensiva",
+    "seed": 71,
+    "ticks": 180000,
+    "delivered": 324,
+    "lastThird": 0,
+    "coins": -9688,
+    "bought": 18340,
+    "sold": 3240,
+    "purchases": 2580,
+    "energyUsed": 510,
+    "blockedSiteTicks": 483000,
+    "driftLastThird": {
+      "coins": -3358,
+      "jelly": -430,
+      "bones": 852,
+      "crystals": 0
+    },
+    "sustainable": false,
+    "findings": [
+      "Quartel-general #1: ociosa em 100% do tempo.",
+      "Refinaria #2: 97% do tempo com lote pronto sem espaço de saída (backpressure; 5 no buffer).",
+      "Ferreiro #3: 73% do tempo esperando energia.",
+      "Alquimista #4: 99% do tempo com lote pronto sem espaço de saída (backpressure; 2 no buffer).",
+      "Torre Arcana #5: ociosa em 100% do tempo.",
+      "Alquimista #6: ociosa em 100% do tempo."
+    ],
+    "energyEnd": 8,
+    "jobsAtEnd": {
+      "READY": 13,
+      "WAITING_OUTPUT": 2,
+      "QUEUED": 12,
+      "COMPLETED": 92,
+      "WAITING_ENERGY": 9
+    },
+    "realMs": 650
+  },
+  {
+    "policy": "despesas limitadas",
+    "seed": 29,
+    "ticks": 180000,
+    "delivered": 324,
+    "lastThird": 0,
+    "coins": 8240,
+    "bought": 424,
+    "sold": 3252,
+    "purchases": 60,
+    "energyUsed": 510,
+    "blockedSiteTicks": 483000,
+    "driftLastThird": {
+      "coins": 2698,
+      "jelly": -430,
+      "bones": 0,
+      "crystals": 0
+    },
+    "sustainable": false,
+    "findings": [
+      "Quartel-general #1: ociosa em 100% do tempo.",
+      "Refinaria #2: 97% do tempo com lote pronto sem espaço de saída (backpressure; 5 no buffer).",
+      "Ferreiro #3: 73% do tempo esperando energia.",
+      "Alquimista #4: 99% do tempo com lote pronto sem espaço de saída (backpressure; 2 no buffer).",
+      "Torre Arcana #5: ociosa em 100% do tempo.",
+      "Alquimista #6: ociosa em 100% do tempo."
+    ],
+    "energyEnd": 8,
+    "jobsAtEnd": {
+      "READY": 13,
+      "WAITING_OUTPUT": 2,
+      "QUEUED": 12,
+      "COMPLETED": 92,
+      "WAITING_ENERGY": 9
+    },
+    "realMs": 650
+  },
+  {
+    "policy": "despesas limitadas",
+    "seed": 71,
+    "ticks": 180000,
+    "delivered": 324,
+    "lastThird": 0,
+    "coins": 8240,
+    "bought": 424,
+    "sold": 3252,
+    "purchases": 60,
+    "energyUsed": 510,
+    "blockedSiteTicks": 483000,
+    "driftLastThird": {
+      "coins": 2698,
+      "jelly": -430,
+      "bones": 0,
+      "crystals": 0
+    },
+    "sustainable": false,
+    "findings": [
+      "Quartel-general #1: ociosa em 100% do tempo.",
+      "Refinaria #2: 97% do tempo com lote pronto sem espaço de saída (backpressure; 5 no buffer).",
+      "Ferreiro #3: 73% do tempo esperando energia.",
+      "Alquimista #4: 99% do tempo com lote pronto sem espaço de saída (backpressure; 2 no buffer).",
+      "Torre Arcana #5: ociosa em 100% do tempo.",
+      "Alquimista #6: ociosa em 100% do tempo."
+    ],
+    "energyEnd": 8,
+    "jobsAtEnd": {
+      "READY": 13,
+      "WAITING_OUTPUT": 2,
+      "QUEUED": 12,
+      "COMPLETED": 92,
+      "WAITING_ENERGY": 9
+    },
+    "realMs": 610
+  },
+  {
+    "policy": "autossuficiente",
+    "seed": 29,
+    "ticks": 180000,
+    "delivered": 42,
+    "lastThird": 0,
+    "coins": 12031,
+    "bought": 0,
+    "sold": 0,
+    "purchases": 0,
+    "energyUsed": 0,
+    "blockedSiteTicks": 0,
+    "driftLastThird": {
+      "coins": 3869,
+      "jelly": 1519,
+      "bones": 0,
+      "crystals": 0
+    },
+    "sustainable": false,
+    "findings": [
+      "Quartel-general #1: ociosa em 100% do tempo.",
+      "Refinaria #2: ociosa em 98% do tempo.",
+      "Ferreiro #3: ociosa em 100% do tempo.",
+      "Alquimista #4: ociosa em 100% do tempo.",
+      "Torre Arcana #5: ociosa em 100% do tempo.",
+      "Alquimista #6: ociosa em 100% do tempo."
+    ],
+    "energyEnd": 30,
+    "jobsAtEnd": {
+      "READY": 2,
+      "COMPLETED": 42
+    },
+    "realMs": 1130
+  },
+  {
+    "policy": "autossuficiente",
+    "seed": 71,
+    "ticks": 180000,
+    "delivered": 42,
+    "lastThird": 0,
+    "coins": 12038,
+    "bought": 0,
+    "sold": 0,
+    "purchases": 0,
+    "energyUsed": 0,
+    "blockedSiteTicks": 0,
+    "driftLastThird": {
+      "coins": 3838,
+      "jelly": 1510,
+      "bones": 0,
+      "crystals": 0
+    },
+    "sustainable": false,
+    "findings": [
+      "Quartel-general #1: ociosa em 100% do tempo.",
+      "Refinaria #2: ociosa em 98% do tempo.",
+      "Ferreiro #3: ociosa em 100% do tempo.",
+      "Alquimista #4: ociosa em 100% do tempo.",
+      "Torre Arcana #5: ociosa em 100% do tempo.",
+      "Alquimista #6: ociosa em 100% do tempo."
+    ],
+    "energyEnd": 30,
+    "jobsAtEnd": {
+      "READY": 2,
+      "COMPLETED": 42
+    },
+    "realMs": 1051
+  }
+]

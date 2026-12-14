@@ -1,0 +1,140 @@
+[
+  {
+    "policy": "autossuficiente",
+    "seed": 29,
+    "ticks": 180000,
+    "delivered": 42,
+    "lastThird": 0,
+    "coins": 12031,
+    "bought": 0,
+    "sold": 0,
+    "purchases": 0,
+    "energyUsed": 0,
+    "blockedSiteTicks": 0,
+    "driftLastThird": {
+      "coins": 3869,
+      "jelly": 1519,
+      "bones": 0,
+      "crystals": 0
+    },
+    "sustainable": false,
+    "findings": [
+      "Quartel-general #1: ociosa em 100% do tempo.",
+      "Refinaria #2: ociosa em 98% do tempo.",
+      "Ferreiro #3: ociosa em 100% do tempo.",
+      "Alquimista #4: ociosa em 100% do tempo.",
+      "Torre Arcana #5: ociosa em 100% do tempo.",
+      "Alquimista #6: ociosa em 100% do tempo."
+    ],
+    "energyEnd": 30,
+    "coresUsed": 0,
+    "jobsAtEnd": {
+      "READY": 2,
+      "COMPLETED": 42
+    },
+    "realMs": 1067
+  },
+  {
+    "policy": "autossuficiente",
+    "seed": 71,
+    "ticks": 180000,
+    "delivered": 42,
+    "lastThird": 0,
+    "coins": 12038,
+    "bought": 0,
+    "sold": 0,
+    "purchases": 0,
+    "energyUsed": 0,
+    "blockedSiteTicks": 0,
+    "driftLastThird": {
+      "coins": 3838,
+      "jelly": 1510,
+      "bones": 0,
+      "crystals": 0
+    },
+    "sustainable": false,
+    "findings": [
+      "Quartel-general #1: ociosa em 100% do tempo.",
+      "Refinaria #2: ociosa em 98% do tempo.",
+      "Ferreiro #3: ociosa em 100% do tempo.",
+      "Alquimista #4: ociosa em 100% do tempo.",
+      "Torre Arcana #5: ociosa em 100% do tempo.",
+      "Alquimista #6: ociosa em 100% do tempo."
+    ],
+    "energyEnd": 30,
+    "coresUsed": 0,
+    "jobsAtEnd": {
+      "READY": 2,
+      "COMPLETED": 42
+    },
+    "realMs": 1002
+  },
+  {
+    "policy": "demanda coordenada",
+    "seed": 29,
+    "ticks": 180000,
+    "delivered": 48,
+    "lastThird": 0,
+    "coins": 10954,
+    "bought": 0,
+    "sold": 0,
+    "purchases": 0,
+    "energyUsed": 30,
+    "blockedSiteTicks": 0,
+    "driftLastThird": {
+      "coins": 3540,
+      "jelly": 1356,
+      "bones": 0,
+      "crystals": 0
+    },
+    "sustainable": false,
+    "findings": [
+      "Quartel-general #1: ociosa em 100% do tempo.",
+      "Refinaria #2: ociosa em 98% do tempo.",
+      "Ferreiro #3: ociosa em 100% do tempo.",
+      "Alquimista #4: ociosa em 100% do tempo.",
+      "Torre Arcana #5: ociosa em 99% do tempo.",
+      "Alquimista #6: ociosa em 100% do tempo."
+    ],
+    "energyEnd": 8,
+    "coresUsed": 1,
+    "jobsAtEnd": {
+      "COMPLETED": 48
+    },
+    "realMs": 709
+  },
+  {
+    "policy": "demanda coordenada",
+    "seed": 71,
+    "ticks": 180000,
+    "delivered": 48,
+    "lastThird": 0,
+    "coins": 11018,
+    "bought": 0,
+    "sold": 0,
+    "purchases": 0,
+    "energyUsed": 30,
+    "blockedSiteTicks": 0,
+    "driftLastThird": {
+      "coins": 3549,
+      "jelly": 1357,
+      "bones": 0,
+      "crystals": 0
+    },
+    "sustainable": false,
+    "findings": [
+      "Quartel-general #1: ociosa em 100% do tempo.",
+      "Refinaria #2: ociosa em 98% do tempo.",
+      "Ferreiro #3: ociosa em 100% do tempo.",
+      "Alquimista #4: ociosa em 100% do tempo.",
+      "Torre Arcana #5: ociosa em 99% do tempo.",
+      "Alquimista #6: ociosa em 100% do tempo."
+    ],
+    "energyEnd": 8,
+    "coresUsed": 1,
+    "jobsAtEnd": {
+      "COMPLETED": 48
+    },
+    "realMs": 702
+  }
+]

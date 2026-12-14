@@ -1,0 +1,427 @@
+{
+  "seed": 7,
+  "rng": 4021305797,
+  "tick": 549948,
+  "level": 54,
+  "xp": 46,
+  "coins": 982,
+  "jelly": 3587,
+  "techs": [
+    "attack",
+    "collect",
+    "while",
+    "enemy_sense",
+    "if",
+    "movement",
+    "else_elif",
+    "variables",
+    "compare",
+    "for_range",
+    "math",
+    "pos_sense",
+    "time_sense",
+    "bool_ops",
+    "flow",
+    "functions",
+    "params",
+    "returns",
+    "debugger",
+    "lists",
+    "numeric_tools",
+    "tuples",
+    "list_tools",
+    "laboratory",
+    "challenge_hall",
+    "rune_blocks",
+    "siege_towers",
+    "arcane_circuits",
+    "sets",
+    "serpent_crown",
+    "artifact_binding"
+  ],
+  "introDone": true,
+  "w": 1,
+  "h": 1,
+  "x": 0,
+  "y": 0,
+  "objectives": [
+    "no_waste",
+    "chal_enter",
+    "chal_first_win",
+    "chal_sokoban",
+    "chal_artifact",
+    "chal_snake",
+    "chal_scales",
+    "chal_snake_orb",
+    "chal_snake_8",
+    "chal_snake_fill",
+    "chal_use_scales",
+    "chal_circuits",
+    "chal_circuit",
+    "chal_towers"
+  ],
+  "bones": 0,
+  "crystals": 0,
+  "cores": 0,
+  "energy": 0,
+  "runes": 0,
+  "water": 0,
+  "catalyst": 0,
+  "essence": 0,
+  "eco": {
+    "caps": {
+      "energy": 200,
+      "water": 100
+    },
+    "ledger": {
+      "start": 0,
+      "produced": {
+        "coins": 5018,
+        "jelly": 3587,
+        "bones": 0,
+        "crystals": 0,
+        "cores": 0,
+        "energy": 0,
+        "runes": 0,
+        "water": 0,
+        "catalyst": 0,
+        "essence": 0,
+        "ancient": 0
+      },
+      "consumed": {
+        "coins": 4036,
+        "jelly": 0,
+        "bones": 0,
+        "crystals": 0,
+        "cores": 0,
+        "energy": 0,
+        "runes": 0,
+        "water": 0,
+        "catalyst": 0,
+        "essence": 0,
+        "ancient": 0
+      },
+      "wasted": {
+        "coins": 0,
+        "jelly": 0,
+        "bones": 0,
+        "crystals": 0,
+        "cores": 0,
+        "energy": 0,
+        "runes": 0,
+        "water": 0,
+        "catalyst": 0,
+        "essence": 0,
+        "ancient": 0
+      },
+      "ring": {
+        "ids": [
+          900, 901, 902, 843, 844, 845, 906, 847, 848, 849, 850, 851, 852, 853, 854, 855, 916, 857, 858, 859,
+          860, 861, 862, 863, 864, 865, 866, 867, 868, 869, 870, 871, 872, 873, 874, 875, 876, 877, 878, 879,
+          880, 881, 882, 883, 884, 885, 886, 887, 888, 889, 890, 891, 892, 893, 894, 895, 896, 897, 898, 899
+        ],
+        "v": {
+          "coins": [
+            4, 0, 0, 4, 0, 0, 312, 600, 0, 4, 0, 0, 4, 0, 0, 4, 0, 0, 710, 0, 0, 4, 0, 0, 4, 0, 0, 4, 0, 0, 4,
+            0, 0, 4, 0, 0, 4, 0, 0, 4, 0, 0, 4, 0, 0, 4, 0, 0, 210, 0, 0, 4, 0, 0, 4, 0, 0, 4, 0, 0, 4, 0, 0,
+            4, 0, 0, 4, 0, 0, 3, 0, 0, 4, 0, 0, 4, 0, 0, 4, 0, 0, 4, 0, 0, 4, 0, 0, 4, 0, 0, 4, 0, 0, 4, 0, 0,
+            4, 0, 0, 4, 0, 0, 4, 0, 0, 4, 0, 0, 4, 0, 0, 4, 0, 0, 4, 0, 0, 4, 0, 0, 4, 0, 0, 4, 0, 0, 4, 0, 0,
+            4, 0, 0, 4, 0, 0, 4, 0, 0, 4, 0, 0, 4, 0, 0, 4, 0, 0, 4, 0, 0, 4, 0, 0, 4, 0, 0, 4, 0, 0, 4, 0, 0,
+            4, 0, 0, 4, 0, 0, 4, 0, 0, 4, 0, 0, 4, 0, 0, 4, 0, 0
+          ],
+          "jelly": [
+            4, 0, 0, 4, 0, 0, 2, 0, 0, 4, 0, 0, 4, 0, 0, 4, 0, 0, 0, 0, 0, 4, 0, 0, 4, 0, 0, 4, 0, 0, 4, 0, 0,
+            4, 0, 0, 4, 0, 0, 4, 0, 0, 4, 0, 0, 4, 0, 0, 0, 0, 0, 4, 0, 0, 4, 0, 0, 4, 0, 0, 4, 0, 0, 4, 0, 0,
+            4, 0, 0, 3, 0, 0, 4, 0, 0, 4, 0, 0, 4, 0, 0, 4, 0, 0, 4, 0, 0, 4, 0, 0, 4, 0, 0, 4, 0, 0, 4, 0, 0,
+            4, 0, 0, 4, 0, 0, 4, 0, 0, 4, 0, 0, 4, 0, 0, 4, 0, 0, 4, 0, 0, 4, 0, 0, 4, 0, 0, 4, 0, 0, 4, 0, 0,
+            4, 0, 0, 4, 0, 0, 4, 0, 0, 4, 0, 0, 4, 0, 0, 4, 0, 0, 4, 0, 0, 4, 0, 0, 4, 0, 0, 4, 0, 0, 4, 0, 0,
+            4, 0, 0, 4, 0, 0, 4, 0, 0, 4, 0, 0, 4, 0, 0
+          ],
+          "bones": [
+            0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+            0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+            0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+            0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+            0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+            0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
+          ],
+          "crystals": [
+            0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+            0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+            0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+            0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+            0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+            0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
+          ],
+          "cores": [
+            0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+            0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+            0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+            0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+            0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+            0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
+          ],
+          "energy": [
+            0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+            0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+            0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+            0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+            0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+            0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
+          ],
+          "runes": [
+            0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+            0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+            0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+            0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+            0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+            0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
+          ],
+          "water": [
+            0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+            0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+            0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+            0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+            0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+            0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
+          ],
+          "catalyst": [
+            0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+            0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+            0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+            0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+            0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+            0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
+          ],
+          "essence": [
+            0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+            0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+            0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+            0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+            0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+            0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
+          ],
+          "ancient": [
+            0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+            0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+            0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+            0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+            0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+            0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
+          ]
+        }
+      }
+    },
+    "energyMode": "off",
+    "energyReserve": 0,
+    "energyFrac": 0,
+    "energyActive": false,
+    "waterProgress": 0,
+    "corruption": 0,
+    "upgrades": {}
+  },
+  "nextId": 1,
+  "fusions": [],
+  "cells": [
+    {
+      "alive": true,
+      "hp": 10,
+      "respawnAt": 0,
+      "variant": 0.660102596739307,
+      "loot": {
+        "coins": 1,
+        "jelly": 1,
+        "bones": 0,
+        "crystals": 0,
+        "cores": 0,
+        "energy": 0,
+        "runes": 0,
+        "water": 0,
+        "catalyst": 0,
+        "essence": 0,
+        "ancient": 0
+      },
+      "surface": "stone",
+      "mode": "slime",
+      "mon": null,
+      "bless": 0
+    }
+  ],
+  "hero": {
+    "hp": 340,
+    "mana": 90,
+    "hpAcc": 0,
+    "manaAcc": 0,
+    "clock": 539872,
+    "downUntil": 0
+  },
+  "training": {
+    "active": false,
+    "kind": "Slime",
+    "present": false,
+    "enemyHp": 0,
+    "nextAttack": 0,
+    "spawnAt": 0,
+    "rng": 191034291,
+    "kills": 0
+  },
+  "inv": {
+    "items": [
+      {
+        "uid": 1,
+        "def": "apprentice_sword",
+        "level": 0,
+        "ench": []
+      }
+    ],
+    "equipped": {
+      "weapon": 1
+    },
+    "nextItem": 2
+  },
+  "skills": {
+    "cd": {},
+    "fx": []
+  },
+  "bag": {},
+  "enc": null,
+  "encMeta": {
+    "done": {},
+    "recipes": []
+  },
+  "ancient": 0,
+  "dun": {
+    "active": null,
+    "sites": {},
+    "mazeSeq": 0
+  },
+  "chal": {
+    "next": 5,
+    "active": {},
+    "history": [
+      {
+        "uid": 1,
+        "kind": "sokoban",
+        "difficulty": "apprentice",
+        "level": 1,
+        "artifact": null,
+        "adventurer": 1,
+        "start": 541600,
+        "end": 541630,
+        "status": "COMPLETED",
+        "score": 981,
+        "rewards": "+150 moedas, +3 fragmentos (primeira vitória)"
+      },
+      {
+        "uid": 2,
+        "kind": "snake",
+        "difficulty": "apprentice",
+        "level": 1,
+        "artifact": null,
+        "adventurer": 1,
+        "start": 541665,
+        "end": 543630,
+        "status": "COMPLETED",
+        "score": 16,
+        "rewards": "+150 moedas, +3 fragmentos (primeira vitória), +15 escamas"
+      },
+      {
+        "uid": 3,
+        "kind": "circuits",
+        "difficulty": "apprentice",
+        "level": 1,
+        "artifact": null,
+        "adventurer": 1,
+        "start": 543668,
+        "end": 543710,
+        "status": "COMPLETED",
+        "score": 465,
+        "rewards": "+150 moedas, +3 fragmentos (primeira vitória)"
+      },
+      {
+        "uid": 4,
+        "kind": "towers",
+        "difficulty": "apprentice",
+        "level": 1,
+        "artifact": null,
+        "adventurer": 1,
+        "start": 543726,
+        "end": 549923,
+        "status": "COMPLETED",
+        "score": 1130,
+        "rewards": "+150 moedas, +3 fragmentos (primeira vitória)"
+      }
+    ],
+    "records": {
+      "sokoban|apprentice|1|-": {
+        "kind": "sokoban",
+        "difficulty": "apprentice",
+        "level": 1,
+        "artifact": null,
+        "seed": 2744749335,
+        "score": 981,
+        "ticks": 30,
+        "instructions": 3,
+        "actions": 3,
+        "result": "VICTORY",
+        "script": "enter_challenge(Challenge.Sokoban)\nmove(East)\nmove(East)\nmove(East)\nleave_challenge()",
+        "tick": 541630
+      },
+      "snake|apprentice|1|-": {
+        "kind": "snake",
+        "difficulty": "apprentice",
+        "level": 1,
+        "artifact": null,
+        "seed": 2744659790,
+        "score": 16,
+        "ticks": 1965,
+        "instructions": 601,
+        "actions": 72,
+        "result": "VICTORY",
+        "script": "craft_artifact(Artifact.SnakeCrown)\nenter_challenge(Challenge.Snake)\n\ndef next_dir(x, y, w, h):\n    if y == 0:\n        if x < w - 1:\n            return East\n        return South\n    if x == 0:\n        return North\n    if y == h - 1:\n        return West\n    if y % 2 == 1:\n        if x > 1:\n            return West\n        return South\n    if x < w - 1:\n        return East\n    return South\n\nwhile get_challenge_state() == ChallengeState.Active:\n    p = get_snake_head()\n    s = get_board_size()\n    move(next_dir(p[0], p[1], s[0], s[1]))\n\nleave_challenge()",
+        "tick": 543630
+      },
+      "circuits|apprentice|1|-": {
+        "kind": "circuits",
+        "difficulty": "apprentice",
+        "level": 1,
+        "artifact": null,
+        "seed": 2744699269,
+        "score": 465,
+        "ticks": 42,
+        "instructions": 6,
+        "actions": 4,
+        "result": "VICTORY",
+        "script": "\nenter_challenge(Challenge.Circuits, Difficulty.Apprentice, 1)\ni = get_inputs()[0]\no = get_outputs()[0]\nn = place_component(Component.Not)\nconnect_components(i, n)\nconnect_components(n, o)\nr = submit_circuit()\n\nleave_challenge()",
+        "tick": 543710
+      },
+      "towers|apprentice|1|-": {
+        "kind": "towers",
+        "difficulty": "apprentice",
+        "level": 1,
+        "artifact": null,
+        "seed": 2744871932,
+        "score": 1130,
+        "ticks": 6197,
+        "instructions": 1588,
+        "actions": 6,
+        "result": "VICTORY",
+        "script": "\nenter_challenge(Challenge.Siege, Difficulty.Apprentice, 1)\ncaminho = get_path()\nno_caminho = set(caminho)\ns = get_board_size()\ncands = []\nfor y in range(s[1]):\n    for x in range(s[0]):\n        if (x, y) in no_caminho:\n            continue\n        c = 0\n        for p in caminho:\n            if abs(p[0] - x) <= 2 and abs(p[1] - y) <= 2:\n                c += 1\n        if c > 0:\n            cands.append((c, x, y))\ncands = sorted(cands)\ncands.reverse()\ni = 0\nwhile i < len(cands) and get_siege_gold() >= get_tower_cost(Tower.Physical):\n    build_tower(Tower.Physical, cands[i][1], cands[i][2])\n    i += 1\nstart_siege()\nwhile get_challenge_state() == ChallengeState.Active:\n    if i < len(cands) and get_siege_gold() >= get_tower_cost(Tower.Physical):\n        build_tower(Tower.Physical, cands[i][1], cands[i][2])\n        i += 1\n    else:\n        wait(20)\n\nleave_challenge()",
+        "tick": 549923
+      }
+    },
+    "claims": [
+      "win|sokoban|apprentice|1",
+      "win|snake|apprentice|1",
+      "win|circuits|apprentice|1",
+      "win|towers|apprentice|1"
+    ],
+    "scaleBest": {
+      "4|apprentice": 16
+    },
+    "scales": 9,
+    "fragments": 9,
+    "artifacts": ["snake_crown", "hourglass"],
+    "equipped": null
+  }
+}

@@ -1,0 +1,12 @@
+
+Running 4 tests using 1 worker
+
+(node:30552) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 1 tests\e2e\base09.spec.ts:25:1 › migra, valida terreno, constrói e aprimora o Quartel-general (5.9s)
+  ok 2 tests\e2e\base09.spec.ts:83:1 › persiste trabalhos ativos, energia em espera e retoma a saída quando o jogador recolhe (4.3s)
+BASE09_PAUSE_MS 1.9
+  ok 3 tests\e2e\base09.spec.ts:142:1 › continua a jornada legítima de 32 agentes e compra e vende pelo mercado local (1.7s)
+  ok 4 tests\e2e\base09.spec.ts:181:1 › inspeciona as quinze instalações em uma base avançada (2.6s)
+
+  4 passed (15.7s)

@@ -1,0 +1,11 @@
+
+ RUN  v3.2.7 C:/dev/dungeon-exe
+
+ ✓ apps/game/src/runtime/operationMatrix.test.ts (13 tests) 1079ms
+   ✓ matriz de operações Python × JavaScript × Java × C# > varre uma chamada válida de cada operação nas quatro linguagens  859ms
+
+ Test Files  1 passed (1)
+      Tests  13 passed (13)
+   Start at  10:50:08
+   Duration  2.21s (transform 556ms, setup 0ms, collect 836ms, tests 1.08s, environment 0ms, prepare 113ms)
+

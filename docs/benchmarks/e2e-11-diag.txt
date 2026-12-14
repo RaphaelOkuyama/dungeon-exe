@@ -1,0 +1,11 @@
+
+Running 2 tests using 2 workers
+
+(node:19144) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:2496) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 1 tests\e2e\dev10.spec.ts:194:1 › depurador: editar o código invalida os breakpoints até executar de novo (1.8s)
+  ok 2 tests\e2e\challenges11.spec.ts:170:1 › linha do tempo e grafo registram espera circular, árvore e grimório mostram a Serpente (4.1s)
+
+  2 passed (5.3s)

@@ -1,0 +1,31 @@
+{
+  "label": "baseline-impl02",
+  "env": {
+    "node": "v24.13.1",
+    "platform": "win32",
+    "cpus": 16
+  },
+  "method": "mediana de 5 rodadas de 0.4s reais; Session real; seed 1; advance(2000) por lote; sem renderização",
+  "results": {
+    "cpu_loop_1x1": {
+      "ticksPerSec": 3497004,
+      "heapDeltaKB": 3314
+    },
+    "slime_1x1": {
+      "ticksPerSec": 31108958,
+      "heapDeltaKB": 13660
+    },
+    "patrol_3x3": {
+      "ticksPerSec": 8391817,
+      "heapDeltaKB": 9805
+    },
+    "patrol_8x8": {
+      "ticksPerSec": 3744710,
+      "heapDeltaKB": -18985
+    },
+    "collections_8x8": {
+      "ticksPerSec": 1368461,
+      "heapDeltaKB": 6553
+    }
+  }
+}

@@ -1,0 +1,12 @@
+export * from './core';
+export * from './artifacts';
+export * from './system';
+export { SOKOBAN_MAPS, solveSoko, parseSoko } from './sokoban';
+export { MIRROR_LEVELS, solveMirrors, traceBeams } from './mirrors';
+export { makeSudoku, countSolutions, validFull } from './sudoku';
+export { CHESS_PUZZLES, fromFen, legal, play, mateIn, ending, bestReply } from './chess';
+export { carpet, stepLife } from './life';
+export { deducible } from './runes';
+export { shape, PIECES } from './tetromino';
+export { TOWERS } from './towers';
+export { GATES, evaluate } from './circuits';

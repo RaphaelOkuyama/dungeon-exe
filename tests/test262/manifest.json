@@ -1,0 +1,1126 @@
+{
+  "source": "https://github.com/tc39/test262",
+  "revision": "022c08cbd30ff8936afc56e4dca5862fba8388af",
+  "date": "2026-12-11",
+  "checkedOut": "harness + test/language/{expressions,statements,block-scope,function-code,types} + test/built-ins/{Array/prototype,Map,Set,Math,String/prototype,Object/keys}",
+  "scanned": 26027,
+  "eligible": 6975,
+  "groups": 148,
+  "rules": {
+    "flags": "sem module, async, raw, noStrict, CanBlockIsFalse/True",
+    "includes": "somente o harness padrão (assert.js, sta.js)",
+    "features": "nenhuma feature marcada (exclui recursos posteriores ou opcionais)",
+    "negative": "fase parse ou runtime (resolution excluída)",
+    "sample": "estratificada por diretório de 3 níveis, ordem por sha1 do caminho, até 250 casos"
+  },
+  "cases": [
+    {
+      "path": "test/built-ins/Array/prototype/forEach/15.4.4.18-7-2.js",
+      "negative": null
+    },
+    {
+      "path": "test/built-ins/Map/newtarget.js",
+      "negative": null
+    },
+    {
+      "path": "test/built-ins/Map/prototype/entries/returns-iterator-empty.js",
+      "negative": null
+    },
+    {
+      "path": "test/built-ins/Math/proto.js",
+      "negative": null
+    },
+    {
+      "path": "test/built-ins/Math/E/value.js",
+      "negative": null
+    },
+    {
+      "path": "test/built-ins/Math/LN10/value.js",
+      "negative": null
+    },
+    {
+      "path": "test/built-ins/Math/LN2/value.js",
+      "negative": null
+    },
+    {
+      "path": "test/built-ins/Math/LOG10E/value.js",
+      "negative": null
+    },
+    {
+      "path": "test/built-ins/Math/LOG2E/value.js",
+      "negative": null
+    },
+    {
+      "path": "test/built-ins/Math/PI/value.js",
+      "negative": null
+    },
+    {
+      "path": "test/built-ins/Math/SQRT1_2/value.js",
+      "negative": null
+    },
+    {
+      "path": "test/built-ins/Math/SQRT2/value.js",
+      "negative": null
+    },
+    {
+      "path": "test/built-ins/Math/abs/absolute-value.js",
+      "negative": null
+    },
+    {
+      "path": "test/built-ins/Math/acos/S15.8.2.2_A2.js",
+      "negative": null
+    },
+    {
+      "path": "test/built-ins/Math/acosh/nan-returns.js",
+      "negative": null
+    },
+    {
+      "path": "test/built-ins/Math/asin/S15.8.2.3_A3.js",
+      "negative": null
+    },
+    {
+      "path": "test/built-ins/Math/asinh/asinh-specialVals.js",
+      "negative": null
+    },
+    {
+      "path": "test/built-ins/Math/atan/S15.8.2.4_A3.js",
+      "negative": null
+    },
+    {
+      "path": "test/built-ins/Math/atan2/S15.8.2.5_A8.js",
+      "negative": null
+    },
+    {
+      "path": "test/built-ins/Math/atanh/atanh-specialVals.js",
+      "negative": null
+    },
+    {
+      "path": "test/built-ins/Math/cbrt/cbrt-specialValues.js",
+      "negative": null
+    },
+    {
+      "path": "test/built-ins/Math/ceil/S15.8.2.6_A3.js",
+      "negative": null
+    },
+    {
+      "path": "test/built-ins/Math/clz32/int32bit.js",
+      "negative": null
+    },
+    {
+      "path": "test/built-ins/Math/cos/S15.8.2.7_A5.js",
+      "negative": null
+    },
+    {
+      "path": "test/built-ins/Math/cosh/cosh-specialVals.js",
+      "negative": null
+    },
+    {
+      "path": "test/built-ins/Math/exp/S15.8.2.8_A5.js",
+      "negative": null
+    },
+    {
+      "path": "test/built-ins/Math/expm1/expm1-specialVals.js",
+      "negative": null
+    },
+    {
+      "path": "test/built-ins/Math/floor/S15.8.2.9_A1.js",
+      "negative": null
+    },
+    {
+      "path": "test/built-ins/Math/fround/value-convertion.js",
+      "negative": null
+    },
+    {
+      "path": "test/built-ins/Math/hypot/Math.hypot_Success_2.js",
+      "negative": null
+    },
+    {
+      "path": "test/built-ins/Math/imul/results.js",
+      "negative": null
+    },
+    {
+      "path": "test/built-ins/Math/log/S15.8.2.10_A4.js",
+      "negative": null
+    },
+    {
+      "path": "test/built-ins/Math/log10/Log10-specialVals.js",
+      "negative": null
+    },
+    {
+      "path": "test/built-ins/Math/log1p/specific-results.js",
+      "negative": null
+    },
+    {
+      "path": "test/built-ins/Math/log2/log2-basicTests.js",
+      "negative": null
+    },
+    {
+      "path": "test/built-ins/Math/max/S15.8.2.11_A1.js",
+      "negative": null
+    },
+    {
+      "path": "test/built-ins/Math/min/Math.min_each-element-coerced.js",
+      "negative": null
+    },
+    {
+      "path": "test/built-ins/Math/pow/applying-the-exp-operator_A17.js",
+      "negative": null
+    },
+    {
+      "path": "test/built-ins/Math/random/S15.8.2.14_A1.js",
+      "negative": null
+    },
+    {
+      "path": "test/built-ins/Math/round/S15.8.2.15_A3.js",
+      "negative": null
+    },
+    {
+      "path": "test/built-ins/Math/sign/sign-specialVals.js",
+      "negative": null
+    },
+    {
+      "path": "test/built-ins/Math/sin/S15.8.2.16_A1.js",
+      "negative": null
+    },
+    {
+      "path": "test/built-ins/Math/sinh/sinh-specialVals.js",
+      "negative": null
+    },
+    {
+      "path": "test/built-ins/Math/sqrt/S15.8.2.17_A3.js",
+      "negative": null
+    },
+    {
+      "path": "test/built-ins/Math/tan/S15.8.2.18_A4.js",
+      "negative": null
+    },
+    {
+      "path": "test/built-ins/Math/tanh/tanh-specialVals.js",
+      "negative": null
+    },
+    {
+      "path": "test/built-ins/Math/trunc/Math.trunc_PosDecimal.js",
+      "negative": null
+    },
+    {
+      "path": "test/built-ins/Object/keys/15.2.3.14-5-a-4.js",
+      "negative": null
+    },
+    {
+      "path": "test/built-ins/Set/set-iterable.js",
+      "negative": null
+    },
+    {
+      "path": "test/built-ins/Set/prototype/add/does-not-have-setdata-internal-slot-set-prototype.js",
+      "negative": null
+    },
+    {
+      "path": "test/built-ins/String/prototype/search/S15.5.4.12_A2_T7.js",
+      "negative": null
+    },
+    {
+      "path": "test/language/block-scope/leave/nested-block-let-declaration-only-shadows-outer-parameter-value-1.js",
+      "negative": null
+    },
+    {
+      "path": "test/language/block-scope/return-from/block-let.js",
+      "negative": null
+    },
+    {
+      "path": "test/language/block-scope/shadowing/catch-parameter-shadowing-function-parameter-name.js",
+      "negative": null
+    },
+    {
+      "path": "test/language/block-scope/syntax/redeclaration/function-name-redeclaration-attempt-with-function.js",
+      "negative": {
+        "phase": "parse",
+        "type": "SyntaxError"
+      }
+    },
+    {
+      "path": "test/language/expressions/addition/S11.6.1_A4_T1.js",
+      "negative": null
+    },
+    {
+      "path": "test/language/expressions/array/spread-err-mult-err-unresolvable.js",
+      "negative": null
+    },
+    {
+      "path": "test/language/expressions/arrow-function/cannot-override-this-with-thisArg.js",
+      "negative": null
+    },
+    {
+      "path": "test/language/expressions/assignment/member-expr-ident-name-this-escaped.js",
+      "negative": null
+    },
+    {
+      "path": "test/language/expressions/assignmenttargettype/direct-plus-plus-unaryexpression.js",
+      "negative": {
+        "phase": "parse",
+        "type": "SyntaxError"
+      }
+    },
+    {
+      "path": "test/language/expressions/async-arrow-function/early-errors-arrow-body-contains-super-property.js",
+      "negative": {
+        "phase": "parse",
+        "type": "SyntaxError"
+      }
+    },
+    {
+      "path": "test/language/expressions/async-function/early-errors-expression-body-contains-super-property.js",
+      "negative": {
+        "phase": "parse",
+        "type": "SyntaxError"
+      }
+    },
+    {
+      "path": "test/language/expressions/await/await-in-function.js",
+      "negative": null
+    },
+    {
+      "path": "test/language/expressions/bitwise-and/S11.10.1_A3_T1.2.js",
+      "negative": null
+    },
+    {
+      "path": "test/language/expressions/bitwise-not/S11.4.8_A2.1_T2.js",
+      "negative": null
+    },
+    {
+      "path": "test/language/expressions/bitwise-or/S11.10.3_A2.1_T1.js",
+      "negative": null
+    },
+    {
+      "path": "test/language/expressions/bitwise-xor/S11.10.2_A2.1_T2.js",
+      "negative": null
+    },
+    {
+      "path": "test/language/expressions/call/S11.2.3_A4_T3.js",
+      "negative": null
+    },
+    {
+      "path": "test/language/expressions/class/method/params-trailing-comma-multiple.js",
+      "negative": null
+    },
+    {
+      "path": "test/language/expressions/comma/S11.14_A2.1_T2.js",
+      "negative": null
+    },
+    {
+      "path": "test/language/expressions/compound-assignment/S11.13.2_A4.3_T2.5.js",
+      "negative": null
+    },
+    {
+      "path": "test/language/expressions/concatenation/S9.8_A1_T2.js",
+      "negative": null
+    },
+    {
+      "path": "test/language/expressions/conditional/S11.12_A2.1_T5.js",
+      "negative": null
+    },
+    {
+      "path": "test/language/expressions/delete/member-computed-reference-undefined.js",
+      "negative": null
+    },
+    {
+      "path": "test/language/expressions/division/S11.5.2_A4_T7.js",
+      "negative": null
+    },
+    {
+      "path": "test/language/expressions/does-not-equals/S11.9.2_A7.5.js",
+      "negative": null
+    },
+    {
+      "path": "test/language/expressions/equals/S11.9.1_A3.1.js",
+      "negative": null
+    },
+    {
+      "path": "test/language/expressions/exponentiation/applying-the-exp-operator_A10.js",
+      "negative": null
+    },
+    {
+      "path": "test/language/expressions/function/early-params-super-prop.js",
+      "negative": {
+        "phase": "parse",
+        "type": "SyntaxError"
+      }
+    },
+    {
+      "path": "test/language/expressions/greater-than/S11.8.2_A3.1_T2.6.js",
+      "negative": null
+    },
+    {
+      "path": "test/language/expressions/greater-than-or-equal/S11.8.4_A4.4.js",
+      "negative": null
+    },
+    {
+      "path": "test/language/expressions/grouping/S11.1.6_A3_T3.js",
+      "negative": null
+    },
+    {
+      "path": "test/language/expressions/in/S11.8.7_A2.4_T3.js",
+      "negative": null
+    },
+    {
+      "path": "test/language/expressions/instanceof/S11.8.6_A2.4_T3.js",
+      "negative": null
+    },
+    {
+      "path": "test/language/expressions/left-shift/S11.7.1_A3_T2.8.js",
+      "negative": null
+    },
+    {
+      "path": "test/language/expressions/less-than/S11.8.1_A4.1.js",
+      "negative": null
+    },
+    {
+      "path": "test/language/expressions/less-than-or-equal/S11.8.3_A3.1_T1.3.js",
+      "negative": null
+    },
+    {
+      "path": "test/language/expressions/logical-and/S11.11.1_A2.4_T1.js",
+      "negative": null
+    },
+    {
+      "path": "test/language/expressions/logical-not/S11.4.9_A3_T4.js",
+      "negative": null
+    },
+    {
+      "path": "test/language/expressions/logical-or/S11.11.2_A2.4_T2.js",
+      "negative": null
+    },
+    {
+      "path": "test/language/expressions/member-expression/computed-reference-null-or-undefined.js",
+      "negative": null
+    },
+    {
+      "path": "test/language/expressions/modulus/S11.5.3_A4_T1.1.js",
+      "negative": null
+    },
+    {
+      "path": "test/language/expressions/multiplication/S11.5.1_A3_T2.3.js",
+      "negative": null
+    },
+    {
+      "path": "test/language/expressions/new/S11.2.2_A4_T3.js",
+      "negative": null
+    },
+    {
+      "path": "test/language/expressions/new.target/escaped-new.js",
+      "negative": {
+        "phase": "parse",
+        "type": "SyntaxError"
+      }
+    },
+    {
+      "path": "test/language/expressions/object/ident-name-method-def-case-escaped.js",
+      "negative": null
+    },
+    {
+      "path": "test/language/expressions/postfix-decrement/S11.3.2_A3_T3.js",
+      "negative": null
+    },
+    {
+      "path": "test/language/expressions/postfix-increment/11.3.1-2-3.js",
+      "negative": null
+    },
+    {
+      "path": "test/language/expressions/prefix-decrement/S11.4.5_A2.2_T1.js",
+      "negative": null
+    },
+    {
+      "path": "test/language/expressions/prefix-increment/target-cover-id.js",
+      "negative": null
+    },
+    {
+      "path": "test/language/expressions/property-accessors/S11.2.1_A4_T9.js",
+      "negative": null
+    },
+    {
+      "path": "test/language/expressions/relational/S9.1_A1_T4.js",
+      "negative": null
+    },
+    {
+      "path": "test/language/expressions/right-shift/S11.7.2_A3_T2.5.js",
+      "negative": null
+    },
+    {
+      "path": "test/language/expressions/strict-does-not-equals/S11.9.5_A2.1_T3.js",
+      "negative": null
+    },
+    {
+      "path": "test/language/expressions/strict-equals/S11.9.4_A8_T1.js",
+      "negative": null
+    },
+    {
+      "path": "test/language/expressions/subtraction/S11.6.2_A3_T2.3.js",
+      "negative": null
+    },
+    {
+      "path": "test/language/expressions/super/prop-expr-getsuperbase-before-topropertykey-putvalue-increment.js",
+      "negative": null
+    },
+    {
+      "path": "test/language/expressions/tagged-template/cache-differing-string-count.js",
+      "negative": null
+    },
+    {
+      "path": "test/language/expressions/template-literal/middle-list-many-expr-abrupt.js",
+      "negative": null
+    },
+    {
+      "path": "test/language/expressions/this/S11.1.1_A4.2.js",
+      "negative": null
+    },
+    {
+      "path": "test/language/expressions/typeof/get-value-ref-err.js",
+      "negative": null
+    },
+    {
+      "path": "test/language/expressions/unary-minus/S11.4.7_A3_T1.js",
+      "negative": null
+    },
+    {
+      "path": "test/language/expressions/unary-plus/S9.3_A3_T2.js",
+      "negative": null
+    },
+    {
+      "path": "test/language/expressions/unsigned-right-shift/S11.7.3_A3_T1.4.js",
+      "negative": null
+    },
+    {
+      "path": "test/language/expressions/void/S11.4.2_A4_T5.js",
+      "negative": null
+    },
+    {
+      "path": "test/language/function-code/10.4.3-1-57gs.js",
+      "negative": null
+    },
+    {
+      "path": "test/language/statements/async-function/let-newline-await-in-async-function.js",
+      "negative": {
+        "phase": "parse",
+        "type": "SyntaxError"
+      }
+    },
+    {
+      "path": "test/language/statements/block/S12.1_A5.js",
+      "negative": null
+    },
+    {
+      "path": "test/language/statements/break/S12.8_A1_T1.js",
+      "negative": {
+        "phase": "parse",
+        "type": "SyntaxError"
+      }
+    },
+    {
+      "path": "test/language/statements/class/subclass/derived-class-return-override-finally-super.js",
+      "negative": null
+    },
+    {
+      "path": "test/language/statements/const/syntax/block-scope-syntax-const-declarations-without-initialiser.js",
+      "negative": {
+        "phase": "parse",
+        "type": "SyntaxError"
+      }
+    },
+    {
+      "path": "test/language/statements/continue/S12.7_A1_T2.js",
+      "negative": {
+        "phase": "parse",
+        "type": "SyntaxError"
+      }
+    },
+    {
+      "path": "test/language/statements/debugger/expression.js",
+      "negative": {
+        "phase": "parse",
+        "type": "SyntaxError"
+      }
+    },
+    {
+      "path": "test/language/statements/do-while/S12.6.1_A6_T5.js",
+      "negative": {
+        "phase": "parse",
+        "type": "SyntaxError"
+      }
+    },
+    {
+      "path": "test/language/statements/empty/S12.3_A1.js",
+      "negative": null
+    },
+    {
+      "path": "test/language/statements/expression/S12.4_A1.js",
+      "negative": {
+        "phase": "parse",
+        "type": "SyntaxError"
+      }
+    },
+    {
+      "path": "test/language/statements/for/12.6.3_2-3-a-ii-17.js",
+      "negative": null
+    },
+    {
+      "path": "test/language/statements/for-in/labelled-fn-stmt-lhs.js",
+      "negative": {
+        "phase": "parse",
+        "type": "SyntaxError"
+      }
+    },
+    {
+      "path": "test/language/statements/for-of/dstr/let-ary-ptrn-init-err.js",
+      "negative": {
+        "phase": "parse",
+        "type": "SyntaxError"
+      }
+    },
+    {
+      "path": "test/language/statements/function/13.2-17-s.js",
+      "negative": null
+    },
+    {
+      "path": "test/language/statements/if/S12.5_A11.js",
+      "negative": {
+        "phase": "parse",
+        "type": "SyntaxError"
+      }
+    },
+    {
+      "path": "test/language/statements/labeled/cptn-nrml.js",
+      "negative": null
+    },
+    {
+      "path": "test/language/statements/let/global-closure-get-before-initialization.js",
+      "negative": null
+    },
+    {
+      "path": "test/language/statements/return/S12.9_A1_T8.js",
+      "negative": {
+        "phase": "parse",
+        "type": "SyntaxError"
+      }
+    },
+    {
+      "path": "test/language/statements/switch/syntax/redeclaration/let-name-redeclaration-attempt-with-const.js",
+      "negative": {
+        "phase": "parse",
+        "type": "SyntaxError"
+      }
+    },
+    {
+      "path": "test/language/statements/throw/S12.13_A1.js",
+      "negative": null
+    },
+    {
+      "path": "test/language/statements/try/cptn-finally-from-catch.js",
+      "negative": null
+    },
+    {
+      "path": "test/language/statements/variable/12.2.1-21-s.js",
+      "negative": null
+    },
+    {
+      "path": "test/language/statements/while/decl-const.js",
+      "negative": {
+        "phase": "parse",
+        "type": "SyntaxError"
+      }
+    },
+    {
+      "path": "test/language/statements/with/labelled-fn-stmt.js",
+      "negative": {
+        "phase": "parse",
+        "type": "SyntaxError"
+      }
+    },
+    {
+      "path": "test/language/types/boolean/S8.3_A2.1.js",
+      "negative": {
+        "phase": "parse",
+        "type": "SyntaxError"
+      }
+    },
+    {
+      "path": "test/language/types/list/S8.8_A2_T2.js",
+      "negative": null
+    },
+    {
+      "path": "test/language/types/null/S8.2_A2.js",
+      "negative": {
+        "phase": "parse",
+        "type": "SyntaxError"
+      }
+    },
+    {
+      "path": "test/language/types/number/S8.5_A14_T1.js",
+      "negative": null
+    },
+    {
+      "path": "test/language/types/object/S8.6.2_A5_T3.js",
+      "negative": null
+    },
+    {
+      "path": "test/language/types/reference/S8.7.2_A1_T1.js",
+      "negative": {
+        "phase": "parse",
+        "type": "SyntaxError"
+      }
+    },
+    {
+      "path": "test/language/types/string/S8.4_A7.1.js",
+      "negative": null
+    },
+    {
+      "path": "test/language/types/undefined/S8.1_A4.js",
+      "negative": null
+    },
+    {
+      "path": "test/built-ins/Array/prototype/lastIndexOf/15.4.4.15-4-2.js",
+      "negative": null
+    },
+    {
+      "path": "test/built-ins/Map/map-no-iterable.js",
+      "negative": null
+    },
+    {
+      "path": "test/built-ins/Map/prototype/has/does-not-have-mapdata-internal-slot.js",
+      "negative": null
+    },
+    {
+      "path": "test/built-ins/Math/abs/S15.8.2.1_A2.js",
+      "negative": null
+    },
+    {
+      "path": "test/built-ins/Math/acos/S15.8.2.2_A1.js",
+      "negative": null
+    },
+    {
+      "path": "test/built-ins/Math/acosh/arg-is-one.js",
+      "negative": null
+    },
+    {
+      "path": "test/built-ins/Math/asin/S15.8.2.3_A4.js",
+      "negative": null
+    },
+    {
+      "path": "test/built-ins/Math/atan/S15.8.2.4_A1.js",
+      "negative": null
+    },
+    {
+      "path": "test/built-ins/Math/atan2/S15.8.2.5_A4.js",
+      "negative": null
+    },
+    {
+      "path": "test/built-ins/Math/ceil/S15.8.2.6_A5.js",
+      "negative": null
+    },
+    {
+      "path": "test/built-ins/Math/clz32/Math.clz32_2.js",
+      "negative": null
+    },
+    {
+      "path": "test/built-ins/Math/cos/S15.8.2.7_A3.js",
+      "negative": null
+    },
+    {
+      "path": "test/built-ins/Math/exp/S15.8.2.8_A4.js",
+      "negative": null
+    },
+    {
+      "path": "test/built-ins/Math/floor/S15.8.2.9_A6.js",
+      "negative": null
+    },
+    {
+      "path": "test/built-ins/Math/fround/Math.fround_NaN.js",
+      "negative": null
+    },
+    {
+      "path": "test/built-ins/Math/hypot/Math.hypot_ToNumberErr.js",
+      "negative": null
+    },
+    {
+      "path": "test/built-ins/Math/log/S15.8.2.10_A3.js",
+      "negative": null
+    },
+    {
+      "path": "test/built-ins/Math/max/zeros.js",
+      "negative": null
+    },
+    {
+      "path": "test/built-ins/Math/min/15.8.2.12-1.js",
+      "negative": null
+    },
+    {
+      "path": "test/built-ins/Math/pow/applying-the-exp-operator_A6.js",
+      "negative": null
+    },
+    {
+      "path": "test/built-ins/Math/round/S15.8.2.15_A6.js",
+      "negative": null
+    },
+    {
+      "path": "test/built-ins/Math/sin/zero.js",
+      "negative": null
+    },
+    {
+      "path": "test/built-ins/Math/sqrt/S15.8.2.17_A1.js",
+      "negative": null
+    },
+    {
+      "path": "test/built-ins/Math/tan/S15.8.2.18_A1.js",
+      "negative": null
+    },
+    {
+      "path": "test/built-ins/Math/trunc/Math.trunc_NaN.js",
+      "negative": null
+    },
+    {
+      "path": "test/built-ins/Object/keys/15.2.3.14-2-1.js",
+      "negative": null
+    },
+    {
+      "path": "test/built-ins/Set/set-does-not-throw-when-add-is-not-callable.js",
+      "negative": null
+    },
+    {
+      "path": "test/built-ins/Set/prototype/values/does-not-have-setdata-internal-slot-array.js",
+      "negative": null
+    },
+    {
+      "path": "test/built-ins/String/prototype/toLocaleUpperCase/S15.5.4.19_A1_T11.js",
+      "negative": null
+    },
+    {
+      "path": "test/language/block-scope/leave/x-before-continue.js",
+      "negative": null
+    },
+    {
+      "path": "test/language/block-scope/return-from/block-const.js",
+      "negative": null
+    },
+    {
+      "path": "test/language/block-scope/shadowing/dynamic-lookup-in-and-through-block-contexts.js",
+      "negative": null
+    },
+    {
+      "path": "test/language/block-scope/syntax/redeclaration/function-name-redeclaration-attempt-with-class.js",
+      "negative": {
+        "phase": "parse",
+        "type": "SyntaxError"
+      }
+    },
+    {
+      "path": "test/language/expressions/addition/S11.6.1_A3.2_T2.3.js",
+      "negative": null
+    },
+    {
+      "path": "test/language/expressions/array/11.1.4-0.js",
+      "negative": null
+    },
+    {
+      "path": "test/language/expressions/arrow-function/syntax/arrowparameters-cover-concisebody-assignmentexpression.js",
+      "negative": null
+    },
+    {
+      "path": "test/language/expressions/assignment/member-expr-ident-name-package-escaped.js",
+      "negative": null
+    },
+    {
+      "path": "test/language/expressions/assignmenttargettype/direct-shortcircuitexpression-question-assignmentexpression-else-assignmentexpression-2.js",
+      "negative": {
+        "phase": "parse",
+        "type": "SyntaxError"
+      }
+    },
+    {
+      "path": "test/language/expressions/async-arrow-function/rest-params-trailing-comma-early-error.js",
+      "negative": {
+        "phase": "parse",
+        "type": "SyntaxError"
+      }
+    },
+    {
+      "path": "test/language/expressions/async-function/early-errors-expression-NSPL-with-USD.js",
+      "negative": {
+        "phase": "parse",
+        "type": "SyntaxError"
+      }
+    },
+    {
+      "path": "test/language/expressions/await/no-operand.js",
+      "negative": {
+        "phase": "parse",
+        "type": "SyntaxError"
+      }
+    },
+    {
+      "path": "test/language/expressions/bitwise-and/S11.10.1_A2.3_T1.js",
+      "negative": null
+    },
+    {
+      "path": "test/language/expressions/bitwise-not/S11.4.8_A3_T4.js",
+      "negative": null
+    },
+    {
+      "path": "test/language/expressions/bitwise-or/S11.10.3_A3_T1.5.js",
+      "negative": null
+    },
+    {
+      "path": "test/language/expressions/bitwise-xor/S11.10.2_A3_T1.1.js",
+      "negative": null
+    },
+    {
+      "path": "test/language/expressions/call/scope-var-open.js",
+      "negative": null
+    },
+    {
+      "path": "test/language/expressions/class/subclass-builtins/subclass-ReferenceError.js",
+      "negative": null
+    },
+    {
+      "path": "test/language/expressions/comma/S11.14_A1.js",
+      "negative": null
+    },
+    {
+      "path": "test/language/expressions/compound-assignment/S11.13.2_A3.1_T9.js",
+      "negative": null
+    },
+    {
+      "path": "test/language/expressions/concatenation/S9.8_A4_T2.js",
+      "negative": null
+    },
+    {
+      "path": "test/language/expressions/conditional/S11.12_A2.1_T6.js",
+      "negative": null
+    },
+    {
+      "path": "test/language/expressions/delete/S11.4.1_A2.1.js",
+      "negative": null
+    },
+    {
+      "path": "test/language/expressions/division/no-magic-asi-from-block-eval.js",
+      "negative": null
+    },
+    {
+      "path": "test/language/expressions/does-not-equals/S11.9.2_A6.1.js",
+      "negative": null
+    },
+    {
+      "path": "test/language/expressions/equals/S11.9.1_A4.1_T2.js",
+      "negative": null
+    },
+    {
+      "path": "test/language/expressions/function/early-body-super-call.js",
+      "negative": {
+        "phase": "parse",
+        "type": "SyntaxError"
+      }
+    },
+    {
+      "path": "test/language/expressions/greater-than/S11.8.2_A3.2_T1.2.js",
+      "negative": null
+    },
+    {
+      "path": "test/language/expressions/greater-than-or-equal/S11.8.4_A4.1.js",
+      "negative": null
+    },
+    {
+      "path": "test/language/expressions/grouping/S11.1.6_A3_T2.js",
+      "negative": null
+    },
+    {
+      "path": "test/language/expressions/in/S8.12.6_A1.js",
+      "negative": null
+    },
+    {
+      "path": "test/language/expressions/instanceof/prototype-getter-with-object-throws.js",
+      "negative": null
+    },
+    {
+      "path": "test/language/expressions/left-shift/S11.7.1_A3_T2.7.js",
+      "negative": null
+    },
+    {
+      "path": "test/language/expressions/less-than/S11.8.1_A4.11.js",
+      "negative": null
+    },
+    {
+      "path": "test/language/expressions/less-than-or-equal/S11.8.3_A4.5.js",
+      "negative": null
+    },
+    {
+      "path": "test/language/expressions/logical-and/S11.11.1_A1.js",
+      "negative": null
+    },
+    {
+      "path": "test/language/expressions/logical-not/S11.4.9_A3_T2.js",
+      "negative": null
+    },
+    {
+      "path": "test/language/expressions/logical-or/S11.11.2_A1.js",
+      "negative": null
+    },
+    {
+      "path": "test/language/expressions/modulus/S11.5.3_A2.1_T3.js",
+      "negative": null
+    },
+    {
+      "path": "test/language/expressions/multiplication/S11.5.1_A4_T5.js",
+      "negative": null
+    },
+    {
+      "path": "test/language/expressions/new/spread-err-mult-err-unresolvable.js",
+      "negative": null
+    },
+    {
+      "path": "test/language/expressions/new.target/escaped-target.js",
+      "negative": {
+        "phase": "parse",
+        "type": "SyntaxError"
+      }
+    },
+    {
+      "path": "test/language/expressions/object/accessor-name-computed-err-unresolvable.js",
+      "negative": null
+    },
+    {
+      "path": "test/language/expressions/postfix-decrement/line-terminator-carriage-return.js",
+      "negative": {
+        "phase": "parse",
+        "type": "SyntaxError"
+      }
+    },
+    {
+      "path": "test/language/expressions/postfix-increment/S11.3.1_A4_T5.js",
+      "negative": null
+    },
+    {
+      "path": "test/language/expressions/prefix-decrement/S11.4.5_A3_T1.js",
+      "negative": null
+    },
+    {
+      "path": "test/language/expressions/prefix-increment/this.js",
+      "negative": {
+        "phase": "parse",
+        "type": "SyntaxError"
+      }
+    },
+    {
+      "path": "test/language/expressions/property-accessors/S11.2.1_A3_T1.js",
+      "negative": null
+    },
+    {
+      "path": "test/language/expressions/right-shift/S11.7.2_A3_T1.3.js",
+      "negative": null
+    },
+    {
+      "path": "test/language/expressions/strict-does-not-equals/S11.9.5_A6.1.js",
+      "negative": null
+    },
+    {
+      "path": "test/language/expressions/strict-equals/S11.9.4_A2.4_T3.js",
+      "negative": null
+    },
+    {
+      "path": "test/language/expressions/subtraction/S11.6.2_A2.4_T3.js",
+      "negative": null
+    },
+    {
+      "path": "test/language/expressions/super/call-spread-sngl-literal.js",
+      "negative": null
+    },
+    {
+      "path": "test/language/expressions/tagged-template/member-expression-argument-list-evaluation.js",
+      "negative": null
+    },
+    {
+      "path": "test/language/expressions/template-literal/tv-template-character.js",
+      "negative": null
+    },
+    {
+      "path": "test/language/expressions/this/S11.1.1_A1.js",
+      "negative": {
+        "phase": "parse",
+        "type": "SyntaxError"
+      }
+    },
+    {
+      "path": "test/language/expressions/typeof/syntax.js",
+      "negative": null
+    },
+    {
+      "path": "test/language/expressions/unary-minus/S11.4.7_A2.1_T2.js",
+      "negative": null
+    },
+    {
+      "path": "test/language/expressions/unary-plus/S9.3_A1_T2.js",
+      "negative": null
+    },
+    {
+      "path": "test/language/expressions/unsigned-right-shift/S11.7.3_A3_T1.5.js",
+      "negative": null
+    },
+    {
+      "path": "test/language/expressions/void/S11.4.2_A4_T2.js",
+      "negative": null
+    },
+    {
+      "path": "test/language/function-code/10.4.3-1-68gs.js",
+      "negative": null
+    },
+    {
+      "path": "test/language/statements/async-function/early-errors-declaration-body-contains-super-call.js",
+      "negative": {
+        "phase": "parse",
+        "type": "SyntaxError"
+      }
+    },
+    {
+      "path": "test/language/statements/block/12.1-1.js",
+      "negative": {
+        "phase": "parse",
+        "type": "SyntaxError"
+      }
+    },
+    {
+      "path": "test/language/statements/break/S12.8_A3.js",
+      "negative": null
+    },
+    {
+      "path": "test/language/statements/class/subclass/builtin-objects/Map/regular-subclassing.js",
+      "negative": null
+    },
+    {
+      "path": "test/language/statements/const/syntax/const.js",
+      "negative": null
+    },
+    {
+      "path": "test/language/statements/continue/S12.7_A5_T3.js",
+      "negative": {
+        "phase": "parse",
+        "type": "SyntaxError"
+      }
+    },
+    {
+      "path": "test/language/statements/debugger/statement.js",
+      "negative": null
+    },
+    {
+      "path": "test/language/statements/do-while/S12.6.1_A8.js",
+      "negative": null
+    },
+    {
+      "path": "test/language/statements/empty/cptn-value.js",
+      "negative": null
+    },
+    {
+      "path": "test/language/statements/expression/S12.4_A2_T1.js",
+      "negative": null
+    },
+    {
+      "path": "test/language/statements/for/head-let-destructuring.js",
+      "negative": null
+    }
+  ]
+}

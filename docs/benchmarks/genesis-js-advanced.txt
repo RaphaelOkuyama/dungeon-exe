@@ -1,0 +1,56 @@
+
+ RUN  v3.2.7 C:/dev/dungeon-exe
+
+stdout | apps/game/src/endgame/genesisJavaScript.test.ts > Gênesis JavaScript master · seed 7
+GENESIS_JS_EVIDENCE {"mode":"master","seed":7,"approved":false,"ticks":749401,"instructions":194494,"agents":8,"milestones":[{"name":"Origem","reached":true,"tick":2421},{"name":"Automação","reached":true,"tick":230421},{"name":"Economia avançada","reached":true,"tick":600901},{"name":"Guilda","reached":true,"tick":624901},{"name":"Infraestrutura","reached":true,"tick":626901},{"name":"Combate","reached":true,"tick":742901},{"name":"Exploração","reached":false,"tick":null},{"name":"Autonomia","reached":false,"tick":null}],"sustainability":{"window":180000,"start":null,"activeLate":0,"lateDeliveries":0,"lateByRecipe":{},"latePotions":0,"lateTrainingHits":0,"lateTrainingTaken":0,"lateTrainingKills":0,"lateCollects":0,"lateHarvests":0,"lateEnergy":{"produced":0,"consumed":0},"minimumEnergy":null,"latePurchases":0,"coinsAtStart":0,"failures":0,"recovered":0,"sustainable":false},"manual":0,"failed":{"id":"labirinto","tick":749401,"status":"failed","reason":"Gatilho não atingido nessa janela."}}
+
+stdout | apps/game/src/endgame/genesisJavaScript.test.ts > Gênesis JavaScript absolute · seed 7
+GENESIS_JS_EVIDENCE {"mode":"absolute","seed":7,"approved":false,"ticks":749401,"instructions":194494,"agents":8,"milestones":[{"name":"Origem","reached":true,"tick":2421},{"name":"Automação","reached":true,"tick":230421},{"name":"Economia avançada","reached":true,"tick":600901},{"name":"Guilda","reached":true,"tick":624901},{"name":"Infraestrutura","reached":true,"tick":626901},{"name":"Combate","reached":true,"tick":742901},{"name":"Exploração","reached":false,"tick":null},{"name":"Autonomia","reached":false,"tick":null}],"sustainability":{"window":180000,"start":null,"activeLate":0,"lateDeliveries":0,"lateByRecipe":{},"latePotions":0,"lateTrainingHits":0,"lateTrainingTaken":0,"lateTrainingKills":0,"lateCollects":0,"lateHarvests":0,"lateEnergy":{"produced":0,"consumed":0},"minimumEnergy":null,"latePurchases":0,"coinsAtStart":0,"failures":0,"recovered":0,"sustainable":false},"manual":0,"failed":{"id":"labirinto","tick":749401,"status":"failed","reason":"Gatilho não atingido nessa janela."}}
+
+stdout | apps/game/src/endgame/genesisJavaScript.test.ts > Gênesis JavaScript endurance · seed 7
+GENESIS_JS_EVIDENCE {"mode":"endurance","seed":7,"approved":true,"ticks":1397667,"instructions":1570635,"agents":32,"milestones":[{"name":"Origem","reached":true,"tick":2266},{"name":"Automação","reached":true,"tick":254266},{"name":"Economia avançada","reached":true,"tick":670867},{"name":"Guilda","reached":true,"tick":696867},{"name":"Infraestrutura","reached":true,"tick":700867},{"name":"Combate","reached":true,"tick":828867},{"name":"Exploração","reached":true,"tick":838867},{"name":"Autonomia","reached":true,"tick":1397667}],"sustainability":{"window":360000,"start":977667,"activeLate":32,"lateDeliveries":215,"lateByRecipe":{"travel_rations":101,"concentrated_gel":101,"arcane_charge":13},"latePotions":100,"lateTrainingHits":0,"lateTrainingTaken":3600,"lateTrainingKills":0,"lateCollects":9271,"lateHarvests":13,"lateEnergy":{"produced":104,"consumed":101},"minimumEnergy":39,"latePurchases":0,"coinsAtStart":4289,"failures":1,"recovered":1,"sustainable":true},"manual":0}
+
+ ❯ apps/game/src/endgame/genesisJavaScript.test.ts (4 tests | 2 failed | 1 skipped) 13282ms
+   ↓ Gênesis JavaScript specialist · seed 7
+   × Gênesis JavaScript master · seed 7 1729ms
+     → {"mode":"master","seed":7,"approved":false,"ticks":749401,"instructions":194494,"agents":8,"milestones":[{"name":"Origem","reached":true,"tick":2421},{"name":"Automação","reached":true,"tick":230421},{"name":"Economia avançada","reached":true,"tick":600901},{"name":"Guilda","reached":true,"tick":624901},{"name":"Infraestrutura","reached":true,"tick":626901},{"name":"Combate","reached":true,"tick":742901},{"name":"Exploração","reached":false,"tick":null},{"name":"Autonomia","reached":false,"tick":null}],"sustainability":{"window":180000,"start":null,"activeLate":0,"lateDeliveries":0,"lateByRecipe":{},"latePotions":0,"lateTrainingHits":0,"lateTrainingTaken":0,"lateTrainingKills":0,"lateCollects":0,"lateHarvests":0,"lateEnergy":{"produced":0,"consumed":0},"minimumEnergy":null,"latePurchases":0,"coinsAtStart":0,"failures":0,"recovered":0,"sustainable":false},"manual":0,"failed":{"id":"labirinto","tick":749401,"status":"failed","reason":"Gatilho não atingido nessa janela."}}: expected false to be true // Object.is equality
+   × Gênesis JavaScript absolute · seed 7 1451ms
+     → {"mode":"absolute","seed":7,"approved":false,"ticks":749401,"instructions":194494,"agents":8,"milestones":[{"name":"Origem","reached":true,"tick":2421},{"name":"Automação","reached":true,"tick":230421},{"name":"Economia avançada","reached":true,"tick":600901},{"name":"Guilda","reached":true,"tick":624901},{"name":"Infraestrutura","reached":true,"tick":626901},{"name":"Combate","reached":true,"tick":742901},{"name":"Exploração","reached":false,"tick":null},{"name":"Autonomia","reached":false,"tick":null}],"sustainability":{"window":180000,"start":null,"activeLate":0,"lateDeliveries":0,"lateByRecipe":{},"latePotions":0,"lateTrainingHits":0,"lateTrainingTaken":0,"lateTrainingKills":0,"lateCollects":0,"lateHarvests":0,"lateEnergy":{"produced":0,"consumed":0},"minimumEnergy":null,"latePurchases":0,"coinsAtStart":0,"failures":0,"recovered":0,"sustainable":false},"manual":0,"failed":{"id":"labirinto","tick":749401,"status":"failed","reason":"Gatilho não atingido nessa janela."}}: expected false to be true // Object.is equality
+   ✓ Gênesis JavaScript endurance · seed 7  10102ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  apps/game/src/endgame/genesisJavaScript.test.ts > Gênesis JavaScript master · seed 7
+AssertionError: {"mode":"master","seed":7,"approved":false,"ticks":749401,"instructions":194494,"agents":8,"milestones":[{"name":"Origem","reached":true,"tick":2421},{"name":"Automação","reached":true,"tick":230421},{"name":"Economia avançada","reached":true,"tick":600901},{"name":"Guilda","reached":true,"tick":624901},{"name":"Infraestrutura","reached":true,"tick":626901},{"name":"Combate","reached":true,"tick":742901},{"name":"Exploração","reached":false,"tick":null},{"name":"Autonomia","reached":false,"tick":null}],"sustainability":{"window":180000,"start":null,"activeLate":0,"lateDeliveries":0,"lateByRecipe":{},"latePotions":0,"lateTrainingHits":0,"lateTrainingTaken":0,"lateTrainingKills":0,"lateCollects":0,"lateHarvests":0,"lateEnergy":{"produced":0,"consumed":0},"minimumEnergy":null,"latePurchases":0,"coinsAtStart":0,"failures":0,"recovered":0,"sustainable":false},"manual":0,"failed":{"id":"labirinto","tick":749401,"status":"failed","reason":"Gatilho não atingido nessa janela."}}: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ apps/game/src/endgame/genesisJavaScript.test.ts:13:55
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  apps/game/src/endgame/genesisJavaScript.test.ts > Gênesis JavaScript absolute · seed 7
+AssertionError: {"mode":"absolute","seed":7,"approved":false,"ticks":749401,"instructions":194494,"agents":8,"milestones":[{"name":"Origem","reached":true,"tick":2421},{"name":"Automação","reached":true,"tick":230421},{"name":"Economia avançada","reached":true,"tick":600901},{"name":"Guilda","reached":true,"tick":624901},{"name":"Infraestrutura","reached":true,"tick":626901},{"name":"Combate","reached":true,"tick":742901},{"name":"Exploração","reached":false,"tick":null},{"name":"Autonomia","reached":false,"tick":null}],"sustainability":{"window":180000,"start":null,"activeLate":0,"lateDeliveries":0,"lateByRecipe":{},"latePotions":0,"lateTrainingHits":0,"lateTrainingTaken":0,"lateTrainingKills":0,"lateCollects":0,"lateHarvests":0,"lateEnergy":{"produced":0,"consumed":0},"minimumEnergy":null,"latePurchases":0,"coinsAtStart":0,"failures":0,"recovered":0,"sustainable":false},"manual":0,"failed":{"id":"labirinto","tick":749401,"status":"failed","reason":"Gatilho não atingido nessa janela."}}: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ apps/game/src/endgame/genesisJavaScript.test.ts:13:55
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 1 passed | 1 skipped (4)
+   Start at  16:29:54
+   Duration  14.43s (transform 499ms, setup 0ms, collect 827ms, tests 13.28s, environment 0ms, prepare 112ms)
+

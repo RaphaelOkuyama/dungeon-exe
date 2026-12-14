@@ -1,0 +1,20 @@
+
+ RUN  v3.2.7 C:/dev/dungeon-exe
+
+stdout | apps/game/src/education/csharpTuning.test.ts > ajuste de vazão
+AJUSTE 29 / 60 99764
+
+stdout | apps/game/src/education/csharpTuning.test.ts > ajuste de vazão
+AJUSTE 31 / 40 100686
+
+stdout | apps/game/src/education/csharpTuning.test.ts > ajuste de vazão
+AJUSTE 35 / 60 101267
+
+ ✓ apps/game/src/education/csharpTuning.test.ts (1 test) 5955ms
+   ✓ ajuste de vazão  5954ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  08:30:33
+   Duration  7.46s (transform 772ms, setup 0ms, collect 1.18s, tests 5.95s, environment 0ms, prepare 109ms)
+

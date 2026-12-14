@@ -1,0 +1,133 @@
+{
+  "label": "impl07-pre",
+  "engine": "impl04.1",
+  "env": {
+    "node": "v24.13.1",
+    "platform": "win32",
+    "cpus": 16,
+    "rendering": "nenhuma (Session headless, sem Worker, sem Phaser)"
+  },
+  "method": "aquecimento 300 ms + 7 repetições de 600 ms reais; Session real; seed 1; advance(2000) + snapshot() por lote; instruções = passos do interpretador",
+  "results": {
+    "cpu_loop_1x1": {
+      "ticksPerSec": 3839921,
+      "min": 3361683,
+      "max": 3986320,
+      "cvPercent": 7,
+      "instrPerSec": 2559949,
+      "simulatedTicks": 2304000,
+      "realSeconds": 4.2,
+      "heapDeltaKB": 2684
+    },
+    "slime_1x1": {
+      "ticksPerSec": 25249221,
+      "min": 23995239,
+      "max": 27712830,
+      "cvPercent": 4.6,
+      "instrPerSec": 832394,
+      "simulatedTicks": 15150000,
+      "realSeconds": 4.2,
+      "heapDeltaKB": -351
+    },
+    "patrol_3x3": {
+      "ticksPerSec": 9019883,
+      "min": 8174691,
+      "max": 9307684,
+      "cvPercent": 4,
+      "instrPerSec": 579917,
+      "simulatedTicks": 5412000,
+      "realSeconds": 4.2,
+      "heapDeltaKB": -717
+    },
+    "patrol_8x8": {
+      "ticksPerSec": 6409765,
+      "min": 5319504,
+      "max": 7382562,
+      "cvPercent": 10.7,
+      "instrPerSec": 424156,
+      "simulatedTicks": 3846000,
+      "realSeconds": 4.2,
+      "heapDeltaKB": -16624
+    },
+    "collections_8x8": {
+      "ticksPerSec": 1820648,
+      "min": 1746538,
+      "max": 1854287,
+      "cvPercent": 1.9,
+      "instrPerSec": 449827,
+      "simulatedTicks": 1094000,
+      "realSeconds": 4.2,
+      "heapDeltaKB": -7572
+    },
+    "economia_agua_1x1": {
+      "ticksPerSec": 39973902,
+      "min": 39314662,
+      "max": 40154017,
+      "cvPercent": 0.7,
+      "instrPerSec": 740259,
+      "simulatedTicks": 23986000,
+      "realSeconds": 4.2,
+      "heapDeltaKB": 5532
+    },
+    "economia_energia_3x3": {
+      "ticksPerSec": 13281826,
+      "min": 12129256,
+      "max": 13631009,
+      "cvPercent": 4.3,
+      "instrPerSec": 641056,
+      "simulatedTicks": 7970000,
+      "realSeconds": 4.2,
+      "heapDeltaKB": -5470
+    },
+    "economia_criaturas_2x2": {
+      "ticksPerSec": 3982314,
+      "min": 3838891,
+      "max": 4096841,
+      "cvPercent": 2.1,
+      "instrPerSec": 738429,
+      "simulatedTicks": 2390000,
+      "realSeconds": 4.2,
+      "heapDeltaKB": 1519
+    },
+    "treino_slime": {
+      "ticksPerSec": 11333950,
+      "min": 11132668,
+      "max": 12401105,
+      "cvPercent": 3.8,
+      "instrPerSec": 964426,
+      "simulatedTicks": 6802000,
+      "realSeconds": 4.2,
+      "heapDeltaKB": -12085
+    },
+    "habilidades_treino": {
+      "ticksPerSec": 7038931,
+      "min": 6218777,
+      "max": 7257397,
+      "cvPercent": 5.8,
+      "instrPerSec": 697141,
+      "simulatedTicks": 4224000,
+      "realSeconds": 4.2,
+      "heapDeltaKB": -4520
+    },
+    "efeitos_periodicos": {
+      "ticksPerSec": 22780455,
+      "min": 22347966,
+      "max": 23185952,
+      "cvPercent": 1.2,
+      "instrPerSec": 806426,
+      "simulatedTicks": 13670000,
+      "realSeconds": 4.2,
+      "heapDeltaKB": -4773
+    },
+    "crafting_ciclo": {
+      "ticksPerSec": 12452563,
+      "min": 8312731,
+      "max": 12799938,
+      "cvPercent": 12.4,
+      "instrPerSec": 508224,
+      "simulatedTicks": 7472000,
+      "realSeconds": 4.2,
+      "heapDeltaKB": -2152
+    }
+  }
+}

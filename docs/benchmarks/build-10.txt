@@ -1,0 +1,13 @@
+
+> dungeon-exe@0.1.0 build C:\dev\dungeon-exe
+> pnpm --filter @dungeon/game build
+
+
+> @dungeon/game@0.1.0 build C:\dev\dungeon-exe\apps\game
+> tsc -p . && vite build
+
+src/balance/bench10.test.ts(52,43): error TS2341: Property 'hash' is private and only accessible within class 'Session'.
+C:\dev\dungeon-exe\apps\game:
+ ERR_PNPM_RECURSIVE_RUN_FIRST_FAIL  @dungeon/game@0.1.0 build: `tsc -p . && vite build`
+Exit status 2
+ ELIFECYCLE  Command failed with exit code 2.

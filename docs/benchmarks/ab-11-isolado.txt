@@ -1,0 +1,3 @@
+collections_8x8 2221635 2177308 -2%
+economia_criaturas_2x2 8250519 8158962 -1.1%
+crafting_ciclo 18099030 17445736 -3.6%

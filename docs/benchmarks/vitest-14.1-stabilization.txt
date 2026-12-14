@@ -1,0 +1,228 @@
+
+ RUN  v3.2.7 C:/dev/dungeon-exe
+
+ ↓ apps/game/src/runtime/guildJavaScript.prolonged.test.ts (1 test | 1 skipped)
+ ↓ apps/game/src/balance/abyss13.balance.test.ts (0 test)
+ ✓ packages/scripting/src/python-diff.test.ts (59 tests) 5244ms
+ ✓ apps/game/src/runtime/javascriptDeterminism.test.ts (17 tests) 6324ms
+   ✓ matriz de determinismo JavaScript > labirinto: lotes, instrumentação e replay chegam ao mesmo mundo  1951ms
+   ✓ matriz de determinismo JavaScript > cripta: lotes, instrumentação e replay chegam ao mesmo mundo  942ms
+   ✓ matriz de determinismo JavaScript > abismo: lotes, instrumentação e replay chegam ao mesmo mundo  1798ms
+   ✓ matriz de determinismo JavaScript > rush: lotes, instrumentação e replay chegam ao mesmo mundo  321ms
+ ✓ packages/engine/src/challenges/solvability.test.ts (20 tests) 8421ms
+   ✓ resolubilidade (solucionadores internos) > Sokoban master 2 tem solução  1013ms
+   ✓ resolubilidade (solucionadores internos) > Sokoban master 3 tem solução  6034ms
+   ✓ resolubilidade (solucionadores internos) > Sudokus 9×9 (32 e 26 pistas) têm solução única  488ms
+stdout | apps/game/src/endgame/abyss.strategy.test.ts > Abismo classic · seed 11: o script desce 6 andares e extrai
+ABYSS_RUN {"seed":11,"difficulty":"classic","result":"extracted","stage":6,"cleared":6,"coins":147,"mods":[["Névoa profunda","Armadilhas afiadas"]],"deaths":0}
+
+ ✓ apps/game/src/endgame/abyss.strategy.test.ts (2 tests) 3667ms
+   ✓ Abismo classic · seed 11: o script desce 6 andares e extrai  1555ms
+   ✓ especialista em profundidade (E, conhecimentos v2) conclui os 8 andares clássicos da seed 1 e extrai  2111ms
+ ✓ apps/game/src/endgame/abyss.test.ts (7 tests) 2698ms
+   ✓ Abismo: modificadores e elites > todo andar sorteia só combinações compatíveis, e os 12 modificadores aparecem  312ms
+   ✓ Abismo: modificadores e elites > 1000 seeds estruturais: cada andar gera um mapa validado  2357ms
+ ✓ apps/game/src/education/judge.test.ts (58 tests | 1 skipped) 2859ms
+   ✓ Academia e Torre da Computação > aprova a referência do contrato cartografia-criptas  874ms
+   ✓ Academia e Torre da Computação > aprova a referência do contrato cadeia-renovavel  476ms
+   ✓ Academia e Torre da Computação > aprova a referência do contrato desafio-sokoban  460ms
+stdout | apps/game/src/runtime/guildSession.journey.test.ts > forma a Grande Guilda a partir de uma campanha nova
+JOURNEY_08 {"seed":7,"fourAt":179600,"tick":605146,"capacity":32,"activeMembers":32,"techs":["attack","collect","while","enemy_sense","if","movement","arena2","variables","compare","for_range","math","bool_ops","print_tech","resource_sense","time_sense","tile_clear","summon_basic","skeleton","guild_company","lists","guild_reservations","guild_messages","guild_memory","dicts","cost_sense","guild_sync","guild_group","guild_tasks","else_elif","pos_sense","arena3","flow","arena4","tuples","sets","circle","tile_sense","crystal","vitals","catalysts","training_field","encounters","target_sense","position_sense","behavior_sense","threat_sense","numeric_tools","list_tools","dungeon_entry","creature_state","golem","vision","object_sense","mechanisms","vision_range","maze_craft","guild_squad","guild_order","guild_grand"],"produced":{"coins":16901,"jelly":5253,"bones":282,"crystals":231,"cores":44,"energy":0,"runes":0,"water":0,"catalyst":15,"essence":6,"ancient":2},"consumed":{"coins":13431,"jelly":1436,"bones":269,"crystals":146,"cores":30,"energy":0,"runes":0,"water":0,"catalyst":15,"essence":2,"ancient":2}}
+
+stdout | apps/game/src/runtime/guildSession.journey.test.ts > constrói e abastece uma base industrial na mesma jornada legítima de 32 membros
+JOURNEY_08 {"seed":7,"fourAt":179600,"tick":605146,"capacity":32,"activeMembers":32,"techs":["attack","collect","while","enemy_sense","if","movement","arena2","variables","compare","for_range","math","bool_ops","print_tech","resource_sense","time_sense","tile_clear","summon_basic","skeleton","guild_company","lists","guild_reservations","guild_messages","guild_memory","dicts","cost_sense","guild_sync","guild_group","guild_tasks","else_elif","pos_sense","arena3","flow","arena4","tuples","sets","circle","tile_sense","crystal","vitals","catalysts","training_field","encounters","target_sense","position_sense","behavior_sense","threat_sense","numeric_tools","list_tools","dungeon_entry","creature_state","golem","vision","object_sense","mechanisms","vision_range","maze_craft","guild_squad","guild_order","guild_grand"],"produced":{"coins":16901,"jelly":5253,"bones":282,"crystals":231,"cores":44,"energy":0,"runes":0,"water":0,"catalyst":15,"essence":6,"ancient":2},"consumed":{"coins":13431,"jelly":1436,"bones":269,"crystals":146,"cores":30,"energy":0,"runes":0,"water":0,"catalyst":15,"essence":2,"ancient":2}}
+JOURNEY_09 {"seed":7,"tick":1064573,"count":32,"facilities":["Headquarters","Refinery","ArcaneTower","Blacksmith","Alchemist","Warehouse","Market","Treasury","ExpeditionHall"],"gel":9,"completed":12,"market":[{"tick":1060973,"actor":1,"resource":"jelly","count":10,"coins":10,"side":"sell"}]}
+
+ ✓ apps/game/src/runtime/guildSession.journey.test.ts (2 tests) 1382ms
+   ✓ forma a Grande Guilda a partir de uma campanha nova  507ms
+   ✓ constrói e abastece uma base industrial na mesma jornada legítima de 32 membros  874ms
+stdout | apps/game/src/runtime/session.journey13.test.ts > jornada tradicional até o New Game+ > vence Imperador e Hidra, abre o Portal, extrai do Abismo, vence a Arena, compra relíquia e cria o NG+
+JOURNEY13 {"from":"docs/benchmarks/journey-07-world.json","steps":{"Imperador Esqueleto":1265271,"Hidra Ancestral":1268505,"Portal das Três Marcas":1268505,"conhecimentos de endgame":1268505,"extração do Abismo":1555630,"vitória na Arena":1556123,"relíquia":1556123,"New Game+":1556123,"dois slots retomados":1556123},"level":80,"coins":5273,"spent":{"abyss_portal":220,"endgame_combat":260,"trap_disarm":140,"swift1":150,"swift2":400,"print_tech":10},"abyss":{"result":"extracted","cleared":5,"coins":109},"arena":{"result":"victory","cleared":1},"relic":"lantern","plus":{"seed":113,"rules":["scarce_resources","complex_expeditions"]},"objectives":["endgame_portal","endgame_depth5","endgame_extract","endgame_arena","endgame_relic"]}
+
+ ✓ apps/game/src/runtime/session.journey13.test.ts (1 test) 1406ms
+   ✓ jornada tradicional até o New Game+ > vence Imperador e Hidra, abre o Portal, extrai do Abismo, vence a Arena, compra relíquia e cria o NG+  1404ms
+ ✓ apps/game/src/runtime/session.skip.test.ts (21 tests) 1482ms
+ ✓ packages/engine/src/dungeon.test.ts (4 tests) 2002ms
+   ✓ geração de masmorras > seeds geram masmorras válidas (amostra)  431ms
+   ✓ geração de masmorras > 1000 seeds reproduzíveis entre tipos e tamanhos: todas válidas, entrada fora de armadilhas, determinísticas  1553ms
+ ✓ apps/game/src/education/javascript.test.ts (52 tests) 5358ms
+   ✓ aprova a referência JavaScript de 'cartografia-criptas'  2611ms
+   ✓ aprova a referência JavaScript de 'cadeia-renovavel'  823ms
+   ✓ aprova a referência JavaScript de 'desafio-sokoban'  429ms
+   ✓ aprova a referência JavaScript de 'desafio-tetromino'  534ms
+ ✓ apps/game/src/lessons.javascript.test.ts (283 tests) 501ms
+ ✓ apps/game/src/balance/dungeons.balance.test.ts (5 tests | 1 skipped) 712ms
+ ↓ apps/game/src/balance/slimeMelee.balance.test.ts (1 test | 1 skipped)
+ ✓ apps/game/src/runtime/guildSession.test.ts (26 tests) 470ms
+ ✓ apps/game/src/runtime/test262.test.ts (1 test) 763ms
+   ✓ amostra do Test262 mantém os resultados registrados  762ms
+ ✓ apps/game/src/lessons.test.ts (285 tests) 396ms
+ ✓ apps/game/src/balance/bossesJavaScript.balance.test.ts (5 tests | 1 skipped) 459ms
+ ✓ apps/game/src/lab/lab.test.ts (23 tests) 330ms
+ ✓ apps/game/src/persistence/endgame.persist.test.ts (7 tests) 292ms
+ ✓ apps/game/src/balance/selfsuff10.test.ts (3 tests | 2 skipped) 288ms
+ ✓ apps/game/src/challenges/system11.test.ts (26 tests) 361ms
+ ✓ apps/game/src/balance/minotaur.balance.test.ts (3 tests | 1 skipped) 258ms
+ ✓ apps/game/src/balance/encounters.balance.test.ts (6 tests | 1 skipped) 242ms
+ ✓ apps/game/src/balance/boss-final.balance.test.ts (2 tests | 1 skipped) 255ms
+ ✓ apps/game/src/education/sustainability.test.ts (2 tests | 1 skipped) 198ms
+stdout | apps/game/src/endgame/endgame.combat.test.ts > lutas exclusivas do endgame pela API Python (substitui a cobertura comum) > a Arena mestre percorre arcane_pair, arcane_crossfire e arcane_wave; a clássica, arcane_duel
+ARENA classic {"id":1,"mode":"arena","difficulty":"classic","version":1,"seed":2654435766,"actor":1,"started":12,"stage":1,"cleared":1,"damage":42,"dealt":55,"moves":12,"instructions":236,"participants":[1],"supplies":0,"modifiers":["Suprimentos compartilhados"],"relic":null,"ended":789,"result":"victory","coins":50} [ 'arcane_duel' ]
+ARENA master {"id":1,"mode":"arena","difficulty":"master","version":1,"seed":2654435766,"actor":1,"started":12,"stage":3,"cleared":2,"damage":411,"dealt":334,"moves":30,"instructions":1270,"participants":[1],"supplies":3,"modifiers":["Suprimentos compartilhados"],"relic":null,"ended":3741,"result":"defeat","coins":0} [ 'arcane_pair', 'arcane_crossfire', 'arcane_wave' ]
+
+ ✓ apps/game/src/endgame/endgame.combat.test.ts (10 tests) 209ms
+ ✓ apps/game/src/endgame/sandbox.test.ts (3 tests) 191ms
+stdout | apps/game/src/challenges/journey11.test.ts > campanha nova conquista a Coroa, usa escamas e compara estratégias num mundo separado
+JOURNEY11 {"tick":549948,"level":54,"techs":31,"artifacts":["snake_crown","hourglass"],"scales":9,"wins":[{"kind":"sokoban","status":"COMPLETED"},{"kind":"snake","status":"COMPLETED"},{"kind":"circuits","status":"COMPLETED"},{"kind":"towers","status":"COMPLETED"}],"comparison":[{"variant":"Reta","version":"411d31f6","seed":7,"status":"PASSED","metrics":{"challengeScore":1,"challengeWins":0,"instructions":9},"realMs":4.352800000000002},{"variant":"Ciclo","version":"1bbf4cdb","seed":7,"status":"PASSED","metrics":{"challengeScore":16,"challengeWins":1,"instructions":527},"realMs":8.015199999999936},{"variant":"Reta","version":"411d31f6","seed":29,"status":"PASSED","metrics":{"challengeScore":1,"challengeWins":0,"instructions":9},"realMs":2.7288999999999533},{"variant":"Ciclo","version":"1bbf4cdb","seed":29,"status":"PASSED","metrics":{"challengeScore":16,"challengeWins":1,"instructions":646},"realMs":6.720399999999927}]}
+
+ ✓ apps/game/src/challenges/journey11.test.ts (1 test) 152ms
+ ✓ apps/game/src/runtime/operationMatrix.test.ts (12 tests) 165ms
+ ✓ apps/game/src/runtime/javascript.test.ts (8 tests) 259ms
+stdout | apps/game/src/runtime/session.journey-final.test.ts > campanha legítima da implementação 07 > parte de uma campanha nova, vence o Rei, extrai ouro ancestral e reutiliza o mapa
+JOURNEY_FINAL {"seed":7,"steps":{"primeiro ataque":100,"primeira coleta":1600,"automação":13600,"arena 2×2":13600,"ossos":177016,"cristais":232907,"núcleos":340227,"runas":1166613,"equipamentos e consumíveis":1231410,"acesso ao Rei":1231410,"vitória e recompensa do Rei":1232646,"catalisadores":1233146,"essência":1245140,"entrada no labirinto":1245200,"primeiro ouro ancestral":1250266,"retorno com ouro ancestral":1252766,"retorno à produção":1262766,"reuso":1262826},"level":79,"techs":["attack","collect","while","enemy_sense","if","movement","else_elif","arena2","variables","compare","for_range","math","resource_sense","pos_sense","bool_ops","flow","functions","params","time_sense","tile_clear","returns","summon_basic","skeleton","vitals","mana_sense","circle","tile_sense","crystal","equipment","creature_state","crafting","lists","numeric_tools","golem","stat_sense","measure","swap","tuples","catalysts","training_field","skill_basics","rest","skill_support","enemy_analysis","skill_magic","effect_sense","alchemy","item_sense","dicts","gear_upgrade","antidote","encounters","target_sense","position_sense","dodge","charge","behavior_sense","threat_sense","weakness_sense","list_tools","dungeon_entry","sets","vision","object_sense","mechanisms","trap_sense","vision_range","rune","boss_sense","maze_craft"],"items":[{"uid":1,"def":"apprentice_sword","level":0,"ench":[]},{"uid":2,"def":"arcane_staff","level":0,"ench":[]},{"uid":3,"def":"crystal_armor","level":0,"ench":[]},{"uid":4,"def":"runic_shield","level":0,"ench":[]}],"produced":{"coins":11105,"jelly":7358,"bones":240,"crystals":241,"cores":30,"energy":0,"runes":8,"water":0,"catalyst":15,"essence":6,"ancient":2},"consumed":{"coins":7981,"jelly":726,"bones":239,"crystals":157,"cores":10,"energy":0,"runes":3,"water":0,"catalyst":15,"essence":3,"ancient":0},"maze":{"id":"maze-1","gen":3,"seed":3191800254,"completed":1,"evadable":true},"ancient":2,"ms":184}
+
+ ✓ apps/game/src/runtime/session.journey-final.test.ts (1 test) 187ms
+ ✓ apps/game/src/runtime/javascript.diff.test.ts (66 tests) 242ms
+ ✓ apps/game/src/persistence/db.test.ts (25 tests) 115ms
+ ✓ apps/game/src/endgame/endgame.rules.test.ts (12 tests) 101ms
+ ✓ apps/game/src/runtime/session.creatures.test.ts (20 tests) 123ms
+stdout | apps/game/src/runtime/session.journey07.test.ts > progressão legítima até a masmorra > campanha nova → moedas → fecho de dungeon_entry → cripta explorada por código
+JOURNEY07 24 ciclos de farm; tick 171729 passos 900 descobertas 48 objetivos no_waste
+
+ ✓ apps/game/src/runtime/session.journey07.test.ts (1 test) 100ms
+ ✓ apps/game/src/runtime/session.objectives.test.ts (10 tests) 127ms
+ ✓ apps/game/src/runtime/session.dungeon.test.ts (5 tests) 99ms
+ ✓ packages/engine/src/creatures.test.ts (60 tests) 94ms
+ ✓ apps/game/src/persistence/dungeons.persist.test.ts (4 tests) 73ms
+ ✓ packages/engine/src/dungeonMech.test.ts (13 tests) 80ms
+ ✓ apps/game/src/runtime/session.test.ts (8 tests) 79ms
+ ✓ apps/game/src/persistence/encounters.persist.test.ts (5 tests) 78ms
+ ✓ apps/game/src/runtime/base09.test.ts (12 tests) 80ms
+ ✓ apps/game/src/runtime/javascriptCleanup.test.ts (5 tests) 129ms
+ ✓ apps/game/src/endgame/genesis.test.ts (5 tests) 90ms
+ ✓ apps/game/src/education/execution.test.ts (2 tests) 53ms
+ ✓ apps/game/src/runtime/session.journey.test.ts (1 test) 75ms
+ ✓ packages/engine/src/world.test.ts (29 tests) 62ms
+ ✓ apps/game/src/runtime/debugger.test.ts (20 tests) 71ms
+ ✓ apps/game/src/runtime/session.economy.test.ts (13 tests) 57ms
+ ✓ apps/game/src/runtime/runtimeContract.test.ts (6 tests) 64ms
+ ✓ apps/game/src/balance/bosses07.balance.test.ts (2 tests | 1 skipped) 62ms
+stdout | apps/game/src/balance/balance.test.ts > balanceamento por simulação (interpretador e motor reais) > relatório (30 min simulados)
+
+### Resultados em 30 minutos simulados (seed 1)
+
+| Estratégia | Moedas/min | Recursos/min | Ticks | Movimentos | Ataques válidos | Ataques no vazio | Ocioso | Nível | Arena |
+|---|---|---|---|---|---|---|---|---|---|
+| A — Parado na origem | 61.8 | 123.6 | 180000 | 0 | 1855 | 3 | 0% | 39 | 1×1 |
+| B — Condicional com sensores | 58.9 | 117.8 | 180000 | 0 | 1768 | 0 | 0% | 38 | 1×1 |
+| C — Patrulha | 147.5 | 199 | 180000 | 1762 | 1545 | 0 | 0% | 35 | 8×8 |
+| D — Patrulha modular | 139.8 | 188.8 | 180000 | 1689 | 1471 | 0 | 0% | 34 | 8×8 |
+
+| Tempo até (min) | A | B | C | D |
+|---|---|---|---|---|
+| collect | 0.0 | 0.0 | 0.0 | 0.0 |
+| while | 0.1 | 0.1 | 0.1 | 0.1 |
+| enemy_sense | — | 0.3 | 0.3 | 0.3 |
+| if | — | 0.6 | 0.6 | 0.6 |
+| movement | — | — | 0.9 | 0.9 |
+| arena2 | — | — | 1.3 | 1.3 |
+| for_range | — | — | 1.3 | 1.3 |
+| arena3 | — | — | 1.4 | 1.7 |
+| functions | — | — | — | 1.4 |
+| arena4 | — | — | 3.5 | 4.9 |
+| arena5 | — | — | 9.5 | 11.0 |
+| arena8 | — | — | 14.5 | 16.2 |
+
+
+### Resultados em 10 minutos simulados (seed 1)
+
+| Estratégia | Moedas/min | Recursos/min | Ticks | Movimentos | Ataques válidos | Ataques no vazio | Ocioso | Nível | Arena |
+|---|---|---|---|---|---|---|---|---|---|
+| A — Parado na origem | 53.6 | 107.1 | 60000 | 0 | 537 | 3 | 0.1% | 21 | 1×1 |
+| B — Condicional com sensores | 50.4 | 100.7 | 60000 | 0 | 505 | 0 | 0% | 20 | 1×1 |
+| C — Patrulha | 117.6 | 162.1 | 60000 | 507 | 446 | 0 | 0% | 19 | 5×5 |
+| D — Patrulha modular | 105.2 | 145.7 | 60000 | 466 | 406 | 0 | 0% | 18 | 4×4 |
+
+| Tempo até (min) | A | B | C | D |
+|---|---|---|---|---|
+| collect | 0.0 | 0.0 | 0.0 | 0.0 |
+| while | 0.1 | 0.1 | 0.1 | 0.1 |
+| enemy_sense | — | 0.3 | 0.3 | 0.3 |
+| if | — | 0.6 | 0.6 | 0.6 |
+| movement | — | — | 0.9 | 0.9 |
+| arena2 | — | — | 1.3 | 1.3 |
+| for_range | — | — | 1.3 | 1.3 |
+| arena3 | — | — | 1.4 | 1.7 |
+| functions | — | — | — | 1.4 |
+| arena4 | — | — | 3.5 | 4.9 |
+| arena5 | — | — | 9.5 | — |
+| arena8 | — | — | — | — |
+
+
+ ✓ apps/game/src/balance/balance.test.ts (7 tests) 61ms
+ ✓ packages/scripting/src/scripting.test.ts (68 tests) 51ms
+ ✓ apps/game/src/challenges/snake11.test.ts (4 tests) 55ms
+stdout | apps/game/src/runtime/session.journey10.test.ts > campanha nova chega ao depurador, profiler e laboratório só jogando
+JOURNEY10 {"tickAtLab":141600,"techs":14,"level":27}
+
+ ✓ apps/game/src/runtime/session.journey10.test.ts (1 test) 51ms
+ ✓ apps/game/src/endgame/endgame.python.test.ts (3 tests) 48ms
+ ✓ apps/game/src/persistence/tracker.test.ts (6 tests) 60ms
+ ✓ packages/engine/src/dungeonSys.test.ts (6 tests) 45ms
+ ✓ apps/game/src/runtime/session.grid.test.ts (8 tests) 41ms
+ ✓ packages/engine/src/encounter.test.ts (13 tests) 25ms
+ ✓ apps/game/src/runtime/session.training.test.ts (7 tests) 36ms
+ ✓ packages/engine/src/monsters.test.ts (17 tests) 21ms
+ ✓ apps/game/src/runtime/session.encounter.test.ts (6 tests) 28ms
+ ✓ apps/game/src/persistence/library.db.test.ts (2 tests) 23ms
+ ✓ apps/game/src/runtime/adminHost.test.ts (3 tests) 24ms
+ ✓ apps/game/src/runtime/session.crafting.test.ts (2 tests) 20ms
+ ✓ apps/game/src/runtime/session.skills.test.ts (3 tests) 21ms
+ ✓ apps/game/src/lab/matrix11.test.ts (4 tests) 15ms
+ ✓ apps/game/src/runtime/session.hero.test.ts (4 tests) 19ms
+ ✓ apps/game/src/runtime/session.equipment.test.ts (4 tests) 22ms
+ ✓ packages/engine/src/training.test.ts (12 tests) 15ms
+ ✓ packages/engine/src/holy.test.ts (9 tests) 13ms
+ ✓ packages/engine/src/catalyst.test.ts (7 tests) 10ms
+ ✓ packages/engine/src/skills.test.ts (11 tests) 14ms
+ ✓ packages/engine/src/crafting.test.ts (10 tests) 12ms
+ ✓ packages/engine/src/equipment.test.ts (10 tests) 11ms
+ ✓ packages/engine/src/hero.test.ts (13 tests) 9ms
+ ✓ packages/engine/src/energy.test.ts (10 tests) 8ms
+ ✓ packages/engine/src/economy.test.ts (7 tests) 9ms
+ ✓ packages/engine/src/combat.test.ts (6 tests) 4ms
+ ✓ packages/engine/src/chain.test.ts (4 tests) 5ms
+ ✓ apps/game/src/education/returnedValue.test.ts (3 tests) 4ms
+ ↓ apps/game/src/challenges/bench11.test.ts (2 tests | 2 skipped)
+ ↓ apps/game/src/balance/arena13.balance.test.ts (0 test)
+ ↓ apps/game/src/balance/bench.test.ts (1 test | 1 skipped)
+ ↓ apps/game/src/balance/bench07.test.ts (1 test | 1 skipped)
+ ↓ apps/game/src/balance/bench08.test.ts (1 test | 1 skipped)
+ ↓ apps/game/src/balance/bench09.test.ts (1 test | 1 skipped)
+ ↓ apps/game/src/balance/bench10.test.ts (1 test | 1 skipped)
+ ↓ apps/game/src/balance/bench141.test.ts (1 test | 1 skipped)
+ ↓ apps/game/src/balance/creatures.balance.test.ts (1 test | 1 skipped)
+ ↓ apps/game/src/balance/economy.balance.test.ts (1 test | 1 skipped)
+ ↓ apps/game/src/balance/energy.balance.test.ts (1 test | 1 skipped)
+ ✓ packages/engine/src/killedAt.test.ts (6 tests) 84ms
+ ✓ apps/game/src/persistence/library.test.ts (1 test) 2ms
+ ↓ apps/game/src/balance/evasion07.balance.test.ts (1 test | 1 skipped)
+ ↓ apps/game/src/balance/rpg.balance.test.ts (1 test | 1 skipped)
+ ↓ apps/game/src/education/performance.test.ts (1 test | 1 skipped)
+ ↓ apps/game/src/endgame/genesis.refs.test.ts (3 tests | 3 skipped)
+ ↓ apps/game/src/endgame/genesisJavaScript.test.ts (5 tests | 5 skipped)
+ ↓ apps/game/src/runtime/session.journeyJavaScript.test.ts (1 test | 1 skipped)
+ ✓ apps/game/src/challenges/games11.test.ts (30 tests) 45892ms
+   ✓ estratégias de referência (Python real) > Sokoban BFS Expert 1  1315ms
+   ✓ estratégias de referência (Python real) > Sokoban BFS Expert 2  28661ms
+   ✓ estratégias de referência (Python real) > Sokoban BFS Expert 3  7541ms
+   ✓ estratégias de referência (Python real) > Sokoban BFS Expert 4  846ms
+   ✓ estratégias de referência (Python real) > Sudoku backtracking Expert  4984ms
+   ✓ estratégias de referência (Python real) > Xadrez busca por experimento Expert 1  508ms
+   ✓ estratégias de referência (Python real) > Tetraminós heurística de alturas Master  786ms
+
+ Test Files  87 passed | 20 skipped (107)
+      Tests  1576 passed | 35 skipped (1611)
+   Start at  21:23:10
+   Duration  47.44s (transform 2.07s, setup 0ms, collect 26.91s, tests 96.34s, environment 22ms, prepare 12.22s)
+

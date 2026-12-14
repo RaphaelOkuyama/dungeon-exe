@@ -1,0 +1,134 @@
+[
+  {
+    "scenario": "collections_8x8",
+    "results": {
+      "ticksPerSec": 1875595,
+      "min": 1791160,
+      "max": 2067850,
+      "instrPerSec": 463412
+    },
+    "version": "pre",
+    "round": 0
+  },
+  {
+    "scenario": "collections_8x8",
+    "results": {
+      "ticksPerSec": 1982573,
+      "min": 1803781,
+      "max": 2123719,
+      "instrPerSec": 489839
+    },
+    "version": "post",
+    "round": 0
+  },
+  {
+    "scenario": "collections_8x8",
+    "results": {
+      "ticksPerSec": 1988380,
+      "min": 1796067,
+      "max": 2217726,
+      "instrPerSec": 491277
+    },
+    "version": "post",
+    "round": 1
+  },
+  {
+    "scenario": "collections_8x8",
+    "results": {
+      "ticksPerSec": 1906409,
+      "min": 1779662,
+      "max": 2172758,
+      "instrPerSec": 471019
+    },
+    "version": "pre",
+    "round": 1
+  },
+  {
+    "scenario": "collections_8x8",
+    "results": {
+      "ticksPerSec": 2036946,
+      "min": 1886998,
+      "max": 2163425,
+      "instrPerSec": 503277
+    },
+    "version": "pre",
+    "round": 2
+  },
+  {
+    "scenario": "collections_8x8",
+    "results": {
+      "ticksPerSec": 1978891,
+      "min": 1835612,
+      "max": 2113611,
+      "instrPerSec": 488930
+    },
+    "version": "post",
+    "round": 2
+  },
+  {
+    "scenario": "treino_slime",
+    "results": {
+      "ticksPerSec": 16577754,
+      "min": 15667018,
+      "max": 17107532,
+      "instrPerSec": 1409185
+    },
+    "version": "pre",
+    "round": 0
+  },
+  {
+    "scenario": "treino_slime",
+    "results": {
+      "ticksPerSec": 16462749,
+      "min": 15628530,
+      "max": 16900424,
+      "instrPerSec": 1399398
+    },
+    "version": "post",
+    "round": 0
+  },
+  {
+    "scenario": "treino_slime",
+    "results": {
+      "ticksPerSec": 16427092,
+      "min": 15854732,
+      "max": 17074577,
+      "instrPerSec": 1396351
+    },
+    "version": "post",
+    "round": 1
+  },
+  {
+    "scenario": "treino_slime",
+    "results": {
+      "ticksPerSec": 16439428,
+      "min": 15138925,
+      "max": 17068892,
+      "instrPerSec": 1397403
+    },
+    "version": "pre",
+    "round": 1
+  },
+  {
+    "scenario": "treino_slime",
+    "results": {
+      "ticksPerSec": 16627165,
+      "min": 15753072,
+      "max": 16976490,
+      "instrPerSec": 1413397
+    },
+    "version": "pre",
+    "round": 2
+  },
+  {
+    "scenario": "treino_slime",
+    "results": {
+      "ticksPerSec": 16465941,
+      "min": 14539586,
+      "max": 17354433,
+      "instrPerSec": 1399661
+    },
+    "version": "post",
+    "round": 2
+  }
+]

@@ -1,0 +1,71 @@
+
+Running 54 tests using 4 workers
+
+(node:29004) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:26104) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:11084) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:26872) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+BASE09_PAUSE_MS 2.0
+  ok  2 tests\e2e\base09.spec.ts:142:1 › continua a jornada legítima de 32 agentes e compra e vende pelo mercado local (3.2s)
+  ok  4 tests\e2e\base09.spec.ts:181:1 › inspeciona as quinze instalações em uma base avançada (4.0s)
+  ok  5 tests\e2e\creatures.spec.ts:9:1 › esqueleto: invocar, derrotar e coletar ossos (1.3s)
+  ok  3 tests\e2e\base09.spec.ts:83:1 › persiste trabalhos ativos, energia em espera e retoma a saída quando o jogador recolhe (5.8s)
+  ok  6 tests\e2e\creatures.spec.ts:26:1 › cristais: cadeia slime → esqueleto → elemental (1.9s)
+  ok  1 tests\e2e\base09.spec.ts:25:1 › migra, valida terreno, constrói e aprimora o Quartel-general (6.6s)
+  ok  7 tests\e2e\creatures.spec.ts:46:1 › golens: fusão 2×2 com recuperação de falhas rende 8 núcleos (2.9s)
+  ok 11 tests\e2e\creatures.spec.ts:172:1 › invocação falha de verdade: erro pedagógico e nada é cobrado (867ms)
+  ok 10 tests\e2e\creatures.spec.ts:141:1 › ressonância: esqueleto na posição pedida triplica os cristais (1.8s)
+  ok  8 tests\e2e\creatures.spec.ts:75:1 › energia: medir, escolher o maior e ganhar o bônus ×4 (2.9s)
+  -  14 tests\e2e\creatures.spec.ts:262:3 › capturas 03 › galeria
+  ok  9 tests\e2e\creatures.spec.ts:111:1 › runas: ordenar linhas e colunas dispara a reação em cadeia (2.9s)
+  ok 12 tests\e2e\creatures.spec.ts:180:1 › salvar e restaurar: criaturas em materialização e recursos sobrevivem a recarregar (1.7s)
+  -  17 tests\e2e\economy.shots.spec.ts:16:3 › capturas impl04 › galeria
+  -  18 tests\e2e\economy.shots.spec.ts:110:3 › capturas impl04 › galeria 04.1
+  ok 16 tests\e2e\dungeons.spec.ts:64:1 › cavernas: exploração parcial aparece no painel; parar no meio não quebra a sessão (1.4s)
+  ok 13 tests\e2e\creatures.spec.ts:199:1 › progressão legítima: comprar as técnicas novas pela árvore e invocar (2.3s)
+  ok 19 tests\e2e\economy.spec.ts:8:1 › energia: ligar pelo código consome e acelera; painel e melhorias refletem o motor (1.8s)
+  ok 21 tests\e2e\economy.spec.ts:54:1 › salvar e restaurar: energia, modo, reserva e melhorias persistem sem gerar recursos (1.7s)
+  ok 22 tests\e2e\economy.spec.ts:77:1 › água sagrada: aplicar gasta água e o sensor lê a bênção (1.8s)
+  ok 23 tests\e2e\economy.spec.ts:85:1 › catalisador: fabricar consome a receita e rende 3 por fabricação (1.3s)
+  ok 20 tests\e2e\economy.spec.ts:38:1 › reserva: o consumo nunca desce abaixo do mínimo configurado pelo código (3.9s)
+  ok 25 tests\e2e\economy.spec.ts:112:1 › pesquisa por código: unlock() compra pela mesma validação e aparece como adquirido na árvore (1.1s)
+  ok 24 tests\e2e\economy.spec.ts:93:1 › corrupção: o sensor lê o contador acumulado pelo código (1.3s)
+  ok 28 tests\e2e\economy.spec.ts:194:1 › painel: sessão atual em tempo simulado e grafo econômico derivado do catálogo (2.1s)
+  ok 26 tests\e2e\economy.spec.ts:123:1 › água: acúmulo pela fonte, capacidade e bênção persistem ao salvar e recarregar (3.3s)
+  ok 27 tests\e2e\economy.spec.ts:158:1 › corrupção: o 5º uso corrompe, o contador zera e a derrota rende metade do material + essência da tabela (2.8s)
+  ok 30 tests\e2e\encounters.spec.ts:79:1 › chefe bloqueado sem a vitória anterior: enter_encounter() devolve False e nada muda (1.1s)
+  -  32 tests\e2e\final07.spec.ts:68:1 › evidências visuais da estabilização 07
+  ok 31 tests\e2e\final07.spec.ts:35:1 › expedição, editor e arena cabem na área visível em três resoluções (1.2s)
+  ok 29 tests\e2e\encounters.spec.ts:34:1 › encontro por código: vencer a Escaramuça, ver o painel de combate, salvar e recarregar sem duplicar prêmio (3.0s)
+  ok 33 tests\e2e\guild08.spec.ts:24:1 › migra, recruta, executa scripts privados, pausa e restaura a guilda (3.0s)
+  ok 35 tests\e2e\guild08.spec.ts:98:1 › um timeout e um erro preservam a execução do membro que reservou o material (1.5s)
+  ok 34 tests\e2e\guild08.spec.ts:78:1 › mostra reservas, tarefas e espera circular de scripts reais (2.7s)
+  ok 38 tests\e2e\guild08.spec.ts:168:3 › acompanha 8 agentes em 1440×860 (1.5s)
+  ok 37 tests\e2e\guild08.spec.ts:168:3 › acompanha 4 agentes em 1366×768 (1.6s)
+GUILD08_PAUSE_MS 1.6
+GUILD08_SAVE_MS 4.7
+  ok 36 tests\e2e\guild08.spec.ts:120:1 › observa expedições simultâneas e combate no mesmo encontro (3.1s)
+  ok 39 tests\e2e\guild08.spec.ts:168:3 › acompanha 16 agentes em 1920×1080 (1.6s)
+  ok 40 tests\e2e\guild08.spec.ts:168:3 › acompanha 32 agentes em 1366×768 (2.0s)
+  ok 41 tests\e2e\inspect.spec.ts:4:1 › inspeção por clique é somente leitura e respeita os sensores desbloqueados (893ms)
+  -  44 tests\e2e\perf.spec.ts:33:1 › latência de controles com 8×8 a 16x
+  ok 43 tests\e2e\journey.spec.ts:122:1 › passo a passo destaca a linha e erros pedagógicos aparecem (1.0s)
+  ok 46 tests\e2e\programming.spec.ts:255:1 › estruturas de dados na prática, erros pedagógicos e inserção segura do grimório (2.1s)
+  ok 47 tests\e2e\rpg-gear.spec.ts:11:1 › jornada de RPG por código: fabricar, equipar, treinar, habilidades, poção, reciclar, salvar e recarregar (3.0s)
+  ok 48 tests\e2e\rpg-gear.spec.ts:76:1 › progressão: adquirir Sinais vitais e Equipamentos pela árvore e usar equip()/get_equipped() por código (1.7s)
+  ok 42 tests\e2e\journey.spec.ts:30:1 › jornada completa: attack → collect → while → salvar → recarregar (10.5s)
+  -  50 tests\e2e\rpg.shots.spec.ts:16:3 › capturas impl05 › galeria
+  -  51 tests\e2e\rpg.shots.spec.ts:66:3 › capturas impl05 › derrota e recuperação (nível 1)
+  ok 49 tests\e2e\rpg-gear.spec.ts:93:1 › encantamento: peça fabricada, atributo muda, limite de 2, persiste após recarregar (2.4s)
+  ok 52 tests\e2e\rpg.spec.ts:9:1 › campanha antiga migra, o treino roda por código e o painel do personagem mostra o estado real (1.9s)
+  ok 45 tests\e2e\programming.spec.ts:99:1 › jornada 02 em 20 passos: migração v1, árvore, arenas, laços, funções, coleções e persistência (11.9s)
+  ok 53 tests\e2e\rpg.spec.ts:35:1 › derrota: o script ingênuo cai, a campanha continua e a recuperação acontece pelo tempo simulado (5.4s)
+  ok 54 tests\e2e\visual.spec.ts:36:1 › capturas: arenas, árvore, grimório, variáveis (10.7s)
+  ok 15 tests\e2e\dungeons.spec.ts:35:1 › cripta por código: névoa durante a exploração, conclusão, salvar e recarregar mantém o histórico (41.3s)
+
+  7 skipped
+  47 passed (51.3s)

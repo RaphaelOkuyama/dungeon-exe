@@ -1,0 +1,13 @@
+
+ RUN  v3.2.7 C:/dev/dungeon-exe
+
+ ✓ packages/engine/src/killedAt.test.ts (6 tests) 85ms
+ ✓ apps/game/src/runtime/javascript.diff.test.ts (64 tests) 267ms
+ ✓ apps/game/src/runtime/test262.test.ts (1 test) 794ms
+   ✓ amostra do Test262 mantém os resultados registrados  793ms
+
+ Test Files  3 passed (3)
+      Tests  71 passed (71)
+   Start at  21:16:16
+   Duration  2.94s (transform 819ms, setup 0ms, collect 2.19s, tests 1.15s, environment 1ms, prepare 994ms)
+

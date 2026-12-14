@@ -1,0 +1,12 @@
+{
+  "label": "final-04.1",
+  "method": "Chromium headless (Playwright), arena 8×8, patrulha modular, velocidade 16x, 5 pausas",
+  "displayedTicksPerSec": 1599,
+  "pauseLatencyMs": {
+    "min": 52,
+    "max": 73,
+    "all": [52, 73, 55, 65, 66]
+  },
+  "longTasksOver50ms": 0,
+  "longestTaskMs": 0
+}

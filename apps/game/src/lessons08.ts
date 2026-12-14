@@ -1,0 +1,141 @@
+import type { Lesson } from './lessons';
+
+export const LESSONS_08: Lesson[] = [
+  {
+    id: 'guild_company',
+    title: 'Companhia e relógio compartilhado',
+    what: [
+      'Cada aventureiro tem variáveis próprias. A espera de um aventureiro deixa os outros executarem seus scripts.',
+    ],
+    why: 'Separe as responsabilidades de produção sem somar o tempo de trabalho dos dois scripts.',
+    syntax: 'get_self_id() · get_self_name() · get_adventurers() · get_adventurer_state(id)',
+    params: 'Um ID inteiro nas consultas sobre outro aventureiro.',
+    returns: 'Identidade, nome, lista de IDs ou condição do aventureiro.',
+    example: 'quem = get_self_id()\nwait(100)\nattack()',
+    inGame:
+      'Recrute no painel da guilda. Escolha um script para cada aventureiro e observe o relógio durante as esperas.',
+    realWorld: 'Processos concorrentes podem compartilhar tempo de execução e manter escopos isolados.',
+    mistakes: [{ code: 'get_self_id(1)', why: 'O próprio ID não exige argumentos.' }],
+    relations: ['arena2', 'time_sense'],
+    exercise: 'Faça um aventureiro esperar 100 ticks enquanto o outro ataca e coleta.',
+  },
+  ...(
+    [
+      ['guild_group', 'Grupo', 4, 'guild_company'],
+      ['guild_squad', 'Esquadrão', 8, 'guild_group'],
+      ['guild_order', 'Ordem Arcana', 16, 'guild_squad'],
+      ['guild_grand', 'Grande Guilda', 32, 'guild_order'],
+    ] as const
+  ).map(([id, title, capacity, previous]): Lesson => ({
+    id,
+    title,
+    what: [`A guilda pode ter até ${capacity} aventureiros.`],
+    why: 'Agentes extras podem ocupar setores diferentes e evitar disputar o mesmo espólio.',
+    syntax: 'get_adventurers()',
+    params: 'Nenhum.',
+    returns: 'IDs recrutados, em ordem de recrutamento.',
+    example: 'equipe = get_adventurers()',
+    inGame:
+      'O limite da guilda aumenta quando o conhecimento é adquirido. Cada recrutamento tem custo próprio.',
+    realWorld:
+      'Capacidade é o limite de trabalho disponível. A produtividade depende da divisão das tarefas.',
+    mistakes: [{ code: 'get_adventurers(1)', why: 'A listagem não precisa de um ID.' }],
+    relations: [previous],
+    exercise: 'Compare dois scripts na mesma célula com os mesmos scripts em setores diferentes.',
+  })),
+  ...(
+    [
+      [
+        'guild_reservations',
+        'Reservas de estoque',
+        'guild_company',
+        'reserve_resource(Resource.Gelatin, 2, 300)',
+        'reserve_resource(Resource.Gelatin, -2)',
+        'O saldo total inclui o estoque reservado. O saldo disponível mostra quanto ainda pode ser prometido.',
+        'Reserve gelatina e compare a leitura de saldo disponível antes e depois da reserva.',
+      ],
+      [
+        'guild_messages',
+        'Mensagens e timeouts',
+        'guild_company',
+        'send_message(1, "pronto")\nwait_message(10)',
+        'send_message(0, "pronto")',
+        'A mensagem é copiada para a caixa de entrada. A espera tem prazo e permite que outros scripts avancem.',
+        'Faça dois aventureiros trocarem uma confirmação. Depois interrompa o remetente para observar o timeout.',
+      ],
+      [
+        'guild_memory',
+        'Estado compartilhado e atomicidade',
+        'guild_messages',
+        'shared_set("lotes", 0)\natomic_add("lotes", 1)',
+        'atomic_add("lotes", "um")',
+        'Ler, somar e escrever em chamadas distintas pode perder uma atualização. atomic_add atualiza em uma única chamada.',
+        'Conte lotes com dois produtores e compare leitura seguida de escrita com atomic_add.',
+      ],
+      [
+        'guild_sync',
+        'Exclusão mútua, semáforos e deadlocks',
+        'guild_memory',
+        'acquire_lock("oficina", 100)\nrelease_lock("oficina")',
+        'acquire_semaphore("oficina", 100, 0)',
+        'Um lock tem uma permissão. Um semáforo admite um grupo limitado. Dois agentes esperando locks um do outro entram em espera circular.',
+        'Adquira duas travas em ordem oposta, observe o prazo e repita com a mesma ordem nos dois scripts.',
+      ],
+      [
+        'guild_tasks',
+        'Produtor, consumidor e reatribuição',
+        'guild_sync',
+        'enqueue_task("oficina", "preparar")\nclaim_task("oficina")',
+        'complete_task(-1)',
+        'Uma tarefa pertence a um trabalhador por vez. O prazo devolve uma tarefa incompleta à fila. Os efeitos que o script já aplicou continuam no mundo.',
+        'Interrompa quem reivindicou uma tarefa e deixe outro aventureiro tentar novamente. Use um marcador para evitar repetir efeitos.',
+      ],
+      [
+        'guild_sectors',
+        'Divisão de setores',
+        'guild_company',
+        'reserve_tile(0, 0, 100)\nrelease_tile(0, 0)',
+        'reserve_tile(-1, 0, 100)',
+        'Quem reserva uma célula pode trabalhar nela até liberar a reserva ou até o prazo vencer.',
+        'Recrute dois aventureiros e use uma reserva para evitar que ambos trabalhem na mesma célula.',
+      ],
+      [
+        'guild_party',
+        'Combate em equipe',
+        'guild_group',
+        'join_ally_encounter(1)\naliados = get_allies()',
+        'join_ally_encounter(0)',
+        'A equipe enfrenta os mesmos inimigos. Cada participante tem posição, vida e mana próprias.',
+        'Faça o líder entrar em um encontro e use uma mensagem para indicar que é hora de seus aliados entrarem.',
+      ],
+      [
+        'guild_aid',
+        'Cura de aliados',
+        'guild_party',
+        'heal_ally(1)',
+        'heal_ally(-1)',
+        'Cura funciona a até duas células do aliado, no mesmo encontro, com o mesmo custo de mana e recarga de Skill.Heal.',
+        'Programe um aventureiro para se aproximar do líder e curá-lo após um pedido de ajuda.',
+      ],
+    ] as const
+  ).map(([id, title, previous, example, bad, what, exercise]): Lesson => ({
+    id,
+    title,
+    what: [what],
+    why: 'Coordena scripts que compartilham o relógio e o estoque da campanha.',
+    syntax: example,
+    params: 'IDs, nomes, valores ou prazos conforme a função.',
+    returns: 'Resultado da operação. Consulte a API para distinguir sucesso, falha e espera vencida.',
+    example,
+    inGame: exercise,
+    realWorld: what,
+    exercise,
+    mistakes: [
+      {
+        code: bad,
+        why: 'Identificadores, quantidades e capacidades devem estar dentro dos limites da operação.',
+      },
+    ],
+    relations: [previous],
+  })),
+];

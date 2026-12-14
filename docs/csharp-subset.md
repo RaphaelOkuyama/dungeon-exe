@@ -1,0 +1,46 @@
+# Subconjunto C# da 14.3
+
+Referência: C# 12 com .NET SDK 8.0.428. O runtime do jogo é próprio (`csharp-2`, custos `csharp-ast-1`). Todo recurso válido em C# que o perfil não implementa é recusado antes da primeira ação, com diagnóstico `unsupported`. Código inválido recebe diagnóstico `syntax` ou `unknown-name`.
+
+## Disponível
+
+| Área                  | Recursos                                                                                                                                                                                                                                                                                |
+| --------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Programa              | Instruções de nível superior, `static class Program` com `Main`, `using System`, `System.Collections.Generic` e `using static Dungeon.Game`.                                                                                                                                            |
+| Valores               | `sbyte`, `byte`, `short`, `ushort`, `int`, `uint`, `long`, `ulong`, `char`, `float`, `double`, `bool`, `string`, `object`, `T?`. Literais decimais, hexadecimais e binários com separador `_`.                                                                                          |
+| Variáveis             | `var`, `const` com expressão constante, `readonly`, atribuição definitiva por fluxo.                                                                                                                                                                                                    |
+| Operadores            | Aritméticos, bit a bit, deslocamentos com `>>>`, lógicos com curto-circuito, condicional, `??`, `??=`, `?.`, `?[ ]`, `is`, `is not`, `as`, `typeof`, `default`, `checked`, `unchecked`. Operadores elevados em `T?`.                                                                    |
+| Controle              | `if`, `switch` com constantes, texto e enums, `for`, `foreach`, `while`, `do`, `break`, `continue`, `return`.                                                                                                                                                                           |
+| Exceções              | `try`, `catch` por tipo, `when`, `finally`, `throw`, relançamento, `InnerException`, exceções do jogador derivadas de `Exception`.                                                                                                                                                      |
+| Métodos               | Sobrecarga, recursão, corpo com `=>`, `ref`, `out`, `in`, `out var`, descarte `_`, funções locais com captura, métodos genéricos com inferência.                                                                                                                                        |
+| Tipos do jogador      | `class`, `struct`, `interface`, `enum` com valores, `delegate`, herança, `abstract`, `virtual`, `override`, `sealed`, `new`, `static`, `public`, `protected`, `private`, `internal`. Construtores encadeados por `this(...)` e `base(...)`, construtor static, inicializador de objeto. |
+| Propriedades          | Automáticas, calculadas, com corpo, `private set`, `init`, virtuais, abstratas e exigidas por interface.                                                                                                                                                                                |
+| Operadores do jogador | Binários, comparações em pares, unários `-`, `+`, `!`, `~` e a atribuição composta correspondente.                                                                                                                                                                                      |
+| Genéricos             | Classes, structs, interfaces, delegates e métodos, com restrições `class`, `struct`, `new()`, classe base e interface. Reificados por instância: campos static, `typeof(T)` e `default(T)` são próprios de cada tipo fechado.                                                           |
+| Delegates             | `Func`, `Action`, `Predicate`, `Comparison`, `delegate` declarado, lambdas de expressão e de bloco, grupos de métodos, `Invoke`.                                                                                                                                                        |
+| Texto                 | Interpolação `$"{valor}"`, `Length`, índice, `Substring`, `IndexOf`, `Contains`, `StartsWith`, `EndsWith`, `Replace`, `Split`, `Trim`, `PadLeft`, `PadRight`, `ToUpper`, `ToLower`, `ToCharArray`, `CompareTo`, `string.Join`, `string.IsNullOrEmpty`, `string.IsNullOrWhiteSpace`.     |
+| Números               | `Parse` e `TryParse` de `int`, `uint`, `long`, `ulong` e `double`. `Math.Abs`, `Min`, `Max`, `Sqrt`, `Pow`, `Floor`, `Ceiling`, `Truncate`, `Round`, `Sign`, `Clamp`.                                                                                                                   |
+| Arrays                | Unidimensionais, irregulares e retangulares, com inicializadores, `Length`, `Rank`, `GetLength`, `Array.Sort`, `Reverse`, `IndexOf` e `Fill`.                                                                                                                                           |
+| Coleções              | `List`, `Dictionary`, `HashSet`, `Queue`, `Stack`, `PriorityQueue`, inicializadores, cópia pelo construtor, `KeyValuePair`, `Keys`, `Values`, `IEnumerable<T>` como parâmetro.                                                                                                          |
+| Comparadores          | `IComparable<T>`, `IEquatable<T>`, `IComparer<T>`, `Comparison<T>` e `Comparer<T>.Create`.                                                                                                                                                                                              |
+
+## Fora do perfil
+
+| Recurso                                                                   | Motivo ou alternativa                                                                         |
+| ------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------- |
+| `decimal`                                                                 | Exigiria aritmética própria de 96 bits. Nenhuma operação do jogo usa. Use `long` ou `double`. |
+| Tuplas e desconstrução                                                    | Declare uma `struct`.                                                                         |
+| `switch` como expressão, padrões relacionais e de propriedade             | Use `switch` de instrução ou `if`.                                                            |
+| `throw` como expressão, expressões de coleção `[1, 2]`                    | Use a instrução `throw` e `new[] { 1, 2 }`.                                                   |
+| Textos `@"..."` e `"""..."""`, formatos `{valor:F2}`                      | Use escapes e `Math.Round`.                                                                   |
+| Parâmetros opcionais, nomeados e `params`                                 | Use sobrecarga ou array.                                                                      |
+| Eventos, delegates com mais de um alvo                                    | Guarde os delegates numa `List<Action>`.                                                      |
+| Indexadores do jogador, métodos de extensão, conversões do jogador        | Use métodos comuns.                                                                           |
+| `record`, tipos aninhados, construtores primários, `namespace`, `partial` | Declare tipos no nível do arquivo.                                                            |
+| Função local genérica e método genérico virtual                           | Use método static genérico ou classe genérica.                                                |
+| `override` de `Equals` e `GetHashCode`                                    | Structs comparam por campos. Para classes, use `IEquatable<T>` ou um método próprio.          |
+| LINQ                                                                      | `FindAll`, `Exists`, `RemoveAll`, `Sort` e `foreach` cobrem os contratos.                     |
+| Iteradores com `yield`, `async`, `lock`, `goto`                           | O agendador do jogo já suspende cada ação.                                                    |
+| `unsafe`, reflexão, P/Invoke, arquivos, rede, processos, threads, CLR     | Proibidos no jogo.                                                                            |
+
+A lista de recusas tem teste: cada programa executa no .NET real e é recusado pelo jogo com `unsupported`. [Casos](../apps/game/src/runtime/csharpCases.ts) · [Tipos](csharp-type-system.md) · [Conformidade](csharp-conformance.md)

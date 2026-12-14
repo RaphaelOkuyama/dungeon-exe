@@ -1,0 +1,79 @@
+[WebServer] (node:2740) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] ../../node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/core/regexes.js (74:0): A comment
+[WebServer] 
+[WebServer] "/** Anchors a pattern source. The interpolation lives here rather than at the call site because
+[WebServer]  * esbuild will not drop a `@__PURE__` call whose own argument interpolates a variable, but it
+[WebServer]  * will drop `anchor(dateSource)`. Keeping it inline pinned `date` into every bundle. */"
+[WebServer] 
+[WebServer] in "../../node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/core/regexes.js" contains an annotation that Rollup cannot interpret due to the position of the comment. The comment will be removed to avoid issues.
+[WebServer] ../../node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/core/util.js (400:0): A comment
+[WebServer] 
+[WebServer] "// Wrapped in a `@__PURE__` IIFE: esbuild never tree-shakes a top-level initializer that contains a member access on `Number`, so the bare object literal survived into every bundle."
+[WebServer] 
+[WebServer] in "../../node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/core/util.js" contains an annotation that Rollup cannot interpret due to the position of the comment. The comment will be removed to avoid issues.
+[WebServer] ../../node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/core/regexes.js (74:0): A comment
+[WebServer] 
+[WebServer] "/** Anchors a pattern source. The interpolation lives here rather than at the call site because
+[WebServer]  * esbuild will not drop a `@__PURE__` call whose own argument interpolates a variable, but it
+[WebServer]  * will drop `anchor(dateSource)`. Keeping it inline pinned `date` into every bundle. */"
+[WebServer] 
+[WebServer] in "../../node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/core/regexes.js" contains an annotation that Rollup cannot interpret due to the position of the comment. The comment will be removed to avoid issues.
+[WebServer] ../../node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/core/util.js (400:0): A comment
+[WebServer] 
+[WebServer] "// Wrapped in a `@__PURE__` IIFE: esbuild never tree-shakes a top-level initializer that contains a member access on `Number`, so the bare object literal survived into every bundle."
+[WebServer] 
+[WebServer] in "../../node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/core/util.js" contains an annotation that Rollup cannot interpret due to the position of the comment. The comment will be removed to avoid issues.
+[WebServer] ../../node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/core/regexes.js (74:0): A comment
+[WebServer] 
+[WebServer] "/** Anchors a pattern source. The interpolation lives here rather than at the call site because
+[WebServer]  * esbuild will not drop a `@__PURE__` call whose own argument interpolates a variable, but it
+[WebServer]  * will drop `anchor(dateSource)`. Keeping it inline pinned `date` into every bundle. */"
+[WebServer] 
+[WebServer] in "../../node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/core/regexes.js" contains an annotation that Rollup cannot interpret due to the position of the comment. The comment will be removed to avoid issues.
+[WebServer] ../../node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/core/util.js (400:0): A comment
+[WebServer] 
+[WebServer] "// Wrapped in a `@__PURE__` IIFE: esbuild never tree-shakes a top-level initializer that contains a member access on `Number`, so the bare object literal survived into every bundle."
+[WebServer] 
+[WebServer] in "../../node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/core/util.js" contains an annotation that Rollup cannot interpret due to the position of the comment. The comment will be removed to avoid issues.
+[WebServer] 
+[WebServer] (!) Some chunks are larger than 4000 kB after minification. Consider:
+[WebServer] - Using dynamic import() to code-split the application
+[WebServer] - Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks
+[WebServer] - Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+[WebServer] (node:27744) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 25 tests using 3 workers
+
+(node:30792) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:17000) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:9688) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok  2 tests\e2e\language14.spec.ts:14:1 › cria um Guerreiro Python e apresenta as sete linguagens planejadas sem controles de seleção (2.2s)
+  ok  1 tests\e2e\creatures.spec.ts:9:1 › esqueleto: invocar, derrotar e coletar ossos (2.6s)
+  ok  5 tests\e2e\creatures.spec.ts:26:1 › cristais: cadeia slime → esqueleto → elemental (1.6s)
+  ok  4 tests\e2e\language14.spec.ts:30:1 › migra um save sem linguagem e bloqueia a restauração de uma revisão incompatível (2.3s)
+  ok  7 tests\e2e\language14.spec.ts:55:1 › recusa manifesto de outra linguagem e abre New Game+ com o mesmo editor (2.8s)
+  ok  6 tests\e2e\creatures.spec.ts:46:1 › golens: fusão 2×2 com recuperação de falhas rende 8 núcleos (3.2s)
+  ok  3 tests\e2e\dev10.spec.ts:39:1 › depurador: breakpoint para antes da linha, mostra variáveis, passos e continuar (7.9s)
+  ok  9 tests\e2e\dev10.spec.ts:77:1 › profiler: linhas quentes no editor e tabela de funções (1.6s)
+  ok  8 tests\e2e\creatures.spec.ts:75:1 › energia: medir, escolher o maior e ganhar o bônus ×4 (3.1s)
+  ok 10 tests\e2e\dev10.spec.ts:89:1 › laboratório: testes, isolamento da campanha, replay fiel e busca (2.3s)
+  ok 11 tests\e2e\creatures.spec.ts:111:1 › runas: ordenar linhas e colunas dispara a reação em cadeia (3.2s)
+  ok 12 tests\e2e\dev10.spec.ts:145:1 › laboratório: cancelar encerra o trabalho sem resultado parcial (2.0s)
+  ok 13 tests\e2e\creatures.spec.ts:141:1 › ressonância: esqueleto na posição pedida triplica os cristais (2.1s)
+  ok 14 tests\e2e\dev10.spec.ts:156:1 › biblioteca: salvar revisões, ver diferenças e restaurar (2.1s)
+  ok 15 tests\e2e\creatures.spec.ts:172:1 › invocação falha de verdade: erro pedagógico e nada é cobrado (1.2s)
+  ok 16 tests\e2e\dev10.spec.ts:181:3 › telas da 10 em 1366×768 (1.7s)
+  ok 17 tests\e2e\creatures.spec.ts:180:1 › salvar e restaurar: criaturas em materialização e recursos sobrevivem a recarregar (2.1s)
+  ok 18 tests\e2e\dev10.spec.ts:181:3 › telas da 10 em 1440×860 (1.8s)
+  ok 20 tests\e2e\dev10.spec.ts:181:3 › telas da 10 em 1920×1080 (1.9s)
+  ok 19 tests\e2e\creatures.spec.ts:199:1 › progressão legítima: comprar as técnicas novas pela árvore e invocar (2.5s)
+  -  22 tests\e2e\creatures.spec.ts:262:3 › capturas 03 › galeria
+  ok 21 tests\e2e\dev10.spec.ts:194:1 › depurador: editar o código invalida os breakpoints até executar de novo (1.4s)
+  ok 23 tests\e2e\dev10.spec.ts:210:1 › campanha: chamar função de laboratório é erro claro; script com test_ roda (1.4s)
+  ok 24 tests\e2e\dev10.spec.ts:225:1 › laboratório: integração com asserções e crescimento medido (2.1s)
+  ok 25 tests\e2e\dev10.spec.ts:251:1 › laboratório: replay inválido é recusado sem executar nada (1.9s)

@@ -1,0 +1,39 @@
+{
+  "from": "docs/benchmarks/journey-07-world.json",
+  "steps": {
+    "Imperador Esqueleto": 1265271,
+    "Hidra Ancestral": 1268505,
+    "Portal das Três Marcas": 1268505,
+    "conhecimentos de endgame": 1268505,
+    "extração do Abismo": 1555630,
+    "vitória na Arena": 1556123,
+    "relíquia": 1556123,
+    "New Game+": 1556123,
+    "dois slots retomados": 1556123
+  },
+  "level": 80,
+  "coins": 5273,
+  "spent": {
+    "abyss_portal": 220,
+    "endgame_combat": 260,
+    "trap_disarm": 140,
+    "swift1": 150,
+    "swift2": 400,
+    "print_tech": 10
+  },
+  "abyss": {
+    "result": "extracted",
+    "cleared": 5,
+    "coins": 109
+  },
+  "arena": {
+    "result": "victory",
+    "cleared": 1
+  },
+  "relic": "lantern",
+  "plus": {
+    "seed": 113,
+    "rules": ["scarce_resources", "complex_expeditions"]
+  },
+  "objectives": ["endgame_portal", "endgame_depth5", "endgame_extract", "endgame_arena", "endgame_relic"]
+}

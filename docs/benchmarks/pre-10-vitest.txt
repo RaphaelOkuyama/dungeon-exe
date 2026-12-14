@@ -1,0 +1,17 @@
+ [2m[90m↓[39m[22m apps/game/src/balance/bench07.test.ts [2m([22m[2m1 test[22m[2m | [22m[33m1 skipped[39m[2m)[22m
+ [2m[90m↓[39m[22m apps/game/src/balance/creatures.balance.test.ts [2m([22m[2m1 test[22m[2m | [22m[33m1 skipped[39m[2m)[22m
+ [2m[90m↓[39m[22m apps/game/src/balance/bench09.test.ts [2m([22m[2m1 test[22m[2m | [22m[33m1 skipped[39m[2m)[22m
+ [2m[90m↓[39m[22m apps/game/src/balance/economy.balance.test.ts [2m([22m[2m1 test[22m[2m | [22m[33m1 skipped[39m[2m)[22m
+ [2m[90m↓[39m[22m apps/game/src/balance/energy.balance.test.ts [2m([22m[2m1 test[22m[2m | [22m[33m1 skipped[39m[2m)[22m
+ [2m[90m↓[39m[22m apps/game/src/balance/bench08.test.ts [2m([22m[2m1 test[22m[2m | [22m[33m1 skipped[39m[2m)[22m
+ [2m[90m↓[39m[22m apps/game/src/balance/rpg.balance.test.ts [2m([22m[2m1 test[22m[2m | [22m[33m1 skipped[39m[2m)[22m
+ [2m[90m↓[39m[22m apps/game/src/balance/evasion07.balance.test.ts [2m([22m[2m1 test[22m[2m | [22m[33m1 skipped[39m[2m)[22m
+ [32m✓[39m packages/scripting/src/python-diff.test.ts [2m([22m[2m59 tests[22m[2m)[22m[33m 4481[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m50 passed[39m[22m[2m | [22m[33m9 skipped[39m[90m (59)[39m
+[2m      Tests [22m [1m[32m824 passed[39m[22m[2m | [22m[33m14 skipped[39m[90m (838)[39m
+[2m   Start at [22m 22:51:45
+[2m   Duration [22m 6.44s[2m (transform 3.63s, setup 0ms, collect 19.27s, tests 16.65s, environment 10ms, prepare 10.77s)[22m
+
+
+[exited with code 0]

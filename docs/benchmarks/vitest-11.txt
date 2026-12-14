@@ -1,0 +1,1087 @@
+
+ RUN  v3.2.7 C:/dev/dungeon-exe
+
+ ✓ packages/scripting/src/python-diff.test.ts > conformidade com Python real (subconjunto suportado) > aritmetica 56ms
+ ✓ packages/scripting/src/python-diff.test.ts > conformidade com Python real (subconjunto suportado) > precedencia 68ms
+ ✓ packages/scripting/src/python-diff.test.ts > conformidade com Python real (subconjunto suportado) > comparacao 50ms
+ ✓ packages/scripting/src/python-diff.test.ts > conformidade com Python real (subconjunto suportado) > booleanos 65ms
+ ✓ packages/engine/src/dungeon.test.ts > geração de masmorras > preserva a árvore clássica e abre ciclos controlados no labirinto corrompido 5ms
+ ✓ packages/engine/src/dungeon.test.ts > geração de masmorras > mesma seed produz o mesmo mapa; seeds diferentes mudam 13ms
+ ✓ packages/engine/src/dungeon.test.ts > geração de masmorras > seeds geram masmorras válidas (amostra) 419ms
+ ✓ packages/engine/src/challenges/solvability.test.ts > resolubilidade (solucionadores internos) > Sokoban apprentice 1 tem solução 1ms
+ ✓ packages/engine/src/challenges/solvability.test.ts > resolubilidade (solucionadores internos) > Sokoban apprentice 2 tem solução 1ms
+ ✓ packages/engine/src/challenges/solvability.test.ts > resolubilidade (solucionadores internos) > Sokoban apprentice 3 tem solução 0ms
+ ✓ packages/engine/src/challenges/solvability.test.ts > resolubilidade (solucionadores internos) > Sokoban apprentice 4 tem solução 1ms
+ ✓ packages/engine/src/challenges/solvability.test.ts > resolubilidade (solucionadores internos) > Sokoban expert 1 tem solução 5ms
+ ✓ packages/engine/src/challenges/solvability.test.ts > resolubilidade (solucionadores internos) > Sokoban expert 2 tem solução 34ms
+ ✓ packages/engine/src/challenges/solvability.test.ts > resolubilidade (solucionadores internos) > Sokoban expert 3 tem solução 16ms
+ ✓ packages/engine/src/challenges/solvability.test.ts > resolubilidade (solucionadores internos) > Sokoban expert 4 tem solução 2ms
+ ✓ packages/engine/src/challenges/solvability.test.ts > resolubilidade (solucionadores internos) > Sokoban master 1 tem solução 288ms
+ ✓ packages/scripting/src/python-diff.test.ts > conformidade com Python real (subconjunto suportado) > curto_circuito 56ms
+ ✓ packages/scripting/src/python-diff.test.ts > conformidade com Python real (subconjunto suportado) > strings 56ms
+ ✓ packages/scripting/src/python-diff.test.ts > conformidade com Python real (subconjunto suportado) > variaveis 49ms
+ ✓ packages/scripting/src/python-diff.test.ts > conformidade com Python real (subconjunto suportado) > condicionais 75ms
+ ✓ packages/scripting/src/python-diff.test.ts > conformidade com Python real (subconjunto suportado) > while_dinamico 49ms
+ ✓ packages/scripting/src/python-diff.test.ts > conformidade com Python real (subconjunto suportado) > range_variantes 99ms
+ ✓ apps/game/src/runtime/session.skip.test.ts > salto de ticks ociosos == tick a tick > slimes (seed 1): lotes 1, 8, 100 e 5000 com e sem salto produzem o mesmo estado 68ms
+ ✓ apps/game/src/runtime/session.skip.test.ts > salto de ticks ociosos == tick a tick > slimes (seed 2): lotes 1, 8, 100 e 5000 com e sem salto produzem o mesmo estado 23ms
+ ✓ apps/game/src/runtime/session.skip.test.ts > salto de ticks ociosos == tick a tick > slimes (seed 3): lotes 1, 8, 100 e 5000 com e sem salto produzem o mesmo estado 17ms
+ ✓ apps/game/src/balance/encounters.balance.test.ts > garantias de balanceamento dos encontros > slime_king: o ingênuo (B) perde e a estratégia H vence no nível 6 com o kit 79ms
+ ✓ apps/game/src/balance/encounters.balance.test.ts > garantias de balanceamento dos encontros > skeleton_emperor: o ingênuo (B) perde e a estratégia H vence no nível 10 com o kit 119ms
+ ✓ apps/game/src/runtime/session.skip.test.ts > salto de ticks ociosos == tick a tick > agua_e_bencao (seed 1): lotes 1, 8, 100 e 5000 com e sem salto produzem o mesmo estado 13ms
+ ✓ apps/game/src/runtime/session.skip.test.ts > salto de ticks ociosos == tick a tick > agua_e_bencao (seed 2): lotes 1, 8, 100 e 5000 com e sem salto produzem o mesmo estado 9ms
+ ✓ apps/game/src/runtime/session.skip.test.ts > salto de ticks ociosos == tick a tick > agua_e_bencao (seed 3): lotes 1, 8, 100 e 5000 com e sem salto produzem o mesmo estado 4ms
+ ✓ apps/game/src/runtime/session.skip.test.ts > salto de ticks ociosos == tick a tick > catalisador (seed 1): lotes 1, 8, 100 e 5000 com e sem salto produzem o mesmo estado 45ms
+ ✓ apps/game/src/runtime/session.skip.test.ts > salto de ticks ociosos == tick a tick > catalisador (seed 2): lotes 1, 8, 100 e 5000 com e sem salto produzem o mesmo estado 80ms
+ ✓ apps/game/src/lessons.test.ts > grimório > há uma página para cada conhecimento e nenhuma sobrando 3ms
+ ✓ apps/game/src/lessons.test.ts > grimório > páginas obrigatórias existem 0ms
+ ✓ apps/game/src/lessons.test.ts > grimório > todos os campos exigidos estão preenchidos e as relações apontam para páginas reais 27ms
+ ✓ apps/game/src/lessons.test.ts > grimório > attack: o exemplo usa só o que já foi liberado e roda sem erro 10ms
+ ✓ apps/game/src/lessons.test.ts > grimório > attack: cada erro comum realmente falha (e não por estar bloqueado) 12ms
+ ✓ apps/game/src/lessons.test.ts > grimório > collect: o exemplo usa só o que já foi liberado e roda sem erro 2ms
+ ✓ apps/game/src/lessons.test.ts > grimório > collect: cada erro comum realmente falha (e não por estar bloqueado) 1ms
+ ✓ apps/game/src/lessons.test.ts > grimório > while: o exemplo usa só o que já foi liberado e roda sem erro 6ms
+ ✓ apps/game/src/lessons.test.ts > grimório > while: cada erro comum realmente falha (e não por estar bloqueado) 56ms
+ ✓ packages/scripting/src/python-diff.test.ts > conformidade com Python real (subconjunto suportado) > break_continue 213ms
+ ✓ apps/game/src/balance/encounters.balance.test.ts > garantias de balanceamento dos encontros > ancient_hydra: o ingênuo (B) perde e a estratégia H vence no nível 6 com o kit 39ms
+ ✓ apps/game/src/balance/encounters.balance.test.ts > garantias de balanceamento dos encontros > parado (A) nunca vence nada, nem encontros simples 90ms
+ ✓ apps/game/src/lab/lab.test.ts > cenários > todos constroem mundos válidos e independentes 119ms
+ ✓ apps/game/src/balance/dungeons.balance.test.ts > garantias de exploração > a estratégia adaptativa (H) conclui Cripta e Cavernas por código (inclui sair pela saída via get_objects) 385ms
+ ✓ apps/game/src/lessons.test.ts > grimório > enemy_sense: o exemplo usa só o que já foi liberado e roda sem erro 24ms
+ ✓ apps/game/src/lessons.test.ts > grimório > enemy_sense: cada erro comum realmente falha (e não por estar bloqueado) 2ms
+ ✓ apps/game/src/lessons.test.ts > grimório > if: o exemplo usa só o que já foi liberado e roda sem erro 4ms
+ ✓ apps/game/src/lessons.test.ts > grimório > if: cada erro comum realmente falha (e não por estar bloqueado) 1ms
+ ✓ apps/game/src/lessons.test.ts > grimório > movement: o exemplo usa só o que já foi liberado e roda sem erro 4ms
+ ✓ apps/game/src/lessons.test.ts > grimório > movement: cada erro comum realmente falha (e não por estar bloqueado) 4ms
+ ✓ apps/game/src/lessons.test.ts > grimório > else_elif: o exemplo usa só o que já foi liberado e roda sem erro 4ms
+ ✓ apps/game/src/lessons.test.ts > grimório > else_elif: cada erro comum realmente falha (e não por estar bloqueado) 1ms
+ ✓ apps/game/src/lessons.test.ts > grimório > arena2: o exemplo usa só o que já foi liberado e roda sem erro 5ms
+ ✓ apps/game/src/lessons.test.ts > grimório > arena2: cada erro comum realmente falha (e não por estar bloqueado) 17ms
+ ✓ apps/game/src/lessons.test.ts > grimório > variables: o exemplo usa só o que já foi liberado e roda sem erro 5ms
+ ✓ apps/game/src/lessons.test.ts > grimório > variables: cada erro comum realmente falha (e não por estar bloqueado) 4ms
+ ✓ apps/game/src/lessons.test.ts > grimório > compare: o exemplo usa só o que já foi liberado e roda sem erro 4ms
+ ✓ apps/game/src/lessons.test.ts > grimório > compare: cada erro comum realmente falha (e não por estar bloqueado) 1ms
+ ✓ apps/game/src/lessons.test.ts > grimório > for_range: o exemplo usa só o que já foi liberado e roda sem erro 1ms
+ ✓ apps/game/src/lessons.test.ts > grimório > for_range: cada erro comum realmente falha (e não por estar bloqueado) 1ms
+ ✓ apps/game/src/lessons.test.ts > grimório > math: o exemplo usa só o que já foi liberado e roda sem erro 1ms
+ ✓ apps/game/src/lessons.test.ts > grimório > math: cada erro comum realmente falha (e não por estar bloqueado) 1ms
+ ✓ apps/game/src/lessons.test.ts > grimório > pos_sense: o exemplo usa só o que já foi liberado e roda sem erro 3ms
+ ✓ apps/game/src/lessons.test.ts > grimório > pos_sense: cada erro comum realmente falha (e não por estar bloqueado) 1ms
+ ✓ apps/game/src/lessons.test.ts > grimório > arena3: o exemplo usa só o que já foi liberado e roda sem erro 1ms
+ ✓ apps/game/src/lessons.test.ts > grimório > arena3: cada erro comum realmente falha (e não por estar bloqueado) 1ms
+ ✓ apps/game/src/lessons.test.ts > grimório > bool_ops: o exemplo usa só o que já foi liberado e roda sem erro 4ms
+ ✓ apps/game/src/lessons.test.ts > grimório > bool_ops: cada erro comum realmente falha (e não por estar bloqueado) 1ms
+ ✓ apps/game/src/lessons.test.ts > grimório > flow: o exemplo usa só o que já foi liberado e roda sem erro 1ms
+ ✓ apps/game/src/lessons.test.ts > grimório > flow: cada erro comum realmente falha (e não por estar bloqueado) 1ms
+ ✓ apps/game/src/lessons.test.ts > grimório > functions: o exemplo usa só o que já foi liberado e roda sem erro 3ms
+ ✓ apps/game/src/lessons.test.ts > grimório > functions: cada erro comum realmente falha (e não por estar bloqueado) 1ms
+ ✓ apps/game/src/lessons.test.ts > grimório > params: o exemplo usa só o que já foi liberado e roda sem erro 1ms
+ ✓ apps/game/src/lessons.test.ts > grimório > params: cada erro comum realmente falha (e não por estar bloqueado) 1ms
+ ✓ apps/game/src/balance/minotaur.balance.test.ts > garantias do Minotauro > inteligente vence e o ingênuo morre (nível 8, peças básicas, sementes de validação) 391ms
+ ✓ apps/game/src/balance/encounters.balance.test.ts > garantias de balanceamento dos encontros > a estratégia H vence todos os encontros comuns no nível 8 com o kit 86ms
+ ↓ apps/game/src/balance/encounters.balance.test.ts > relatório completo (BALANCE=1) > gera docs/balance-06.md
+ ✓ apps/game/src/lab/lab.test.ts > cenários > parâmetros fora dos limites são cortados 2ms
+ ✓ apps/game/src/lab/lab.test.ts > isolamento > laboratório não altera o estado, o RNG nem o save da campanha 59ms
+ ✓ apps/game/src/lab/lab.test.ts > isolamento > recusa copiar a campanha com alguém na masmorra 0ms
+ ✓ apps/game/src/lab/lab.test.ts > isolamento > funções do laboratório não existem na campanha 39ms
+ ✓ apps/game/src/balance/minotaur.balance.test.ts > garantias do Minotauro > a esquiva no aviso funciona: J evita a maioria dos golpes anunciados 55ms
+ ↓ apps/game/src/balance/minotaur.balance.test.ts > relatório do Minotauro (BALANCE=1) > gera docs/balance-07-minotaur.md
+ ✓ apps/game/src/challenges/games11.test.ts > estratégias de referência (Python real) > Sokoban BFS Apprentice 1 43ms
+ ✓ apps/game/src/challenges/games11.test.ts > estratégias de referência (Python real) > Sokoban BFS Apprentice 2 316ms
+ ✓ apps/game/src/lessons.test.ts > grimório > returns: o exemplo usa só o que já foi liberado e roda sem erro 5ms
+ ✓ apps/game/src/lessons.test.ts > grimório > returns: cada erro comum realmente falha (e não por estar bloqueado) 9ms
+ ✓ apps/game/src/lessons.test.ts > grimório > arena4: o exemplo usa só o que já foi liberado e roda sem erro 9ms
+ ✓ apps/game/src/lessons.test.ts > grimório > arena4: cada erro comum realmente falha (e não por estar bloqueado) 10ms
+ ✓ apps/game/src/lessons.test.ts > grimório > lists: o exemplo usa só o que já foi liberado e roda sem erro 18ms
+ ✓ apps/game/src/lessons.test.ts > grimório > lists: cada erro comum realmente falha (e não por estar bloqueado) 3ms
+ ✓ apps/game/src/lessons.test.ts > grimório > tuples: o exemplo usa só o que já foi liberado e roda sem erro 1ms
+ ✓ apps/game/src/lessons.test.ts > grimório > tuples: cada erro comum realmente falha (e não por estar bloqueado) 1ms
+ ✓ apps/game/src/lessons.test.ts > grimório > dicts: o exemplo usa só o que já foi liberado e roda sem erro 1ms
+ ✓ apps/game/src/lessons.test.ts > grimório > dicts: cada erro comum realmente falha (e não por estar bloqueado) 2ms
+ ✓ apps/game/src/lessons.test.ts > grimório > sets: o exemplo usa só o que já foi liberado e roda sem erro 1ms
+ ✓ apps/game/src/lessons.test.ts > grimório > sets: cada erro comum realmente falha (e não por estar bloqueado) 1ms
+ ✓ apps/game/src/lessons.test.ts > grimório > arena5: o exemplo usa só o que já foi liberado e roda sem erro 2ms
+ ✓ apps/game/src/lessons.test.ts > grimório > arena5: cada erro comum realmente falha (e não por estar bloqueado) 1ms
+ ✓ apps/game/src/lessons.test.ts > grimório > arena8: o exemplo usa só o que já foi liberado e roda sem erro 3ms
+ ✓ apps/game/src/lessons.test.ts > grimório > arena8: cada erro comum realmente falha (e não por estar bloqueado) 1ms
+ ✓ apps/game/src/lessons.test.ts > grimório > print_tech: o exemplo usa só o que já foi liberado e roda sem erro 13ms
+ ✓ apps/game/src/lessons.test.ts > grimório > print_tech: cada erro comum realmente falha (e não por estar bloqueado) 1ms
+ ✓ apps/game/src/lessons.test.ts > grimório > resource_sense: o exemplo usa só o que já foi liberado e roda sem erro 1ms
+ ✓ apps/game/src/lessons.test.ts > grimório > resource_sense: cada erro comum realmente falha (e não por estar bloqueado) 1ms
+ ✓ apps/game/src/lessons.test.ts > grimório > time_sense: o exemplo usa só o que já foi liberado e roda sem erro 2ms
+ ✓ apps/game/src/lessons.test.ts > grimório > time_sense: cada erro comum realmente falha (e não por estar bloqueado) 1ms
+ ✓ apps/game/src/lessons.test.ts > grimório > swift1: o exemplo usa só o que já foi liberado e roda sem erro 3ms
+ ✓ apps/game/src/lessons.test.ts > grimório > swift1: cada erro comum realmente falha (e não por estar bloqueado) 4ms
+ ✓ apps/game/src/lessons.test.ts > grimório > swift2: o exemplo usa só o que já foi liberado e roda sem erro 4ms
+ ✓ apps/game/src/lessons.test.ts > grimório > swift2: cada erro comum realmente falha (e não por estar bloqueado) 1ms
+ ✓ apps/game/src/lessons.test.ts > grimório > tile_clear: o exemplo usa só o que já foi liberado e roda sem erro 1ms
+ ✓ apps/game/src/lessons.test.ts > grimório > tile_clear: cada erro comum realmente falha (e não por estar bloqueado) 1ms
+ ✓ apps/game/src/lab/lab.test.ts > testes unitários > descobre test_* e ignora o programa principal 1ms
+ ✓ apps/game/src/lab/lab.test.ts > testes unitários > classifica PASSED, FAILED, ERROR e TIMEOUT 20ms
+ ✓ apps/game/src/lab/lab.test.ts > testes unitários > corrigir a função faz o teste passar (regressão) 16ms
+ ✓ apps/game/src/lab/lab.test.ts > testes unitários > cada teste tem estado próprio (globais não vazam) 5ms
+ ✓ apps/game/src/lab/lab.test.ts > testes unitários > cancelamento 4ms
+ ✓ apps/game/src/lab/lab.test.ts > integração e concorrência > asserções sobre métricas autoritativas 15ms
+ ✓ apps/game/src/lab/lab.test.ts > integração e concorrência > contador: leitura+escrita perde atualizações; atômico não 51ms
+ ✓ packages/scripting/src/python-diff.test.ts > conformidade com Python real (subconjunto suportado) > aninhados 88ms
+ ✓ packages/scripting/src/python-diff.test.ts > conformidade com Python real (subconjunto suportado) > funcoes 163ms
+ ✓ apps/game/src/lessons.test.ts > grimório > summon_basic: o exemplo usa só o que já foi liberado e roda sem erro 1ms
+ ✓ apps/game/src/lessons.test.ts > grimório > summon_basic: cada erro comum realmente falha (e não por estar bloqueado) 2ms
+ ✓ apps/game/src/lessons.test.ts > grimório > skeleton: o exemplo usa só o que já foi liberado e roda sem erro 21ms
+ ✓ apps/game/src/lessons.test.ts > grimório > skeleton: cada erro comum realmente falha (e não por estar bloqueado) 1ms
+ ✓ apps/game/src/lessons.test.ts > grimório > circle: o exemplo usa só o que já foi liberado e roda sem erro 1ms
+ ✓ apps/game/src/lessons.test.ts > grimório > circle: cada erro comum realmente falha (e não por estar bloqueado) 1ms
+ ✓ apps/game/src/lessons.test.ts > grimório > tile_sense: o exemplo usa só o que já foi liberado e roda sem erro 0ms
+ ✓ apps/game/src/lessons.test.ts > grimório > tile_sense: cada erro comum realmente falha (e não por estar bloqueado) 2ms
+ ✓ apps/game/src/lessons.test.ts > grimório > cost_sense: o exemplo usa só o que já foi liberado e roda sem erro 1ms
+ ✓ apps/game/src/lessons.test.ts > grimório > cost_sense: cada erro comum realmente falha (e não por estar bloqueado) 1ms
+ ✓ apps/game/src/lessons.test.ts > grimório > crystal: o exemplo usa só o que já foi liberado e roda sem erro 1ms
+ ✓ apps/game/src/lessons.test.ts > grimório > crystal: cada erro comum realmente falha (e não por estar bloqueado) 1ms
+ ✓ apps/game/src/lessons.test.ts > grimório > creature_state: o exemplo usa só o que já foi liberado e roda sem erro 1ms
+ ✓ apps/game/src/lessons.test.ts > grimório > creature_state: cada erro comum realmente falha (e não por estar bloqueado) 2ms
+ ✓ apps/game/src/lessons.test.ts > grimório > golem: o exemplo usa só o que já foi liberado e roda sem erro 1ms
+ ✓ apps/game/src/lessons.test.ts > grimório > golem: cada erro comum realmente falha (e não por estar bloqueado) 1ms
+ ✓ apps/game/src/lessons.test.ts > grimório > fusion_sense: o exemplo usa só o que já foi liberado e roda sem erro 0ms
+ ✓ apps/game/src/lessons.test.ts > grimório > fusion_sense: cada erro comum realmente falha (e não por estar bloqueado) 1ms
+ ✓ apps/game/src/lessons.test.ts > grimório > measure: o exemplo usa só o que já foi liberado e roda sem erro 0ms
+ ✓ apps/game/src/lessons.test.ts > grimório > measure: cada erro comum realmente falha (e não por estar bloqueado) 1ms
+ ✓ apps/game/src/lessons.test.ts > grimório > measure_adjacent: o exemplo usa só o que já foi liberado e roda sem erro 0ms
+ ✓ apps/game/src/lessons.test.ts > grimório > measure_adjacent: cada erro comum realmente falha (e não por estar bloqueado) 2ms
+ ✓ apps/game/src/lessons.test.ts > grimório > energy: o exemplo usa só o que já foi liberado e roda sem erro 1ms
+ ✓ apps/game/src/lessons.test.ts > grimório > energy: cada erro comum realmente falha (e não por estar bloqueado) 1ms
+ ✓ apps/game/src/lessons.test.ts > grimório > swap: o exemplo usa só o que já foi liberado e roda sem erro 0ms
+ ✓ apps/game/src/lessons.test.ts > grimório > swap: cada erro comum realmente falha (e não por estar bloqueado) 1ms
+ ✓ apps/game/src/lessons.test.ts > grimório > rune: o exemplo usa só o que já foi liberado e roda sem erro 1ms
+ ✓ apps/game/src/lessons.test.ts > grimório > rune: cada erro comum realmente falha (e não por estar bloqueado) 1ms
+ ✓ apps/game/src/lessons.test.ts > grimório > resonance: o exemplo usa só o que já foi liberado e roda sem erro 1ms
+ ✓ apps/game/src/lessons.test.ts > grimório > resonance: cada erro comum realmente falha (e não por estar bloqueado) 1ms
+ ✓ apps/game/src/lessons.test.ts > grimório > energy_control: o exemplo usa só o que já foi liberado e roda sem erro 1ms
+ ✓ apps/game/src/lessons.test.ts > grimório > energy_control: cada erro comum realmente falha (e não por estar bloqueado) 1ms
+ ✓ apps/game/src/lessons.test.ts > grimório > energy_reserve: o exemplo usa só o que já foi liberado e roda sem erro 0ms
+ ✓ apps/game/src/lessons.test.ts > grimório > energy_reserve: cada erro comum realmente falha (e não por estar bloqueado) 1ms
+ ✓ apps/game/src/lessons.test.ts > grimório > econ_stats: o exemplo usa só o que já foi liberado e roda sem erro 1ms
+ ✓ apps/game/src/lessons.test.ts > grimório > econ_stats: cada erro comum realmente falha (e não por estar bloqueado) 1ms
+ ✓ apps/game/src/lessons.test.ts > grimório > holy_spring: o exemplo usa só o que já foi liberado e roda sem erro 1ms
+ ✓ apps/game/src/lessons.test.ts > grimório > holy_spring: cada erro comum realmente falha (e não por estar bloqueado) 2ms
+ ✓ apps/game/src/lessons.test.ts > grimório > holy_apply: o exemplo usa só o que já foi liberado e roda sem erro 1ms
+ ✓ apps/game/src/lessons.test.ts > grimório > holy_apply: cada erro comum realmente falha (e não por estar bloqueado) 1ms
+ ✓ apps/game/src/lessons.test.ts > grimório > blessing_sense: o exemplo usa só o que já foi liberado e roda sem erro 1ms
+ ✓ apps/game/src/lessons.test.ts > grimório > blessing_sense: cada erro comum realmente falha (e não por estar bloqueado) 2ms
+ ✓ apps/game/src/lessons.test.ts > grimório > catalysts: o exemplo usa só o que já foi liberado e roda sem erro 10ms
+ ✓ apps/game/src/lessons.test.ts > grimório > catalysts: cada erro comum realmente falha (e não por estar bloqueado) 33ms
+ ✓ apps/game/src/balance/boss-final.balance.test.ts > cada chefe aceita magia e combate físico; o ataque ingênuo continua em desvantagem 605ms
+ ↓ apps/game/src/balance/boss-final.balance.test.ts > matriz final de chefes > executa a matriz Python com kit pré-chefe comum a todas as famílias
+ ✓ apps/game/src/balance/selfsuff10.test.ts > mede as políticas industriais no laboratório (janela curta) 604ms
+ ↓ apps/game/src/balance/selfsuff10.test.ts > autossuficiência 11: demanda coordenada vs autossuficiente da 10, 2 sementes × 30 min
+ ↓ apps/game/src/balance/selfsuff10.test.ts > desafio de autossuficiência: 6 políticas × 2 sementes × 30 min
+ ✓ apps/game/src/lab/lab.test.ts > integração e concorrência > deadlock: ciclo confirmado e prazo de espera recupera 5ms
+ ✓ apps/game/src/lab/lab.test.ts > estatística e benchmarks > média, mediana, desvio e percentis só com n ≥ 10 0ms
+ ✓ apps/game/src/lab/lab.test.ts > estatística e benchmarks > compara versões nas mesmas sementes e conta falhas 114ms
+ ✓ apps/game/src/lessons.test.ts > grimório > corruption_sense: o exemplo usa só o que já foi liberado e roda sem erro 1ms
+ ✓ apps/game/src/lessons.test.ts > grimório > corruption_sense: cada erro comum realmente falha (e não por estar bloqueado) 1ms
+ ✓ apps/game/src/lessons.test.ts > grimório > auto_research: o exemplo usa só o que já foi liberado e roda sem erro 1ms
+ ✓ apps/game/src/lessons.test.ts > grimório > auto_research: cada erro comum realmente falha (e não por estar bloqueado) 2ms
+ ✓ apps/game/src/lessons.test.ts > grimório > vitals: o exemplo usa só o que já foi liberado e roda sem erro 1ms
+ ✓ apps/game/src/lessons.test.ts > grimório > vitals: cada erro comum realmente falha (e não por estar bloqueado) 1ms
+ ✓ apps/game/src/lessons.test.ts > grimório > mana_sense: o exemplo usa só o que já foi liberado e roda sem erro 1ms
+ ✓ apps/game/src/lessons.test.ts > grimório > mana_sense: cada erro comum realmente falha (e não por estar bloqueado) 3ms
+ ✓ apps/game/src/lessons.test.ts > grimório > stat_sense: o exemplo usa só o que já foi liberado e roda sem erro 1ms
+ ✓ apps/game/src/lessons.test.ts > grimório > stat_sense: cada erro comum realmente falha (e não por estar bloqueado) 1ms
+ ✓ apps/game/src/lessons.test.ts > grimório > training_field: o exemplo usa só o que já foi liberado e roda sem erro 3ms
+ ✓ apps/game/src/lessons.test.ts > grimório > training_field: cada erro comum realmente falha (e não por estar bloqueado) 1ms
+ ✓ apps/game/src/lessons.test.ts > grimório > rest: o exemplo usa só o que já foi liberado e roda sem erro 0ms
+ ✓ apps/game/src/lessons.test.ts > grimório > rest: cada erro comum realmente falha (e não por estar bloqueado) 0ms
+ ✓ apps/game/src/lessons.test.ts > grimório > enemy_analysis: o exemplo usa só o que já foi liberado e roda sem erro 1ms
+ ✓ apps/game/src/lessons.test.ts > grimório > enemy_analysis: cada erro comum realmente falha (e não por estar bloqueado) 1ms
+ ✓ apps/game/src/lessons.test.ts > grimório > equipment: o exemplo usa só o que já foi liberado e roda sem erro 1ms
+ ✓ apps/game/src/lessons.test.ts > grimório > equipment: cada erro comum realmente falha (e não por estar bloqueado) 12ms
+ ✓ apps/game/src/lessons.test.ts > grimório > item_sense: o exemplo usa só o que já foi liberado e roda sem erro 8ms
+ ✓ apps/game/src/lessons.test.ts > grimório > item_sense: cada erro comum realmente falha (e não por estar bloqueado) 6ms
+ ✓ apps/game/src/lessons.test.ts > grimório > skill_basics: o exemplo usa só o que já foi liberado e roda sem erro 4ms
+ ✓ apps/game/src/lessons.test.ts > grimório > skill_basics: cada erro comum realmente falha (e não por estar bloqueado) 10ms
+ ✓ apps/game/src/lessons.test.ts > grimório > skill_magic: o exemplo usa só o que já foi liberado e roda sem erro 1ms
+ ✓ apps/game/src/lessons.test.ts > grimório > skill_magic: cada erro comum realmente falha (e não por estar bloqueado) 0ms
+ ✓ apps/game/src/lessons.test.ts > grimório > skill_support: o exemplo usa só o que já foi liberado e roda sem erro 0ms
+ ✓ apps/game/src/lessons.test.ts > grimório > skill_support: cada erro comum realmente falha (e não por estar bloqueado) 2ms
+ ✓ apps/game/src/lessons.test.ts > grimório > effect_sense: o exemplo usa só o que já foi liberado e roda sem erro 21ms
+ ✓ apps/game/src/lessons.test.ts > grimório > effect_sense: cada erro comum realmente falha (e não por estar bloqueado) 2ms
+ ✓ apps/game/src/lessons.test.ts > grimório > crafting: o exemplo usa só o que já foi liberado e roda sem erro 1ms
+ ✓ apps/game/src/lessons.test.ts > grimório > crafting: cada erro comum realmente falha (e não por estar bloqueado) 9ms
+ ✓ packages/scripting/src/python-diff.test.ts > conformidade com Python real (subconjunto suportado) > escopo 151ms
+ ✓ apps/game/src/runtime/session.skip.test.ts > salto de ticks ociosos == tick a tick > catalisador (seed 3): lotes 1, 8, 100 e 5000 com e sem salto produzem o mesmo estado 3ms
+ ✓ apps/game/src/runtime/session.skip.test.ts > salto de ticks ociosos == tick a tick > masmorra_cripta (seed 1): lotes 1, 8, 100 e 5000 com e sem salto produzem o mesmo estado 443ms
+ ✓ apps/game/src/runtime/guildSession.test.ts > tempo da campanha > mantém o caminho individual e o contrato de ações anterior 23ms
+ ✓ apps/game/src/runtime/guildSession.test.ts > tempo da campanha > sobrepõe ações de dois aventureiros e preserva escopos isolados 5ms
+ ✓ apps/game/src/runtime/guildSession.test.ts > tempo da campanha > processa o mundo uma vez e não duplica coleta sob disputa 2ms
+ ✓ apps/game/src/runtime/guildSession.test.ts > tempo da campanha > preserva o resultado sob tamanhos de lote distintos e isola erros 21ms
+ ✓ apps/game/src/runtime/guildSession.test.ts > tempo da campanha > pausa individualmente e mantém o relógio congelado na pausa global 3ms
+ ✓ apps/game/src/runtime/guildSession.test.ts > contextos e restauração > reserva apenas trabalho no setor e libera a célula ao parar 2ms
+ ✓ apps/game/src/runtime/guildSession.test.ts > contextos e restauração > partilha os mapas, mas impede entradas concorrentes no mesmo sítio 69ms
+ ✓ apps/game/src/balance/dungeons.balance.test.ts > garantias de exploração > o movimento ingênuo (A) não conclui a Cripta (porta trancada exige chave) 380ms
+ ✓ apps/game/src/lab/lab.test.ts > estatística e benchmarks > crescimento medido: linear x quadrático 60ms
+ ✓ apps/game/src/lab/lab.test.ts > estatística e benchmarks > trace_value guarda valores reais e limitados 4ms
+ ✓ apps/game/src/lab/lab.test.ts > replays e depuração temporal > reprodução determinística confere todos os checkpoints 23ms
+ ✓ apps/game/src/lab/lab.test.ts > replays e depuração temporal > divergência é detectada e localizada 12ms
+ ✓ apps/game/src/lab/lab.test.ts > replays e depuração temporal > registro de outras regras é incompatível, não "fiel" 11ms
+ ✓ apps/game/src/lessons.test.ts > grimório > alchemy: o exemplo usa só o que já foi liberado e roda sem erro 14ms
+ ✓ apps/game/src/lessons.test.ts > grimório > alchemy: cada erro comum realmente falha (e não por estar bloqueado) 4ms
+ ✓ apps/game/src/lessons.test.ts > grimório > gear_upgrade: o exemplo usa só o que já foi liberado e roda sem erro 2ms
+ ✓ apps/game/src/lessons.test.ts > grimório > gear_upgrade: cada erro comum realmente falha (e não por estar bloqueado) 2ms
+ ✓ apps/game/src/lessons.test.ts > grimório > recycling: o exemplo usa só o que já foi liberado e roda sem erro 1ms
+ ✓ apps/game/src/lessons.test.ts > grimório > recycling: cada erro comum realmente falha (e não por estar bloqueado) 1ms
+ ✓ apps/game/src/lessons.test.ts > grimório > enchanting: o exemplo usa só o que já foi liberado e roda sem erro 1ms
+ ✓ apps/game/src/lessons.test.ts > grimório > enchanting: cada erro comum realmente falha (e não por estar bloqueado) 12ms
+ ✓ apps/game/src/lessons.test.ts > grimório > encounters: o exemplo usa só o que já foi liberado e roda sem erro 2ms
+ ✓ apps/game/src/lessons.test.ts > grimório > encounters: cada erro comum realmente falha (e não por estar bloqueado) 2ms
+ ✓ apps/game/src/lessons.test.ts > grimório > target_sense: o exemplo usa só o que já foi liberado e roda sem erro 1ms
+ ✓ apps/game/src/lessons.test.ts > grimório > target_sense: cada erro comum realmente falha (e não por estar bloqueado) 28ms
+ ✓ apps/game/src/lessons.test.ts > grimório > position_sense: o exemplo usa só o que já foi liberado e roda sem erro 1ms
+ ✓ apps/game/src/lessons.test.ts > grimório > position_sense: cada erro comum realmente falha (e não por estar bloqueado) 1ms
+ ✓ apps/game/src/lessons.test.ts > grimório > dodge: o exemplo usa só o que já foi liberado e roda sem erro 1ms
+ ✓ apps/game/src/lessons.test.ts > grimório > dodge: cada erro comum realmente falha (e não por estar bloqueado) 6ms
+ ✓ apps/game/src/lessons.test.ts > grimório > charge: o exemplo usa só o que já foi liberado e roda sem erro 3ms
+ ✓ apps/game/src/lessons.test.ts > grimório > charge: cada erro comum realmente falha (e não por estar bloqueado) 1ms
+ ✓ apps/game/src/lessons.test.ts > grimório > behavior_sense: o exemplo usa só o que já foi liberado e roda sem erro 1ms
+ ✓ apps/game/src/lessons.test.ts > grimório > behavior_sense: cada erro comum realmente falha (e não por estar bloqueado) 1ms
+ ✓ apps/game/src/lessons.test.ts > grimório > threat_sense: o exemplo usa só o que já foi liberado e roda sem erro 0ms
+ ✓ apps/game/src/lessons.test.ts > grimório > threat_sense: cada erro comum realmente falha (e não por estar bloqueado) 1ms
+ ✓ apps/game/src/lessons.test.ts > grimório > weakness_sense: o exemplo usa só o que já foi liberado e roda sem erro 0ms
+ ✓ apps/game/src/lessons.test.ts > grimório > weakness_sense: cada erro comum realmente falha (e não por estar bloqueado) 1ms
+ ✓ apps/game/src/lessons.test.ts > grimório > combat_memory: o exemplo usa só o que já foi liberado e roda sem erro 2ms
+ ✓ apps/game/src/lessons.test.ts > grimório > combat_memory: cada erro comum realmente falha (e não por estar bloqueado) 2ms
+ ✓ apps/game/src/lessons.test.ts > grimório > boss_sense: o exemplo usa só o que já foi liberado e roda sem erro 1ms
+ ✓ apps/game/src/lessons.test.ts > grimório > boss_sense: cada erro comum realmente falha (e não por estar bloqueado) 7ms
+ ✓ apps/game/src/lessons.test.ts > grimório > antidote: o exemplo usa só o que já foi liberado e roda sem erro 1ms
+ ✓ apps/game/src/lessons.test.ts > grimório > antidote: cada erro comum realmente falha (e não por estar bloqueado) 3ms
+ ✓ apps/game/src/lab/lab.test.ts > replays e depuração temporal > replay corrompido é recusado na validação 0ms
+ ✓ apps/game/src/lab/lab.test.ts > replays e depuração temporal > busca temporal reconstrói o estado exato depois da instrução N 13ms
+ ✓ apps/game/src/lab/lab.test.ts > replays e depuração temporal > ramificação parte do estado anterior com scripts reiniciados e não toca o original 18ms
+ ✓ packages/scripting/src/python-diff.test.ts > conformidade com Python real (subconjunto suportado) > retorno_em_loop 121ms
+ ✓ apps/game/src/runtime/guildSession.test.ts > contextos e restauração > divide um encontro com o líder e entrega uma primeira recompensa 6ms
+ ✓ apps/game/src/runtime/guildSession.test.ts > contextos e restauração > preserva entrega e libera reservas e claims órfãos na leitura do save 4ms
+ ✓ apps/game/src/runtime/guildSession.test.ts > contextos e restauração > vence slime_king (SlimeKing) na seed 7 com 2 atores, estilo magic 25ms
+ ✓ apps/game/src/runtime/guildSession.test.ts > contextos e restauração > vence slime_king (SlimeKing) na seed 41 com 4 atores, estilo defensive 55ms
+ ✓ apps/game/src/runtime/guildSession.test.ts > contextos e restauração > vence slime_king (SlimeKing) na seed 42 com 4 atores, estilo hybrid 17ms
+ ✓ apps/game/src/challenges/games11.test.ts > estratégias de referência (Python real) > Sokoban BFS Apprentice 3 95ms
+ ✓ apps/game/src/challenges/games11.test.ts > estratégias de referência (Python real) > Sokoban BFS Apprentice 4 325ms
+ ✓ apps/game/src/lessons.test.ts > grimório > numeric_tools: o exemplo usa só o que já foi liberado e roda sem erro 3ms
+ ✓ apps/game/src/lessons.test.ts > grimório > numeric_tools: cada erro comum realmente falha (e não por estar bloqueado) 2ms
+ ✓ apps/game/src/lessons.test.ts > grimório > list_tools: o exemplo usa só o que já foi liberado e roda sem erro 1ms
+ ✓ apps/game/src/lessons.test.ts > grimório > list_tools: cada erro comum realmente falha (e não por estar bloqueado) 2ms
+ ✓ apps/game/src/lessons.test.ts > grimório > recursion: o exemplo usa só o que já foi liberado e roda sem erro 1ms
+ ✓ apps/game/src/lessons.test.ts > grimório > recursion: cada erro comum realmente falha (e não por estar bloqueado) 7ms
+ ✓ apps/game/src/lessons.test.ts > grimório > dungeon_entry: o exemplo usa só o que já foi liberado e roda sem erro 32ms
+ ✓ apps/game/src/lessons.test.ts > grimório > dungeon_entry: cada erro comum realmente falha (e não por estar bloqueado) 2ms
+ ✓ apps/game/src/lessons.test.ts > grimório > vision: o exemplo usa só o que já foi liberado e roda sem erro 15ms
+ ✓ apps/game/src/lessons.test.ts > grimório > vision: cada erro comum realmente falha (e não por estar bloqueado) 2ms
+ ✓ apps/game/src/lessons.test.ts > grimório > object_sense: o exemplo usa só o que já foi liberado e roda sem erro 6ms
+ ✓ apps/game/src/lessons.test.ts > grimório > object_sense: cada erro comum realmente falha (e não por estar bloqueado) 1ms
+ ✓ apps/game/src/lessons.test.ts > grimório > mechanisms: o exemplo usa só o que já foi liberado e roda sem erro 19ms
+ ✓ apps/game/src/lessons.test.ts > grimório > mechanisms: cada erro comum realmente falha (e não por estar bloqueado) 2ms
+ ✓ apps/game/src/lessons.test.ts > grimório > trap_sense: o exemplo usa só o que já foi liberado e roda sem erro 8ms
+ ✓ apps/game/src/runtime/guildSession.test.ts > contextos e restauração > vence skeleton_emperor (SkeletonEmperor) na seed 7 com 2 atores, estilo magic 48ms
+ ✓ apps/game/src/runtime/guildSession.test.ts > contextos e restauração > vence skeleton_emperor (SkeletonEmperor) na seed 41 com 4 atores, estilo defensive 46ms
+ ✓ apps/game/src/runtime/guildSession.test.ts > contextos e restauração > vence skeleton_emperor (SkeletonEmperor) na seed 42 com 4 atores, estilo hybrid 24ms
+ ✓ apps/game/src/lessons.test.ts > grimório > trap_sense: cada erro comum realmente falha (e não por estar bloqueado) 1ms
+ ✓ apps/game/src/lessons.test.ts > grimório > trap_disarm: o exemplo usa só o que já foi liberado e roda sem erro 4ms
+ ✓ apps/game/src/lessons.test.ts > grimório > trap_disarm: cada erro comum realmente falha (e não por estar bloqueado) 1ms
+ ✓ apps/game/src/lessons.test.ts > grimório > vision_range: o exemplo usa só o que já foi liberado e roda sem erro 5ms
+ ✓ apps/game/src/lessons.test.ts > grimório > vision_range: cada erro comum realmente falha (e não por estar bloqueado) 1ms
+ ✓ apps/game/src/lessons.test.ts > grimório > maze_craft: o exemplo usa só o que já foi liberado e roda sem erro 1ms
+ ✓ apps/game/src/lessons.test.ts > grimório > maze_craft: cada erro comum realmente falha (e não por estar bloqueado) 1ms
+ ✓ apps/game/src/lessons.test.ts > grimório > maze_large: o exemplo usa só o que já foi liberado e roda sem erro 1ms
+ ✓ apps/game/src/lessons.test.ts > grimório > maze_large: cada erro comum realmente falha (e não por estar bloqueado) 1ms
+ ✓ apps/game/src/lessons.test.ts > grimório > maze_huge: o exemplo usa só o que já foi liberado e roda sem erro 1ms
+ ✓ apps/game/src/lessons.test.ts > grimório > maze_huge: cada erro comum realmente falha (e não por estar bloqueado) 1ms
+ ✓ apps/game/src/lessons.test.ts > grimório > guild_company: o exemplo usa só o que já foi liberado e roda sem erro 1ms
+ ✓ apps/game/src/lessons.test.ts > grimório > guild_company: cada erro comum realmente falha (e não por estar bloqueado) 1ms
+ ✓ apps/game/src/lessons.test.ts > grimório > guild_group: o exemplo usa só o que já foi liberado e roda sem erro 0ms
+ ✓ apps/game/src/lessons.test.ts > grimório > guild_group: cada erro comum realmente falha (e não por estar bloqueado) 1ms
+ ✓ apps/game/src/lessons.test.ts > grimório > guild_squad: o exemplo usa só o que já foi liberado e roda sem erro 0ms
+ ✓ apps/game/src/lessons.test.ts > grimório > guild_squad: cada erro comum realmente falha (e não por estar bloqueado) 1ms
+ ✓ apps/game/src/lessons.test.ts > grimório > guild_order: o exemplo usa só o que já foi liberado e roda sem erro 0ms
+ ✓ apps/game/src/lessons.test.ts > grimório > guild_order: cada erro comum realmente falha (e não por estar bloqueado) 0ms
+ ✓ apps/game/src/lessons.test.ts > grimório > guild_grand: o exemplo usa só o que já foi liberado e roda sem erro 0ms
+ ✓ apps/game/src/lessons.test.ts > grimório > guild_grand: cada erro comum realmente falha (e não por estar bloqueado) 1ms
+ ✓ apps/game/src/lessons.test.ts > grimório > guild_reservations: o exemplo usa só o que já foi liberado e roda sem erro 1ms
+ ✓ apps/game/src/lessons.test.ts > grimório > guild_reservations: cada erro comum realmente falha (e não por estar bloqueado) 1ms
+ ✓ apps/game/src/lessons.test.ts > grimório > guild_messages: o exemplo usa só o que já foi liberado e roda sem erro 1ms
+ ✓ apps/game/src/lessons.test.ts > grimório > guild_messages: cada erro comum realmente falha (e não por estar bloqueado) 2ms
+ ✓ apps/game/src/lessons.test.ts > grimório > guild_memory: o exemplo usa só o que já foi liberado e roda sem erro 1ms
+ ✓ apps/game/src/lessons.test.ts > grimório > guild_memory: cada erro comum realmente falha (e não por estar bloqueado) 1ms
+ ✓ apps/game/src/lessons.test.ts > grimório > guild_sync: o exemplo usa só o que já foi liberado e roda sem erro 1ms
+ ✓ apps/game/src/lessons.test.ts > grimório > guild_sync: cada erro comum realmente falha (e não por estar bloqueado) 1ms
+ ✓ apps/game/src/lessons.test.ts > grimório > guild_tasks: o exemplo usa só o que já foi liberado e roda sem erro 1ms
+ ✓ apps/game/src/lessons.test.ts > grimório > guild_tasks: cada erro comum realmente falha (e não por estar bloqueado) 1ms
+ ✓ apps/game/src/lessons.test.ts > grimório > guild_sectors: o exemplo usa só o que já foi liberado e roda sem erro 1ms
+ ✓ apps/game/src/lessons.test.ts > grimório > guild_sectors: cada erro comum realmente falha (e não por estar bloqueado) 1ms
+ ✓ apps/game/src/lessons.test.ts > grimório > guild_party: o exemplo usa só o que já foi liberado e roda sem erro 1ms
+ ✓ apps/game/src/lessons.test.ts > grimório > guild_party: cada erro comum realmente falha (e não por estar bloqueado) 4ms
+ ✓ apps/game/src/lessons.test.ts > grimório > guild_aid: o exemplo usa só o que já foi liberado e roda sem erro 1ms
+ ✓ apps/game/src/lessons.test.ts > grimório > guild_aid: cada erro comum realmente falha (e não por estar bloqueado) 1ms
+ ✓ apps/game/src/lessons.test.ts > grimório > base_construction: o exemplo usa só o que já foi liberado e roda sem erro 2ms
+ ✓ apps/game/src/lessons.test.ts > grimório > base_construction: cada erro comum realmente falha (e não por estar bloqueado) 1ms
+ ✓ apps/game/src/lessons.test.ts > grimório > base_industry: o exemplo usa só o que já foi liberado e roda sem erro 1ms
+ ✓ apps/game/src/lessons.test.ts > grimório > base_industry: cada erro comum realmente falha (e não por estar bloqueado) 1ms
+ ✓ apps/game/src/lessons.test.ts > grimório > base_refining: o exemplo usa só o que já foi liberado e roda sem erro 1ms
+ ✓ apps/game/src/lessons.test.ts > grimório > base_refining: cada erro comum realmente falha (e não por estar bloqueado) 1ms
+ ✓ apps/game/src/lessons.test.ts > grimório > base_runes: o exemplo usa só o que já foi liberado e roda sem erro 1ms
+ ✓ apps/game/src/lessons.test.ts > grimório > base_runes: cada erro comum realmente falha (e não por estar bloqueado) 1ms
+ ✓ apps/game/src/lessons.test.ts > grimório > base_logistics: o exemplo usa só o que já foi liberado e roda sem erro 1ms
+ ✓ apps/game/src/lessons.test.ts > grimório > base_logistics: cada erro comum realmente falha (e não por estar bloqueado) 1ms
+ ✓ apps/game/src/lessons.test.ts > grimório > base_energy: o exemplo usa só o que já foi liberado e roda sem erro 1ms
+ ✓ apps/game/src/lessons.test.ts > grimório > base_energy: cada erro comum realmente falha (e não por estar bloqueado) 1ms
+ ✓ apps/game/src/lessons.test.ts > grimório > base_services: o exemplo usa só o que já foi liberado e roda sem erro 1ms
+ ✓ apps/game/src/lessons.test.ts > grimório > base_services: cada erro comum realmente falha (e não por estar bloqueado) 1ms
+ ✓ apps/game/src/lessons.test.ts > grimório > base_expeditions: o exemplo usa só o que já foi liberado e roda sem erro 1ms
+ ✓ apps/game/src/lessons.test.ts > grimório > base_expeditions: cada erro comum realmente falha (e não por estar bloqueado) 1ms
+ ✓ apps/game/src/lessons.test.ts > grimório > base_trade: o exemplo usa só o que já foi liberado e roda sem erro 1ms
+ ✓ apps/game/src/lessons.test.ts > grimório > base_trade: cada erro comum realmente falha (e não por estar bloqueado) 1ms
+ ✓ apps/game/src/lessons.test.ts > grimório > base_equipment: o exemplo usa só o que já foi liberado e roda sem erro 1ms
+ ✓ apps/game/src/lessons.test.ts > grimório > base_equipment: cada erro comum realmente falha (e não por estar bloqueado) 1ms
+ ✓ apps/game/src/lessons.test.ts > grimório > debugger: o exemplo usa só o que já foi liberado e roda sem erro 1ms
+ ✓ apps/game/src/lessons.test.ts > grimório > debugger: cada erro comum realmente falha (e não por estar bloqueado) 0ms
+ ✓ apps/game/src/lessons.test.ts > grimório > profiler: o exemplo usa só o que já foi liberado e roda sem erro 1ms
+ ✓ apps/game/src/lessons.test.ts > grimório > profiler: cada erro comum realmente falha (e não por estar bloqueado) 0ms
+ ✓ apps/game/src/lessons.test.ts > grimório > laboratory: o exemplo usa só o que já foi liberado e roda sem erro 1ms
+ ✓ apps/game/src/lessons.test.ts > grimório > laboratory: cada erro comum realmente falha (e não por estar bloqueado) 1ms
+ ✓ apps/game/src/lessons.test.ts > grimório > challenge_hall: o exemplo usa só o que já foi liberado e roda sem erro 1ms
+ ✓ apps/game/src/lessons.test.ts > grimório > challenge_hall: cada erro comum realmente falha (e não por estar bloqueado) 1ms
+ ✓ apps/game/src/lessons.test.ts > grimório > rune_blocks: o exemplo usa só o que já foi liberado e roda sem erro 2ms
+ ✓ apps/game/src/lessons.test.ts > grimório > rune_blocks: cada erro comum realmente falha (e não por estar bloqueado) 1ms
+ ✓ apps/game/src/lessons.test.ts > grimório > serpent_crown: o exemplo usa só o que já foi liberado e roda sem erro 1ms
+ ✓ apps/game/src/lessons.test.ts > grimório > serpent_crown: cada erro comum realmente falha (e não por estar bloqueado) 1ms
+ ✓ apps/game/src/lessons.test.ts > grimório > artifact_binding: o exemplo usa só o que já foi liberado e roda sem erro 1ms
+ ✓ apps/game/src/lessons.test.ts > grimório > artifact_binding: cada erro comum realmente falha (e não por estar bloqueado) 1ms
+ ✓ apps/game/src/lessons.test.ts > grimório > tetrominoes: o exemplo usa só o que já foi liberado e roda sem erro 2ms
+ ✓ apps/game/src/lessons.test.ts > grimório > tetrominoes: cada erro comum realmente falha (e não por estar bloqueado) 1ms
+ ✓ apps/game/src/lessons.test.ts > grimório > inference: o exemplo usa só o que já foi liberado e roda sem erro 7ms
+ ✓ apps/game/src/lessons.test.ts > grimório > inference: cada erro comum realmente falha (e não por estar bloqueado) 1ms
+ ✓ apps/game/src/lessons.test.ts > grimório > mirror_optics: o exemplo usa só o que já foi liberado e roda sem erro 1ms
+ ✓ apps/game/src/lessons.test.ts > grimório > mirror_optics: cada erro comum realmente falha (e não por estar bloqueado) 1ms
+ ✓ apps/game/src/lessons.test.ts > grimório > siege_towers: o exemplo usa só o que já foi liberado e roda sem erro 3ms
+ ✓ apps/game/src/lessons.test.ts > grimório > siege_towers: cada erro comum realmente falha (e não por estar bloqueado) 1ms
+ ✓ apps/game/src/lessons.test.ts > grimório > arcane_circuits: o exemplo usa só o que já foi liberado e roda sem erro 1ms
+ ✓ apps/game/src/lessons.test.ts > grimório > arcane_circuits: cada erro comum realmente falha (e não por estar bloqueado) 1ms
+ ✓ apps/game/src/lessons.test.ts > grimório > constraints: o exemplo usa só o que já foi liberado e roda sem erro 3ms
+ ✓ apps/game/src/lessons.test.ts > grimório > constraints: cada erro comum realmente falha (e não por estar bloqueado) 1ms
+ ✓ apps/game/src/lessons.test.ts > grimório > arcane_chess: o exemplo usa só o que já foi liberado e roda sem erro 2ms
+ ✓ apps/game/src/lessons.test.ts > grimório > arcane_chess: cada erro comum realmente falha (e não por estar bloqueado) 1ms
+ ✓ apps/game/src/lessons.test.ts > grimório > automata: o exemplo usa só o que já foi liberado e roda sem erro 1ms
+ ✓ apps/game/src/lessons.test.ts > grimório > automata: cada erro comum realmente falha (e não por estar bloqueado) 1ms
+ ✓ apps/game/src/runtime/session.skip.test.ts > salto de ticks ociosos == tick a tick > masmorra_cripta (seed 2): lotes 1, 8, 100 e 5000 com e sem salto produzem o mesmo estado 323ms
+ ✓ packages/scripting/src/python-diff.test.ts > conformidade com Python real (subconjunto suportado) > listas 252ms
+ ✓ apps/game/src/challenges/system11.test.ts > desafios: persistência, ocultação, determinismo > snake: salvar e carregar preserva a tentativa 35ms
+ ✓ apps/game/src/challenges/system11.test.ts > desafios: persistência, ocultação, determinismo > sokoban: salvar e carregar preserva a tentativa 7ms
+ ✓ apps/game/src/challenges/system11.test.ts > desafios: persistência, ocultação, determinismo > tetromino: salvar e carregar preserva a tentativa 5ms
+ ✓ apps/game/src/challenges/system11.test.ts > desafios: persistência, ocultação, determinismo > runes: salvar e carregar preserva a tentativa 9ms
+ ✓ apps/game/src/challenges/system11.test.ts > desafios: persistência, ocultação, determinismo > mirrors: salvar e carregar preserva a tentativa 10ms
+ ✓ apps/game/src/challenges/system11.test.ts > desafios: persistência, ocultação, determinismo > towers: salvar e carregar preserva a tentativa 8ms
+ ✓ apps/game/src/challenges/system11.test.ts > desafios: persistência, ocultação, determinismo > circuits: salvar e carregar preserva a tentativa 5ms
+ ✓ apps/game/src/challenges/system11.test.ts > desafios: persistência, ocultação, determinismo > sudoku: salvar e carregar preserva a tentativa 4ms
+ ✓ apps/game/src/challenges/system11.test.ts > desafios: persistência, ocultação, determinismo > chess: salvar e carregar preserva a tentativa 4ms
+ ✓ apps/game/src/challenges/system11.test.ts > desafios: persistência, ocultação, determinismo > life: salvar e carregar preserva a tentativa 5ms
+ ✓ apps/game/src/challenges/system11.test.ts > desafios: persistência, ocultação, determinismo > runas: posições nunca saem no snapshot nem no save, e são recalculadas iguais 13ms
+ ✓ apps/game/src/balance/dungeons.balance.test.ts > garantias de exploração > o DFS recursivo (D) roda sem estourar o limite de chamadas aninhadas 60ms
+ ✓ apps/game/src/balance/dungeons.balance.test.ts > garantias de exploração > E, F e G chegam ao destino com custo igual ao ótimo do oráculo no mapa que mapearam (Cavernas, seed 1) 288ms
+ ↓ apps/game/src/balance/dungeons.balance.test.ts > relatório completo (BALANCE=1) > gera docs/balance-07.md
+ ✓ apps/game/src/runtime/guildSession.test.ts > contextos e restauração > vence ancient_hydra (AncientHydra) na seed 7 com 2 atores, estilo magic 15ms
+ ✓ apps/game/src/runtime/guildSession.test.ts > contextos e restauração > vence ancient_hydra (AncientHydra) na seed 41 com 4 atores, estilo defensive 30ms
+ ✓ apps/game/src/runtime/guildSession.test.ts > contextos e restauração > vence ancient_hydra (AncientHydra) na seed 42 com 4 atores, estilo hybrid 16ms
+ ✓ apps/game/src/runtime/guildSession.test.ts > ferramentas cooperativas da guilda > dá progresso aos 32 aventureiros sob contenção prolongada do mesmo lock 184ms
+stdout | apps/game/src/runtime/guildSession.journey.test.ts > forma a Grande Guilda a partir de uma campanha nova
+JOURNEY_08 {"seed":7,"fourAt":179600,"tick":605146,"capacity":32,"activeMembers":32,"techs":["attack","collect","while","enemy_sense","if","movement","arena2","variables","compare","for_range","math","bool_ops","print_tech","resource_sense","time_sense","tile_clear","summon_basic","skeleton","guild_company","lists","guild_reservations","guild_messages","guild_memory","dicts","cost_sense","guild_sync","guild_group","guild_tasks","else_elif","pos_sense","arena3","flow","arena4","tuples","sets","circle","tile_sense","crystal","vitals","catalysts","training_field","encounters","target_sense","position_sense","behavior_sense","threat_sense","numeric_tools","list_tools","dungeon_entry","creature_state","golem","vision","object_sense","mechanisms","vision_range","maze_craft","guild_squad","guild_order","guild_grand"],"produced":{"coins":16901,"jelly":5253,"bones":282,"crystals":231,"cores":44,"energy":0,"runes":0,"water":0,"catalyst":15,"essence":6,"ancient":2},"consumed":{"coins":13431,"jelly":1436,"bones":269,"crystals":146,"cores":30,"energy":0,"runes":0,"water":0,"catalyst":15,"essence":2,"ancient":2}}
+
+ ✓ apps/game/src/runtime/guildSession.journey.test.ts > forma a Grande Guilda a partir de uma campanha nova 1179ms
+ ✓ apps/game/src/runtime/guildSession.test.ts > ferramentas cooperativas da guilda > isola erro de payload e respeita o limite de entrada de mensagens 3ms
+ ✓ apps/game/src/runtime/guildSession.test.ts > ferramentas cooperativas da guilda > preserva ordem FIFO e entrega timeouts sem paralisar quem está fora da fila 2ms
+ ✓ apps/game/src/runtime/guildSession.test.ts > ferramentas cooperativas da guilda > reserva o estoque do proprietário e consome a reserva ao fabricar 2ms
+ ✓ apps/game/src/runtime/guildSession.test.ts > ferramentas cooperativas da guilda > acorda um receptor antes do prazo e copia listas enviadas 1ms
+ ✓ apps/game/src/runtime/guildSession.test.ts > ferramentas cooperativas da guilda > aplica incrementos atômicos de dois scripts e mantém o prazo de um deadlock 1ms
+ ✓ apps/game/src/runtime/guildSession.test.ts > ferramentas cooperativas da guilda > compara dicionários por conteúdo na atualização condicional 1ms
+ ✓ apps/game/src/runtime/guildSession.test.ts > ferramentas cooperativas da guilda > reentrega uma tarefa após parar seu trabalhador, com aquisição exclusiva 2ms
+ ✓ packages/scripting/src/python-diff.test.ts > conformidade com Python real (subconjunto suportado) > tuplas 85ms
+ ✓ packages/scripting/src/python-diff.test.ts > conformidade com Python real (subconjunto suportado) > dicionarios 112ms
+ ✓ packages/engine/src/challenges/solvability.test.ts > resolubilidade (solucionadores internos) > Sokoban master 2 tem solução 1491ms
+ ✓ apps/game/src/runtime/session.skip.test.ts > salto de ticks ociosos == tick a tick > masmorra_cripta (seed 3): lotes 1, 8, 100 e 5000 com e sem salto produzem o mesmo estado 249ms
+ ✓ apps/game/src/challenges/system11.test.ts > desafios: persistência, ocultação, determinismo > mesmo código e semente: mesmo estado de desafio 322ms
+ ✓ packages/scripting/src/python-diff.test.ts > conformidade com Python real (subconjunto suportado) > chaves_dict 77ms
+ ✓ packages/scripting/src/python-diff.test.ts > conformidade com Python real (subconjunto suportado) > conjuntos 114ms
+ ✓ apps/game/src/challenges/system11.test.ts > desafios: persistência, ocultação, determinismo > import com estado de desafio adulterado é recusado 3ms
+ ✓ apps/game/src/challenges/system11.test.ts > desafios: persistência, ocultação, determinismo > laboratório não leva tentativas ativas 3ms
+ ✓ apps/game/src/challenges/system11.test.ts > desafios: persistência, ocultação, determinismo > recusa importar um mundo experimental mesmo dentro de um envelope de campanha 2ms
+ ✓ apps/game/src/challenges/system11.test.ts > desafios: persistência, ocultação, determinismo > resolve o prazo no tick exato mesmo depois de o script acabar 29ms
+ ✓ apps/game/src/challenges/system11.test.ts > desafios: persistência, ocultação, determinismo > snapshot mostra o desafio do membro selecionado 6ms
+ ✓ apps/game/src/challenges/system11.test.ts > desafios: persistência, ocultação, determinismo > preserva um único contexto físico por aventureiro 2ms
+ ✓ apps/game/src/challenges/system11.test.ts > desafios: recompensas e recordes > primeira vitória paga uma vez; repetir paga só a recompensa repetível; abandono não paga 32ms
+ ✓ apps/game/src/challenges/system11.test.ts > artefatos > Espelho do Inverso: North vira South só dentro do desafio 3ms
+ ✓ apps/game/src/challenges/system11.test.ts > artefatos > Ampulheta: perder o prazo é derrota 2ms
+ ✓ apps/game/src/challenges/system11.test.ts > artefatos > artefato incompatível impede a entrada com erro pedagógico 1ms
+ ✓ apps/game/src/challenges/system11.test.ts > artefatos > Anel da Gravidade recusa câmaras sem solução por deslizamento 2ms
+ ✓ apps/game/src/challenges/system11.test.ts > artefatos > Coração do Autômato e Fragmento Fractal mudam a regra só na tentativa 2ms
+ ✓ apps/game/src/challenges/system11.test.ts > artefatos > Selo do Silêncio: no máximo 5 mensagens, cada uma mais cara 2ms
+ ✓ apps/game/src/challenges/system11.test.ts > artefatos > forjar cobra escamas e fragmentos; sem material é recusado 20ms
+ ✓ packages/engine/src/dungeon.test.ts > geração de masmorras > 1000 seeds reproduzíveis entre tipos e tamanhos: todas válidas, entrada fora de armadilhas, determinísticas 1790ms
+ ✓ packages/scripting/src/python-diff.test.ts > conformidade com Python real (subconjunto suportado) > posicoes 149ms
+ ✓ apps/game/src/runtime/session.skip.test.ts > salto de ticks ociosos == tick a tick > labirinto_minotauro (seed 1): lotes 1, 8, 100 e 5000 com e sem salto produzem o mesmo estado 342ms
+ ✓ packages/engine/src/creatures.test.ts > catálogo > é válido e cobre todas as criaturas 2ms
+ ✓ packages/engine/src/creatures.test.ts > catálogo > detecta id duplicado, custo negativo, recurso e tecnologia inexistentes 0ms
+ ✓ packages/engine/src/creatures.test.ts > catálogo > toda tecnologia de criatura existe e todo custo de tecnologia usa recursos válidos 6ms
+ ✓ packages/engine/src/creatures.test.ts > catálogo > cada recurso novo é produzido por uma criatura cuja tecnologia vem antes de qualquer compra que o exija 2ms
+ ✓ packages/engine/src/creatures.test.ts > invocação e estados > sem círculo mágico elementais não são invocados e nada é cobrado 2ms
+ ✓ packages/engine/src/creatures.test.ts > invocação e estados > célula com slime vivo não aceita invocação até ser limpa 1ms
+ ✓ packages/engine/src/creatures.test.ts > invocação e estados > recursos insuficientes: falha sem consumir nada (atômico, mesmo faltando só um item) 1ms
+ ✓ packages/engine/src/creatures.test.ts > invocação e estados > sem a tecnologia correspondente a invocação é recusada 0ms
+ ✓ packages/engine/src/creatures.test.ts > invocação e estados > slime não é invocável; prepare_circle repetido não duplica efeito 1ms
+ ✓ packages/engine/src/creatures.test.ts > invocação e estados > materialização: ataque prematuro falha; depois da espera a criatura fica pronta e pode ser derrotada 2ms
+ ✓ packages/engine/src/creatures.test.ts > invocação e estados > coleta paga uma vez só e esvazia a célula; nova invocação é necessária 1ms
+ ✓ packages/engine/src/creatures.test.ts > clear_tile e recuperação > não reembolsa materiais e não gera recompensa 0ms
+ ✓ packages/engine/src/creatures.test.ts > clear_tile e recuperação > alterna entre produção de slimes e invocações; o slime volta 1ms
+ ✓ packages/engine/src/creatures.test.ts > clear_tile e recuperação > limpar uma célula derrotada não perde a recompensa no chão 1ms
+ ✓ packages/engine/src/creatures.test.ts > clear_tile e recuperação > sem softlock: zerado de materiais, limpar as células devolve a gelatina grátis dos slimes 1ms
+ ✓ packages/engine/src/creatures.test.ts > clear_tile e recuperação > cancelar e reinvocar em loop só gasta materiais (sem exploração) 0ms
+ ✓ packages/engine/src/creatures.test.ts > Esqueleto: adjacência > isolado: 2 golpes; cada vizinho cardinal aumenta a resistência 2ms
+ ✓ packages/engine/src/creatures.test.ts > Esqueleto: adjacência > diagonais são ignoradas 0ms
+ ✓ packages/engine/src/creatures.test.ts > Esqueleto: adjacência > bordas físicas: não há vizinhos através da borda, mesmo com movimento circular 0ms
+ ✓ packages/engine/src/creatures.test.ts > Esqueleto: adjacência > formação alternada elimina o bônus; formação cheia o maximiza 2ms
+ ✓ packages/engine/src/creatures.test.ts > Esqueleto: adjacência > a vida guardada não é recalculada: derrotar um vizinho só muda os golpes seguintes 1ms
+ ✓ packages/engine/src/creatures.test.ts > Esqueleto: adjacência > recompensa: 3 ossos e 2 moedas 1ms
+ ✓ packages/engine/src/creatures.test.ts > Elemental de Cristal e ressonância > rende 3 cristais e 3 moedas 0ms
+ ✓ packages/engine/src/creatures.test.ts > Elemental de Cristal e ressonância > a ressonância é determinística, sobre vizinho físico válido, nunca a própria célula 13ms
+ ✓ packages/engine/src/creatures.test.ts > Elemental de Cristal e ressonância > arena 1×1 não tem vizinhos: sem ressonância 2ms
+ ✓ packages/engine/src/creatures.test.ts > Elemental de Cristal e ressonância > com o esqueleto na posição pedida: cristais ×3; sem ele: normal; só consome uma vez 1ms
+ ✓ packages/engine/src/creatures.test.ts > Elemental de Cristal e ressonância > esqueleto ainda materializando não satisfaz a ressonância 0ms
+ ✓ packages/engine/src/creatures.test.ts > Golem de Fusão > fusão 2×%i: vida compartilhada, recompensa única n³ na âncora 1ms
+ ✓ packages/engine/src/creatures.test.ts > Golem de Fusão > fusão 3×%i: vida compartilhada, recompensa única n³ na âncora 1ms
+ ✓ packages/engine/src/creatures.test.ts > Golem de Fusão > fusão 4×%i: vida compartilhada, recompensa única n³ na âncora 1ms
+ ✓ packages/engine/src/creatures.test.ts > Golem de Fusão > quadrado incompleto não funde: cada golem é derrotado sozinho (1 núcleo) 0ms
+ ✓ packages/engine/src/creatures.test.ts > Golem de Fusão > golem defeituoso impede a fusão até ser substituído 1ms
+ ✓ packages/engine/src/creatures.test.ts > Golem de Fusão > golem ainda materializando bloqueia a fusão 0ms
+ ✓ packages/engine/src/creatures.test.ts > Golem de Fusão > fusão fora da origem e sobreposição: vence o maior quadrado, empate pelo menor (y, x) 1ms
+ ✓ packages/engine/src/creatures.test.ts > Golem de Fusão > nenhuma criatura participa de duas fusões; limite de tamanho respeitado 2ms
+ ✓ packages/engine/src/creatures.test.ts > Golem de Fusão > membros de fusão não podem ser limpos; o colosso pode sempre ser derrotado 0ms
+ ✓ packages/engine/src/creatures.test.ts > Golem de Fusão > determinismo: mesma seed e mesmas ações geram o mesmo estado final 1ms
+ ✓ packages/engine/src/creatures.test.ts > Golem de Fusão > taxa de falha é determinística e próxima de 15% 8ms
+ ✓ packages/engine/src/creatures.test.ts > Golem de Fusão > salvar e restaurar no meio da materialização não rerrola o resultado 56ms
+ ✓ packages/engine/src/creatures.test.ts > Golem de Fusão > salvar uma fusão e restaurar mantém vida compartilhada e recompensa única 1ms
+ ✓ packages/engine/src/creatures.test.ts > Elemental de Energia > intensidades entre 7 e 15, determinísticas e estáveis 4ms
+ ✓ packages/engine/src/creatures.test.ts > Elemental de Energia > measure() devolve a intensidade só de elementais prontos; None caso contrário 0ms
+ ✓ packages/engine/src/creatures.test.ts > Elemental de Energia > measure(direção) olha o vizinho físico e não atravessa a borda 0ms
+ ✓ packages/engine/src/creatures.test.ts > Elemental de Energia > bônus ×4 só para o mais intenso, com ≥4 elegíveis; fora de ordem rende o normal 1ms
+ ✓ packages/engine/src/creatures.test.ts > Elemental de Energia > empates: todos os máximos empatados recebem o bônus 0ms
+ ✓ packages/engine/src/creatures.test.ts > Elemental de Energia > menos de 4 elegíveis: sem bônus; criaturas materializando não contam 1ms
+ ✓ packages/engine/src/creatures.test.ts > Elemental de Energia > bônus sucessivos: a ordem decrescente com 6 elementais rende 3 bônus seguidos 1ms
+ ✓ packages/engine/src/creatures.test.ts > Elemental de Energia > a intensidade persiste ao salvar e restaurar 1ms
+ ✓ packages/engine/src/creatures.test.ts > Guardião Rúnico > reconhece a matriz ordenada (exemplo da especificação) e aceita repetidos 1ms
+ ✓ packages/engine/src/creatures.test.ts > Guardião Rúnico > linhas ordenadas mas colunas erradas, e o inverso, não ativam 1ms
+ ✓ packages/engine/src/creatures.test.ts > Guardião Rúnico > tabuleiro incompleto ou com guardião não pronto não ativa 1ms
+ ✓ packages/engine/src/creatures.test.ts > Guardião Rúnico > measure() devolve o valor rúnico 0ms
+ ✓ packages/engine/src/creatures.test.ts > Guardião Rúnico > swap troca duas criaturas preservando identidades; nada é duplicado 1ms
+ ✓ packages/engine/src/creatures.test.ts > Guardião Rúnico > swap inválido: borda física, vizinho vazio, criatura de outro tipo, não pronta 1ms
+ ✓ packages/engine/src/creatures.test.ts > Guardião Rúnico > sem a tecnologia de troca, swap falha 0ms
+ ✓ packages/engine/src/creatures.test.ts > Guardião Rúnico > reação em cadeia: recompensa única = guardiões × multiplicador; todos mudam de estado 1ms
+ ✓ packages/engine/src/creatures.test.ts > Guardião Rúnico > tabuleiro desordenado: o ataque só derrota um guardião, sem reação 0ms
+ ✓ packages/engine/src/creatures.test.ts > Guardião Rúnico > multiplicadores validados de 2×2 a 8×8 0ms
+ ✓ packages/engine/src/creatures.test.ts > Guardião Rúnico > ordenar linhas e depois colunas só com swap() produz um tabuleiro válido e dispara a reação 3ms
+ ✓ packages/engine/src/creatures.test.ts > determinismo e velocidade > o estado final independe de como o tempo é fatiado 2ms
+ ✓ packages/scripting/src/python-diff.test.ts > conformidade com Python real (subconjunto suportado) > float_repr 74ms
+ ✓ packages/scripting/src/python-diff.test.ts > conformidade com Python real (subconjunto suportado) > strings_escape 97ms
+stdout | apps/game/src/runtime/session.journey-final.test.ts > campanha legítima da implementação 07 > parte de uma campanha nova, vence o Rei, extrai ouro ancestral e reutiliza o mapa
+JOURNEY_FINAL {"seed":7,"steps":{"primeiro ataque":100,"primeira coleta":1600,"automação":13600,"arena 2×2":13600,"ossos":177016,"cristais":232907,"núcleos":340227,"runas":1166613,"equipamentos e consumíveis":1231410,"acesso ao Rei":1231410,"vitória e recompensa do Rei":1232646,"catalisadores":1233146,"essência":1245140,"entrada no labirinto":1245200,"primeiro ouro ancestral":1250266,"retorno com ouro ancestral":1252766,"retorno à produção":1262766,"reuso":1262826},"level":79,"techs":["attack","collect","while","enemy_sense","if","movement","else_elif","arena2","variables","compare","for_range","math","resource_sense","pos_sense","bool_ops","flow","functions","params","time_sense","tile_clear","returns","summon_basic","skeleton","vitals","mana_sense","circle","tile_sense","crystal","equipment","creature_state","crafting","lists","numeric_tools","golem","stat_sense","measure","swap","tuples","catalysts","training_field","skill_basics","rest","skill_support","enemy_analysis","skill_magic","effect_sense","alchemy","item_sense","dicts","gear_upgrade","antidote","encounters","target_sense","position_sense","dodge","charge","behavior_sense","threat_sense","weakness_sense","list_tools","dungeon_entry","sets","vision","object_sense","mechanisms","trap_sense","vision_range","rune","boss_sense","maze_craft"],"items":[{"uid":1,"def":"apprentice_sword","level":0,"ench":[]},{"uid":2,"def":"arcane_staff","level":0,"ench":[]},{"uid":3,"def":"crystal_armor","level":0,"ench":[]},{"uid":4,"def":"runic_shield","level":0,"ench":[]}],"produced":{"coins":11105,"jelly":7358,"bones":240,"crystals":241,"cores":30,"energy":0,"runes":8,"water":0,"catalyst":15,"essence":6,"ancient":2},"consumed":{"coins":7981,"jelly":726,"bones":239,"crystals":157,"cores":10,"energy":0,"runes":3,"water":0,"catalyst":15,"essence":3,"ancient":0},"maze":{"id":"maze-1","gen":3,"seed":3191800254,"completed":1,"evadable":true},"ancient":2,"ms":269}
+
+ ✓ apps/game/src/runtime/session.journey-final.test.ts > campanha legítima da implementação 07 > parte de uma campanha nova, vence o Rei, extrai ouro ancestral e reutiliza o mapa 271ms
+ ✓ apps/game/src/runtime/session.skip.test.ts > salto de ticks ociosos == tick a tick > labirinto_minotauro (seed 2): lotes 1, 8, 100 e 5000 com e sem salto produzem o mesmo estado 291ms
+ ✓ packages/scripting/src/python-diff.test.ts > conformidade com Python real (subconjunto suportado) > contagem 95ms
+ ✓ packages/scripting/src/python-diff.test.ts > conformidade com Python real (subconjunto suportado) > fib 91ms
+ ✓ apps/game/src/runtime/session.journey.test.ts > progressão legítima da campanha nova > recursos → conhecimentos → receita → peça → habilidade → treino → vitória, sem fixtures 78ms
+ ✓ packages/scripting/src/python-diff.test.ts > conformidade com Python real (subconjunto suportado) > primos 103ms
+ ✓ apps/game/src/runtime/session.skip.test.ts > salto de ticks ociosos == tick a tick > labirinto_minotauro (seed 3): lotes 1, 8, 100 e 5000 com e sem salto produzem o mesmo estado 182ms
+ ✓ apps/game/src/runtime/session.skip.test.ts > salto de ticks ociosos == tick a tick > energia (seed 1): lotes 1, 8, 100 e 5000 com e sem salto produzem o mesmo estado 12ms
+ ✓ apps/game/src/runtime/session.skip.test.ts > salto de ticks ociosos == tick a tick > energia (seed 2): lotes 1, 8, 100 e 5000 com e sem salto produzem o mesmo estado 8ms
+ ✓ apps/game/src/runtime/session.skip.test.ts > salto de ticks ociosos == tick a tick > energia (seed 3): lotes 1, 8, 100 e 5000 com e sem salto produzem o mesmo estado 7ms
+ ✓ apps/game/src/runtime/session.skip.test.ts > salto de ticks ociosos == tick a tick > os programas de masmorra de fato exploram dentro da janela (a equivalência acima não é vazia) 69ms
+ ✓ apps/game/src/runtime/session.skip.test.ts > salto de ticks ociosos == tick a tick > água: 1000 ticks de uma vez == dez de 100 == mil de 1, também com melhoria de fonte no meio 7ms
+ ✓ apps/game/src/runtime/session.skip.test.ts > execução sem tela × com tela > pedir snapshot() a cada lote (interface) não altera o estado autoritativo 10ms
+stdout | apps/game/src/challenges/journey11.test.ts > campanha nova conquista a Coroa, usa escamas e compara estratégias num mundo separado
+JOURNEY11 {"tick":549948,"level":54,"techs":31,"artifacts":["snake_crown","hourglass"],"scales":9,"wins":[{"kind":"sokoban","status":"COMPLETED"},{"kind":"snake","status":"COMPLETED"},{"kind":"circuits","status":"COMPLETED"},{"kind":"towers","status":"COMPLETED"}],"comparison":[{"variant":"Reta","version":"411d31f6","seed":7,"status":"PASSED","metrics":{"challengeScore":1,"challengeWins":0,"instructions":9},"realMs":4.171600000000126},{"variant":"Ciclo","version":"1bbf4cdb","seed":7,"status":"PASSED","metrics":{"challengeScore":16,"challengeWins":1,"instructions":527},"realMs":30.475999999999885},{"variant":"Reta","version":"411d31f6","seed":29,"status":"PASSED","metrics":{"challengeScore":1,"challengeWins":0,"instructions":9},"realMs":3.8097999999999956},{"variant":"Ciclo","version":"1bbf4cdb","seed":29,"status":"PASSED","metrics":{"challengeScore":16,"challengeWins":1,"instructions":646},"realMs":13.024299999999812}]}
+
+ ✓ apps/game/src/challenges/journey11.test.ts > campanha nova conquista a Coroa, usa escamas e compara estratégias num mundo separado 263ms
+ ✓ packages/scripting/src/python-diff.test.ts > conformidade com Python real (subconjunto suportado) > tabuleiro 77ms
+ ✓ packages/scripting/src/python-diff.test.ts > conformidade com Python real (subconjunto suportado) > builtins_07 88ms
+ ✓ apps/game/src/persistence/db.test.ts > persistência > cria, salva, carrega preservando código e tecnologias 28ms
+ ✓ apps/game/src/persistence/db.test.ts > persistência > rejeita salvar estado inválido 6ms
+ ✓ apps/game/src/persistence/db.test.ts > persistência > save corrompido aparece com erro, não carrega, e pode ser apagado 10ms
+ ✓ apps/game/src/persistence/db.test.ts > migração v1 → v2 > carrega save v1 preservando tudo e virando grade 1×1 17ms
+ ✓ apps/game/src/persistence/db.test.ts > migração v1 → v2 > save migrado pode ser salvo de novo como v2 e recarregado 9ms
+ ✓ apps/game/src/persistence/db.test.ts > migração v1 → v2 > v1 inválido continua sendo recusado 1ms
+ ✓ apps/game/src/persistence/db.test.ts > migração v1 → v2 > v2 recusa grade inconsistente e tecnologia desconhecida 9ms
+ ✓ apps/game/src/persistence/db.test.ts > migração v2 → v3 e consistência do schema novo > v2 migra para v3 sem perder nada e com os recursos novos zerados 2ms
+ ✓ apps/game/src/persistence/db.test.ts > migração v2 → v3 e consistência do schema novo > criatura em célula de slime, ids repetidos e fusão incompleta são recusados 10ms
+ ✓ apps/game/src/persistence/db.test.ts > migração v2 → v3 e consistência do schema novo > fusão completa e criaturas válidas sobrevivem a salvar e carregar 4ms
+ ✓ apps/game/src/persistence/db.test.ts > migração v2 → v3 e consistência do schema novo > valores fora do intervalo (poder > 15, tipo desconhecido, recurso negativo) são recusados 10ms
+stdout | apps/game/src/balance/balance.test.ts > balanceamento por simulação (interpretador e motor reais) > relatório (30 min simulados)
+
+### Resultados em 30 minutos simulados (seed 1)
+
+| Estratégia | Moedas/min | Recursos/min | Ticks | Movimentos | Ataques válidos | Ataques no vazio | Ocioso | Nível | Arena |
+|---|---|---|---|---|---|---|---|---|---|
+| A — Parado na origem | 61.8 | 123.6 | 180000 | 0 | 1855 | 3 | 0% | 39 | 1×1 |
+| B — Condicional com sensores | 58.9 | 117.8 | 180000 | 0 | 1768 | 0 | 0% | 38 | 1×1 |
+| C — Patrulha | 147.5 | 199 | 180000 | 1762 | 1545 | 0 | 0% | 35 | 8×8 |
+| D — Patrulha modular | 139.8 | 188.8 | 180000 | 1689 | 1471 | 0 | 0% | 34 | 8×8 |
+
+| Tempo até (min) | A | B | C | D |
+|---|---|---|---|---|
+| collect | 0.0 | 0.0 | 0.0 | 0.0 |
+| while | 0.1 | 0.1 | 0.1 | 0.1 |
+| enemy_sense | — | 0.3 | 0.3 | 0.3 |
+| if | — | 0.6 | 0.6 | 0.6 |
+| movement | — | — | 0.9 | 0.9 |
+| arena2 | — | — | 1.3 | 1.3 |
+| for_range | — | — | 1.3 | 1.3 |
+| arena3 | — | — | 1.4 | 1.7 |
+| functions | — | — | — | 1.4 |
+| arena4 | — | — | 3.5 | 4.9 |
+| arena5 | — | — | 9.5 | 11.0 |
+| arena8 | — | — | 14.5 | 16.2 |
+
+
+### Resultados em 10 minutos simulados (seed 1)
+
+| Estratégia | Moedas/min | Recursos/min | Ticks | Movimentos | Ataques válidos | Ataques no vazio | Ocioso | Nível | Arena |
+|---|---|---|---|---|---|---|---|---|---|
+| A — Parado na origem | 53.6 | 107.1 | 60000 | 0 | 537 | 3 | 0.1% | 21 | 1×1 |
+| B — Condicional com sensores | 50.4 | 100.7 | 60000 | 0 | 505 | 0 | 0% | 20 | 1×1 |
+| C — Patrulha | 117.6 | 162.1 | 60000 | 507 | 446 | 0 | 0% | 19 | 5×5 |
+| D — Patrulha modular | 105.2 | 145.7 | 60000 | 466 | 406 | 0 | 0% | 18 | 4×4 |
+
+| Tempo até (min) | A | B | C | D |
+|---|---|---|---|---|
+| collect | 0.0 | 0.0 | 0.0 | 0.0 |
+| while | 0.1 | 0.1 | 0.1 | 0.1 |
+| enemy_sense | — | 0.3 | 0.3 | 0.3 |
+| if | — | 0.6 | 0.6 | 0.6 |
+| movement | — | — | 0.9 | 0.9 |
+| arena2 | — | — | 1.3 | 1.3 |
+| for_range | — | — | 1.3 | 1.3 |
+| arena3 | — | — | 1.4 | 1.7 |
+| functions | — | — | — | 1.4 |
+| arena4 | — | — | 3.5 | 4.9 |
+| arena5 | — | — | 9.5 | — |
+| arena8 | — | — | — | — |
+
+
+ ✓ apps/game/src/balance/balance.test.ts > balanceamento por simulação (interpretador e motor reais) > relatório (30 min simulados) 59ms
+ ✓ apps/game/src/balance/balance.test.ts > balanceamento por simulação (interpretador e motor reais) > nenhuma estratégia trava: todas rodam o tempo todo e compram while cedo 0ms
+ ✓ apps/game/src/balance/balance.test.ts > balanceamento por simulação (interpretador e motor reais) > sensores evitam golpes no vazio; ficar parado nunca ataca o vazio na origem 0ms
+ ✓ apps/game/src/balance/balance.test.ts > balanceamento por simulação (interpretador e motor reais) > explorar compensa: patrulha rende mais que ficar na origem 0ms
+ ✓ apps/game/src/balance/balance.test.ts > balanceamento por simulação (interpretador e motor reais) > modularizar custa pouco: patrulha modular fica perto da patrulha direta 0ms
+ ✓ apps/game/src/balance/balance.test.ts > balanceamento por simulação (interpretador e motor reais) > a patrulha alcança as arenas grandes em tempo humano 0ms
+ ✓ apps/game/src/balance/balance.test.ts > balanceamento por simulação (interpretador e motor reais) > determinismo: mesma seed, mesmo resultado 13ms
+ ✓ apps/game/src/persistence/db.test.ts > migração v3 → v4 (economia) > preserva tudo e não gera água, energia nem catalisadores de graça 2ms
+ ✓ apps/game/src/persistence/db.test.ts > migração v3 → v4 (economia) > v4 com contabilidade corrompida é recusado 5ms
+ ✓ apps/game/src/persistence/db.test.ts > migração v4 → v5 (aventureiro) > save v4 ganha vida e mana cheias para o nível, sem alterar mais nada 2ms
+ ✓ apps/game/src/persistence/db.test.ts > migração v4 → v5 (aventureiro) > essência, catalisador e água de um save v4 sobrevivem à cadeia v4 → v7 (só v3 zera: nunca teve esses campos) 1ms
+ ✓ apps/game/src/persistence/db.test.ts > migração v4 → v5 (aventureiro) > rejeita aventureiro inconsistente (relógio adiante do tempo) 1ms
+ ✓ apps/game/src/persistence/db.test.ts > persistência do RPG (aventureiro e treino) > derrota em andamento e treino ativo sobrevivem a salvar e carregar sem curar nem rerrolar 4ms
+ ✓ apps/game/src/persistence/db.test.ts > persistência do RPG (aventureiro e treino) > rejeita estados impossíveis (caído sem prazo, treino com inimigo morto, vida do inimigo acima do máximo) 3ms
+ ✓ apps/game/src/persistence/db.test.ts > persistência do RPG (aventureiro e treino) > migração v4 → v5 inclui o treino inativo 1ms
+ ✓ apps/game/src/persistence/db.test.ts > persistência do inventário (v6) > migração v5 → v6 dá só a Espada do Aprendiz equipada 3ms
+ ✓ apps/game/src/persistence/db.test.ts > persistência do inventário (v6) > instâncias e slots sobrevivem a salvar e carregar 2ms
+ ✓ apps/game/src/persistence/db.test.ts > persistência do inventário (v6) > rejeita inventário impossível 4ms
+ ✓ apps/game/src/persistence/db.test.ts > persistência de habilidades e efeitos (v7) > migração v6 → v7: sem recargas, sem efeitos, mochila vazia 4ms
+ ✓ apps/game/src/persistence/db.test.ts > persistência de habilidades e efeitos (v7) > recargas e efeitos sobrevivem a salvar e carregar (nada reinicia de graça) 3ms
+ ✓ apps/game/src/persistence/db.test.ts > persistência de habilidades e efeitos (v7) > rejeita efeito repetido, habilidade desconhecida e efeito já expirado 2ms
+ ✓ packages/scripting/src/python-diff.test.ts > conformidade com Python real (subconjunto suportado) > metodos_lista_07 171ms
+ ✓ apps/game/src/runtime/session.objectives.test.ts > objetivos incrementais > primeiros_passos: igual ao avaliador completo (objetivos, tick, recompensas, contadores), em lotes diferentes 30ms
+ ✓ apps/game/src/runtime/session.objectives.test.ts > objetivos incrementais > patrulha: igual ao avaliador completo (objetivos, tick, recompensas, contadores), em lotes diferentes 21ms
+ ✓ apps/game/src/runtime/session.objectives.test.ts > objetivos incrementais > funcoes: igual ao avaliador completo (objetivos, tick, recompensas, contadores), em lotes diferentes 9ms
+ ✓ apps/game/src/runtime/session.objectives.test.ts > objetivos incrementais > posicoes: igual ao avaliador completo (objetivos, tick, recompensas, contadores), em lotes diferentes 10ms
+ ✓ apps/game/src/runtime/session.objectives.test.ts > objetivos incrementais > pesquisa_energia: igual ao avaliador completo (objetivos, tick, recompensas, contadores), em lotes diferentes 22ms
+ ✓ apps/game/src/runtime/session.objectives.test.ts > objetivos incrementais > agua: igual ao avaliador completo (objetivos, tick, recompensas, contadores), em lotes diferentes 9ms
+ ✓ apps/game/src/runtime/session.objectives.test.ts > objetivos incrementais > invalidas: igual ao avaliador completo (objetivos, tick, recompensas, contadores), em lotes diferentes 11ms
+ ✓ apps/game/src/runtime/session.objectives.test.ts > objetivos incrementais > some objetivos concluídos de verdade (a comparação não é vazia) e sem recompensa duplicada 8ms
+ ✓ apps/game/src/runtime/session.objectives.test.ts > objetivos incrementais > já concluído não é reavaliado e uma execução ociosa evita avaliações 9ms
+ ✓ apps/game/src/runtime/session.objectives.test.ts > objetivos incrementais > salvar e carregar no meio: concluídos permanecem e não rendem de novo 3ms
+ ✓ packages/scripting/src/python-diff.test.ts > conformidade com Python real (subconjunto suportado) > fila_pilha_07 66ms
+ ✓ packages/scripting/src/python-diff.test.ts > conformidade com Python real (subconjunto suportado) > circular 97ms
+ ✓ packages/engine/src/dungeonMech.test.ts > mecânicas de masmorra > porta trancada exige a chave, que é consumida; chave não pode ser pega duas vezes 22ms
+ ✓ packages/engine/src/dungeonMech.test.ts > mecânicas de masmorra > interagir longe ou com objeto desconhecido falha gastando 1 tick 9ms
+ ✓ packages/engine/src/dungeonMech.test.ts > mecânicas de masmorra > circuito de runas: ordem errada reinicia; ordem certa abre o portão 8ms
+ ✓ packages/engine/src/dungeonMech.test.ts > mecânicas de masmorra > espelhos giram, o feixe acende o receptor e o portão fica aberto (travado) 12ms
+ ✓ packages/engine/src/dungeonMech.test.ts > mecânicas de masmorra > baú entrega a recompensa uma única vez e a recompensa tem id estável 6ms
+ ✓ packages/engine/src/dungeonMech.test.ts > mecânicas de masmorra > portal leva ao par pagando custo; placas alternam portões 6ms
+ ✓ packages/engine/src/dungeonMech.test.ts > mecânicas de masmorra > armadilhas: fase determinística, desarmar só quando inativa, dano reduzido por equipamento 3ms
+ ✓ packages/engine/src/dungeonMech.test.ts > mecânicas de masmorra > terrenos: lava queima, entulho custa mais, gelo desliza 4ms
+ ✓ packages/engine/src/dungeonMech.test.ts > mecânicas de masmorra > Minotauro: percebe, anuncia o golpe, pode ser vencido e a vitória paga uma vez 7ms
+ ✓ packages/engine/src/dungeonMech.test.ts > mecânicas de masmorra > labirinto: reuso muda o tesouro, respeita limite e custo, sem duplicar recompensas 3ms
+ ✓ packages/engine/src/dungeonMech.test.ts > mecânicas de masmorra > saída aparece em get_objects quando descoberta e interact nela conclui; no labirinto, só com o tesouro 8ms
+ ✓ packages/engine/src/dungeonMech.test.ts > mecânicas de masmorra > dodge() funciona na masmorra: sai da área anunciada, protege do golpe do Minotauro e entra em recarga 2ms
+ ✓ packages/engine/src/dungeonMech.test.ts > mecânicas de masmorra > perde a linha de visão, investiga a última posição e volta à patrulha sem saltar células 10ms
+ ✓ apps/game/src/challenges/games11.test.ts > estratégias de referência (Python real) > Sokoban BFS Expert 1 1777ms
+ ✓ apps/game/src/runtime/session.test.ts > Session > progressão de zero até a automação funciona e é determinística 19ms
+ ✓ apps/game/src/runtime/session.test.ts > Session > 1ª rodada de attack() leva 100 ticks simulados 1ms
+ ✓ apps/game/src/runtime/session.test.ts > Session > código bloqueado vira ERROR e não executa nada 1ms
+ ✓ apps/game/src/runtime/session.test.ts > Session > pausa congela, continuar retoma, stop encerra 4ms
+ ✓ apps/game/src/runtime/session.test.ts > Session > loop infinito sem ações não congela: cada advance retorna e consome ticks 72ms
+ ✓ apps/game/src/runtime/session.test.ts > Session > passo a passo: uma instrução por vez, respeitando o tempo da ação 2ms
+ ✓ apps/game/src/runtime/session.test.ts > Session > ataque sem slime falha de forma previsível sem parar o script 1ms
+ ✓ apps/game/src/runtime/session.test.ts > Session > nunca fica preso: sem moedas de sobra ainda dá para progredir 1ms
+stdout | apps/game/src/runtime/session.journey07.test.ts > progressão legítima até a masmorra > campanha nova → moedas → fecho de dungeon_entry → cripta explorada por código
+JOURNEY07 24 ciclos de farm; tick 171729 passos 900 descobertas 48 objetivos no_waste
+
+ ✓ apps/game/src/runtime/session.journey07.test.ts > progressão legítima até a masmorra > campanha nova → moedas → fecho de dungeon_entry → cripta explorada por código 129ms
+ ✓ packages/scripting/src/python-diff.test.ts > recursão conforme Python real > fatorial 77ms
+ ✓ packages/scripting/src/python-diff.test.ts > recursão conforme Python real > fibonacci 136ms
+ ✓ packages/scripting/src/python-diff.test.ts > recursão conforme Python real > contagem 87ms
+ ✓ packages/scripting/src/python-diff.test.ts > recursão conforme Python real > dfs 92ms
+ ✓ apps/game/src/persistence/dungeons.persist.test.ts > persistência de masmorras (v9) > save v8 migra com ouro ancestral zerado e sem masmorras 26ms
+ ✓ apps/game/src/persistence/dungeons.persist.test.ts > persistência de masmorras (v9) > expedição em andamento sobrevive a salvar/carregar sem regenerar nem rerrolar 56ms
+ ✓ apps/game/src/persistence/dungeons.persist.test.ts > persistência de masmorras (v9) > saves adulterados são rejeitados com segurança 16ms
+ ✓ apps/game/src/persistence/dungeons.persist.test.ts > persistência de masmorras (v9) > carrega uma topologia v2 com tesouro já recolhido e reaproveita o mapa original 3ms
+ ✓ apps/game/src/runtime/session.creatures.test.ts > scripts reais com criaturas > xadrez de esqueletos (x + y) % 2 == 0 forma 5 esqueletos isolados em 3×3 e conclui 2 objetivos 90ms
+ ✓ apps/game/src/runtime/session.creatures.test.ts > scripts reais com criaturas > cadeia: slimes → gelatina, esqueletos → ossos, elemental → cristais (1×1, sem planejamento prévio) 12ms
+stdout | apps/game/src/runtime/guildSession.journey.test.ts > constrói e abastece uma base industrial na mesma jornada legítima de 32 membros
+JOURNEY_08 {"seed":7,"fourAt":179600,"tick":605146,"capacity":32,"activeMembers":32,"techs":["attack","collect","while","enemy_sense","if","movement","arena2","variables","compare","for_range","math","bool_ops","print_tech","resource_sense","time_sense","tile_clear","summon_basic","skeleton","guild_company","lists","guild_reservations","guild_messages","guild_memory","dicts","cost_sense","guild_sync","guild_group","guild_tasks","else_elif","pos_sense","arena3","flow","arena4","tuples","sets","circle","tile_sense","crystal","vitals","catalysts","training_field","encounters","target_sense","position_sense","behavior_sense","threat_sense","numeric_tools","list_tools","dungeon_entry","creature_state","golem","vision","object_sense","mechanisms","vision_range","maze_craft","guild_squad","guild_order","guild_grand"],"produced":{"coins":16901,"jelly":5253,"bones":282,"crystals":231,"cores":44,"energy":0,"runes":0,"water":0,"catalyst":15,"essence":6,"ancient":2},"consumed":{"coins":13431,"jelly":1436,"bones":269,"crystals":146,"cores":30,"energy":0,"runes":0,"water":0,"catalyst":15,"essence":2,"ancient":2}}
+JOURNEY_09 {"seed":7,"tick":1064573,"count":32,"facilities":["Headquarters","Refinery","ArcaneTower","Blacksmith","Alchemist","Warehouse","Market","Treasury","ExpeditionHall"],"gel":9,"completed":12,"market":[{"tick":1060973,"actor":1,"resource":"jelly","count":10,"coins":10,"side":"sell"}]}
+
+ ✓ apps/game/src/runtime/guildSession.journey.test.ts > constrói e abastece uma base industrial na mesma jornada legítima de 32 membros 1889ms
+ ✓ apps/game/src/balance/bosses07.balance.test.ts > famílias contra chefes > o Rei dos Slimes cai por duas famílias (híbrida e mágica); o tático corpo a corpo da 06 perde 74ms
+ ↓ apps/game/src/balance/bosses07.balance.test.ts > relatório (BALANCE=1) > gera docs/balance-07-bosses.md
+ ✓ apps/game/src/runtime/session.dungeon.test.ts > masmorras pela API do jogador > move, attack e collect continuam retornando None em produção e exploração 32ms
+ ✓ apps/game/src/runtime/session.dungeon.test.ts > masmorras pela API do jogador > um DFS iterativo em Python explora a Cripta com sensores e movimento 82ms
+ ✓ apps/game/src/runtime/session.creatures.test.ts > scripts reais com criaturas > get_cost devolve dicionário; can_summon respeita materiais sem cobrar 3ms
+ ✓ apps/game/src/runtime/session.creatures.test.ts > scripts reais com criaturas > quatro golens viram um colosso 2×2 (com recuperação de falhas), seed 1 4ms
+ ✓ apps/game/src/runtime/session.creatures.test.ts > scripts reais com criaturas > quatro golens viram um colosso 2×2 (com recuperação de falhas), seed 2 4ms
+ ✓ apps/game/src/runtime/session.creatures.test.ts > scripts reais com criaturas > quatro golens viram um colosso 2×2 (com recuperação de falhas), seed 3 1ms
+ ✓ apps/game/src/runtime/session.creatures.test.ts > scripts reais com criaturas > quatro golens viram um colosso 2×2 (com recuperação de falhas), seed 4 1ms
+ ✓ apps/game/src/runtime/session.creatures.test.ts > scripts reais com criaturas > quatro golens viram um colosso 2×2 (com recuperação de falhas), seed 5 1ms
+ ✓ apps/game/src/runtime/session.creatures.test.ts > scripts reais com criaturas > quatro golens viram um colosso 2×2 (com recuperação de falhas), seed 6 2ms
+ ✓ apps/game/src/runtime/session.creatures.test.ts > scripts reais com criaturas > elementais de energia: medir todos, guardar o máximo e derrotá-lo primeiro rende ×4 2ms
+ ✓ apps/game/src/runtime/session.creatures.test.ts > scripts reais com criaturas > guardiões 2×2 ordenados com measure() e swap() disparam a reação em cadeia 9ms
+ ✓ apps/game/src/runtime/session.creatures.test.ts > scripts reais com criaturas > ressonância: ler get_synergy(), posicionar o esqueleto e triplicar os cristais 2ms
+ ✓ apps/game/src/runtime/session.creatures.test.ts > scripts reais com criaturas > segurança: valores inválidos viram erros pedagógicos e nada é cobrado 7ms
+ ✓ apps/game/src/runtime/session.creatures.test.ts > scripts reais com criaturas > funções novas continuam bloqueadas sem a tecnologia (inclusive por alias) 1ms
+ ✓ apps/game/src/runtime/session.creatures.test.ts > scripts reais com criaturas > loop de ações inválidas avança o relógio (nunca trava) e velocidade não altera o resultado 39ms
+ ✓ apps/game/src/runtime/session.creatures.test.ts > scripts reais com criaturas > save no meio da invocação: restaurar e continuar dá o mesmo resultado 2ms
+ ✓ apps/game/src/runtime/session.creatures.test.ts > compatibilidade de get_enemy_type() > string antiga e constante nova coincidem; impressão, coleções e tipo 1ms
+ ✓ apps/game/src/runtime/session.creatures.test.ts > compatibilidade de get_enemy_type() > sem coerção global: string comum continua diferente de número e None 1ms
+ ✓ apps/game/src/runtime/session.creatures.test.ts > compatibilidade de get_enemy_type() > get_enemy_type continua bloqueado sem o conhecimento 0ms
+ ✓ apps/game/src/runtime/session.creatures.test.ts > compatibilidade de get_enemy_type() > invocar por string válida funciona; inválida dá erro pedagógico 1ms
+ ✓ apps/game/src/runtime/debugger.test.ts > breakpoints > para ANTES da linha, sem gastar ticks, e não repete sem progresso 15ms
+ ✓ apps/game/src/runtime/debugger.test.ts > breakpoints > breakpoint de outra versão não vale (identidade do código) 2ms
+ ✓ apps/game/src/runtime/debugger.test.ts > breakpoints > desabilitado não para; linha de laço para a cada volta 2ms
+ ✓ apps/game/src/runtime/debugger.test.ts > breakpoints condicionais e watches (somente leitura) > para quando a condição é verdadeira 4ms
+ ✓ apps/game/src/runtime/debugger.test.ts > breakpoints condicionais e watches (somente leitura) > condição com efeito colateral é recusada sem executar nada 8ms
+ ✓ apps/game/src/runtime/debugger.test.ts > breakpoints condicionais e watches (somente leitura) > expressão gigante esgota o orçamento; texto enorme é recusado 3ms
+ ✓ apps/game/src/runtime/debugger.test.ts > breakpoints condicionais e watches (somente leitura) > coleções cíclicas e grandes aparecem limitadas 2ms
+ ✓ apps/game/src/runtime/debugger.test.ts > Step Into / Over / Out > Into entra na função; Over passa por cima; Out volta ao chamador 2ms
+ ✓ apps/game/src/runtime/debugger.test.ts > Step Into / Over / Out > Over sobre recursão não entra nas chamadas aninhadas; retorno antecipado volta ao chamador 1ms
+ ✓ apps/game/src/runtime/debugger.test.ts > Step Into / Over / Out > Step Out com ação suspensa e espera respeita o relógio real 3ms
+ ✓ apps/game/src/runtime/debugger.test.ts > Step Into / Over / Out > Step Into sem execução inicia e para na primeira linha 1ms
+ ✓ apps/game/src/runtime/debugger.test.ts > Step Into / Over / Out > laço infinito com Step Over não trava: o lote devolve o controle 16ms
+ ✓ apps/game/src/runtime/debugger.test.ts > erros com contexto > separa falha de ação, erro de execução e guarda a pilha 3ms
+ ✓ apps/game/src/runtime/debugger.test.ts > determinismo com ferramentas > breakpoints (com continuar), watches e profiler não mudam o resultado 9ms
+ ✓ apps/game/src/runtime/debugger.test.ts > profiler > separa computação de ação e não conta duas vezes 2ms
+ ✓ apps/game/src/runtime/debugger.test.ts > profiler > mede ações de jogo, falhas e repetições 1ms
+ ✓ apps/game/src/runtime/debugger.test.ts > profiler > recursão: inclusivo não dobra 1ms
+ ✓ apps/game/src/runtime/debugger.test.ts > depuração com vários aventureiros > global: relógio congela na parada e o resultado é idêntico sem breakpoint 7ms
+ ✓ apps/game/src/runtime/debugger.test.ts > depuração com vários aventureiros > individual: só o selecionado para; o mundo e o outro agente seguem 1ms
+ ✓ apps/game/src/runtime/debugger.test.ts > depuração com vários aventureiros > step global despacha só o agente depurado pelo agendador real 1ms
+ ✓ apps/game/src/runtime/session.dungeon.test.ts > masmorras pela API do jogador > sem o conhecimento, as funções ficam bloqueadas 1ms
+ ✓ apps/game/src/runtime/session.dungeon.test.ts > masmorras pela API do jogador > funções que resolveriam o labirinto não existem 54ms
+ ✓ apps/game/src/runtime/session.dungeon.test.ts > masmorras pela API do jogador > get_exit_position é None até a saída ser descoberta e sensores fora da visão não vazam objetos 7ms
+ ✓ packages/scripting/src/python-diff.test.ts > recursão conforme Python real > mutua 93ms
+ ✓ packages/scripting/src/python-diff.test.ts > recursão conforme Python real > helper_fundo 213ms
+ ✓ apps/game/src/persistence/tracker.test.ts > autosave: regressão da corrida > snapshot que chega durante a gravação NÃO é marcado como salvo (bug original) 8ms
+ ✓ apps/game/src/persistence/tracker.test.ts > autosave: regressão da corrida > depois de "Salvo", snapshot sem mudança não reacende dirty; com mudança, sim 0ms
+ ✓ apps/game/src/persistence/tracker.test.ts > autosave: regressão da corrida > edição de código durante a gravação continua suja 0ms
+ ✓ apps/game/src/persistence/tracker.test.ts > autosave: regressão da corrida > gravações concorrentes executam em ordem de pedido e a antiga não sobrescreve a nova 25ms
+ ✓ apps/game/src/persistence/tracker.test.ts > autosave: regressão da corrida > gravação dominada é descartada: o save mais novo permanece no IndexedDB 29ms
+ ✓ apps/game/src/persistence/tracker.test.ts > autosave: regressão da corrida > falha em uma gravação não trava as seguintes 2ms
+ ✓ apps/game/src/runtime/base09.test.ts > constrói por Python no único relógio e para com a pausa global 15ms
+ ✓ apps/game/src/runtime/base09.test.ts > reserva o retângulo de uma obra e restaura o prazo pago uma única vez 20ms
+ ✓ apps/game/src/runtime/base09.test.ts > sobrepõe trabalhos em instalações distintas e entrega instâncias e poções uma vez 4ms
+ ✓ apps/game/src/runtime/base09.test.ts > conserva lotes aguardando saída ao restaurar 5ms
+ ✓ apps/game/src/runtime/base09.test.ts > ordena a disputa industrial por energia, preserva piso e retoma após um depósito 3ms
+ ✓ apps/game/src/runtime/base09.test.ts > recupera o próprio aventureiro no santuário e cobra uma vaga de treino 2ms
+ ✓ apps/game/src/runtime/base09.test.ts > rejeita preço obsoleto e orçamento excedido, preserva mercado no save e repõe no relógio 5ms
+ ✓ apps/game/src/runtime/base09.test.ts > escoa excedentes comerciais gradualmente e libera espaço para vendas 1ms
+ ✓ apps/game/src/runtime/base09.test.ts > preserva a margem contra arbitragem em todos os estoques de cada bem 1ms
+ ✓ apps/game/src/runtime/base09.test.ts > protege 30 unidades sob disputa de 32 atores e limita ordens simultâneas 16ms
+ ✓ apps/game/src/runtime/base09.test.ts > refaz a agenda de um lote em andamento, preserva o débito e rejeita cancelamento após a conclusão 6ms
+ ✓ apps/game/src/runtime/base09.test.ts > abandono do autor preserva a ordem da instalação e limita compradores simultâneos 13ms
+ ✓ packages/engine/src/world.test.ts > combate (célula 1×1) > ataque válido causa dano e derrota o slime 4ms
+ ✓ packages/engine/src/world.test.ts > combate (célula 1×1) > ataque no vazio custa attackMiss e não rende nada 1ms
+ ✓ packages/engine/src/world.test.ts > combate (célula 1×1) > 1º respawn é curto (introdução); depois o da origem é menor que um ciclo de attack+collect 1ms
+ ✓ packages/engine/src/world.test.ts > recompensas > primeira derrota paga 1 moeda direto; seguintes ficam no chão da célula 1ms
+ ✓ packages/engine/src/world.test.ts > recompensas > coleta sem desbloqueio não faz nada; coleta não duplica 1ms
+ ✓ packages/engine/src/world.test.ts > recompensas > xp e nível 1ms
+ ✓ packages/engine/src/world.test.ts > grade, movimento e sensores > move exige a tecnologia; custo 20; East = +x, North = +y 1ms
+ ✓ packages/engine/src/world.test.ts > grade, movimento e sensores > bordas circulares nos dois eixos e em 1×1 1ms
+ ✓ packages/engine/src/world.test.ts > grade, movimento e sensores > cada célula tem slime, respawn e loot próprios; ataque/coleta agem na célula atual 1ms
+ ✓ packages/engine/src/world.test.ts > grade, movimento e sensores > respawn de células não-origem fica entre 100 e 499 ticks e é determinístico 1ms
+ ✓ packages/engine/src/world.test.ts > grade, movimento e sensores > sensores respondem sem alterar o estado 1ms
+ ✓ packages/engine/src/world.test.ts > grade, movimento e sensores > expansão preserva posição, recursos, techs e células; sem duplicar recompensa; determinística 1ms
+ ✓ packages/engine/src/world.test.ts > progressão > compra válida desconta custo e libera funções/sintaxe 1ms
+ ✓ packages/engine/src/world.test.ts > progressão > recusa: sem moedas, sem dependência, repetida, desconhecida, nível, gelatina 1ms
+ ✓ packages/engine/src/world.test.ts > progressão > comprar tecnologia de arena expande a arena 0ms
+ ✓ packages/engine/src/world.test.ts > progressão > melhorias de reflexo reduzem o custo das ações 0ms
+ ✓ packages/engine/src/world.test.ts > validação da árvore tecnológica > ids únicos, dependências existentes, custos não negativos 15ms
+ ✓ packages/engine/src/world.test.ts > validação da árvore tecnológica > sem ciclos e todas alcançáveis a partir da raiz 0ms
+ ✓ packages/engine/src/world.test.ts > validação da árvore tecnológica > toda função/constante desbloqueada tem documentação; toda doc é desbloqueável 45ms
+ ✓ packages/engine/src/world.test.ts > validação da árvore tecnológica > toda tecnologia tem uma faixa na árvore 2ms
+ ✓ packages/engine/src/world.test.ts > validação da árvore tecnológica > custos de moedas seguem a tabela do projeto 0ms
+ ✓ packages/engine/src/world.test.ts > validação da árvore tecnológica > tamanhos de arena: 1,2,3,4,5,8 0ms
+ ✓ packages/engine/src/world.test.ts > validação da árvore tecnológica > compra dupla é recusada e não cobra duas vezes 0ms
+ ✓ packages/engine/src/world.test.ts > validação da árvore tecnológica > nunca bloqueia: todo estado com a raiz permite chegar a toda tecnologia só ganhando moedas/gelatina/nível 0ms
+ ✓ packages/engine/src/world.test.ts > objetivos > são julgados por resultados e pagos uma vez 1ms
+ ✓ packages/engine/src/world.test.ts > objetivos > palavras no código não bastam; ataque no vazio invalida a primeira decisão 0ms
+ ✓ packages/engine/src/world.test.ts > objetivos > tabuleiro exige só casas pares 0ms
+ ✓ packages/engine/src/world.test.ts > determinismo > mesma seed + ações = mesmo resultado 2ms
+ ✓ packages/engine/src/world.test.ts > determinismo > seeds diferentes mudam o mundo 16ms
+ ✓ apps/game/src/runtime/session.economy.test.ts > energia pela API do jogador > liga o modo, consulta capacidade e estado 13ms
+ ✓ apps/game/src/runtime/session.economy.test.ts > energia pela API do jogador > energizar acelera o mesmo algoritmo e o resultado não depende do tamanho dos lotes 12ms
+ ✓ apps/game/src/runtime/session.economy.test.ts > energia pela API do jogador > reserva por código nunca é violada 9ms
+ ✓ apps/game/src/runtime/session.economy.test.ts > energia pela API do jogador > entradas inválidas viram erros e não alteram nada 7ms
+ ✓ apps/game/src/runtime/session.economy.test.ts > energia pela API do jogador > sem o conhecimento, as funções continuam bloqueadas 0ms
+ ✓ apps/game/src/runtime/session.economy.test.ts > energia pela API do jogador > melhorias pela interface passam pela mesma validação do motor 1ms
+ ✓ apps/game/src/runtime/session.economy.test.ts > água, catalisador, corrupção e pesquisa pela API > água sagrada: consulta bênção, aplica e valida 1ms
+ ✓ apps/game/src/runtime/session.economy.test.ts > água, catalisador, corrupção e pesquisa pela API > catalisador e corrupção pelo código; entradas inválidas viram erro 8ms
+ ✓ apps/game/src/runtime/session.economy.test.ts > água, catalisador, corrupção e pesquisa pela API > quantidades absurdas não gastam nada (negativo, enorme, NaN) 1ms
+ ✓ apps/game/src/runtime/session.economy.test.ts > água, catalisador, corrupção e pesquisa pela API > unlock() usa a validação da Árvore; conhecimento novo não habilita código já rejeitado 3ms
+ ✓ apps/game/src/runtime/session.economy.test.ts > água, catalisador, corrupção e pesquisa pela API > unlock() sem pré-requisito, nível ou recursos: False, nada gasto 2ms
+ ✓ apps/game/src/runtime/session.economy.test.ts > objetivos da implementação 04 (simulação real) > pesquisa automática, alquimista, energia e reserva 3ms
+ ✓ apps/game/src/runtime/session.economy.test.ts > objetivos da implementação 04 (simulação real) > não completa sem fazer: execução vazia não rende nenhum dos 9 1ms
+ ✓ packages/scripting/src/python-diff.test.ts > recursão conforme Python real > sem o conhecimento, a recursão é recusada; sem caso base, o limite de profundidade pára 4ms
+ ✓ packages/scripting/src/python-diff.test.ts > recursão conforme Python real > scripts antigos com variáveis chamadas max/sum/min continuam válidos 1ms
+ ✓ packages/scripting/src/python-diff.test.ts > erros: Python também falha onde o jogo falha > "print(1 / 0)" 309ms
+ ✓ apps/game/src/persistence/encounters.persist.test.ts > persistência de encontros (v8) > v8 é a versão atual e um save v7 migra com enc nulo e registro vazio 24ms
+ ✓ apps/game/src/persistence/encounters.persist.test.ts > persistência de encontros (v8) > encontro em andamento sobrevive a salvar/carregar sem curar, sem reiniciar e sem rerrolar 20ms
+ ✓ apps/game/src/persistence/encounters.persist.test.ts > persistência de encontros (v8) > recompensa única e receita lendária não se repetem ao salvar/carregar e repetir o chefe 10ms
+ ✓ apps/game/src/persistence/encounters.persist.test.ts > persistência de encontros (v8) > save adulterado é recusado: id repetido, fora da grade, monstro desconhecido, vida > máx, recompensa sem vitória 36ms
+ ✓ apps/game/src/persistence/encounters.persist.test.ts > persistência de encontros (v8) > esquiva em recarga é preservada na chave cd e save com habilidade desconhecida é recusado 13ms
+ ✓ packages/scripting/src/scripting.test.ts > compilação e mensagens pedagógicas (preservadas) > aceita comentários e instruções sequenciais 4ms
+ ✓ packages/scripting/src/scripting.test.ts > compilação e mensagens pedagógicas (preservadas) > dois-pontos ausentes 2ms
+ ✓ packages/scripting/src/scripting.test.ts > compilação e mensagens pedagógicas (preservadas) > indentação ausente 0ms
+ ✓ packages/scripting/src/scripting.test.ts > compilação e mensagens pedagógicas (preservadas) > indentação inesperada e dedent inconsistente 1ms
+ ✓ packages/scripting/src/scripting.test.ts > compilação e mensagens pedagógicas (preservadas) > função bloqueada 0ms
+ ✓ packages/scripting/src/scripting.test.ts > compilação e mensagens pedagógicas (preservadas) > função inexistente sugere correção 1ms
+ ✓ packages/scripting/src/scripting.test.ts > compilação e mensagens pedagógicas (preservadas) > nome sem parênteses 0ms
+ ✓ packages/scripting/src/scripting.test.ts > compilação e mensagens pedagógicas (preservadas) > construções válidas em Python mas fora do subconjunto 1ms
+ ✓ packages/scripting/src/scripting.test.ts > compilação e mensagens pedagógicas (preservadas) > não expõe funções do navegador nem objetos internos 3ms
+ ✓ packages/scripting/src/scripting.test.ts > compilação e mensagens pedagógicas (preservadas) > limites de tamanho 0ms
+ ✓ packages/scripting/src/scripting.test.ts > compilação e mensagens pedagógicas (preservadas) > erro tem linha e coluna 0ms
+ ✓ packages/scripting/src/scripting.test.ts > A — tipos, variáveis, operadores > literais e atribuição 2ms
+ ✓ packages/scripting/src/scripting.test.ts > A — tipos, variáveis, operadores > reatribuição e += 1ms
+ ✓ packages/scripting/src/scripting.test.ts > A — tipos, variáveis, operadores > precedência e associatividade 1ms
+ ✓ packages/scripting/src/scripting.test.ts > A — tipos, variáveis, operadores > divisão, divisão inteira e módulo seguem Python em negativos 0ms
+ ✓ packages/scripting/src/scripting.test.ts > A — tipos, variáveis, operadores > unários 0ms
+ ✓ packages/scripting/src/scripting.test.ts > A — tipos, variáveis, operadores > floats e mistura int/float 0ms
+ ✓ packages/scripting/src/scripting.test.ts > A — tipos, variáveis, operadores > True/False participam da aritmética como em Python 0ms
+ ✓ packages/scripting/src/scripting.test.ts > A — tipos, variáveis, operadores > strings: concatenação, repetição, comparação, índice 1ms
+ ✓ packages/scripting/src/scripting.test.ts > A — tipos, variáveis, operadores > comparações, inclusive encadeadas 1ms
+ ✓ packages/scripting/src/scripting.test.ts > A — tipos, variáveis, operadores > and/or retornam operandos, não booleanos, e fazem curto-circuito 0ms
+ ✓ packages/scripting/src/scripting.test.ts > A — tipos, variáveis, operadores > truthiness 1ms
+ ✓ packages/scripting/src/scripting.test.ts > A — tipos, variáveis, operadores > erros: nome inexistente, divisão por zero, tipos 1ms
+ ✓ packages/scripting/src/scripting.test.ts > A — tipos, variáveis, operadores > limites numéricos e de potência 1ms
+ ✓ packages/scripting/src/scripting.test.ts > A — tipos, variáveis, operadores > identificadores válidos e palavras reservadas 1ms
+ ✓ packages/scripting/src/scripting.test.ts > A — tipos, variáveis, operadores > não deixa sobrescrever funções e constantes do jogo 0ms
+ ✓ packages/scripting/src/scripting.test.ts > A — tipos, variáveis, operadores > limite de variáveis 6ms
+ ✓ packages/scripting/src/scripting.test.ts > A — condicionais > if/elif/else 1ms
+ ✓ packages/scripting/src/scripting.test.ts > A — condicionais > aninhados e inline 0ms
+ ✓ packages/scripting/src/scripting.test.ts > A — condicionais > else sem if é erro 0ms
+ ✓ packages/scripting/src/scripting.test.ts > A — condicionais > ramo não executado também é validado 0ms
+ ✓ packages/scripting/src/scripting.test.ts > A — condicionais > contagem de ticks: condição custa 1 + operadores 0ms
+ ✓ packages/scripting/src/scripting.test.ts > C — loops > while com condição dinâmica reavalia 0ms
+ ✓ packages/scripting/src/scripting.test.ts > C — loops > while aninhado e condição falsa 0ms
+ ✓ packages/scripting/src/scripting.test.ts > C — loops > range: positivo, início/fim, negativo 1ms
+ ✓ packages/scripting/src/scripting.test.ts > C — loops > range com passo zero é erro; range não materializa intervalos gigantes 1ms
+ ✓ packages/scripting/src/scripting.test.ts > C — loops > loops aninhados 0ms
+ ✓ packages/scripting/src/scripting.test.ts > C — loops > break e continue 0ms
+ ✓ packages/scripting/src/scripting.test.ts > C — loops > break/continue só valem em loops 0ms
+ ✓ packages/scripting/src/scripting.test.ts > C — loops > for sobre coleções 0ms
+ ✓ packages/scripting/src/scripting.test.ts > C — loops > cada iteração custa ticks: loop sem ações progride 2ms
+ ✓ packages/scripting/src/scripting.test.ts > C — loops > while True: attack() collect() mantém custo 151 por volta (compatível com a v1) 0ms
+ ✓ packages/scripting/src/scripting.test.ts > D — funções > declaração, chamada, parâmetros e retorno 1ms
+ ✓ packages/scripting/src/scripting.test.ts > D — funções > escopo local não vaza e global é legível 1ms
+ ✓ packages/scripting/src/scripting.test.ts > D — funções > return em meio a loops 0ms
+ ✓ packages/scripting/src/scripting.test.ts > D — funções > múltiplas funções e composição 0ms
+ ✓ packages/scripting/src/scripting.test.ts > D — funções > funções chamam ações do jogo e geram ticks 0ms
+ ✓ packages/scripting/src/scripting.test.ts > D — funções > erros: argumentos, return fora de função, recursão, aninhamento 1ms
+ ✓ packages/scripting/src/scripting.test.ts > D — funções > pilha e variáveis locais aparecem na inspeção 0ms
+ ✓ packages/scripting/src/scripting.test.ts > D — funções > limite de profundidade de chamadas 2ms
+ ✓ packages/scripting/src/scripting.test.ts > E — coleções > listas: índice, negativo, atribuição, append, pop, len, in, iteração 1ms
+ ✓ packages/scripting/src/scripting.test.ts > E — coleções > listas: erros 1ms
+ ✓ packages/scripting/src/scripting.test.ts > E — coleções > tuplas: criação, imutabilidade, desempacotamento, chave 1ms
+ ✓ packages/scripting/src/scripting.test.ts > E — coleções > dicionários: criação, leitura, escrita, get, keys, values, items, len, in, iteração 1ms
+ ✓ packages/scripting/src/scripting.test.ts > E — coleções > dicionários: chaves de vários tipos e erros 1ms
+ ✓ packages/scripting/src/scripting.test.ts > E — coleções > conjuntos: add, remove, discard, in, len, iteração em ordem de inserção 1ms
+ ✓ packages/scripting/src/scripting.test.ts > E — coleções > métodos desconhecidos e tipos errados 1ms
+ ✓ packages/scripting/src/scripting.test.ts > E — coleções > limites de memória: coleções e strings 11ms
+ ✓ packages/scripting/src/scripting.test.ts > E — coleções > posições guardadas são detectadas 1ms
+ ✓ packages/scripting/src/scripting.test.ts > Segurança > chaves especiais de objetos JS são só nomes comuns 1ms
+ ✓ packages/scripting/src/scripting.test.ts > Segurança > métodos só existem se implementados 0ms
+ ✓ packages/scripting/src/scripting.test.ts > Segurança > atributo só em namespaces conhecidos 0ms
+ ✓ packages/scripting/src/scripting.test.ts > Segurança > desbloqueios valem em qualquer nível: funções, loops, condições, ramos mortos, coleções, métodos 1ms
+ ✓ packages/scripting/src/scripting.test.ts > Segurança > funções do jogador não contornam funções bloqueadas 0ms
+ ✓ packages/scripting/src/scripting.test.ts > Segurança > constantes bloqueadas 0ms
+ ✓ packages/scripting/src/scripting.test.ts > Segurança > limites de entrada: expressão e blocos profundos 1ms
+ ✓ packages/scripting/src/scripting.test.ts > Segurança > print limita tamanho da linha 0ms
+ ✓ packages/scripting/src/scripting.test.ts > Segurança > todas as features existem no conjunto padrão 0ms
+ ✓ apps/game/src/challenges/snake11.test.ts > Serpente Ancestral (interpretador real) > ciclo hamiltoniano preenche o tabuleiro 1 30ms
+ ✓ apps/game/src/challenges/snake11.test.ts > Serpente Ancestral (interpretador real) > ciclo hamiltoniano preenche o tabuleiro 2 42ms
+ ✓ apps/game/src/challenges/snake11.test.ts > Serpente Ancestral (interpretador real) > sem a coroa a entrada é recusada com erro pedagógico 2ms
+ ✓ apps/game/src/challenges/snake11.test.ts > Serpente Ancestral (interpretador real) > bater na parede é derrota e paga só escamas novas 3ms
+ ✓ packages/engine/src/dungeonSys.test.ts > sistema de masmorras > entrar exige conhecimento, cria o sítio e revela só o que está visível 18ms
+ ✓ packages/engine/src/dungeonSys.test.ts > sistema de masmorras > movimento respeita paredes, custa ticks e só move o aventureiro da masmorra 16ms
+ ✓ packages/engine/src/dungeonSys.test.ts > sistema de masmorras > sair preserva o mapa descoberto e voltar não regenera a masmorra 6ms
+ ✓ packages/engine/src/dungeonSys.test.ts > sistema de masmorras > produção fica bloqueada dentro da masmorra e a derrota devolve ao mundo normal 4ms
+ ✓ packages/engine/src/dungeonSys.test.ts > sistema de masmorras > labirinto exige conhecimento e essência, e é atômico 15ms
+ ✓ packages/engine/src/dungeonSys.test.ts > sistema de masmorras > armadilhas periódicas atacam no tick previsto, sem depender de skipIdle 6ms
+ ✓ apps/game/src/runtime/session.grid.test.ts > Session — programação e grade > erro de execução vira ERROR com linha e diagnóstico 11ms
+ ✓ apps/game/src/runtime/session.grid.test.ts > Session — programação e grade > print vai ao console como kind print, limitado em quantidade 20ms
+ ✓ apps/game/src/runtime/session.grid.test.ts > Session — programação e grade > patrulha 3×3 derrota 9 slimes e conclui objetivos por resultado 6ms
+ ✓ apps/game/src/runtime/session.grid.test.ts > Session — programação e grade > ataques no vazio não completam a primeira decisão; palavras-chave não bastam 2ms
+ ✓ apps/game/src/runtime/session.grid.test.ts > Session — programação e grade > resultados não dependem de como o tempo é fatiado (velocidade da visualização) 2ms
+ ✓ apps/game/src/runtime/session.grid.test.ts > Session — programação e grade > funções do usuário e coleções: escopos visíveis na pausa; posições guardadas contam 5ms
+ ✓ apps/game/src/runtime/session.grid.test.ts > Session — programação e grade > comprar arena durante o jogo expande e emite evento 1ms
+ ✓ apps/game/src/runtime/session.grid.test.ts > Session — programação e grade > argumentos inválidos de comandos dão erro pedagógico 4ms
+stdout | apps/game/src/runtime/session.journey10.test.ts > campanha nova chega ao depurador, profiler e laboratório só jogando
+JOURNEY10 {"tickAtLab":141600,"techs":14,"level":27}
+
+ ✓ apps/game/src/runtime/session.journey10.test.ts > campanha nova chega ao depurador, profiler e laboratório só jogando 59ms
+ ✓ apps/game/src/runtime/session.training.test.ts > treinamento por código > derrota slimes de treino e sobe XP, sem nenhuma entrada de teclado 16ms
+ ✓ apps/game/src/runtime/session.training.test.ts > treinamento por código > estratégia de sobrevivência: descansa antes de lutar de novo e não morre 4ms
+ ✓ apps/game/src/runtime/session.training.test.ts > treinamento por código > script ingênuo morre, fica caído, se recupera e nada é perdido 2ms
+ ✓ apps/game/src/runtime/session.training.test.ts > treinamento por código > sensores de análise respeitam o desbloqueio e validam argumentos 3ms
+ ✓ apps/game/src/runtime/session.training.test.ts > treinamento por código > get_enemy_type() continua compatível em treino e na produção 1ms
+ ✓ apps/game/src/runtime/session.training.test.ts > treinamento por código > arena de produção intacta: slimes continuam gratuitos e sem ataque 7ms
+ ✓ apps/game/src/runtime/session.training.test.ts > treinamento por código > mesmo resultado em lotes de 1, 7 e 5000 ticks (determinismo) 3ms
+ ✓ apps/game/src/runtime/session.encounter.test.ts > encontros pela API do jogador > script real vence a Escaramuça, paga a recompensa uma vez e não deixa erro 22ms
+ ✓ apps/game/src/runtime/session.encounter.test.ts > encontros pela API do jogador > sensores fora de encontro devolvem vazio/None; ids inválidos não quebram 2ms
+ ✓ apps/game/src/runtime/session.encounter.test.ts > encontros pela API do jogador > funções do combate espacial continuam bloqueadas sem o conhecimento 2ms
+ ✓ apps/game/src/runtime/session.encounter.test.ts > encontros pela API do jogador > argumentos inválidos dão erro pedagógico 2ms
+ ✓ apps/game/src/runtime/session.encounter.test.ts > encontros pela API do jogador > chefe exige a vitória anterior 1ms
+ ✓ apps/game/src/runtime/session.encounter.test.ts > encontros pela API do jogador > o timeline de eventos do motor não vaza entre execuções: parar encerra a execução, o encontro continua determinístico 2ms
+ ✓ packages/engine/src/monsters.test.ts > cada encontro tem estado inicial válido e é terminável > skirmish: entra com os inimigos esperados e a estratégia ingênua o termina (vitória ou derrota, nunca trava) 8ms
+ ✓ packages/engine/src/monsters.test.ts > cada encontro tem estado inicial válido e é terminável > goblin_raid: entra com os inimigos esperados e a estratégia ingênua o termina (vitória ou derrota, nunca trava) 1ms
+ ✓ packages/engine/src/monsters.test.ts > cada encontro tem estado inicial válido e é terminável > shadow_range: entra com os inimigos esperados e a estratégia ingênua o termina (vitória ou derrota, nunca trava) 1ms
+ ✓ packages/engine/src/monsters.test.ts > cada encontro tem estado inicial válido e é terminável > wolf_pack: entra com os inimigos esperados e a estratégia ingênua o termina (vitória ou derrota, nunca trava) 1ms
+ ✓ packages/engine/src/monsters.test.ts > cada encontro tem estado inicial válido e é terminável > slime_split: entra com os inimigos esperados e a estratégia ingênua o termina (vitória ou derrota, nunca trava) 1ms
+ ✓ packages/engine/src/monsters.test.ts > cada encontro tem estado inicial válido e é terminável > chameleon_trial: entra com os inimigos esperados e a estratégia ingênua o termina (vitória ou derrota, nunca trava) 1ms
+ ✓ packages/engine/src/monsters.test.ts > cada encontro tem estado inicial válido e é terminável > vampire_crypt: entra com os inimigos esperados e a estratégia ingênua o termina (vitória ou derrota, nunca trava) 1ms
+ ✓ packages/engine/src/monsters.test.ts > cada encontro tem estado inicial válido e é terminável > spider_nest: entra com os inimigos esperados e a estratégia ingênua o termina (vitória ou derrota, nunca trava) 1ms
+ ✓ packages/engine/src/monsters.test.ts > cada encontro tem estado inicial válido e é terminável > mirror_hall: entra com os inimigos esperados e a estratégia ingênua o termina (vitória ou derrota, nunca trava) 1ms
+ ✓ packages/engine/src/monsters.test.ts > cada encontro tem estado inicial válido e é terminável > hydra_pit: entra com os inimigos esperados e a estratégia ingênua o termina (vitória ou derrota, nunca trava) 1ms
+ ✓ packages/engine/src/monsters.test.ts > regras específicas > goblin: rouba no máximo 5 moedas por golpe e devolve tudo se for derrotado 1ms
+ ✓ packages/engine/src/monsters.test.ts > regras específicas > slime divisor: dividir só ocorre se houver espaço; o total de vivos nunca passa do limite 1ms
+ ✓ packages/engine/src/monsters.test.ts > regras específicas > chefe: transição de fase protege e o dano não pula limiares 1ms
+ ✓ packages/engine/src/monsters.test.ts > regras específicas > recompensa de chefe e receita lendária só na primeira vitória; sobrevive a salvar/recarregar o estado 1ms
+ ✓ packages/engine/src/monsters.test.ts > regras específicas > envenenamento: Aranha aplica Poisoned; Antídoto cura; sem veneno o antídoto falha sem gastar 1ms
+ ✓ packages/engine/src/monsters.test.ts > regras específicas > Imperador perde a resistência física durante a recuperação, mas fora dela volta a se proteger 1ms
+ ✓ packages/engine/src/monsters.test.ts > regras específicas > as cabeças da Hidra Ancestral mantêm temporizadores próprios 2ms
+ ✓ packages/engine/src/encounter.test.ts > encontros: ciclo de vida > entrar exige conhecimento, não estar em treino e estar de pé 3ms
+ ✓ packages/engine/src/encounter.test.ts > encontros: ciclo de vida > escaramuça: entrar cria 3 inimigos com ids estáveis e arena 5×5 1ms
+ ✓ packages/engine/src/encounter.test.ts > encontros: ciclo de vida > vitória por script simples: recompensa única só na primeira vez, repetição não duplica 5ms
+ ✓ packages/engine/src/encounter.test.ts > encontros: ciclo de vida > sair do encontro não dá recompensa nem derrota 1ms
+ ✓ packages/engine/src/encounter.test.ts > encontros: ciclo de vida > derrota encerra o encontro, aplica a queda e registra a derrota 2ms
+ ✓ packages/engine/src/encounter.test.ts > espaço > bordas são sólidas e ocupação bloqueia 1ms
+ ✓ packages/engine/src/encounter.test.ts > espaço > alcance: atacar longe falha (1 golpe no vazio) e atacar id inexistente também 0ms
+ ✓ packages/engine/src/encounter.test.ts > ataques anunciados e esquiva > o goblin anuncia o golpe, dá tempo de reação e o impacto acerta quem ficou na área 1ms
+ ✓ packages/engine/src/encounter.test.ts > ataques anunciados e esquiva > sair da área antes do impacto evita o dano 1ms
+ ✓ packages/engine/src/encounter.test.ts > ataques anunciados e esquiva > esquiva (dodge): protege por 40 ticks, move até 2 células e tem recarga 1ms
+ ✓ packages/engine/src/encounter.test.ts > investida > exige alinhamento, alcance e caminho livre; avança e golpeia 1ms
+ ✓ packages/engine/src/encounter.test.ts > determinismo > mesma semente e mesmas ações: mesmo resultado, e saltos de tempo equivalem a tick a tick 8ms
+ ✓ packages/engine/src/encounter.test.ts > catálogo de monstros > todos têm dados válidos e comportamento conhecido 1ms
+ ✓ apps/game/src/persistence/library.db.test.ts > banco v1 com campanha sobe para v2 sem perder a campanha 28ms
+ ✓ apps/game/src/persistence/library.db.test.ts > revisões: só grava quando o código muda e encadeia com a anterior 4ms
+ ✓ packages/scripting/src/python-diff.test.ts > erros: Python também falha onde o jogo falha > "print(1 // 0)" 611ms
+ ✓ apps/game/src/runtime/session.skills.test.ts > API de habilidades > bloqueada sem conhecimento; tipo errado dá erro pedagógico 13ms
+ ✓ apps/game/src/runtime/session.skills.test.ts > API de habilidades > estratégia de combate completa: golpe, cura condicional e guarda 6ms
+ ✓ apps/game/src/runtime/session.skills.test.ts > API de habilidades > falha de cast custa 1 tick e devolve False 1ms
+ ✓ apps/game/src/runtime/session.crafting.test.ts > API de crafting > fabricar, equipar, aprimorar, encantar e reciclar por código 16ms
+ ✓ apps/game/src/runtime/session.crafting.test.ts > API de crafting > poção por código com condição; tipos errados e falta de conhecimento dão erro pedagógico 4ms
+ ✓ apps/game/src/runtime/session.equipment.test.ts > API de equipamentos > bloqueada sem o conhecimento 6ms
+ ✓ apps/game/src/runtime/session.equipment.test.ts > API de equipamentos > equip/unequip/get_equipped/get_equipment e consulta de itens 8ms
+ ✓ apps/game/src/runtime/session.equipment.test.ts > API de equipamentos > tipos errados dão erro pedagógico; equip inexistente só devolve False 3ms
+ ✓ apps/game/src/runtime/session.equipment.test.ts > API de equipamentos > equipar muda o ataque que o script enxerga 1ms
+ ✓ apps/game/src/runtime/session.hero.test.ts > API de atributos > get_health / get_max_health / is_alive refletem o aventureiro 13ms
+ ✓ apps/game/src/runtime/session.hero.test.ts > API de atributos > get_mana, get_max_mana e get_stat respeitam o desbloqueio 3ms
+ ✓ apps/game/src/runtime/session.hero.test.ts > API de atributos > atributo inexistente ou argumento inválido é erro pedagógico 2ms
+ ✓ apps/game/src/runtime/session.hero.test.ts > API de atributos > sensores não alteram o estado autoritativo além da contabilização preguiçosa 1ms
+ ✓ packages/scripting/src/python-diff.test.ts > erros: Python também falha onde o jogo falha > "print(1 % 0)" 330ms
+ ✓ packages/engine/src/training.test.ts > campo de treinamento > exige o conhecimento, a criatura e aventureiro de pé 3ms
+ ✓ packages/engine/src/training.test.ts > campo de treinamento > o inimigo ataca no intervalo; o dano segue a fórmula e a defesa 2ms
+ ✓ packages/engine/src/training.test.ts > campo de treinamento > resistência elemental do aventureiro reduz o ataque do tipo correspondente 1ms
+ ✓ packages/engine/src/training.test.ts > campo de treinamento > attack() acerta o inimigo de treino com a resistência física dele e rende XP ao derrotá-lo 1ms
+ ✓ packages/engine/src/training.test.ts > campo de treinamento > o próximo inimigo aparece após o intervalo de respawn 1ms
+ ✓ packages/engine/src/training.test.ts > campo de treinamento > ações da arena de produção ficam bloqueadas no treino e voltam ao sair 1ms
+ ✓ packages/engine/src/training.test.ts > campo de treinamento > derrota: cai, não age, recupera sozinho com 25% da vida e nada é perdido 1ms
+ ✓ packages/engine/src/training.test.ts > campo de treinamento > rest() recupera 10% fora do treino, sem passar do máximo 1ms
+ ✓ packages/engine/src/training.test.ts > campo de treinamento > sensores de inimigo: vida máxima, ataque e resistência 1ms
+ ✓ packages/engine/src/training.test.ts > campo de treinamento > crítico usa o RNG do treino (não perturba a produção) e é reproduzível 1ms
+ ✓ packages/engine/src/training.test.ts > equivalência temporal do combate > skipIdle não salta ataques do inimigo, aparições nem recuperação 2ms
+ ✓ packages/engine/src/training.test.ts > equivalência temporal do combate > lotes de tamanhos diferentes dão o mesmo resultado 2ms
+ ✓ packages/engine/src/holy.test.ts > água sagrada > produção passiva: 1 a cada 200 ticks simulados, até a capacidade; excesso é desperdício 4ms
+ ✓ packages/engine/src/holy.test.ts > água sagrada > sem a tecnologia não há produção 1ms
+ ✓ packages/engine/src/holy.test.ts > água sagrada > fonte aprimorada encurta o intervalo (mínimo 40) 1ms
+ ✓ packages/engine/src/holy.test.ts > água sagrada > aplicação: +25%, custa 1 água, falha sem água ou em 100% 2ms
+ ✓ packages/engine/src/holy.test.ts > água sagrada > decai gradualmente com o tempo simulado 1ms
+ ✓ packages/engine/src/holy.test.ts > água sagrada > bênção acelera a materialização: 100% = 5× 1ms
+ ✓ packages/engine/src/holy.test.ts > água sagrada > lotes não importam: um lote grande = muitos pequenos (determinismo) 2ms
+ ✓ packages/engine/src/holy.test.ts > água sagrada > save/restore no meio da materialização continua do mesmo ponto 1ms
+ ✓ packages/engine/src/holy.test.ts > água sagrada > pausar não gera água: sem tick, sem produção 0ms
+ ✓ packages/engine/src/skills.test.ts > habilidades > conhecimento, mana insuficiente e cooldown bloqueiam sem gastar nada 5ms
+ ✓ packages/engine/src/skills.test.ts > habilidades > dano elemental respeita a resistência (Energia resiste a raio, é frágil ao gelo) 1ms
+ ✓ packages/engine/src/skills.test.ts > habilidades > habilidade de dano exige inimigo; cura não passa do máximo e falha com vida cheia 1ms
+ ✓ packages/engine/src/skills.test.ts > efeitos > guarda reduz o dano; barreira absorve e some ao esgotar 1ms
+ ✓ packages/engine/src/skills.test.ts > efeitos > fúria soma ataque e expira; reaplicar renova sem acumular 1ms
+ ✓ packages/engine/src/skills.test.ts > efeitos > queimadura causa dano periódico; lentidão espaça ataques; vulnerabilidade aumenta dano 1ms
+ ✓ packages/engine/src/skills.test.ts > efeitos > derrota apaga os efeitos mas as recargas continuam 1ms
+ ✓ packages/engine/src/skills.test.ts > efeitos > efeitos do inimigo somem quando ele morre 1ms
+ ✓ packages/engine/src/skills.test.ts > equivalência temporal > tick a tick = skipIdle, com queimadura, regeneração e ataques do inimigo 1ms
+ ✓ packages/engine/src/skills.test.ts > objetivos de combate > Corte Arcano deixa vulnerável por 200 ticks 0ms
+ ✓ packages/engine/src/skills.test.ts > objetivos de combate > golpe final no ponto fraco conta; objetivo marca objDirty 0ms
+ ✓ apps/game/src/lab/matrix11.test.ts > matriz de parâmetros (11-A) > planeja o produto cartesiano e recusa expansões grandes antes de rodar 2ms
+ ✓ apps/game/src/lab/matrix11.test.ts > matriz de parâmetros (11-A) > executa cada combinação e conta aprovadas/reprovadas com métrica real 15ms
+ ✓ apps/game/src/lab/matrix11.test.ts > timeline e grafo de espera (11-A) > registra só transições reais de agentes 1ms
+ ✓ apps/game/src/lab/matrix11.test.ts > timeline e grafo de espera (11-A) > classifica nós: ciclo é deadlock, espera simples não 1ms
+ ✓ packages/engine/src/crafting.test.ts > receitas > toda peça do catálogo (exceto a inicial) tem receita; custos só usam recursos existentes e positivos 3ms
+ ✓ packages/engine/src/crafting.test.ts > receitas > fabricar gera instâncias únicas e paga o custo exato 2ms
+ ✓ packages/engine/src/crafting.test.ts > receitas > atômico: sem material, conhecimento ou com quantidade inválida nada muda 1ms
+ ✓ packages/engine/src/crafting.test.ts > receitas > não fabrica durante o treino 1ms
+ ✓ packages/engine/src/crafting.test.ts > alquimia > poção cura sem passar do máximo; vida cheia falha sem consumir; recarga compartilhada 1ms
+ ✓ packages/engine/src/crafting.test.ts > alquimia > elixir soma atributo e expira; limite de estoque 1ms
+ ✓ packages/engine/src/crafting.test.ts > aprimoramento, encantamento, reciclagem > aprimorar custa progressivamente, muda atributos equipados e para em +5 1ms
+ ✓ packages/engine/src/crafting.test.ts > aprimoramento, encantamento, reciclagem > encantar: máximo 2, sem repetir, custa runas e essência, aplica atributos 1ms
+ ✓ packages/engine/src/crafting.test.ts > aprimoramento, encantamento, reciclagem > reciclar: devolve metade, apaga a instância, protege equipadas, não repete 1ms
+ ✓ packages/engine/src/crafting.test.ts > aprimoramento, encantamento, reciclagem > sem ciclo lucrativo: fabricar + reciclar sempre perde material 1ms
+ ✓ packages/engine/src/equipment.test.ts > catálogo > ids e constantes únicos, slots válidos, 15–30 peças com efeito real 3ms
+ ✓ packages/engine/src/equipment.test.ts > equipar > início: Espada do Aprendiz equipada, ataque 10, dano de produção 10 2ms
+ ✓ packages/engine/src/equipment.test.ts > equipar > exige o conhecimento; falha custa 1 tick e não muda nada 1ms
+ ✓ packages/engine/src/equipment.test.ts > equipar > trocar arma muda atributos; a antiga continua no inventário como a mesma instância 1ms
+ ✓ packages/engine/src/equipment.test.ts > equipar > instâncias duplicadas têm uid próprio; equipar duas vezes falha 1ms
+ ✓ packages/engine/src/equipment.test.ts > equipar > nível insuficiente e uid inexistente 1ms
+ ✓ packages/engine/src/equipment.test.ts > equipar > arma de duas mãos não convive com escudo 1ms
+ ✓ packages/engine/src/equipment.test.ts > equipar > desequipar slot vazio falha; vida nunca passa do novo máximo 1ms
+ ✓ packages/engine/src/equipment.test.ts > equipar > resistência e defesa mágica entram na pipeline 0ms
+ ✓ packages/engine/src/equipment.test.ts > produção > espada de osso: +1 de dano; teto respeitado; ações nunca abaixo de 1 tick 1ms
+ ✓ packages/engine/src/catalyst.test.ts > catalisadores > receita atômica: 4+2+1 → 3 por fabricação, n fabricações 5ms
+ ✓ packages/engine/src/catalyst.test.ts > catalisadores > material insuficiente, quantidade inválida ou sem tecnologia: nada muda 1ms
+ ✓ packages/engine/src/catalyst.test.ts > catalisadores > corta 20% do trabalho base, uma vez por criatura; sem criatura/estado errado falha sem custo 1ms
+ ✓ packages/engine/src/catalyst.test.ts > catalisadores > combina com água: trabalho cortado (aditivo) × velocidade da bênção, nunca zero ticks 1ms
+ ✓ packages/engine/src/catalyst.test.ts > catalisadores > corrupção determinística: a 5ª aplicação corrompe e zera; sem aleatoriedade 1ms
+ ✓ packages/engine/src/catalyst.test.ts > catalisadores > recompensa corrompida: metade do material (piso) + essência da tabela; recompensa calculada uma vez 1ms
+ ✓ packages/engine/src/catalyst.test.ts > catalisadores > corrompida não funde golens nem conta para energia máxima 1ms
+ ✓ packages/scripting/src/python-diff.test.ts > erros: Python também falha onde o jogo falha > "xs = [1]\nprint(xs[3])" 215ms
+ ✓ packages/engine/src/economy.test.ts > contabilidade econômica > spend é atômico: se um item falta, nada é cobrado 4ms
+ ✓ packages/engine/src/economy.test.ts > contabilidade econômica > rejeita quantidades inválidas (negativa, NaN, infinita, fracionária, gigante) 1ms
+ ✓ packages/engine/src/economy.test.ts > contabilidade econômica > capacidade: o excesso é desperdiçado e contabilizado 1ms
+ ✓ packages/engine/src/economy.test.ts > contabilidade econômica > estoque nunca fica negativo 1ms
+ ✓ packages/engine/src/economy.test.ts > contabilidade econômica > janelas: minuto e cinco minutos, com intervalo observado real e balde que expira 1ms
+ ✓ packages/engine/src/economy.test.ts > contabilidade econômica > anel circular: histórico antigo é descartado sem crescer a memória 2ms
+ ✓ packages/engine/src/economy.test.ts > contabilidade econômica > tecnologia com material: cobrança passa pela contabilidade 1ms
+ ✓ packages/engine/src/combat.test.ts > fórmula de dano > defesa: dano × 100 / (100 + defesa), arredondado para baixo 1ms
+ ✓ packages/engine/src/combat.test.ts > fórmula de dano > resistência reduz, vulnerabilidade aumenta; arredonda uma vez no fim 0ms
+ ✓ packages/engine/src/combat.test.ts > fórmula de dano > dano mínimo é 1; imunidade (≥100%) dá 0; vulnerabilidade tem teto de −100% 0ms
+ ✓ packages/engine/src/combat.test.ts > fórmula de dano > entradas inválidas não geram dano nem NaN 0ms
+ ✓ packages/engine/src/combat.test.ts > fórmula de dano > crítico multiplica o bruto antes da defesa 0ms
+ ✓ packages/engine/src/combat.test.ts > fórmula de dano > rollCrit é determinístico e só consome o RNG com chance positiva 2ms
+ ✓ packages/engine/src/hero.test.ts > atributos do aventureiro > nível 1 preserva os valores iniciais do projeto 2ms
+ ✓ packages/engine/src/hero.test.ts > atributos do aventureiro > crescimento é moderado e limitado pelo teto de nível 1ms
+ ✓ packages/engine/src/hero.test.ts > atributos do aventureiro > modificadores respeitam limites (resistência, crítico, defesa, vida mínima) 0ms
+ ✓ packages/engine/src/hero.test.ts > atributos do aventureiro > produção continua com dano fixo: subir de nível não muda o dano da arena 2ms
+ ✓ packages/engine/src/hero.test.ts > vida e mana > mundo novo começa com vida e mana cheias 1ms
+ ✓ packages/engine/src/hero.test.ts > vida e mana > mana é gasta atomicamente, nunca fica negativa e regenera com o tempo simulado 1ms
+ ✓ packages/engine/src/hero.test.ts > vida e mana > valores inválidos são rejeitados (NaN, Infinity, negativos, fracionários) 1ms
+ ✓ packages/engine/src/hero.test.ts > vida e mana > cura e restauração respeitam o máximo e devolvem o que coube 0ms
+ ✓ packages/engine/src/hero.test.ts > vida e mana > subir de nível aumenta o máximo mas não cura de graça 0ms
+ ✓ packages/engine/src/hero.test.ts > regeneração: equivalência temporal > tick a tick, em lotes e de uma vez dão o mesmo resultado 2ms
+ ✓ packages/engine/src/hero.test.ts > regeneração: equivalência temporal > heroAt não altera o estado original 0ms
+ ✓ packages/engine/src/hero.test.ts > regeneração: equivalência temporal > skipIdle e tick() não mexem na regeneração (cálculo preguiçoso) 1ms
+ ✓ packages/engine/src/hero.test.ts > regeneração: equivalência temporal > createWorldState inclui o aventureiro 0ms
+ ✓ packages/engine/src/energy.test.ts > energia arcana > desligada: velocidade normal, nenhum consumo 3ms
+ ✓ packages/engine/src/energy.test.ts > energia arcana > sem a tecnologia o modo não faz efeito 0ms
+ ✓ packages/engine/src/energy.test.ts > energia arcana > energizada: metade da duração e 1 unidade por 100 ticks nominais 1ms
+ ✓ packages/engine/src/energy.test.ts > energia arcana > consumo fracionário acumula em milésimos sem perder nada 1ms
+ ✓ packages/engine/src/energy.test.ts > energia arcana > energia insuficiente: a ação segue normal e não debita nada 0ms
+ ✓ packages/engine/src/energy.test.ts > energia arcana > reserva: nunca desce abaixo do mínimo 0ms
+ ✓ packages/engine/src/energy.test.ts > energia arcana > melhorias: eficiência reduz consumo; velocidade reduz duração; nunca zero 1ms
+ ✓ packages/engine/src/energy.test.ts > energia arcana > bônus aplicado uma única vez: velocidade (swift) primeiro, energia depois 0ms
+ ✓ packages/engine/src/energy.test.ts > energia arcana > melhoria repetível: custo cresce, respeita o máximo e a tecnologia 3ms
+ ✓ packages/engine/src/energy.test.ts > energia arcana > capacidade limita a entrada e registra o desperdício 1ms
+ ✓ packages/scripting/src/python-diff.test.ts > erros: Python também falha onde o jogo falha > "d = {}\nprint(d[\"x\"])" 228ms
+ ✓ packages/engine/src/chain.test.ts > cadeia de produção derivada do catálogo > cada criatura do catálogo aparece com custo e recompensa idênticos 3ms
+ ✓ packages/engine/src/chain.test.ts > cadeia de produção derivada do catálogo > receita de catalisador e fonte vêm da configuração, não de cópias 0ms
+ ✓ packages/engine/src/chain.test.ts > cadeia de produção derivada do catálogo > toda tecnologia citada existe e todo recurso tem origem 1ms
+ ✓ packages/engine/src/chain.test.ts > cadeia de produção derivada do catálogo > gargalos aparecem como consumidores sem produtor próprio (essência é só saída de corrupção) 0ms
+ ✓ packages/scripting/src/python-diff.test.ts > erros: Python também falha onde o jogo falha > "print(1 + \"a\")" 268ms
+ ↓ apps/game/src/balance/bench.test.ts > benchmark > mede
+ ↓ apps/game/src/balance/bench09.test.ts > compara escala, economia e cadeias por 30 minutos
+ ↓ apps/game/src/balance/bench07.test.ts > benchmarks 07 > gera docs/benchmarks/bench-07.json e tabela
+ ↓ apps/game/src/balance/creatures.balance.test.ts > balanceamento 03 > compara estratégias por criatura
+ ↓ apps/game/src/balance/bench10.test.ts > custo por modo das ferramentas
+ ✓ packages/scripting/src/python-diff.test.ts > erros: Python também falha onde o jogo falha > "print(1 < \"a\")" 280ms
+ ↓ apps/game/src/balance/bench08.test.ts > mede escala e economia da guilda
+ ✓ apps/game/src/persistence/library.test.ts > diff por linhas mostra só o que mudou 2ms
+ ↓ apps/game/src/balance/economy.balance.test.ts > balanceamento 04 (BALANCE=1) > estratégias reais, 10 sementes, 30 min
+ ↓ apps/game/src/balance/energy.balance.test.ts > balanceamento da energia (BALANCE=1) > custo × cenário, 10 sementes, 30 min
+ ✓ packages/scripting/src/python-diff.test.ts > erros: Python também falha onde o jogo falha > "a, b = (1, 2, 3)" 197ms
+ ↓ apps/game/src/balance/rpg.balance.test.ts > balanceamento do RPG > estratégias A–F
+ ↓ apps/game/src/balance/evasion07.balance.test.ts > evasão no labirinto corrompido > compara fuga e combate opcional sob as mesmas condições
+ ↓ apps/game/src/challenges/bench11.test.ts > mede dois programas por desafio em duas sementes
+ ↓ apps/game/src/challenges/bench11.test.ts > mede guilda e base com 32 agentes e desafios simultâneos
+ ✓ packages/scripting/src/python-diff.test.ts > erros: Python também falha onde o jogo falha > "p = (1, 2)\np[0] = 1" 116ms
+ ✓ packages/scripting/src/python-diff.test.ts > erros: Python também falha onde o jogo falha > "d = {[1]: 2}" 97ms
+ ✓ packages/scripting/src/python-diff.test.ts > erros: Python também falha onde o jogo falha > "s = set()\ns.remove(1)" 87ms
+ ✓ packages/scripting/src/python-diff.test.ts > erros: Python também falha onde o jogo falha > "print(undefined_name)" 88ms
+ ✓ packages/scripting/src/python-diff.test.ts > erros: Python também falha onde o jogo falha > "for i in range(0, 5, 0):\n    pass" 88ms
+ ✓ packages/scripting/src/python-diff.test.ts > erros: Python também falha onde o jogo falha > "xs = []\nxs.pop()" 86ms
+ ✓ packages/scripting/src/python-diff.test.ts > erros: Python também falha onde o jogo falha > "print(min([]))" 86ms
+ ✓ packages/scripting/src/python-diff.test.ts > erros: Python também falha onde o jogo falha > "print(max())" 84ms
+ ✓ packages/scripting/src/python-diff.test.ts > erros: Python também falha onde o jogo falha > "print(sorted([1, \"a\"]))" 88ms
+ ✓ packages/scripting/src/python-diff.test.ts > erros: Python também falha onde o jogo falha > "xs = [1]\nxs.remove(5)" 83ms
+ ✓ packages/scripting/src/python-diff.test.ts > erros: Python também falha onde o jogo falha > "xs = [1]\nprint(xs.index(5))" 87ms
+ ✓ packages/scripting/src/python-diff.test.ts > erros: Python também falha onde o jogo falha > "print(abs(\"a\"))" 91ms
+ ✓ packages/engine/src/challenges/solvability.test.ts > resolubilidade (solucionadores internos) > Sokoban master 3 tem solução 6468ms
+ ✓ packages/engine/src/challenges/solvability.test.ts > resolubilidade (solucionadores internos) > Sokoban master 4 tem solução 146ms
+ ✓ packages/engine/src/challenges/solvability.test.ts > resolubilidade (solucionadores internos) > todas as salas de espelhos têm solução 5ms
+ ✓ packages/engine/src/challenges/solvability.test.ts > resolubilidade (solucionadores internos) > 1000 Sudokus 4×4 têm solução única e válida 33ms
+ ✓ packages/engine/src/challenges/solvability.test.ts > resolubilidade (solucionadores internos) > Sudokus 9×9 (32 e 26 pistas) têm solução única 343ms
+ ✓ packages/engine/src/challenges/solvability.test.ts > resolubilidade (solucionadores internos) > Campo de Runas apprentice: 1000 sementes dedutíveis a partir do centro 34ms
+ ✓ packages/engine/src/challenges/solvability.test.ts > resolubilidade (solucionadores internos) > Campo de Runas expert: 300 sementes dedutíveis a partir do centro 32ms
+ ✓ packages/engine/src/challenges/solvability.test.ts > resolubilidade (solucionadores internos) > problemas de xadrez: mate exatamente no número de lances pedido 58ms
+ ✓ packages/engine/src/challenges/solvability.test.ts > resolubilidade (solucionadores internos) > autômatos: cada nível tem padrão vencedor dentro do orçamento 1ms
+ ✓ packages/engine/src/challenges/solvability.test.ts > resolubilidade (solucionadores internos) > circuitos: cada problema tem montagem dentro do limite de portas 1ms
+ ✓ apps/game/src/challenges/games11.test.ts > estratégias de referência (Python real) > Sokoban BFS Expert 2 19803ms
+ ✓ apps/game/src/challenges/games11.test.ts > estratégias de referência (Python real) > Sokoban BFS Expert 3 5467ms
+ ✓ apps/game/src/challenges/games11.test.ts > estratégias de referência (Python real) > Sokoban BFS Expert 4 432ms
+ ✓ apps/game/src/challenges/games11.test.ts > estratégias de referência (Python real) > Runas regras locais Apprentice 21ms
+ ✓ apps/game/src/challenges/games11.test.ts > estratégias de referência (Python real) > Runas regras locais Expert 74ms
+ ✓ apps/game/src/challenges/games11.test.ts > estratégias de referência (Python real) > Sudoku backtracking Apprentice 6ms
+ ✓ apps/game/src/challenges/games11.test.ts > estratégias de referência (Python real) > Sudoku backtracking Expert 3328ms
+ ✓ apps/game/src/challenges/games11.test.ts > estratégias de referência (Python real) > Espelhos força bruta Apprentice 1 1ms
+ ✓ apps/game/src/challenges/games11.test.ts > estratégias de referência (Python real) > Espelhos força bruta Apprentice 2 1ms
+ ✓ apps/game/src/challenges/games11.test.ts > estratégias de referência (Python real) > Espelhos força bruta Expert 1 1ms
+ ✓ apps/game/src/challenges/games11.test.ts > estratégias de referência (Python real) > Espelhos força bruta Expert 2 1ms
+ ✓ apps/game/src/challenges/games11.test.ts > estratégias de referência (Python real) > Espelhos força bruta Master 1 2ms
+ ✓ apps/game/src/challenges/games11.test.ts > estratégias de referência (Python real) > Espelhos força bruta Master 2 3ms
+ ✓ apps/game/src/challenges/games11.test.ts > estratégias de referência (Python real) > Circuito NOT 1ms
+ ✓ apps/game/src/challenges/games11.test.ts > estratégias de referência (Python real) > Autômato 1 1ms
+ ✓ apps/game/src/challenges/games11.test.ts > estratégias de referência (Python real) > Autômato 2 1ms
+ ✓ apps/game/src/challenges/games11.test.ts > estratégias de referência (Python real) > Xadrez busca por experimento Apprentice 1 6ms
+ ✓ apps/game/src/challenges/games11.test.ts > estratégias de referência (Python real) > Xadrez busca por experimento Apprentice 2 2ms
+ ✓ apps/game/src/challenges/games11.test.ts > estratégias de referência (Python real) > Xadrez busca por experimento Expert 1 349ms
+ ✓ apps/game/src/challenges/games11.test.ts > estratégias de referência (Python real) > Cerco guloso por cobertura Apprentice 8ms
+ ✓ apps/game/src/challenges/games11.test.ts > estratégias de referência (Python real) > Cerco guloso por cobertura Expert 11ms
+ ✓ apps/game/src/challenges/games11.test.ts > estratégias de referência (Python real) > Cerco guloso por cobertura Master 34ms
+ ✓ apps/game/src/challenges/games11.test.ts > estratégias de referência (Python real) > Tetraminós heurística de alturas Apprentice 49ms
+ ✓ apps/game/src/challenges/games11.test.ts > estratégias de referência (Python real) > Tetraminós heurística de alturas Expert 166ms
+ ✓ apps/game/src/challenges/games11.test.ts > estratégias de referência (Python real) > Tetraminós heurística de alturas Master 460ms
+
+ Test Files  62 passed | 11 skipped (73)
+      Tests  988 passed | 19 skipped (1007)
+   Start at  02:55:23
+   Duration  34.26s (transform 4.71s, setup 0ms, collect 28.33s, tests 65.54s, environment 13ms, prepare 13.96s)
+

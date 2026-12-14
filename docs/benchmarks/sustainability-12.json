@@ -1,0 +1,302 @@
+[
+  {
+    "seed": 101,
+    "ticks": 36000,
+    "initialCores": 0,
+    "initialEnergy": 15,
+    "energyFloor": 15,
+    "firstPotions": 6,
+    "potions": 21,
+    "lastPotions": 8,
+    "gel": 27,
+    "charge": 3,
+    "instructions": 22560,
+    "diagnostics": [],
+    "stock": {
+      "coins": 1411,
+      "jelly": 115,
+      "bones": 24,
+      "crystals": 31,
+      "cores": 12,
+      "energy": 18
+    },
+    "lastThird": {
+      "coins": 229,
+      "jelly": 45,
+      "bones": -1,
+      "crystals": -1,
+      "cores": 0,
+      "energy": 0
+    }
+  },
+  {
+    "seed": 419,
+    "ticks": 36000,
+    "initialCores": 0,
+    "initialEnergy": 15,
+    "energyFloor": 15,
+    "firstPotions": 6,
+    "potions": 21,
+    "lastPotions": 8,
+    "gel": 27,
+    "charge": 3,
+    "instructions": 22710,
+    "diagnostics": [],
+    "stock": {
+      "coins": 1381,
+      "jelly": 113,
+      "bones": 26,
+      "crystals": 30,
+      "cores": 12,
+      "energy": 18
+    },
+    "lastThird": {
+      "coins": 222,
+      "jelly": 40,
+      "bones": 2,
+      "crystals": -1,
+      "cores": 0,
+      "energy": 0
+    }
+  },
+  {
+    "seed": 587,
+    "ticks": 36000,
+    "initialCores": 0,
+    "initialEnergy": 15,
+    "energyFloor": 15,
+    "firstPotions": 5,
+    "potions": 20,
+    "lastPotions": 7,
+    "gel": 26,
+    "charge": 3,
+    "instructions": 22274,
+    "diagnostics": [],
+    "stock": {
+      "coins": 1394,
+      "jelly": 96,
+      "bones": 25,
+      "crystals": 31,
+      "cores": 12,
+      "energy": 19
+    },
+    "lastThird": {
+      "coins": 222,
+      "jelly": 44,
+      "bones": 1,
+      "crystals": 1,
+      "cores": 0,
+      "energy": 1
+    }
+  },
+  {
+    "seed": 1217,
+    "ticks": 36000,
+    "initialCores": 0,
+    "initialEnergy": 15,
+    "energyFloor": 15,
+    "firstPotions": 7,
+    "potions": 22,
+    "lastPotions": 8,
+    "gel": 27,
+    "charge": 3,
+    "instructions": 22608,
+    "diagnostics": [],
+    "stock": {
+      "coins": 1393,
+      "jelly": 98,
+      "bones": 23,
+      "crystals": 28,
+      "cores": 11,
+      "energy": 17
+    },
+    "lastThird": {
+      "coins": 218,
+      "jelly": 46,
+      "bones": -1,
+      "crystals": -1,
+      "cores": -1,
+      "energy": -8
+    }
+  },
+  {
+    "seed": 2347,
+    "ticks": 36000,
+    "initialCores": 0,
+    "initialEnergy": 15,
+    "energyFloor": 15,
+    "firstPotions": 6,
+    "potions": 21,
+    "lastPotions": 8,
+    "gel": 27,
+    "charge": 3,
+    "instructions": 22469,
+    "diagnostics": [],
+    "stock": {
+      "coins": 1385,
+      "jelly": 93,
+      "bones": 26,
+      "crystals": 31,
+      "cores": 12,
+      "energy": 18
+    },
+    "lastThird": {
+      "coins": 228,
+      "jelly": 36,
+      "bones": 0,
+      "crystals": 1,
+      "cores": 0,
+      "energy": 0
+    }
+  },
+  {
+    "seed": 3229,
+    "ticks": 36000,
+    "initialCores": 0,
+    "initialEnergy": 15,
+    "energyFloor": 15,
+    "firstPotions": 6,
+    "potions": 21,
+    "lastPotions": 7,
+    "gel": 27,
+    "charge": 3,
+    "instructions": 22774,
+    "diagnostics": [],
+    "stock": {
+      "coins": 1379,
+      "jelly": 117,
+      "bones": 25,
+      "crystals": 32,
+      "cores": 12,
+      "energy": 18
+    },
+    "lastThird": {
+      "coins": 222,
+      "jelly": 51,
+      "bones": 3,
+      "crystals": 5,
+      "cores": 1,
+      "energy": -7
+    }
+  },
+  {
+    "seed": 4523,
+    "ticks": 36000,
+    "initialCores": 0,
+    "initialEnergy": 15,
+    "energyFloor": 15,
+    "firstPotions": 7,
+    "potions": 22,
+    "lastPotions": 8,
+    "gel": 28,
+    "charge": 4,
+    "instructions": 22763,
+    "diagnostics": [],
+    "stock": {
+      "coins": 1378,
+      "jelly": 107,
+      "bones": 26,
+      "crystals": 27,
+      "cores": 12,
+      "energy": 25
+    },
+    "lastThird": {
+      "coins": 216,
+      "jelly": 39,
+      "bones": 2,
+      "crystals": -4,
+      "cores": 0,
+      "energy": 0
+    }
+  },
+  {
+    "seed": 5189,
+    "ticks": 36000,
+    "initialCores": 0,
+    "initialEnergy": 15,
+    "energyFloor": 15,
+    "firstPotions": 5,
+    "potions": 20,
+    "lastPotions": 7,
+    "gel": 26,
+    "charge": 3,
+    "instructions": 22629,
+    "diagnostics": [],
+    "stock": {
+      "coins": 1388,
+      "jelly": 118,
+      "bones": 24,
+      "crystals": 31,
+      "cores": 12,
+      "energy": 19
+    },
+    "lastThird": {
+      "coins": 220,
+      "jelly": 44,
+      "bones": -2,
+      "crystals": 0,
+      "cores": 0,
+      "energy": 1
+    }
+  },
+  {
+    "seed": 6133,
+    "ticks": 36000,
+    "initialCores": 0,
+    "initialEnergy": 15,
+    "energyFloor": 15,
+    "firstPotions": 6,
+    "potions": 21,
+    "lastPotions": 8,
+    "gel": 27,
+    "charge": 3,
+    "instructions": 22422,
+    "diagnostics": [],
+    "stock": {
+      "coins": 1403,
+      "jelly": 99,
+      "bones": 26,
+      "crystals": 31,
+      "cores": 12,
+      "energy": 18
+    },
+    "lastThird": {
+      "coins": 225,
+      "jelly": 41,
+      "bones": 2,
+      "crystals": -1,
+      "cores": 0,
+      "energy": 0
+    }
+  },
+  {
+    "seed": 7753,
+    "ticks": 36000,
+    "initialCores": 0,
+    "initialEnergy": 15,
+    "energyFloor": 15,
+    "firstPotions": 6,
+    "potions": 20,
+    "lastPotions": 7,
+    "gel": 26,
+    "charge": 3,
+    "instructions": 22620,
+    "diagnostics": [],
+    "stock": {
+      "coins": 1387,
+      "jelly": 113,
+      "bones": 24,
+      "crystals": 31,
+      "cores": 12,
+      "energy": 18
+    },
+    "lastThird": {
+      "coins": 211,
+      "jelly": 45,
+      "bones": -1,
+      "crystals": -1,
+      "cores": 0,
+      "energy": 0
+    }
+  }
+]

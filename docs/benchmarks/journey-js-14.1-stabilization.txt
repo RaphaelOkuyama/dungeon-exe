@@ -1,0 +1,14 @@
+
+ RUN  v3.2.7 C:/dev/dungeon-exe
+
+stdout | apps/game/src/runtime/session.journeyJavaScript.test.ts > jornada tradicional JavaScript até o New Game+ > campanha nova do Assassino: produção, Rei, labirinto, Imperador, Hidra, Portal, Abismo, Arena, relíquia e NG+
+JOURNEY_JS {"seed":7,"steps":{"primeiro ataque":101,"primeira coleta":1621,"automação":13621,"arena 2×2":13621,"ossos":209136,"cristais":329257,"núcleos":404891,"runas":1239310,"equipamentos e consumíveis":1272128,"acesso ao Rei":1272128,"vitória e recompensa do Rei":1273630,"catalisadores":1274132,"essência":1286278,"labirinto e ouro ancestral":1311758,"retorno à produção":1321758,"reuso do mapa":1321819,"Imperador Esqueleto":1323998,"Hidra Ancestral":1326490,"Portal das Três Marcas":1326490,"conhecimentos de endgame":1326490,"extração do Abismo":1524416,"vitória na Arena":1524777,"relíquia":1524777,"New Game+":1524777,"dois slots retomados":1524777},"level":81,"coins":5879,"spent":{"collect":1,"while":5,"enemy_sense":8,"if":12,"movement":15,"else_elif":20,"arena2":25,"variables":30,"compare":35,"for_range":45,"math":50,"resource_sense":30,"pos_sense":60,"bool_ops":85,"flow":100,"functions":120,"params":150,"time_sense":40,"tile_clear":30,"returns":180,"lists":220,"summon_basic":40,"skeleton":60,"vitals":50,"mana_sense":80,"equipment":60,"tuples":250,"circle":90,"tile_sense":40,"numeric_tools":70,"crystal":120,"crafting":100,"creature_state":100,"stat_sense":120,"golem":180,"alchemy":90,"measure":200,"swap":150,"item_sense":90,"catalysts":250,"training_field":150,"skill_basics":80,"rest":120,"effect_sense":70,"enemy_analysis":180,"skill_magic":120,"skill_support":110,"gear_upgrade":110,"antidote":90,"encounters":200,"target_sense":120,"position_sense":100,"dodge":160,"list_tools":90,"behavior_sense":120,"dicts":300,"threat_sense":140,"charge":220,"weakness_sense":130,"sets":350,"dungeon_entry":180,"vision":90,"object_sense":100,"mechanisms":110,"trap_sense":120,"vision_range":110,"boss_sense":300,"rune":350,"maze_craft":260,"print_tech":10,"swift1":150,"swift2":400,"trap_disarm":140,"abyss_portal":220,"endgame_combat":260},"abyss":{"result":"extracted","cleared":3,"coins":54},"arena":{"result":"victory","cleared":1},"relic":"lantern","ms":7934}
+
+ ✓ apps/game/src/runtime/session.journeyJavaScript.test.ts (1 test) 7938ms
+   ✓ jornada tradicional JavaScript até o New Game+ > campanha nova do Assassino: produção, Rei, labirinto, Imperador, Hidra, Portal, Abismo, Arena, relíquia e NG+  7937ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  21:23:08
+   Duration  10.01s (transform 837ms, setup 0ms, collect 1.32s, tests 7.94s, environment 0ms, prepare 180ms)
+

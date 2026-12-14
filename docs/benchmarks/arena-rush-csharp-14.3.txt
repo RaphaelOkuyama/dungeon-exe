@@ -1,0 +1,70 @@
+
+ RUN  v3.2.7 C:/dev/dungeon-exe
+
+stdout | apps/game/src/balance/arena13.balance.test.ts > modos avançados com equipe (ARENA13_PARTY) > H · arcane_arena master · equipe de 4 · seed 1
+ARENA13 {"strategy":"H","mode":"arcane_arena","difficulty":"master","seed":1,"level":10,"party":4,"result":"victory","cleared":3,"supplies":0,"participants":[1,2,3,4],"ticks":1500,"joins":9,"open":null,"ends":["arcane_pair:VICTORY","arcane_crossfire:VICTORY","arcane_wave:VICTORY"],"states":["COMPLETED","RUNNING","RUNNING","RUNNING"]}
+
+stdout | apps/game/src/balance/arena13.balance.test.ts > modos avançados com equipe (ARENA13_PARTY) > H · arcane_arena master · equipe de 4 · seed 2
+ARENA13 {"strategy":"H","mode":"arcane_arena","difficulty":"master","seed":2,"level":10,"party":4,"result":"victory","cleared":3,"supplies":0,"participants":[1,2,3,4],"ticks":1500,"joins":9,"open":null,"ends":["arcane_pair:VICTORY","arcane_crossfire:VICTORY","arcane_wave:VICTORY"],"states":["COMPLETED","RUNNING","RUNNING","RUNNING"]}
+
+stdout | apps/game/src/balance/arena13.balance.test.ts > modos avançados com equipe (ARENA13_PARTY) > H · arcane_arena master · equipe de 4 · seed 3
+ARENA13 {"strategy":"H","mode":"arcane_arena","difficulty":"master","seed":3,"level":10,"party":4,"result":"victory","cleared":3,"supplies":0,"participants":[1,2,3,4],"ticks":1500,"joins":9,"open":null,"ends":["arcane_pair:VICTORY","arcane_crossfire:VICTORY","arcane_wave:VICTORY"],"states":["COMPLETED","RUNNING","RUNNING","RUNNING"]}
+
+stdout | apps/game/src/balance/arena13.balance.test.ts > modos avançados com equipe (ARENA13_PARTY) > H · arcane_arena master · equipe de 4 · seed 4
+ARENA13 {"strategy":"H","mode":"arcane_arena","difficulty":"master","seed":4,"level":10,"party":4,"result":"victory","cleared":3,"supplies":0,"participants":[1,2,3,4],"ticks":1500,"joins":9,"open":null,"ends":["arcane_pair:VICTORY","arcane_crossfire:VICTORY","arcane_wave:VICTORY"],"states":["COMPLETED","RUNNING","RUNNING","RUNNING"]}
+
+stdout | apps/game/src/balance/arena13.balance.test.ts > modos avançados com equipe (ARENA13_PARTY) > H · arcane_arena master · equipe de 4 · seed 5
+ARENA13 {"strategy":"H","mode":"arcane_arena","difficulty":"master","seed":5,"level":10,"party":4,"result":"victory","cleared":3,"supplies":0,"participants":[1,2,3,4],"ticks":1000,"joins":9,"open":null,"ends":["arcane_pair:VICTORY","arcane_crossfire:VICTORY","arcane_wave:VICTORY"],"states":["RUNNING","RUNNING","RUNNING","RUNNING"]}
+
+stdout | apps/game/src/balance/arena13.balance.test.ts > modos avançados com equipe (ARENA13_PARTY) > H · arcane_arena master · equipe de 4 · seed 6
+ARENA13 {"strategy":"H","mode":"arcane_arena","difficulty":"master","seed":6,"level":10,"party":4,"result":"victory","cleared":3,"supplies":0,"participants":[1,2,3,4],"ticks":1500,"joins":9,"open":null,"ends":["arcane_pair:VICTORY","arcane_crossfire:VICTORY","arcane_wave:VICTORY"],"states":["COMPLETED","RUNNING","RUNNING","RUNNING"]}
+
+stdout | apps/game/src/balance/arena13.balance.test.ts > modos avançados com equipe (ARENA13_PARTY) > H · arcane_arena master · equipe de 4 · seed 7
+ARENA13 {"strategy":"H","mode":"arcane_arena","difficulty":"master","seed":7,"level":10,"party":4,"result":"victory","cleared":3,"supplies":0,"participants":[1,2,3,4],"ticks":1500,"joins":9,"open":null,"ends":["arcane_pair:VICTORY","arcane_crossfire:VICTORY","arcane_wave:VICTORY"],"states":["COMPLETED","RUNNING","RUNNING","RUNNING"]}
+
+stdout | apps/game/src/balance/arena13.balance.test.ts > modos avançados com equipe (ARENA13_PARTY) > H · arcane_arena master · equipe de 4 · seed 8
+ARENA13 {"strategy":"H","mode":"arcane_arena","difficulty":"master","seed":8,"level":10,"party":4,"result":"victory","cleared":3,"supplies":0,"participants":[1,2,3,4],"ticks":1500,"joins":9,"open":null,"ends":["arcane_pair:VICTORY","arcane_crossfire:VICTORY","arcane_wave:VICTORY"],"states":["COMPLETED","RUNNING","RUNNING","RUNNING"]}
+
+stdout | apps/game/src/balance/arena13.balance.test.ts > modos avançados com equipe (ARENA13_PARTY) > H · arcane_arena master · equipe de 4 · seed 9
+ARENA13 {"strategy":"H","mode":"arcane_arena","difficulty":"master","seed":9,"level":10,"party":4,"result":"victory","cleared":3,"supplies":0,"participants":[1,2,3,4],"ticks":1500,"joins":9,"open":null,"ends":["arcane_pair:VICTORY","arcane_crossfire:VICTORY","arcane_wave:VICTORY"],"states":["COMPLETED","RUNNING","RUNNING","RUNNING"]}
+
+stdout | apps/game/src/balance/arena13.balance.test.ts > modos avançados com equipe (ARENA13_PARTY) > H · arcane_arena master · equipe de 4 · seed 10
+ARENA13 {"strategy":"H","mode":"arcane_arena","difficulty":"master","seed":10,"level":10,"party":4,"result":"victory","cleared":3,"supplies":0,"participants":[1,2,3,4],"ticks":1500,"joins":9,"open":null,"ends":["arcane_pair:VICTORY","arcane_crossfire:VICTORY","arcane_wave:VICTORY"],"states":["COMPLETED","RUNNING","RUNNING","RUNNING"]}
+
+stdout | apps/game/src/balance/arena13.balance.test.ts > modos avançados com equipe (ARENA13_PARTY) > H · boss_rush master · equipe de 4 · seed 1
+ARENA13 {"strategy":"H","mode":"boss_rush","difficulty":"master","seed":1,"level":14,"party":4,"result":"victory","cleared":3,"supplies":3,"participants":[1,2,3,4],"ticks":3500,"joins":9,"open":null,"ends":["slime_king:VICTORY","skeleton_emperor:VICTORY","ancient_hydra:VICTORY"],"states":["RUNNING","RUNNING","RUNNING","RUNNING"]}
+
+stdout | apps/game/src/balance/arena13.balance.test.ts > modos avançados com equipe (ARENA13_PARTY) > H · boss_rush master · equipe de 4 · seed 2
+ARENA13 {"strategy":"H","mode":"boss_rush","difficulty":"master","seed":2,"level":14,"party":4,"result":"victory","cleared":3,"supplies":3,"participants":[1,2,3,4],"ticks":3500,"joins":9,"open":null,"ends":["slime_king:VICTORY","skeleton_emperor:VICTORY","ancient_hydra:VICTORY"],"states":["RUNNING","RUNNING","RUNNING","RUNNING"]}
+
+stdout | apps/game/src/balance/arena13.balance.test.ts > modos avançados com equipe (ARENA13_PARTY) > H · boss_rush master · equipe de 4 · seed 3
+ARENA13 {"strategy":"H","mode":"boss_rush","difficulty":"master","seed":3,"level":14,"party":4,"result":"victory","cleared":3,"supplies":3,"participants":[1,2,3,4],"ticks":3500,"joins":9,"open":null,"ends":["slime_king:VICTORY","skeleton_emperor:VICTORY","ancient_hydra:VICTORY"],"states":["RUNNING","RUNNING","RUNNING","RUNNING"]}
+
+stdout | apps/game/src/balance/arena13.balance.test.ts > modos avançados com equipe (ARENA13_PARTY) > H · boss_rush master · equipe de 4 · seed 4
+ARENA13 {"strategy":"H","mode":"boss_rush","difficulty":"master","seed":4,"level":14,"party":4,"result":"victory","cleared":3,"supplies":3,"participants":[1,2,3,4],"ticks":3500,"joins":9,"open":null,"ends":["slime_king:VICTORY","skeleton_emperor:VICTORY","ancient_hydra:VICTORY"],"states":["RUNNING","RUNNING","RUNNING","RUNNING"]}
+
+stdout | apps/game/src/balance/arena13.balance.test.ts > modos avançados com equipe (ARENA13_PARTY) > H · boss_rush master · equipe de 4 · seed 5
+ARENA13 {"strategy":"H","mode":"boss_rush","difficulty":"master","seed":5,"level":14,"party":4,"result":"victory","cleared":3,"supplies":3,"participants":[1,2,3,4],"ticks":3500,"joins":9,"open":null,"ends":["slime_king:VICTORY","skeleton_emperor:VICTORY","ancient_hydra:VICTORY"],"states":["RUNNING","RUNNING","RUNNING","RUNNING"]}
+
+stdout | apps/game/src/balance/arena13.balance.test.ts > modos avançados com equipe (ARENA13_PARTY) > H · boss_rush master · equipe de 4 · seed 6
+ARENA13 {"strategy":"H","mode":"boss_rush","difficulty":"master","seed":6,"level":14,"party":4,"result":"victory","cleared":3,"supplies":3,"participants":[1,2,3,4],"ticks":3500,"joins":9,"open":null,"ends":["slime_king:VICTORY","skeleton_emperor:VICTORY","ancient_hydra:VICTORY"],"states":["RUNNING","RUNNING","RUNNING","RUNNING"]}
+
+stdout | apps/game/src/balance/arena13.balance.test.ts > modos avançados com equipe (ARENA13_PARTY) > H · boss_rush master · equipe de 4 · seed 7
+ARENA13 {"strategy":"H","mode":"boss_rush","difficulty":"master","seed":7,"level":14,"party":4,"result":"victory","cleared":3,"supplies":3,"participants":[1,2,3,4],"ticks":3500,"joins":9,"open":null,"ends":["slime_king:VICTORY","skeleton_emperor:VICTORY","ancient_hydra:VICTORY"],"states":["RUNNING","RUNNING","RUNNING","RUNNING"]}
+
+stdout | apps/game/src/balance/arena13.balance.test.ts > modos avançados com equipe (ARENA13_PARTY) > H · boss_rush master · equipe de 4 · seed 8
+ARENA13 {"strategy":"H","mode":"boss_rush","difficulty":"master","seed":8,"level":14,"party":4,"result":"victory","cleared":3,"supplies":3,"participants":[1,2,3,4],"ticks":3500,"joins":9,"open":null,"ends":["slime_king:VICTORY","skeleton_emperor:VICTORY","ancient_hydra:VICTORY"],"states":["RUNNING","RUNNING","RUNNING","RUNNING"]}
+
+stdout | apps/game/src/balance/arena13.balance.test.ts > modos avançados com equipe (ARENA13_PARTY) > H · boss_rush master · equipe de 4 · seed 9
+ARENA13 {"strategy":"H","mode":"boss_rush","difficulty":"master","seed":9,"level":14,"party":4,"result":"victory","cleared":3,"supplies":3,"participants":[1,2,3,4],"ticks":3500,"joins":9,"open":null,"ends":["slime_king:VICTORY","skeleton_emperor:VICTORY","ancient_hydra:VICTORY"],"states":["RUNNING","RUNNING","RUNNING","RUNNING"]}
+
+stdout | apps/game/src/balance/arena13.balance.test.ts > modos avançados com equipe (ARENA13_PARTY) > H · boss_rush master · equipe de 4 · seed 10
+ARENA13 {"strategy":"H","mode":"boss_rush","difficulty":"master","seed":10,"level":14,"party":4,"result":"victory","cleared":3,"supplies":3,"participants":[1,2,3,4],"ticks":3500,"joins":9,"open":null,"ends":["slime_king:VICTORY","skeleton_emperor:VICTORY","ancient_hydra:VICTORY"],"states":["RUNNING","RUNNING","RUNNING","RUNNING"]}
+
+ ✓ apps/game/src/balance/arena13.balance.test.ts (20 tests) 1082ms
+
+ Test Files  1 passed (1)
+      Tests  20 passed (20)
+   Start at  10:54:24
+   Duration  2.24s (transform 575ms, setup 0ms, collect 877ms, tests 1.08s, environment 0ms, prepare 91ms)
+

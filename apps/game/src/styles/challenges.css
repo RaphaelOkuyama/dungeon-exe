@@ -1,0 +1,320 @@
+.chal-hall {
+  min-width: 0;
+  color: var(--text);
+}
+.chal-hall-bar,
+.chal-hall-bar nav,
+.chal-actions,
+.chal-options,
+.chal-stage header,
+.chal-stage footer {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.chal-hall-bar {
+  justify-content: space-between;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 12px;
+  color: var(--gold);
+}
+.chal-notice {
+  color: var(--gold);
+  margin: 10px 0;
+}
+.chal-notice:empty {
+  margin: 0 0 12px;
+}
+.chal-hall-layout {
+  display: grid;
+  grid-template-columns: minmax(190px, 1fr) minmax(0, 2.2fr);
+  gap: 14px;
+}
+.chal-catalog {
+  display: grid;
+  align-content: start;
+  gap: 5px;
+}
+.chal-catalog .btn {
+  justify-content: space-between;
+  text-align: left;
+}
+.chal-catalog .btn[aria-pressed='true'] {
+  border-color: var(--violet-l);
+  background: #154047;
+}
+.chal-card {
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: linear-gradient(145deg, #183144, var(--stone) 70%);
+}
+.chal-card h3 {
+  margin: 0 0 10px;
+  color: var(--gold);
+  font: 700 1.35rem var(--serif);
+}
+.chal-card h4 {
+  margin: 16px 0 8px;
+}
+.chal-card p,
+.chal-card dl {
+  margin: 8px 0 12px;
+}
+.chal-concepts,
+.chal-history {
+  padding: 0;
+  list-style: none;
+}
+.chal-concepts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  color: #a6efdf;
+}
+.chal-concepts li {
+  padding: 3px 7px;
+  background: #154047;
+  border-radius: 3px;
+  font-size: 12px;
+}
+.chal-options {
+  margin: 12px 0;
+}
+.chal-options label {
+  display: grid;
+  gap: 4px;
+}
+.chal-options select {
+  min-width: 130px;
+  padding: 5px 7px;
+  background: var(--stone);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+}
+.chal-facts {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 6px 10px;
+}
+.chal-facts dt,
+.chal-muted,
+.chal-catalog small {
+  color: var(--dim);
+}
+.chal-facts dd {
+  margin: 0;
+}
+.chal-positive {
+  color: var(--green);
+}
+.chal-artifacts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+  gap: 10px;
+}
+.chal-history li {
+  border-top: 1px solid var(--line);
+  display: flex;
+  gap: 5px 10px;
+  flex-wrap: wrap;
+  padding: 6px 0;
+}
+.chal-history small {
+  color: var(--gold);
+}
+.chal-wrap {
+  overflow: auto;
+}
+.chal-stage {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  flex: 1 1 auto;
+  min-height: 0;
+  padding: 10px 12px;
+  background: radial-gradient(ellipse at center, #193849, #0a0c14 79%);
+}
+.chal-stage header {
+  justify-content: space-between;
+  font-size: 12px;
+}
+.lab .chal-stage {
+  min-height: 285px;
+  color: #e8eaf0;
+  border-radius: 6px;
+}
+.chal-stage header strong {
+  color: var(--gold);
+  font: bold 1.12rem var(--serif);
+}
+.chal-stage footer {
+  color: #bdc9df;
+  font: 12px var(--mono);
+  gap: 4px 10px;
+}
+.chal-stage b[data-tone='VICTORY'] {
+  color: var(--green);
+}
+.chal-stage b[data-tone='DEFEAT'] {
+  color: var(--red);
+}
+.chal-mat {
+  display: grid;
+  place-items: center;
+  padding: 7px 1px;
+  container-type: size;
+  min-height: 130px;
+}
+.chal-grid {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(var(--cols), 1fr);
+  grid-template-rows: repeat(var(--rows), 1fr);
+  width: min(100cqw, calc(100cqh * var(--scale)), calc(405px * var(--scale)));
+  aspect-ratio: var(--cols) / var(--rows);
+  border: 1px solid #56506c;
+  box-shadow: 0 8px 28px #060711;
+  container-type: inline-size;
+}
+.chal-cell {
+  display: grid;
+  place-items: center;
+  min-width: 0;
+  min-height: 0;
+  color: #edf0fa;
+  font: 700 clamp(7px, calc(50cqw / var(--cols)), 29px) var(--mono);
+  box-shadow: inset 0 0 0 0.5px #74718e36;
+  background: #1a1e30;
+}
+.chal-link {
+  position: absolute;
+  height: 2px;
+  transform-origin: left center;
+  z-index: 1;
+  pointer-events: none;
+  box-shadow: 0 0 5px currentColor;
+}
+.chal-cell.head,
+.chal-cell.matched,
+.chal-cell.life {
+  background: #18806d;
+  color: #efffe5;
+}
+.chal-cell.snake {
+  background: linear-gradient(150deg, #387e67, #193f44);
+}
+.chal-cell.orb {
+  background: radial-gradient(circle, #be8054, #5a3454 75%);
+  color: #fff0bc;
+}
+.chal-cell.wall {
+  background: repeating-linear-gradient(135deg, #12121b 0 5px, #201c2b 5px 7px);
+}
+.chal-cell.goal {
+  background: #2c2153;
+  color: #d9c6fb;
+}
+.chal-cell.crate {
+  background: #754c33;
+  color: #ffe6a4;
+}
+.chal-cell.current {
+  background: #c384f5;
+  box-shadow: inset 0 0 0 2px #e8c5fb;
+}
+.chal-cell.crystal-1 {
+  background: #268ba5;
+}
+.chal-cell.crystal-2 {
+  background: #a68032;
+}
+.chal-cell.crystal-3 {
+  background: #794cae;
+}
+.chal-cell.crystal-4 {
+  background: #378c63;
+}
+.chal-cell.crystal-5 {
+  background: #aa4d63;
+}
+.chal-cell.crystal-6 {
+  background: #4c69b2;
+}
+.chal-cell.crystal-7 {
+  background: #b17146;
+}
+.chal-cell.hidden {
+  background: linear-gradient(145deg, #302932, #211c2e);
+}
+.chal-cell.revealed {
+  background: #131e2d;
+  color: #99dcea;
+}
+.chal-cell.flag {
+  background: #463249;
+  color: #efd087;
+}
+.chal-cell.exploded,
+.chal-cell.invader {
+  background: #822d49;
+  color: #ffe2df;
+}
+.chal-cell.mirror {
+  background: #28376a;
+  color: #bddfea;
+}
+.chal-cell.filter-red {
+  background: #672e47;
+}
+.chal-cell.filter-blue {
+  background: #353d78;
+}
+.chal-cell.road {
+  background: #504435;
+}
+.chal-cell[class*='tower-'] {
+  background: #375a8e;
+  color: #ecf3ff;
+}
+.chal-cell.tower-arcane {
+  background: #6a468c;
+}
+.chal-cell.tower-frost {
+  background: #32717b;
+}
+.chal-cell.gate {
+  background: #394d6d;
+}
+.chal-stage[data-kind='circuits'] .chal-cell {
+  font-size: clamp(6px, calc(28cqw / var(--cols)), 15px);
+}
+.chal-cell.sudoku-0 {
+  background: #25283f;
+}
+.chal-cell.sudoku-1 {
+  background: #35284c;
+}
+.chal-cell.fixed {
+  color: #f2ca7e;
+}
+.chal-cell.chess-0 {
+  background: #7c6c8d;
+}
+.chal-cell.chess-1 {
+  background: #39334b;
+}
+.chal-cell.life {
+  background: radial-gradient(circle, #c7fcba, #5a9787);
+}
+@media (max-width: 700px) {
+  .chal-hall-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .chal-catalog {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .chal-facts {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

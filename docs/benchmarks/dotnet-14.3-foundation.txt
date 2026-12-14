@@ -1,0 +1,23 @@
+
+Bem-vindo(a) ao .NET 8.0.
+---------------------
+Versão do SDK: 8.0.428
+
+----------------
+Instalou um certificado de desenvolvimento ASP.NET Core HTTPS.
+Para confiar no certificado, execute 'dotnet dev-certs https --trust'
+Saiba mais HTTPS: https://aka.ms/dotnet-https
+
+----------------
+Escreva seu primeiro aplicativo: https://aka.ms/dotnet-hello-world
+Descubra o que há de novo: https://aka.ms/dotnet-whats-new
+Explorar a documentação: https://aka.ms/dotnet-docs
+Relate problemas e encontre a fonte no GitHub: https://github.com/dotnet/core
+Use 'dotnet --help' para ver os comandos disponíveis ou visite: https://aka.ms/dotnet-cli
+--------------------------------------------------------------------------------------
+3:7:9
+True
+3
+10
+1:2
+False

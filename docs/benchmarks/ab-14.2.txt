@@ -1,0 +1,17 @@
+cpu_loop_1x1                5.74    5.97    3.9%
+slime_1x1                  31.10   31.19    0.3%
+patrol_3x3                 11.12   10.97   -1.3%
+patrol_8x8                  7.98    7.92   -0.7%
+collections_8x8             2.07    2.05   -0.8%
+economia_agua_1x1          45.91   46.02    0.2%
+economia_energia_3x3       15.21   15.21      0%
+economia_criaturas_2x2      4.87    4.86   -0.3%
+treino_slime               15.63   15.58   -0.4%
+habilidades_treino          9.26    9.25      0%
+efeitos_periodicos         27.67   27.80    0.5%
+crafting_ciclo             16.48   16.48      0%
+preparo: 0.322 → 0.320 ms (-0.79%)
+cpu: 34.594 → 33.660 ms (-2.7%)
+callbacks: 73.473 → 73.841 ms (0.5%)
+patrulha: 20.968 → 21.032 ms (0.31%)
+economia: 9.064 → 9.169 ms (1.15%)

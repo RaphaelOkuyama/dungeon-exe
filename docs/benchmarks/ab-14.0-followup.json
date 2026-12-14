@@ -1,0 +1,118 @@
+[
+  {
+    "case": "patrol_3x3",
+    "before": [
+      {
+        "ticksPerSec": 10049860,
+        "min": 8220939,
+        "max": 10918816,
+        "instrPerSec": 646135
+      },
+      {
+        "ticksPerSec": 10635294,
+        "min": 9577421,
+        "max": 11121465,
+        "instrPerSec": 683783
+      },
+      {
+        "ticksPerSec": 10125694,
+        "min": 9196602,
+        "max": 11130878,
+        "instrPerSec": 651019
+      },
+      {
+        "ticksPerSec": 10873836,
+        "min": 9653560,
+        "max": 11213200,
+        "instrPerSec": 699113
+      }
+    ],
+    "after": [
+      {
+        "ticksPerSec": 10737123,
+        "min": 9756975,
+        "max": 10970351,
+        "instrPerSec": 690317
+      },
+      {
+        "ticksPerSec": 10315735,
+        "min": 9401886,
+        "max": 11092180,
+        "instrPerSec": 663229
+      },
+      {
+        "ticksPerSec": 9899860,
+        "min": 9820365,
+        "max": 10488265,
+        "instrPerSec": 636494
+      },
+      {
+        "ticksPerSec": 9868913,
+        "min": 7793269,
+        "max": 11210386,
+        "instrPerSec": 634509
+      }
+    ],
+    "beforeMedian": 10635294,
+    "afterMedian": 10315735,
+    "deltaPercent": -3.0
+  },
+  {
+    "case": "slime_1x1",
+    "before": [
+      {
+        "ticksPerSec": 29043097,
+        "min": 27381128,
+        "max": 30769872,
+        "instrPerSec": 957469
+      },
+      {
+        "ticksPerSec": 29571072,
+        "min": 21341729,
+        "max": 30980657,
+        "instrPerSec": 974876
+      },
+      {
+        "ticksPerSec": 30297450,
+        "min": 27393714,
+        "max": 31148901,
+        "instrPerSec": 998821
+      },
+      {
+        "ticksPerSec": 29186351,
+        "min": 27587241,
+        "max": 30903427,
+        "instrPerSec": 962191
+      }
+    ],
+    "after": [
+      {
+        "ticksPerSec": 28182010,
+        "min": 27001445,
+        "max": 29520426,
+        "instrPerSec": 929081
+      },
+      {
+        "ticksPerSec": 28982528,
+        "min": 27537091,
+        "max": 31050493,
+        "instrPerSec": 955471
+      },
+      {
+        "ticksPerSec": 29028705,
+        "min": 24929566,
+        "max": 30677573,
+        "instrPerSec": 956995
+      },
+      {
+        "ticksPerSec": 28924973,
+        "min": 26416270,
+        "max": 30182112,
+        "instrPerSec": 953575
+      }
+    ],
+    "beforeMedian": 29571072,
+    "afterMedian": 28982528,
+    "deltaPercent": -1.99
+  }
+]

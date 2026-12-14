@@ -1,0 +1,5225 @@
+"use strict";
+
+// packages/engine/src/config.ts
+var CONFIG = {
+  ticksPerSecond: 100,
+  costs: {
+    // duração das ações do aventureiro
+    attack: 100,
+    collect: 50,
+    move: 20,
+    /** golpe no vazio: o guerreiro gasta tempo e não ganha nada. Sensores existem para evitar isso. */
+    attackMiss: 40,
+    /** ação inválida sem gasto físico (nada para coletar...): mínimo para nunca haver loop de custo zero */
+    invalid: 1,
+    // custo lógico de instruções e sensores
+    sense: 1,
+    condition: 1,
+    iteration: 1,
+    statement: 1,
+    assign: 1,
+    op: 1,
+    call: 2,
+    return: 1,
+    collectionOp: 1,
+    print: 1,
+    // implementação 03: invocações, sensores de criaturas
+    prepareCircle: 100,
+    summon: 150,
+    clearTile: 50,
+    useWater: 30,
+    unlock: 100,
+    measure: 2,
+    swap: 100,
+    enemyState: 1,
+    synergy: 2,
+    getCost: 2
+  },
+  slime: { hp: 10, originRespawn: 90, otherRespawnMin: 100, otherRespawnSpread: 400, introRespawn: 30 },
+  /** Criaturas invocadas (implementação 03). Valores de balanceamento ficam aqui. */
+  enemies: {
+    skeleton: {
+      hp: 20,
+      materialization: 50,
+      /** cada vizinho cardinal reduz o dano em 1/(1+0.5n) */
+      resistPerNeighbor: 0.5
+    },
+    crystal: { hp: 30, materialization: 200 },
+    golem: { hp: 20, materialization: 100, failChance: 0.15, maxFusion: 6 },
+    energy: {
+      hp: 10,
+      materialization: 150,
+      minIntensity: 7,
+      maxIntensity: 15,
+      minEligible: 4,
+      multiplier: 4
+    },
+    rune: { hp: 10, materialization: 120, values: 10, multipliers: [1, 1, 2, 3, 4, 5, 6, 6, 6] },
+    resonanceMultiplier: 3
+  },
+  warrior: { damage: 10, health: 100 },
+  /** Recompensa por derrota. A célula (0,0) paga menos que as demais: explorar compensa. */
+  rewards: {
+    intro: { coins: 1, jelly: 0 },
+    origin: { coins: 1, jelly: 1 },
+    other: { coins: 3, jelly: 1 },
+    xp: 4
+  },
+  /** XP necessário para sair do nível `level`. */
+  xpToNext: (level) => 10 * level,
+  /** Água sagrada (implementação 04). Bênção em milésimos: 1000 = 100%. */
+  holy: {
+    baseCapacity: 100,
+    capacityStep: 50,
+    interval: 200,
+    minInterval: 40,
+    fountainStep: 0.88,
+    applyBonus: 250,
+    decayEvery: 100,
+    decayAmount: 10,
+    /** velocidade de materialização = 1 + maxBonus × bênção (100% → 5×) */
+    maxBonus: 4
+  },
+  /** Catalisadores e corrupção (implementação 04). */
+  catalyst: {
+    /** receita: por fabricação */
+    recipe: { jelly: 4, bones: 2, crystals: 1 },
+    yield: 3,
+    craftTicks: 100,
+    maxBatch: 20,
+    /** fração do trabalho BASE de materialização removida (aditivo; no máximo um catalisador por criatura) */
+    workCut: 0.2,
+    /** cada uso soma 1; ao atingir o limiar a criatura tratada é corrompida e o contador zera */
+    corruptionThreshold: 5,
+    useTicks: 30,
+    /** essência por criatura corrompida derrotada */
+    essence: { Skeleton: 1, CrystalElemental: 2, Golem: 3, EnergyElemental: 2, RuneGuardian: 2 }
+  },
+  /** Energia arcana (implementação 04). */
+  energy: {
+    baseCapacity: 200,
+    storageStep: 100,
+    /** duração de ação energizada = duração × speed (2×) */
+    speed: 0.5,
+    /** 1 unidade de energia por 100 ticks nominais de ação elegível */
+    milliPerTick: 10,
+    efficiencyStep: 0.08,
+    minConsumption: 0.6,
+    speedStep: 0.92,
+    minSpeed: 0.3
+  },
+  /** Melhorias de velocidade multiplicam o custo das ações (swift1, swift2). */
+  swift: { swift1: 0.8, swift2: 0.6 }
+};
+
+// packages/engine/src/api.ts
+var c = CONFIG.costs;
+var API = [
+  {
+    name: "attack",
+    signature: "attack()",
+    category: "a\xE7\xE3o",
+    summary: "Golpeia o inimigo da c\xE9lula atual.",
+    params: "nenhum",
+    returns: "bool: True se a a\xE7\xE3o aconteceu",
+    cost: `${c.attack} ticks; ${c.attackMiss} se n\xE3o houver inimigo`,
+    example: "attack()"
+  },
+  {
+    name: "collect",
+    signature: "collect()",
+    category: "a\xE7\xE3o",
+    summary: "Recolhe moedas e gelatina no ch\xE3o da c\xE9lula atual.",
+    params: "nenhum",
+    returns: "bool: True se a a\xE7\xE3o aconteceu",
+    cost: `${c.collect} ticks; ${c.invalid} se n\xE3o houver nada`,
+    example: "collect()"
+  },
+  {
+    name: "move",
+    signature: "move(dire\xE7\xE3o)",
+    category: "movimento",
+    summary: "Move o guerreiro uma c\xE9lula. Bordas s\xE3o circulares: sair pelo leste volta pelo oeste.",
+    params: "dire\xE7\xE3o: North, South, East ou West",
+    returns: "bool: True se a a\xE7\xE3o aconteceu",
+    cost: `${c.move} ticks`,
+    example: "move(East)"
+  },
+  {
+    name: "can_move",
+    signature: "can_move(dire\xE7\xE3o)",
+    category: "sensor de ambiente",
+    summary: "Diz se mover naquela dire\xE7\xE3o levaria a outra c\xE9lula.",
+    params: "dire\xE7\xE3o",
+    returns: "bool",
+    cost: `${c.sense} tick`,
+    example: "if can_move(East):\n    move(East)"
+  },
+  {
+    name: "get_position",
+    signature: "get_position()",
+    category: "sensor de posi\xE7\xE3o",
+    summary: "Posi\xE7\xE3o atual como tupla (x, y). A origem \xE9 (0, 0); East aumenta x e North aumenta y.",
+    params: "nenhum",
+    returns: "tupla (x, y)",
+    cost: `${c.sense} tick`,
+    example: "x, y = get_position()"
+  },
+  {
+    name: "get_pos_x",
+    signature: "get_pos_x()",
+    category: "sensor de posi\xE7\xE3o",
+    summary: "Coordenada x atual.",
+    params: "nenhum",
+    returns: "int",
+    cost: `${c.sense} tick`,
+    example: "x = get_pos_x()"
+  },
+  {
+    name: "get_pos_y",
+    signature: "get_pos_y()",
+    category: "sensor de posi\xE7\xE3o",
+    summary: "Coordenada y atual.",
+    params: "nenhum",
+    returns: "int",
+    cost: `${c.sense} tick`,
+    example: "y = get_pos_y()"
+  },
+  {
+    name: "get_width",
+    signature: "get_width()",
+    category: "sensor de posi\xE7\xE3o",
+    summary: "Largura da arena em c\xE9lulas.",
+    params: "nenhum",
+    returns: "int",
+    cost: `${c.sense} tick`,
+    example: "w = get_width()"
+  },
+  {
+    name: "get_height",
+    signature: "get_height()",
+    category: "sensor de posi\xE7\xE3o",
+    summary: "Altura da arena em c\xE9lulas.",
+    params: "nenhum",
+    returns: "int",
+    cost: `${c.sense} tick`,
+    example: "h = get_height()"
+  },
+  {
+    name: "enemy_nearby",
+    signature: "enemy_nearby()",
+    category: "sensor de ambiente",
+    summary: "H\xE1 um inimigo vivo na c\xE9lula atual?",
+    params: "nenhum",
+    returns: "bool",
+    cost: `${c.sense} tick`,
+    example: "if enemy_nearby():\n    attack()"
+  },
+  {
+    name: "get_enemy_type",
+    signature: "get_enemy_type()",
+    category: "sensor de ambiente",
+    summary: "Tipo do inimigo da c\xE9lula atual.",
+    params: "nenhum",
+    returns: "Enemy.* ou None (ex.: Enemy.Slime, Enemy.Skeleton)",
+    cost: `${c.sense} tick`,
+    example: "if get_enemy_type() == Enemy.Slime:\n    attack()"
+  },
+  {
+    name: "can_attack",
+    signature: "can_attack()",
+    category: "sensor de ambiente",
+    summary: "Um ataque agora acertaria algu\xE9m?",
+    params: "nenhum",
+    returns: "bool",
+    cost: `${c.sense} tick`,
+    example: "if can_attack():\n    attack()"
+  },
+  {
+    name: "can_collect",
+    signature: "can_collect()",
+    category: "sensor de ambiente",
+    summary: "H\xE1 algo no ch\xE3o para coletar na c\xE9lula atual?",
+    params: "nenhum",
+    returns: "bool",
+    cost: `${c.sense} tick`,
+    example: "if can_collect():\n    collect()"
+  },
+  {
+    name: "get_enemy_health",
+    signature: "get_enemy_health()",
+    category: "combate",
+    summary: "Vida do inimigo da c\xE9lula atual.",
+    params: "nenhum",
+    returns: "int ou None (sem inimigo)",
+    cost: `${c.sense} tick`,
+    example: "hp = get_enemy_health()"
+  },
+  {
+    name: "get_health",
+    signature: "get_health()",
+    category: "combate",
+    summary: "Vida atual do guerreiro.",
+    params: "nenhum",
+    returns: "int",
+    cost: `${c.sense} tick`,
+    example: "hp = get_health()"
+  },
+  {
+    name: "get_max_health",
+    signature: "get_max_health()",
+    category: "combate",
+    summary: "Vida m\xE1xima do guerreiro.",
+    params: "nenhum",
+    returns: "int",
+    cost: `${c.sense} tick`,
+    example: "top = get_max_health()"
+  },
+  {
+    name: "get_gold",
+    signature: "get_gold()",
+    category: "recursos",
+    summary: "Moedas que voc\xEA tem.",
+    params: "nenhum",
+    returns: "int",
+    cost: `${c.sense} tick`,
+    example: "coins = get_gold()"
+  },
+  {
+    name: "get_resource",
+    signature: "get_resource(recurso)",
+    category: "recursos",
+    summary: "Quantidade de um recurso.",
+    params: "recurso: Resource.Coins, Resource.Gelatin, Resource.Energy, Resource.HolyWater, Resource.Catalyst, Resource.Essence...",
+    returns: "int",
+    cost: `${c.sense} tick`,
+    example: "jelly = get_resource(Resource.Gelatin)"
+  },
+  {
+    name: "get_capacity",
+    signature: "get_capacity(recurso)",
+    category: "recursos",
+    summary: "Capacidade m\xE1xima de armazenamento (energia e \xE1gua sagrada). Devolve None para recursos sem limite.",
+    params: "recurso: Resource.Energy ou Resource.HolyWater",
+    returns: "int ou None",
+    cost: `${c.sense} tick`,
+    example: "free = get_capacity(Resource.Energy) - get_resource(Resource.Energy)"
+  },
+  {
+    name: "is_energy_active",
+    signature: "is_energy_active()",
+    category: "recursos",
+    summary: "True se a \xFAltima a\xE7\xE3o eleg\xEDvel foi energizada (mais r\xE1pida, gastando energia).",
+    params: "nenhum",
+    returns: "bool",
+    cost: `${c.sense} tick`,
+    example: "if is_energy_active():\n    attack()"
+  },
+  {
+    name: "set_energy_mode",
+    signature: "set_energy_mode(modo)",
+    category: "recursos",
+    summary: "Define quando a energia \xE9 gasta: EnergyMode.Off, Auto ou Reserve (respeita set_energy_reserve).",
+    params: "modo: EnergyMode.Off, EnergyMode.Auto ou EnergyMode.Reserve",
+    returns: "None",
+    cost: `${c.sense} tick`,
+    example: "set_energy_mode(EnergyMode.Auto)"
+  },
+  {
+    name: "set_energy_reserve",
+    signature: "set_energy_reserve(quantidade)",
+    category: "recursos",
+    summary: "Reserva m\xEDnima de energia que o modo EnergyMode.Reserve nunca gasta.",
+    params: "quantidade: inteiro >= 0",
+    returns: "None",
+    cost: `${c.sense} tick`,
+    example: "set_energy_reserve(100)"
+  },
+  {
+    name: "use_holy_water",
+    signature: "use_holy_water()",
+    category: "recursos",
+    summary: "Aplica 1 \xE1gua sagrada na c\xE9lula atual (+25% de b\xEAn\xE7\xE3o). Falha sem \xE1gua ou com a c\xE9lula j\xE1 em 100%.",
+    params: "nenhum",
+    returns: "bool",
+    cost: `${c.useWater} ticks`,
+    example: "if get_resource(Resource.HolyWater) > 0:\n    use_holy_water()"
+  },
+  {
+    name: "get_blessing",
+    signature: "get_blessing()",
+    category: "recursos",
+    summary: "B\xEAn\xE7\xE3o da c\xE9lula atual, de 0.0 a 1.0. A b\xEAn\xE7\xE3o decai com o tempo.",
+    params: "nenhum",
+    returns: "float",
+    cost: `${c.sense} tick`,
+    example: "if get_blessing() < 0.5:\n    use_holy_water()"
+  },
+  {
+    name: "craft_catalyst",
+    signature: "craft_catalyst(quantidade)",
+    category: "recursos",
+    summary: "Fabrica catalisadores: cada fabrica\xE7\xE3o gasta 4 gelatina, 2 ossos e 1 cristal e rende 3 catalisadores. Leva 100 ticks por fabrica\xE7\xE3o. Falha, sem custo, se faltar material, se passar do limite ou se a quantidade n\xE3o estiver entre 1 e 20.",
+    params: "quantidade: n\xFAmero de fabrica\xE7\xF5es (1 a 20)",
+    returns: "bool",
+    cost: "100 ticks por fabrica\xE7\xE3o",
+    example: "if craft_catalyst(2):\n    print(get_resource(Resource.Catalyst))"
+  },
+  {
+    name: "use_catalyst",
+    signature: "use_catalyst()",
+    category: "recursos",
+    summary: "Gasta 1 catalisador na criatura que est\xE1 materializando na c\xE9lula atual: remove 20% do trabalho base (uma vez por criatura). Cada uso acumula corrup\xE7\xE3o; ao chegar a 5 a criatura fica corrompida.",
+    params: "nenhum",
+    returns: "bool",
+    cost: "30 ticks",
+    example: "summon(Enemy.Skeleton)\nuse_catalyst()"
+  },
+  {
+    name: "is_corrupted",
+    signature: "is_corrupted()",
+    category: "recursos",
+    summary: "True se a criatura na c\xE9lula atual est\xE1 corrompida.",
+    params: "nenhum",
+    returns: "bool",
+    cost: `${c.sense} tick`,
+    example: "if is_corrupted():\n    attack()"
+  },
+  {
+    name: "get_corruption",
+    signature: "get_corruption()",
+    category: "recursos",
+    summary: "Corrup\xE7\xE3o acumulada (0 a 4). Ao chegar a 5, a pr\xF3xima criatura tratada se corrompe e o contador zera.",
+    params: "nenhum",
+    returns: "int",
+    cost: `${c.sense} tick`,
+    example: "print(get_corruption())"
+  },
+  {
+    name: "is_unlocked",
+    signature: "is_unlocked(tecnologia)",
+    category: "recursos",
+    summary: "True se o conhecimento j\xE1 foi adquirido.",
+    params: "tecnologia: Technology.NomeDaTecnologia (em PascalCase: energy_control vira Technology.EnergyControl)",
+    returns: "bool",
+    cost: `${c.sense} tick`,
+    example: "if is_unlocked(Technology.EnergyControl):\n    set_energy_mode(EnergyMode.Auto)"
+  },
+  {
+    name: "can_unlock",
+    signature: "can_unlock(tecnologia)",
+    category: "recursos",
+    summary: "True se o conhecimento pode ser comprado agora: n\xE3o adquirido, pr\xE9-requisitos, n\xEDvel e todos os custos.",
+    params: "tecnologia: Technology.*",
+    returns: "bool",
+    cost: `${c.sense} tick`,
+    example: "if can_unlock(Technology.HolySpring):\n    unlock(Technology.HolySpring)"
+  },
+  {
+    name: "get_unlock_cost",
+    signature: "get_unlock_cost(tecnologia)",
+    category: "recursos",
+    summary: "Custo em moedas do conhecimento (os demais materiais s\xE3o checados por can_unlock).",
+    params: "tecnologia: Technology.*",
+    returns: "int",
+    cost: `${c.sense} tick`,
+    example: "cost = get_unlock_cost(Technology.HolySpring)"
+  },
+  {
+    name: "unlock",
+    signature: "unlock(tecnologia)",
+    category: "recursos",
+    summary: "Compra o conhecimento, com a mesma valida\xE7\xE3o e o mesmo custo da \xC1rvore. Devolve False, sem custo, se n\xE3o puder. O que for adquirido durante a execu\xE7\xE3o s\xF3 vale para c\xF3digos validados depois.",
+    params: "tecnologia: Technology.*",
+    returns: "bool",
+    cost: "100 ticks",
+    example: "if can_unlock(Technology.HolySpring):\n    unlock(Technology.HolySpring)"
+  },
+  {
+    name: "Technology",
+    signature: "Technology.NomeDaTecnologia",
+    category: "constante",
+    summary: "Uma constante para cada conhecimento da \xC1rvore, em PascalCase.",
+    params: "-",
+    returns: "tecnologia",
+    cost: "0",
+    example: "is_unlocked(Technology.Skeleton)"
+  },
+  {
+    name: "get_level",
+    signature: "get_level()",
+    category: "recursos",
+    summary: "N\xEDvel do guerreiro.",
+    params: "nenhum",
+    returns: "int",
+    cost: `${c.sense} tick`,
+    example: "lv = get_level()"
+  },
+  {
+    name: "get_experience",
+    signature: "get_experience()",
+    category: "recursos",
+    summary: "Experi\xEAncia acumulada no n\xEDvel atual.",
+    params: "nenhum",
+    returns: "int",
+    cost: `${c.sense} tick`,
+    example: "xp = get_experience()"
+  },
+  {
+    name: "get_tick",
+    signature: "get_tick()",
+    category: "tempo",
+    summary: "Rel\xF3gio simulado em ticks (100 ticks = 1 s). N\xE3o depende da velocidade da anima\xE7\xE3o.",
+    params: "nenhum",
+    returns: "int",
+    cost: `${c.sense} tick`,
+    example: "t = get_tick()"
+  },
+  {
+    name: "wait",
+    signature: "wait(n)",
+    category: "tempo",
+    summary: "Espera n ticks sem fazer nada. \xDAtil para esperar um slime renascer.",
+    params: "n: inteiro de 1 a 1000",
+    returns: "None",
+    cost: "n ticks",
+    example: "wait(50)"
+  },
+  {
+    name: "print",
+    signature: "print(valor, ...)",
+    category: "diagn\xF3stico",
+    summary: "Escreve no console. M\xE1ximo de 200 caracteres por linha e 200 linhas guardadas.",
+    params: "um ou mais valores",
+    returns: "None",
+    cost: `${c.print} tick`,
+    example: 'print("x =", x)'
+  },
+  {
+    name: "range",
+    signature: "range(fim) | range(in\xEDcio, fim) | range(in\xEDcio, fim, passo)",
+    category: "estrutura",
+    summary: "Sequ\xEAncia de inteiros, calculada sob demanda. Passo 0 \xE9 erro.",
+    params: "inteiros",
+    returns: "range",
+    cost: `${c.call} ticks`,
+    example: "for i in range(3):\n    attack()"
+  },
+  {
+    name: "len",
+    signature: "len(cole\xE7\xE3o)",
+    category: "estrutura",
+    summary: "Quantidade de itens de uma lista, tupla, dicion\xE1rio, conjunto, range ou texto.",
+    params: "cole\xE7\xE3o",
+    returns: "int",
+    cost: `${c.call} ticks`,
+    example: "n = len(items)"
+  },
+  {
+    name: "set",
+    signature: "set() | set(cole\xE7\xE3o)",
+    category: "estrutura",
+    summary: "Cria um conjunto, vazio ou a partir de uma cole\xE7\xE3o.",
+    params: "cole\xE7\xE3o opcional",
+    returns: "set",
+    cost: `${c.call} ticks`,
+    example: "seen = set()"
+  },
+  {
+    name: "North",
+    signature: "North",
+    category: "constante",
+    summary: "Dire\xE7\xE3o +y.",
+    params: "-",
+    returns: "dire\xE7\xE3o",
+    cost: "0",
+    example: "move(North)"
+  },
+  {
+    name: "East",
+    signature: "East",
+    category: "constante",
+    summary: "Dire\xE7\xE3o +x.",
+    params: "-",
+    returns: "dire\xE7\xE3o",
+    cost: "0",
+    example: "move(East)"
+  },
+  {
+    name: "South",
+    signature: "South",
+    category: "constante",
+    summary: "Dire\xE7\xE3o \u2212y.",
+    params: "-",
+    returns: "dire\xE7\xE3o",
+    cost: "0",
+    example: "move(South)"
+  },
+  {
+    name: "West",
+    signature: "West",
+    category: "constante",
+    summary: "Dire\xE7\xE3o \u2212x.",
+    params: "-",
+    returns: "dire\xE7\xE3o",
+    cost: "0",
+    example: "move(West)"
+  },
+  {
+    name: "Resource",
+    signature: "Resource.Coins | Gelatin | Bones | Crystals | Cores | Energy | Runes",
+    category: "constante",
+    summary: "Tipos de recurso aceitos por get_resource(). Moedas, gelatina, ossos, cristais, n\xFAcleos de pedra, energia arcana e runas.",
+    params: "-",
+    returns: "recurso",
+    cost: "0",
+    example: "get_resource(Resource.Gelatin)"
+  },
+  {
+    name: "clear_tile",
+    signature: "clear_tile()",
+    category: "invoca\xE7\xE3o",
+    summary: "Limpa a c\xE9lula atual, sem reembolso. C\xE9lula de slime vira c\xE9lula de invoca\xE7\xE3o (o slime some); criatura \xE9 removida; c\xE9lula de invoca\xE7\xE3o vazia volta a produzir slimes. Membros de fus\xE3o n\xE3o podem ser limpos.",
+    params: "nenhum",
+    returns: "None",
+    cost: `${c.clearTile} ticks; ${c.invalid} se inv\xE1lido (membro de fus\xE3o)`,
+    example: "clear_tile()\nsummon(Enemy.Skeleton)"
+  },
+  {
+    name: "summon",
+    signature: "summon(criatura)",
+    category: "invoca\xE7\xE3o",
+    summary: "Invoca uma criatura na c\xE9lula atual, cobrando os materiais de uma s\xF3 vez. Falha sem cobrar nada se faltar tecnologia, c\xEDrculo, material ou espa\xE7o.",
+    params: "criatura: Enemy.Skeleton, Enemy.CrystalElemental, Enemy.Golem, Enemy.EnergyElemental ou Enemy.RuneGuardian",
+    returns: "bool: True se a invoca\xE7\xE3o come\xE7ou",
+    cost: `${c.summon} ticks; ${c.invalid} se falhar`,
+    example: "if can_summon(Enemy.Skeleton):\n    summon(Enemy.Skeleton)"
+  },
+  {
+    name: "can_summon",
+    signature: "can_summon(criatura)",
+    category: "invoca\xE7\xE3o",
+    summary: "Pergunta se summon(criatura) funcionaria agora: tecnologia, superf\xEDcie, espa\xE7o e materiais.",
+    params: "criatura: Enemy.*",
+    returns: "bool",
+    cost: `${c.sense} tick`,
+    example: "if can_summon(Enemy.Skeleton):\n    summon(Enemy.Skeleton)"
+  },
+  {
+    name: "prepare_circle",
+    signature: "prepare_circle()",
+    category: "invoca\xE7\xE3o",
+    summary: "Prepara um c\xEDrculo m\xE1gico na c\xE9lula atual, exigido por elementais e construtos. Repetir n\xE3o faz nada.",
+    params: "nenhum",
+    returns: "None",
+    cost: `${c.prepareCircle} ticks; ${c.invalid} se j\xE1 houver c\xEDrculo`,
+    example: "prepare_circle()"
+  },
+  {
+    name: "get_tile_type",
+    signature: "get_tile_type()",
+    category: "sensor de ambiente",
+    summary: "Tipo de superf\xEDcie da c\xE9lula atual.",
+    params: "nenhum",
+    returns: "Tile.Stone ou Tile.Circle",
+    cost: `${c.sense} tick`,
+    example: "if get_tile_type() == Tile.Stone:\n    prepare_circle()"
+  },
+  {
+    name: "get_enemy_state",
+    signature: "get_enemy_state()",
+    category: "criaturas",
+    summary: "Estado da criatura da c\xE9lula atual: Empty, Materializing, Ready, Failed, Defeated ou FusionMember.",
+    params: "nenhum",
+    returns: "EnemyState.*",
+    cost: `${c.enemyState} tick`,
+    example: "if get_enemy_state() == EnemyState.Failed:\n    clear_tile()"
+  },
+  {
+    name: "measure",
+    signature: "measure()  |  measure(dire\xE7\xE3o)",
+    category: "criaturas",
+    summary: "Mede a intensidade de um Elemental de Energia ou o valor r\xFAnico de um Guardi\xE3o pronto. Com dire\xE7\xE3o (exige Medi\xE7\xE3o adjacente) mede o vizinho f\xEDsico: n\xE3o atravessa as bordas.",
+    params: "dire\xE7\xE3o (opcional)",
+    returns: "int, ou None se n\xE3o houver o que medir",
+    cost: `${c.measure} ticks`,
+    example: "v = measure()\nif v != None:\n    print(v)"
+  },
+  {
+    name: "swap",
+    signature: "swap(dire\xE7\xE3o)",
+    category: "criaturas",
+    summary: "Troca o guardi\xE3o atual com o vizinho f\xEDsico naquela dire\xE7\xE3o. Os dois precisam estar prontos; as identidades s\xE3o preservadas.",
+    params: "dire\xE7\xE3o: North, South, East ou West",
+    returns: "None",
+    cost: `${c.swap} ticks; ${c.invalid} se inv\xE1lida (sem guardi\xE3o, n\xE3o pronto ou borda)`,
+    example: "swap(East)"
+  },
+  {
+    name: "get_synergy",
+    signature: "get_synergy()",
+    category: "criaturas",
+    summary: "Resson\xE2ncia pedida pelo Elemental de Cristal da c\xE9lula: qual criatura deve estar em qual posi\xE7\xE3o quando ele for derrotado.",
+    params: "nenhum",
+    returns: "(Enemy.*, (x, y)) ou None",
+    cost: `${c.synergy} ticks`,
+    example: "s = get_synergy()\nif s != None:\n    kind, pos = s\n    x, y = pos"
+  },
+  {
+    name: "is_fused",
+    signature: "is_fused()",
+    category: "criaturas",
+    summary: "O golem desta c\xE9lula faz parte de uma fus\xE3o?",
+    params: "nenhum",
+    returns: "bool",
+    cost: `${c.sense} tick`,
+    example: "if is_fused():\n    attack()"
+  },
+  {
+    name: "get_fusion_size",
+    signature: "get_fusion_size()",
+    category: "criaturas",
+    summary: "Lado do quadrado da fus\xE3o da c\xE9lula atual (0 se n\xE3o houver).",
+    params: "nenhum",
+    returns: "int",
+    cost: `${c.sense} tick`,
+    example: "n = get_fusion_size()"
+  },
+  {
+    name: "get_cost",
+    signature: "get_cost(criatura)",
+    category: "invoca\xE7\xE3o",
+    summary: "Custo de invoca\xE7\xE3o como dicion\xE1rio {Resource.*: quantidade}.",
+    params: "criatura: Enemy.*",
+    returns: "dicion\xE1rio",
+    cost: `${c.getCost} ticks`,
+    example: "cost = get_cost(Enemy.Skeleton)\nneed = cost[Resource.Gelatin]"
+  },
+  {
+    name: "Enemy",
+    signature: "Enemy.Slime | Skeleton | CrystalElemental | Golem | EnergyElemental | RuneGuardian",
+    category: "constante",
+    summary: "Tipos de criatura aceitos por summon(), can_summon(), get_cost() e devolvidos por get_enemy_type().",
+    params: "-",
+    returns: "criatura",
+    cost: "0",
+    example: "summon(Enemy.Skeleton)"
+  },
+  {
+    name: "EnemyState",
+    signature: "EnemyState.Empty | Materializing | Ready | Failed | Defeated | FusionMember",
+    category: "constante",
+    summary: "Estados devolvidos por get_enemy_state().",
+    params: "-",
+    returns: "estado",
+    cost: "0",
+    example: "get_enemy_state() == EnemyState.Ready"
+  },
+  {
+    name: "EnergyMode",
+    signature: "EnergyMode.Off | Auto | Reserve",
+    category: "constante",
+    summary: "Modos de consumo de energia aceitos por set_energy_mode().",
+    params: "-",
+    returns: "modo",
+    cost: "0",
+    example: "set_energy_mode(EnergyMode.Reserve)"
+  },
+  {
+    name: "Tile",
+    signature: "Tile.Stone | Tile.Circle",
+    category: "constante",
+    summary: "Superf\xEDcies devolvidas por get_tile_type().",
+    params: "-",
+    returns: "superf\xEDcie",
+    cost: "0",
+    example: "get_tile_type() == Tile.Circle"
+  }
+];
+
+// packages/engine/src/objectives.ts
+var emptyStats = () => ({
+  ticks: 0,
+  moves: 0,
+  validAttacks: 0,
+  invalidAttacks: 0,
+  validCollects: 0,
+  invalidCollects: 0,
+  kills: 0,
+  senses: 0,
+  idleTicks: 0,
+  userCalls: 0,
+  visited: [],
+  killedAt: [],
+  storedPositions: 0,
+  arena: 1,
+  summons: 0,
+  monsterKills: {},
+  isolatedSkeletons: 0,
+  crystalsCollected: 0,
+  maxFusionDefeated: 0,
+  replacedFailed: 0,
+  energyBonuses: 0,
+  energyStreak: 0,
+  maxEnergyStreak: 0,
+  chainReactions: 0,
+  resonanceBonuses: 0,
+  waterApplied: 0,
+  blessedMaterializations: 0,
+  energizedActions: 0,
+  energyGained: 0,
+  energySpent: 0,
+  reserveActions: 0,
+  waterWasted: 0,
+  wasteTotal: 0,
+  deposits: 0,
+  produced: {},
+  codeUnlocks: 0,
+  catalystsCrafted: 0,
+  catalystsUsed: 0,
+  corruptedKills: 0
+});
+var parity = (key2) => {
+  const [x, y] = key2.split(",").map(Number);
+  return ((x ?? 0) + (y ?? 0)) % 2;
+};
+var OBJECTIVES = [
+  {
+    id: "first_decision",
+    title: "Primeira decis\xE3o",
+    description: "Consulte um sensor e ataque s\xF3 quando houver inimigo: pelo menos 1 ataque v\xE1lido, nenhum ataque no vazio.",
+    hint: "if + enemy_nearby()",
+    reward: 5,
+    check: (s) => s.senses >= 1 && s.validAttacks >= 1 && s.invalidAttacks === 0
+  },
+  {
+    id: "explorer",
+    title: "Explorador",
+    description: "Visite as 4 c\xE9lulas da arena 2\xD72 em uma \xFAnica execu\xE7\xE3o.",
+    hint: "move() em sequ\xEAncia",
+    reward: 10,
+    check: (s) => s.arena >= 2 && s.visited.length >= 4
+  },
+  {
+    id: "patrol3",
+    title: "Patrulha 3\xD73",
+    description: "Em uma execu\xE7\xE3o, derrote um slime em cada uma das 9 c\xE9lulas da arena 3\xD73.",
+    hint: "for + move() + attack()",
+    reward: 30,
+    check: (s) => s.arena >= 3 && new Set(s.killedAt).size >= 9
+  },
+  {
+    id: "modular",
+    title: "Modulariza\xE7\xE3o",
+    description: "Use fun\xE7\xF5es suas: pelo menos 3 chamadas a fun\xE7\xF5es definidas por voc\xEA, com ataques e movimentos reais.",
+    hint: "def + chamadas",
+    reward: 40,
+    check: (s) => s.userCalls >= 3 && s.validAttacks >= 1 && s.moves >= 1
+  },
+  {
+    id: "chessboard",
+    title: "Tabuleiro de xadrez",
+    description: "Na arena 3\xD73, derrote slimes somente nas casas onde (x + y) % 2 == 0 \u2014 pelo menos 5 \u2014 sem derrotar nenhum nas outras.",
+    hint: "operador % e posi\xE7\xE3o",
+    reward: 60,
+    check: (s) => s.arena >= 3 && s.killedAt.length >= 5 && s.killedAt.every((k) => parity(k) === 0) && s.visited.length >= 6
+  },
+  {
+    id: "record",
+    title: "Registro de posi\xE7\xF5es",
+    description: "Guarde 4 ou mais posi\xE7\xF5es (x, y) distintas em uma cole\xE7\xE3o enquanto explora.",
+    hint: "set ou list de tuplas",
+    reward: 80,
+    check: (s) => s.storedPositions >= 4 && s.visited.length >= 4
+  },
+  {
+    id: "ritual",
+    title: "Primeiro ritual",
+    description: "Invoque e derrote um esqueleto.",
+    hint: "summon(Enemy.Skeleton) e attack()",
+    reward: 40,
+    check: (s) => (s.monsterKills["Skeleton"] ?? 0) >= 1
+  },
+  {
+    id: "smart_formation",
+    title: "Forma\xE7\xE3o inteligente",
+    description: "Tenha 3 ou mais esqueletos ao mesmo tempo sem nenhum par cardinalmente adjacente.",
+    hint: "coordenadas e m\xF3dulo",
+    reward: 60,
+    check: (s) => s.isolatedSkeletons >= 3
+  },
+  {
+    id: "production_chain",
+    title: "Cadeia de produ\xE7\xE3o",
+    description: "Colete cristais produzidos com materiais de slimes e esqueletos.",
+    hint: "gelatina, ossos, c\xEDrculo m\xE1gico",
+    reward: 90,
+    check: (s) => s.crystalsCollected >= 3
+  },
+  {
+    id: "colossus",
+    title: "Colosso",
+    description: "Derrote um Golem de Fus\xE3o de pelo menos 2\xD72.",
+    hint: "quadrado completo de golens",
+    reward: 120,
+    check: (s) => s.maxFusionDefeated >= 2
+  },
+  {
+    id: "recovery",
+    title: "Recupera\xE7\xE3o de falhas",
+    description: "Substitua um golem defeituoso e conclua uma fus\xE3o de pelo menos 2\xD72 na mesma execu\xE7\xE3o.",
+    hint: "get_enemy_state() e clear_tile()",
+    reward: 150,
+    check: (s) => s.replacedFailed >= 1 && s.maxFusionDefeated >= 2
+  },
+  {
+    id: "energy_priority",
+    title: "Prioridade energ\xE9tica",
+    description: "Obtenha 2 b\xF4nus de energia seguidos derrotando sempre o elemental mais intenso.",
+    hint: "measure() e busca pelo m\xE1ximo",
+    reward: 150,
+    check: (s) => s.maxEnergyStreak >= 2
+  },
+  {
+    id: "order_chaos",
+    title: "Ordem no caos",
+    description: "Ordene uma arena de Guardi\xF5es R\xFAnicos e ative uma rea\xE7\xE3o em cadeia.",
+    hint: "swap() e compara\xE7\xF5es",
+    reward: 200,
+    check: (s) => s.chainReactions >= 1
+  },
+  {
+    id: "resonance",
+    title: "Resson\xE2ncia",
+    description: "Receba uma recompensa multiplicada por uma sinergia.",
+    hint: "get_synergy() e tuplas",
+    reward: 150,
+    check: (s) => s.resonanceBonuses >= 1
+  },
+  {
+    id: "sustainable_energy",
+    title: "Energia sustent\xE1vel",
+    description: "Execute 20 a\xE7\xF5es energizadas e termine a execu\xE7\xE3o tendo produzido pelo menos tanta energia quanto gastou.",
+    hint: "set_energy_mode() e Elementais de Energia",
+    reward: 250,
+    check: (s) => s.energizedActions >= 20 && s.energyGained >= s.energySpent
+  },
+  {
+    id: "smart_reserve",
+    title: "Reserva inteligente",
+    description: "Execute 10 a\xE7\xF5es energizadas com o modo de reserva ligado e uma reserva maior que zero.",
+    hint: "set_energy_reserve()",
+    reward: 150,
+    check: (s) => s.reserveActions >= 10
+  },
+  {
+    id: "efficient_spring",
+    title: "Fonte eficiente",
+    description: "Aplique \xE1gua sagrada 4 vezes sem nunca deixar a reserva transbordar.",
+    hint: "get_resource(Resource.HolyWater) e get_capacity()",
+    reward: 200,
+    check: (s) => s.waterApplied >= 4 && s.waterWasted === 0
+  },
+  {
+    id: "no_waste",
+    title: "Sem desperd\xEDcio",
+    description: "Fa\xE7a 30 dep\xF3sitos de recursos sem perder nada por excesso de capacidade.",
+    hint: "get_capacity() antes de coletar",
+    reward: 200,
+    check: (s) => s.deposits >= 30 && s.wasteTotal === 0
+  },
+  {
+    id: "alchemist",
+    title: "Alquimista",
+    description: "Fabrique 6 catalisadores e use pelo menos 2.",
+    hint: "craft_catalyst() e use_catalyst()",
+    reward: 200,
+    check: (s) => s.catalystsCrafted >= 6 && s.catalystsUsed >= 2
+  },
+  {
+    id: "corruption_researcher",
+    title: "Pesquisador da corrup\xE7\xE3o",
+    description: "Derrote uma criatura corrompida e receba ess\xEAncia.",
+    hint: "get_corruption() e is_corrupted()",
+    reward: 250,
+    check: (s) => s.corruptedKills >= 1
+  },
+  {
+    id: "balanced_economy",
+    title: "Economia equilibrada",
+    description: "Produza 5 tipos diferentes de recurso na mesma execu\xE7\xE3o.",
+    hint: "invoque criaturas diferentes",
+    reward: 200,
+    check: (s) => {
+      let n = 0;
+      for (const k in s.produced) if (s.produced[k] > 0 && ++n >= 5) return true;
+      return false;
+    }
+  },
+  {
+    id: "auto_research",
+    title: "Pesquisa autom\xE1tica",
+    description: "Compre um conhecimento pelo c\xF3digo com unlock().",
+    hint: "can_unlock() e unlock()",
+    reward: 200,
+    check: (s) => s.codeUnlocks >= 1
+  },
+  {
+    id: "arcane_engineer",
+    title: "Engenheiro arcano",
+    description: "Use energia, \xE1gua sagrada e catalisador na mesma execu\xE7\xE3o.",
+    hint: "combine os tr\xEAs sistemas",
+    reward: 300,
+    check: (s) => s.energizedActions >= 1 && s.waterApplied >= 1 && s.catalystsUsed >= 1
+  }
+];
+
+// packages/engine/src/tech.ts
+var t = (id, name, category, cost, requires, description, extra = {}) => ({
+  id,
+  name,
+  category,
+  description,
+  requires,
+  cost: { coins: cost, ...extra.jelly ? { jelly: extra.jelly } : {}, ...extra.materials ?? {} },
+  ...extra.minLevel ? { minLevel: extra.minLevel } : {},
+  unlocksFunctions: extra.unlocksFunctions ?? [],
+  unlocksSyntax: extra.unlocksSyntax ?? [],
+  ...extra.arena ? { arena: extra.arena } : {}
+});
+var TECHS = [
+  t("attack", "Ataque", "fundamentos", 0, [], "Ordena que o guerreiro golpeie o inimigo com a espada.", {
+    unlocksFunctions: ["attack"]
+  }),
+  t(
+    "collect",
+    "Coleta",
+    "fundamentos",
+    1,
+    ["attack"],
+    "Recolhe moedas e gelatina deixadas pelos inimigos derrotados.",
+    { unlocksFunctions: ["collect"] }
+  ),
+  t(
+    "while",
+    "Automa\xE7\xE3o b\xE1sica: while",
+    "fundamentos",
+    5,
+    ["collect"],
+    "Repete um bloco de c\xF3digo enquanto a condi\xE7\xE3o for verdadeira.",
+    { unlocksSyntax: ["while"] }
+  ),
+  t(
+    "enemy_sense",
+    "Sensor de inimigo",
+    "exploracao",
+    8,
+    ["while"],
+    "Perguntar antes de agir: h\xE1 um slime aqui? D\xE1 para atacar? H\xE1 algo para coletar?",
+    {
+      unlocksFunctions: [
+        "enemy_nearby",
+        "can_attack",
+        "can_collect",
+        "get_enemy_type",
+        "get_enemy_health",
+        "Enemy"
+      ]
+    }
+  ),
+  t(
+    "if",
+    "Condicional: if",
+    "logica",
+    12,
+    ["enemy_sense"],
+    "Executa um bloco somente quando uma condi\xE7\xE3o \xE9 verdadeira.",
+    { unlocksSyntax: ["if"] }
+  ),
+  t(
+    "movement",
+    "Movimenta\xE7\xE3o",
+    "exploracao",
+    15,
+    ["while"],
+    "Move o guerreiro entre as c\xE9lulas da arena com move(dire\xE7\xE3o).",
+    {
+      unlocksFunctions: ["move", "can_move", "North", "East", "South", "West"]
+    }
+  ),
+  t(
+    "else_elif",
+    "Alternativas: else e elif",
+    "logica",
+    20,
+    ["if", "movement"],
+    "Escolhe entre v\xE1rios caminhos: se n\xE3o for isto, tente aquilo.",
+    { unlocksSyntax: ["else"] }
+  ),
+  t(
+    "arena2",
+    "Arena 2\xD72",
+    "exploracao",
+    25,
+    ["movement"],
+    "Expande a arena para 4 c\xE9lulas, cada uma com seu pr\xF3prio slime.",
+    { arena: 2, jelly: 5 }
+  ),
+  t("variables", "Vari\xE1veis", "logica", 30, ["movement"], "Guarda valores com nome para usar depois.", {
+    unlocksSyntax: ["variables"]
+  }),
+  t(
+    "compare",
+    "Compara\xE7\xF5es",
+    "logica",
+    35,
+    ["variables", "if"],
+    "Compara valores: ==, !=, <, >, <=, >=, in.",
+    { unlocksSyntax: ["compare"] }
+  ),
+  t(
+    "for_range",
+    "Repeti\xE7\xE3o: for e range",
+    "logica",
+    45,
+    ["while"],
+    "Repete um n\xFAmero conhecido de vezes, ou percorre uma sequ\xEAncia.",
+    { unlocksSyntax: ["for"], unlocksFunctions: ["range"] }
+  ),
+  t(
+    "math",
+    "Matem\xE1tica b\xE1sica",
+    "logica",
+    50,
+    ["variables", "for_range"],
+    "Soma, subtra\xE7\xE3o, multiplica\xE7\xE3o, divis\xE3o, m\xF3dulo e pot\xEAncia.",
+    { unlocksSyntax: ["math"] }
+  ),
+  t(
+    "pos_sense",
+    "Sensores de posi\xE7\xE3o",
+    "exploracao",
+    60,
+    ["movement", "compare"],
+    "Descobre onde o guerreiro est\xE1 e qual o tamanho da arena.",
+    {
+      unlocksFunctions: ["get_position", "get_pos_x", "get_pos_y", "get_width", "get_height"]
+    }
+  ),
+  t("arena3", "Arena 3\xD73", "exploracao", 75, ["arena2", "for_range"], "Expande a arena para 9 c\xE9lulas.", {
+    arena: 3,
+    jelly: 15
+  }),
+  t(
+    "bool_ops",
+    "Operadores booleanos",
+    "logica",
+    85,
+    ["if", "compare"],
+    "Combina condi\xE7\xF5es com and, or e not.",
+    { unlocksSyntax: ["bool"] }
+  ),
+  t(
+    "flow",
+    "Controle de fluxo: break e continue",
+    "logica",
+    100,
+    ["if", "for_range"],
+    "Sai de um loop (break) ou pula para a pr\xF3xima volta (continue).",
+    { unlocksSyntax: ["flow"] }
+  ),
+  t(
+    "functions",
+    "Fun\xE7\xF5es",
+    "modularizacao",
+    120,
+    ["variables", "for_range", "if"],
+    "D\xE1 nome a um bloco de c\xF3digo para reutiliz\xE1-lo.",
+    { unlocksSyntax: ["def"] }
+  ),
+  t(
+    "params",
+    "Par\xE2metros",
+    "modularizacao",
+    150,
+    ["functions"],
+    "Entrega valores a uma fun\xE7\xE3o quando ela \xE9 chamada.",
+    { unlocksSyntax: ["params"] }
+  ),
+  t(
+    "returns",
+    "Retornos",
+    "modularizacao",
+    180,
+    ["functions"],
+    "Uma fun\xE7\xE3o devolve um resultado com return.",
+    { unlocksSyntax: ["return"] }
+  ),
+  t("arena4", "Arena 4\xD74", "exploracao", 200, ["arena3"], "Expande a arena para 16 c\xE9lulas.", {
+    arena: 4,
+    jelly: 40,
+    minLevel: 3
+  }),
+  t(
+    "lists",
+    "Listas",
+    "dados",
+    220,
+    ["variables", "for_range"],
+    "Guarda v\xE1rios valores em ordem; cresce com append().",
+    { unlocksSyntax: ["list"], unlocksFunctions: ["len"] }
+  ),
+  t(
+    "tuples",
+    "Tuplas",
+    "dados",
+    250,
+    ["variables"],
+    "Agrupa valores que n\xE3o mudam, como uma posi\xE7\xE3o (x, y).",
+    { unlocksSyntax: ["tuple"] }
+  ),
+  t("dicts", "Dicion\xE1rios", "dados", 300, ["variables", "lists"], "Associa chaves a valores.", {
+    unlocksSyntax: ["dict"]
+  }),
+  t(
+    "sets",
+    "Conjuntos",
+    "dados",
+    350,
+    ["lists", "tuples", "pos_sense"],
+    "Guarda itens \xFAnicos e responde r\xE1pido: j\xE1 vi isto?",
+    { unlocksSyntax: ["set"], unlocksFunctions: ["set"] }
+  ),
+  t("arena5", "Arena 5\xD75", "exploracao", 400, ["arena4"], "Expande a arena para 25 c\xE9lulas.", {
+    arena: 5,
+    jelly: 80,
+    minLevel: 4
+  }),
+  t("arena8", "Arena 8\xD78", "exploracao", 800, ["arena5"], "Expande a arena para 64 c\xE9lulas.", {
+    arena: 8,
+    jelly: 200,
+    minLevel: 6
+  }),
+  t(
+    "print_tech",
+    "Diagn\xF3stico: print",
+    "infra",
+    10,
+    ["while"],
+    "Escreve mensagens no console para entender seu c\xF3digo.",
+    { unlocksFunctions: ["print"] }
+  ),
+  t(
+    "resource_sense",
+    "Sensores de recursos",
+    "infra",
+    30,
+    ["variables", "compare"],
+    "Consulta moedas, gelatina, n\xEDvel, experi\xEAncia e vida.",
+    {
+      unlocksFunctions: [
+        "get_gold",
+        "get_resource",
+        "get_level",
+        "get_experience",
+        "get_health",
+        "get_max_health",
+        "Resource"
+      ]
+    }
+  ),
+  t(
+    "time_sense",
+    "Informa\xE7\xF5es temporais",
+    "infra",
+    40,
+    ["while"],
+    "Consulta o rel\xF3gio simulado e espera sem gastar a\xE7\xF5es.",
+    { unlocksFunctions: ["get_tick", "wait"] }
+  ),
+  t("swift1", "Reflexos I", "infra", 150, ["while"], "Ataque, coleta e movimento 20% mais r\xE1pidos.", {
+    jelly: 20
+  }),
+  t(
+    "swift2",
+    "Reflexos II",
+    "infra",
+    400,
+    ["swift1"],
+    "Ataque, coleta e movimento 40% mais r\xE1pidos no total.",
+    { jelly: 60, minLevel: 3 }
+  ),
+  // ---------- implementação 03: invocação, criaturas e sensores ----------
+  t(
+    "tile_clear",
+    "Limpeza de c\xE9lulas",
+    "invocacao",
+    30,
+    ["if"],
+    "Limpa uma c\xE9lula: tira o slime para abrir espa\xE7o a invoca\xE7\xF5es, ou devolve a c\xE9lula aos slimes.",
+    {
+      jelly: 5,
+      unlocksFunctions: ["clear_tile"]
+    }
+  ),
+  t(
+    "summon_basic",
+    "Invoca\xE7\xE3o b\xE1sica",
+    "invocacao",
+    40,
+    ["tile_clear"],
+    "Invoca criaturas em c\xE9lulas limpas, pagando materiais de outras criaturas.",
+    {
+      jelly: 10,
+      unlocksFunctions: ["summon", "can_summon"]
+    }
+  ),
+  t(
+    "skeleton",
+    "Esqueleto",
+    "invocacao",
+    60,
+    ["summon_basic"],
+    "Invoca Esqueletos: fortes quando juntos, rendem ossos.",
+    { jelly: 15 }
+  ),
+  t(
+    "circle",
+    "C\xEDrculos m\xE1gicos",
+    "invocacao",
+    90,
+    ["skeleton"],
+    "Prepara a c\xE9lula com um c\xEDrculo m\xE1gico, exigido pelos elementais e construtos.",
+    {
+      materials: { bones: 10 },
+      unlocksFunctions: ["prepare_circle"]
+    }
+  ),
+  t(
+    "tile_sense",
+    "Tipo de superf\xEDcie",
+    "exploracao",
+    40,
+    ["circle", "compare"],
+    "Pergunta se a c\xE9lula \xE9 pedra comum ou c\xEDrculo m\xE1gico.",
+    {
+      unlocksFunctions: ["get_tile_type", "Tile"]
+    }
+  ),
+  t(
+    "cost_sense",
+    "Consulta de custos",
+    "exploracao",
+    60,
+    ["summon_basic", "dicts", "resource_sense"],
+    "Descobre quanto custa invocar uma criatura, como um dicion\xE1rio.",
+    {
+      unlocksFunctions: ["get_cost"]
+    }
+  ),
+  t(
+    "crystal",
+    "Elemental de Cristal",
+    "invocacao",
+    120,
+    ["circle"],
+    "Invoca Elementais de Cristal: exigem c\xEDrculo, gelatina e ossos; rendem cristais.",
+    {
+      materials: { bones: 15 }
+    }
+  ),
+  t(
+    "creature_state",
+    "Estado de criatura",
+    "exploracao",
+    100,
+    ["crystal", "compare"],
+    "Consulta o estado da criatura: materializando, pronta, defeituosa, derrotada.",
+    {
+      materials: { crystals: 5 },
+      unlocksFunctions: ["get_enemy_state", "EnemyState"]
+    }
+  ),
+  t(
+    "golem",
+    "Golem de Fus\xE3o",
+    "invocacao",
+    180,
+    ["creature_state", "arena2", "for_range"],
+    "Invoca Golens, que podem falhar ao materializar e se fundir em quadrados completos.",
+    {
+      materials: { crystals: 15 }
+    }
+  ),
+  t(
+    "fusion_sense",
+    "Estado de fus\xE3o",
+    "exploracao",
+    150,
+    ["golem"],
+    "Pergunta se o golem atual \xE9 parte de uma fus\xE3o e qual o tamanho.",
+    {
+      materials: { crystals: 10 },
+      unlocksFunctions: ["is_fused", "get_fusion_size"]
+    }
+  ),
+  t(
+    "measure",
+    "Medi\xE7\xE3o",
+    "exploracao",
+    200,
+    ["creature_state", "compare"],
+    "Mede a intensidade ou o valor r\xFAnico da criatura atual.",
+    {
+      materials: { crystals: 15 },
+      unlocksFunctions: ["measure"]
+    }
+  ),
+  t(
+    "measure_adjacent",
+    "Medi\xE7\xE3o adjacente",
+    "exploracao",
+    200,
+    ["measure"],
+    "Mede a criatura de uma c\xE9lula vizinha: measure(North).",
+    {
+      materials: { crystals: 15 }
+    }
+  ),
+  t(
+    "energy",
+    "Elemental de Energia",
+    "invocacao",
+    250,
+    ["measure", "arena3"],
+    "Invoca Elementais de Energia: cada um com sua intensidade arcana.",
+    {
+      materials: { crystals: 20 }
+    }
+  ),
+  t(
+    "swap",
+    "Troca de criaturas",
+    "exploracao",
+    150,
+    ["measure"],
+    "Troca a criatura atual com a vizinha: swap(dire\xE7\xE3o).",
+    {
+      materials: { crystals: 10 },
+      unlocksFunctions: ["swap"]
+    }
+  ),
+  t(
+    "rune",
+    "Guardi\xE3o R\xFAnico",
+    "invocacao",
+    350,
+    ["swap", "golem"],
+    "Invoca Guardi\xF5es R\xFAnicos. Um tabuleiro ordenado dispara uma rea\xE7\xE3o em cadeia.",
+    {
+      materials: { crystals: 20, cores: 10 }
+    }
+  ),
+  t(
+    "resonance",
+    "Resson\xE2ncia",
+    "exploracao",
+    300,
+    ["crystal", "tuples", "golem"],
+    "Descobre a sinergia exigida por um Elemental de Cristal.",
+    {
+      materials: { crystals: 15, cores: 10 },
+      unlocksFunctions: ["get_synergy"]
+    }
+  ),
+  t(
+    "energy_control",
+    "Controle de energia",
+    "energia",
+    200,
+    ["energy", "resource_sense"],
+    "Gasta energia arcana para agir mais r\xE1pido. Libera o modo de consumo, is_energy_active() e get_capacity().",
+    {
+      materials: { energy: 30 },
+      unlocksFunctions: ["set_energy_mode", "is_energy_active", "get_capacity", "EnergyMode"]
+    }
+  ),
+  t(
+    "energy_reserve",
+    "Reserva energ\xE9tica",
+    "energia",
+    150,
+    ["energy_control", "rune"],
+    "Define uma reserva m\xEDnima que o consumo autom\xE1tico nunca toca: set_energy_reserve(n).",
+    {
+      materials: { runes: 5 },
+      unlocksFunctions: ["set_energy_reserve"]
+    }
+  ),
+  t(
+    "econ_stats",
+    "Estat\xEDsticas econ\xF4micas",
+    "economia",
+    150,
+    ["crystal", "resource_sense"],
+    "Abre o painel de Economia: produ\xE7\xE3o, consumo, saldo, desperd\xEDcio e melhorias repet\xEDveis.",
+    {
+      materials: { crystals: 5 }
+    }
+  ),
+  t(
+    "holy_spring",
+    "Fonte sagrada",
+    "agua",
+    180,
+    ["crystal", "resource_sense"],
+    "Uma fonte gera \xE1gua sagrada sozinha enquanto o tempo simulado corre (1 a cada 200 ticks, at\xE9 a capacidade).",
+    {
+      materials: { crystals: 15 },
+      unlocksFunctions: ["get_capacity"]
+    }
+  ),
+  t(
+    "holy_apply",
+    "Aplica\xE7\xE3o de \xE1gua",
+    "agua",
+    100,
+    ["holy_spring"],
+    "Aplica \xE1gua sagrada na c\xE9lula atual: use_holy_water(). A b\xEAn\xE7\xE3o acelera a materializa\xE7\xE3o.",
+    {
+      materials: { crystals: 5 },
+      unlocksFunctions: ["use_holy_water"]
+    }
+  ),
+  t(
+    "blessing_sense",
+    "Sensor de b\xEAn\xE7\xE3o",
+    "agua",
+    120,
+    ["holy_apply", "golem", "if"],
+    "L\xEA a b\xEAn\xE7\xE3o da c\xE9lula atual: get_blessing().",
+    {
+      materials: { cores: 5 },
+      unlocksFunctions: ["get_blessing"]
+    }
+  ),
+  t(
+    "catalysts",
+    "Catalisadores arcanos",
+    "catalisadores",
+    250,
+    ["skeleton", "crystal"],
+    "Fabrica catalisadores (craft_catalyst) e os usa para acelerar uma materializa\xE7\xE3o (use_catalyst). Cada uso acumula corrup\xE7\xE3o.",
+    {
+      jelly: 20,
+      materials: { bones: 10 },
+      unlocksFunctions: ["craft_catalyst", "use_catalyst"]
+    }
+  ),
+  t(
+    "corruption_sense",
+    "Detec\xE7\xE3o de corrup\xE7\xE3o",
+    "corrupcao",
+    200,
+    ["catalysts", "compare"],
+    "L\xEA a corrup\xE7\xE3o: is_corrupted() e get_corruption().",
+    {
+      materials: { crystals: 10 },
+      unlocksFunctions: ["is_corrupted", "get_corruption"]
+    }
+  ),
+  t(
+    "auto_research",
+    "Pesquisa automatizada",
+    "economia",
+    500,
+    ["econ_stats", "compare", "rune"],
+    "Pesquisa conhecimento pelo c\xF3digo: is_unlocked, can_unlock, get_unlock_cost e unlock, com a mesma valida\xE7\xE3o da \xC1rvore.",
+    {
+      materials: { runes: 20 },
+      unlocksFunctions: ["is_unlocked", "can_unlock", "get_unlock_cost", "unlock", "Technology"]
+    }
+  )
+];
+var CONSTANTS = [
+  "North",
+  "East",
+  "South",
+  "West",
+  "Resource",
+  "Enemy",
+  "EnemyState",
+  "Tile",
+  "EnergyMode",
+  "Technology"
+];
+var NAMESPACES = {
+  Resource: [
+    "Coins",
+    "Gelatin",
+    "Bones",
+    "Crystals",
+    "Cores",
+    "Energy",
+    "Runes",
+    "HolyWater",
+    "Catalyst",
+    "Essence"
+  ],
+  EnergyMode: ["Off", "Auto", "Reserve"],
+  Enemy: ["Slime", "Skeleton", "CrystalElemental", "Golem", "EnergyElemental", "RuneGuardian"],
+  EnemyState: ["Empty", "Materializing", "Ready", "Failed", "Defeated", "FusionMember"],
+  Tile: ["Stone", "Circle"]
+};
+var techConstant = (id) => id.split("_").map((p) => p.charAt(0).toUpperCase() + p.slice(1)).join("");
+NAMESPACES.Technology = TECHS.map((x) => techConstant(x.id));
+var techFromConstant = (name) => TECHS.find((x) => techConstant(x.id) === name)?.id;
+var ALL_FUNCTIONS = [...new Set(TECHS.flatMap((x) => x.unlocksFunctions))];
+var byId = new Map(TECHS.map((x) => [x.id, x]));
+var techById = (id) => byId.get(id);
+var unlockedFunctions = (techs) => TECHS.filter((x) => techs.includes(x.id)).flatMap((x) => x.unlocksFunctions);
+var unlockedSyntax = (techs) => TECHS.filter((x) => techs.includes(x.id)).flatMap((x) => x.unlocksSyntax);
+var arenaSize = (techs) => Math.max(1, ...TECHS.filter((x) => x.arena && techs.includes(x.id)).map((x) => x.arena));
+
+// packages/engine/src/creatures.ts
+var RESOURCE_IDS = [
+  "coins",
+  "jelly",
+  "bones",
+  "crystals",
+  "cores",
+  "energy",
+  "runes",
+  "water",
+  "catalyst",
+  "essence"
+];
+var RESOURCE_ENUM = {
+  coins: "Coins",
+  jelly: "Gelatin",
+  bones: "Bones",
+  crystals: "Crystals",
+  cores: "Cores",
+  energy: "Energy",
+  runes: "Runes",
+  water: "HolyWater",
+  catalyst: "Catalyst",
+  essence: "Essence"
+};
+var RESOURCE_NAMES = {
+  coins: "Moedas",
+  jelly: "Gelatina",
+  bones: "Ossos",
+  crystals: "Cristais",
+  cores: "N\xFAcleos de pedra",
+  energy: "Energia arcana",
+  runes: "Runas ancestrais",
+  water: "\xC1gua sagrada",
+  catalyst: "Catalisador arcano",
+  essence: "Ess\xEAncia corrompida"
+};
+var emptyStock = () => ({
+  coins: 0,
+  jelly: 0,
+  bones: 0,
+  crystals: 0,
+  cores: 0,
+  energy: 0,
+  runes: 0,
+  water: 0,
+  catalyst: 0,
+  essence: 0
+});
+var STATE_NAME = {
+  MATERIALIZING: "Materializing",
+  READY: "Ready",
+  FAILED: "Failed",
+  DEFEATED: "Defeated",
+  FUSION_MEMBER: "FusionMember"
+};
+var E = CONFIG.enemies;
+var ENEMIES = [
+  {
+    id: "Slime",
+    name: "Slime",
+    description: "Gosma verde que reaparece sozinha. Fonte gratuita e recuper\xE1vel de gelatina.",
+    family: "Gosmas",
+    maxHealth: CONFIG.slime.hp,
+    materializationTicks: 0,
+    summonCost: {},
+    rewards: { coins: 1, jelly: 1 },
+    xp: CONFIG.rewards.xp,
+    requiresCircle: false,
+    behaviorId: "slime",
+    concept: "Loops e sensores",
+    color: 4906624
+  },
+  {
+    id: "Skeleton",
+    name: "Esqueleto",
+    description: "Esqueletos vizinhos compartilham energia necrom\xE2ntica e ficam mais resistentes.",
+    family: "Mortos-vivos",
+    maxHealth: E.skeleton.hp,
+    materializationTicks: E.skeleton.materialization,
+    summonCost: { jelly: 2 },
+    rewards: { bones: 3, coins: 2 },
+    xp: 6,
+    requiredTechnology: "skeleton",
+    requiresCircle: false,
+    behaviorId: "adjacency",
+    concept: "Coordenadas, m\xF3dulo e planejamento espacial",
+    color: 15196364
+  },
+  {
+    id: "CrystalElemental",
+    name: "Elemental de Cristal",
+    description: "Exige um c\xEDrculo m\xE1gico e materiais de outras criaturas. Pode ter uma resson\xE2ncia.",
+    family: "Elementais",
+    maxHealth: E.crystal.hp,
+    materializationTicks: E.crystal.materialization,
+    summonCost: { jelly: 3, bones: 2 },
+    rewards: { crystals: 3, coins: 3 },
+    xp: 10,
+    requiredTechnology: "crystal",
+    requiresCircle: true,
+    behaviorId: "plain",
+    concept: "Depend\xEAncias, estoque e condicionais",
+    color: 9141247
+  },
+  {
+    id: "Golem",
+    name: "Golem de Fus\xE3o",
+    description: "Golens podem falhar ao materializar. Um quadrado completo de golens se funde em um colosso.",
+    family: "Construtos",
+    maxHealth: E.golem.hp,
+    materializationTicks: E.golem.materialization,
+    summonCost: { jelly: 2, crystals: 1 },
+    rewards: { cores: 1, coins: 2 },
+    xp: 8,
+    requiredTechnology: "golem",
+    requiresCircle: true,
+    behaviorId: "fusion",
+    concept: "Matrizes, valida\xE7\xE3o e recupera\xE7\xE3o de falhas",
+    color: 10129280
+  },
+  {
+    id: "EnergyElemental",
+    name: "Elemental de Energia",
+    description: "Cada um tem uma intensidade arcana. Derrotar o mais intenso primeiro rende b\xF4nus.",
+    family: "Elementais",
+    maxHealth: E.energy.hp,
+    materializationTicks: E.energy.materialization,
+    summonCost: { jelly: 2, crystals: 2 },
+    rewards: { coins: 4 },
+    xp: 10,
+    requiredTechnology: "energy",
+    requiresCircle: true,
+    behaviorId: "intensity",
+    concept: "Busca pelo m\xE1ximo, listas e prioridades",
+    color: 16498468
+  },
+  {
+    id: "RuneGuardian",
+    name: "Guardi\xE3o R\xFAnico",
+    description: "Cada guardi\xE3o carrega uma runa de 0 a 9. Um tabuleiro ordenado dispara uma rea\xE7\xE3o em cadeia.",
+    family: "Construtos",
+    maxHealth: E.rune.hp,
+    materializationTicks: E.rune.materialization,
+    summonCost: { jelly: 2, crystals: 2 },
+    rewards: { runes: 1, coins: 1 },
+    xp: 10,
+    requiredTechnology: "rune",
+    requiresCircle: true,
+    behaviorId: "sorting",
+    concept: "Ordena\xE7\xE3o bidimensional e trocas",
+    color: 7153881
+  }
+];
+var byId2 = new Map(ENEMIES.map((e) => [e.id, e]));
+var enemyDef = (id) => byId2.get(id);
+var isEnemyId = (id) => byId2.has(id);
+var fusionCores = (n) => n * n * n;
+var runeMultiplier = (size) => E.rune.multipliers[Math.min(size, E.rune.multipliers.length - 1)] ?? 1;
+
+// packages/engine/src/rng.ts
+function nextRandom(state) {
+  const s = state + 1831565813 >>> 0;
+  let t2 = s;
+  t2 = Math.imul(t2 ^ t2 >>> 15, t2 | 1);
+  t2 ^= t2 + Math.imul(t2 ^ t2 >>> 7, t2 | 61);
+  return [((t2 ^ t2 >>> 14) >>> 0) / 4294967296, s];
+}
+
+// packages/engine/src/upgrades.ts
+var UPGRADES = [
+  {
+    id: "energy_storage",
+    name: "Armazenamento arcano",
+    description: "Aumenta a capacidade de energia arcana.",
+    requires: "energy_control",
+    max: 10,
+    base: { coins: 100, crystals: 5 },
+    factor: 1.6,
+    effect: "+100 de capacidade por n\xEDvel (base 200)"
+  },
+  {
+    id: "energy_efficiency",
+    name: "Efici\xEAncia arcana",
+    description: "Reduz o consumo de energia das a\xE7\xF5es energizadas.",
+    requires: "energy_control",
+    max: 5,
+    base: { coins: 150, runes: 2 },
+    factor: 1.8,
+    effect: "\u22128% de consumo por n\xEDvel (m\xEDnimo 60% do consumo base)"
+  },
+  {
+    id: "action_speed",
+    name: "Velocidade de a\xE7\xF5es",
+    description: "A\xE7\xF5es energizadas ficam ainda mais r\xE1pidas.",
+    requires: "energy_control",
+    max: 5,
+    base: { coins: 200, cores: 2 },
+    factor: 1.8,
+    effect: "\xD70,92 na dura\xE7\xE3o energizada por n\xEDvel (m\xEDnimo 30% da dura\xE7\xE3o normal, nunca menos de 1 tick)"
+  },
+  {
+    id: "holy_reservoir",
+    name: "Reservat\xF3rio sagrado",
+    description: "Aumenta a capacidade de \xE1gua sagrada.",
+    requires: "holy_spring",
+    max: 8,
+    base: { coins: 120, crystals: 4 },
+    factor: 1.5,
+    effect: "+50 de capacidade por n\xEDvel (base 100)"
+  },
+  {
+    id: "holy_fountain",
+    name: "Fonte sagrada",
+    description: "Acelera a gera\xE7\xE3o passiva de \xE1gua sagrada.",
+    requires: "holy_spring",
+    max: 6,
+    base: { coins: 150, crystals: 6 },
+    factor: 1.7,
+    effect: "\u221212% no intervalo entre unidades por n\xEDvel (m\xEDnimo 40 ticks)"
+  }
+];
+var upgradeDef = (id) => UPGRADES.find((u) => u.id === id);
+function upgradeCost(def, level) {
+  const out2 = {};
+  for (const [k, v] of Object.entries(def.base)) if (v) out2[k] = Math.ceil(v * Math.pow(def.factor, level));
+  return out2;
+}
+
+// packages/engine/src/economy.ts
+var BUCKET_TICKS = 600;
+var BUCKETS = 60;
+var zero = () => Object.fromEntries(RESOURCE_IDS.map((k) => [k, 0]));
+var createLedger = (start = 0) => ({
+  start,
+  produced: zero(),
+  consumed: zero(),
+  wasted: zero(),
+  ring: {
+    ids: Array.from({ length: BUCKETS }, () => -1),
+    v: Object.fromEntries(
+      RESOURCE_IDS.map((k) => [k, Array.from({ length: BUCKETS * 3 }, () => 0)])
+    )
+  }
+});
+var createEconomy = (tick = 0) => ({
+  caps: { energy: 200, water: 100 },
+  ledger: createLedger(tick),
+  energyMode: "off",
+  energyReserve: 0,
+  energyFrac: 0,
+  energyActive: false,
+  waterProgress: 0,
+  corruption: 0,
+  upgrades: {}
+});
+function record(l, tick, kind, id, n) {
+  if (n <= 0) return;
+  const b = Math.floor(tick / BUCKET_TICKS);
+  const slot = b % BUCKETS;
+  if (l.ring.ids[slot] !== b) {
+    l.ring.ids[slot] = b;
+    for (const k of RESOURCE_IDS) for (let j = 0; j < 3; j++) l.ring.v[k][slot * 3 + j] = 0;
+  }
+  l.ring.v[id][slot * 3 + kind] += n;
+  (kind === 0 ? l.produced : kind === 1 ? l.consumed : l.wasted)[id] += n;
+}
+var validAmount = (n) => typeof n === "number" && Number.isSafeInteger(n) && n >= 0 && n <= 1e9;
+var validCost = (c2) => Object.values(c2).every((v) => v === void 0 || validAmount(v));
+
+// packages/engine/src/world.ts
+var DIRECTIONS = {
+  North: { dx: 0, dy: 1 },
+  East: { dx: 1, dy: 0 },
+  South: { dx: 0, dy: -1 },
+  West: { dx: -1, dy: 0 }
+};
+var DIR_LIST = ["North", "East", "South", "West"];
+var NEVER = Number.MAX_SAFE_INTEGER;
+var mod = (n, m) => (n % m + m) % m;
+var hasLoot = (l) => l.coins > 0 || l.jelly > 0 || l.bones > 0 || l.crystals > 0 || l.cores > 0 || l.energy > 0 || l.runes > 0 || l.water > 0 || l.catalyst > 0 || l.essence > 0;
+var newCell = (variant, loot = emptyStock()) => ({
+  alive: true,
+  hp: CONFIG.slime.hp,
+  respawnAt: 0,
+  variant,
+  loot,
+  surface: "stone",
+  mode: "slime",
+  mon: null,
+  bless: 0
+});
+function createWorldState(seed) {
+  const [variant, rng] = nextRandom(seed >>> 0);
+  return {
+    seed,
+    rng,
+    tick: 0,
+    level: 1,
+    xp: 0,
+    coins: 0,
+    jelly: 0,
+    bones: 0,
+    crystals: 0,
+    cores: 0,
+    energy: 0,
+    runes: 0,
+    water: 0,
+    catalyst: 0,
+    essence: 0,
+    eco: createEconomy(0),
+    techs: ["attack"],
+    introDone: false,
+    w: 1,
+    h: 1,
+    x: 0,
+    y: 0,
+    cells: [newCell(variant)],
+    objectives: [],
+    nextId: 1,
+    fusions: []
+  };
+}
+var World = class _World {
+  constructor(state) {
+    this.state = state;
+  }
+  state;
+  pending = [];
+  techsRef = null;
+  holyOn = false;
+  openFor = null;
+  open = [];
+  fountainLvl = 0;
+  waterInterval = CONFIG.holy.interval;
+  /** Estatísticas da execução atual (a Session aponta para as dela). */
+  stats = emptyStats();
+  static create(seed) {
+    return new _World(createWorldState(seed));
+  }
+  get cell() {
+    return this.state.cells[this.state.y * this.state.w + this.state.x];
+  }
+  cellAt(x, y) {
+    const s = this.state;
+    return x < 0 || y < 0 || x >= s.w || y >= s.h ? void 0 : s.cells[y * s.w + x];
+  }
+  /** Vizinho cardinal FÍSICO: não atravessa as bordas (diferente do movimento, que é circular). */
+  neighbor(x, y, d) {
+    const { dx, dy } = DIRECTIONS[d];
+    const cell = this.cellAt(x + dx, y + dy);
+    return cell ? { x: x + dx, y: y + dy, cell } : void 0;
+  }
+  neighbors(x, y) {
+    return DIR_LIST.map((d) => this.neighbor(x, y, d)).filter((n) => !!n);
+  }
+  /** Custo de uma ação física, reduzido pelas melhorias de reflexo. */
+  scale(base) {
+    const t2 = this.state.techs;
+    const m = t2.includes("swift2") ? CONFIG.swift.swift2 : t2.includes("swift1") ? CONFIG.swift.swift1 : 1;
+    return Math.max(1, Math.round(base * m));
+  }
+  has(tech) {
+    return this.state.techs.includes(tech);
+  }
+  level(id) {
+    return this.state.eco.upgrades[id] ?? 0;
+  }
+  /**
+   * Duração de uma ação elegível (atacar, coletar, mover, limpar, trocar). Cobrança atômica de energia no INÍCIO da ação;
+   * sem energia (ou modo desligado) a ação segue na velocidade normal. O bônus é aplicado uma única vez, sobre a duração já
+   * reduzida pelas melhorias de velocidade. Sensores e instruções puras nunca passam por aqui.
+   */
+  act(base) {
+    const s = this.state;
+    const e = s.eco;
+    const scaled = this.scale(base);
+    if (e.energyMode === "off" || !this.has("energy_control")) {
+      e.energyActive = false;
+      return scaled;
+    }
+    const E2 = CONFIG.energy;
+    const eff = Math.max(E2.minConsumption, 1 - E2.efficiencyStep * this.level("energy_efficiency"));
+    const milli = Math.round(scaled * E2.milliPerTick * eff);
+    const reserve = e.energyMode === "reserve" ? e.energyReserve * 1e3 : 0;
+    if (s.energy * 1e3 - e.energyFrac - reserve < milli) {
+      e.energyActive = false;
+      return scaled;
+    }
+    const total = e.energyFrac + milli;
+    const units = Math.floor(total / 1e3);
+    e.energyFrac = total % 1e3;
+    if (units > 0 && this.spend({ energy: units })) this.stats.energySpent += units;
+    e.energyActive = true;
+    this.stats.energizedActions++;
+    if (e.energyMode === "reserve" && e.energyReserve > 0) this.stats.reserveActions++;
+    const factor = Math.max(E2.minSpeed, E2.speed * Math.pow(E2.speedStep, this.level("action_speed")));
+    return Math.max(1, Math.round(scaled * factor));
+  }
+  setEnergyMode(mode) {
+    this.state.eco.energyMode = mode;
+    if (mode === "off") this.state.eco.energyActive = false;
+  }
+  setEnergyReserve(n) {
+    if (!validAmount(n)) return false;
+    this.state.eco.energyReserve = Math.min(n, this.state.eco.caps.energy);
+    return true;
+  }
+  upgradeBlock(id) {
+    const def = upgradeDef(id);
+    if (!def) return "unknown";
+    if (!this.has(def.requires)) return "locked";
+    const lvl = this.level(id);
+    if (lvl >= def.max) return "max";
+    return this.canAfford(upgradeCost(def, lvl)) ? null : "poor";
+  }
+  /** Melhoria repetível: validada e cobrada pelo motor (mesma regra para interface e scripts). */
+  upgrade(id) {
+    const why = this.upgradeBlock(id);
+    if (why) return { ok: false, reason: why };
+    const def = upgradeDef(id);
+    const lvl = this.level(id);
+    this.spend(upgradeCost(def, lvl));
+    const s = this.state;
+    s.eco.upgrades = { ...s.eco.upgrades, [id]: lvl + 1 };
+    this.recomputeCaps();
+    this.emit({ type: "UPGRADE_BOUGHT", tick: s.tick, id, level: lvl + 1 });
+    return { ok: true, level: lvl + 1 };
+  }
+  recomputeCaps() {
+    const e = this.state.eco;
+    e.caps.energy = CONFIG.energy.baseCapacity + CONFIG.energy.storageStep * this.level("energy_storage");
+    e.caps.water = CONFIG.holy.baseCapacity + CONFIG.holy.capacityStep * this.level("holy_reservoir");
+  }
+  /** Geração passiva: avança só com o tempo simulado (pausa congela; nada acumula por tempo real). */
+  passiveWater() {
+    const e = this.state.eco;
+    const H = CONFIG.holy;
+    const lvl = e.upgrades["holy_fountain"] ?? 0;
+    if (lvl !== this.fountainLvl) {
+      this.fountainLvl = lvl;
+      this.waterInterval = Math.max(H.minInterval, Math.round(H.interval * Math.pow(H.fountainStep, lvl)));
+    }
+    if (++e.waterProgress >= this.waterInterval) {
+      e.waterProgress = 0;
+      this.deposit("water", 1);
+    }
+  }
+  /** Fabrica catalisadores: n fabricações, cada uma 4 gelatina + 2 ossos + 1 cristal → 3 catalisadores. Atômico. */
+  craftCatalyst(n) {
+    const K = CONFIG.catalyst;
+    if (!this.has("catalysts") || !Number.isSafeInteger(n) || n < 1 || n > K.maxBatch)
+      return { ok: false, ticks: CONFIG.costs.invalid };
+    const cost = {};
+    for (const [k, v] of Object.entries(K.recipe)) cost[k] = v * n;
+    if (!this.canAfford(cost) || this.state.catalyst + K.yield * n > this.capacity("catalyst"))
+      return { ok: false, ticks: CONFIG.costs.invalid };
+    this.spend(cost);
+    this.deposit("catalyst", K.yield * n);
+    this.stats.catalystsCrafted += K.yield * n;
+    this.emit({ type: "CATALYST_CRAFTED", tick: this.state.tick, crafts: n, produced: K.yield * n });
+    return { ok: true, ticks: K.craftTicks * n };
+  }
+  /** Usa 1 catalisador na criatura em materialização da célula: remove 20% do trabalho base (1× por criatura) e soma corrupção. */
+  useCatalyst() {
+    const K = CONFIG.catalyst;
+    const s = this.state;
+    const m = this.cell.mon;
+    if (!this.has("catalysts") || !m || m.state !== "MATERIALIZING" || m.cat || !this.spend({ catalyst: 1 }))
+      return { ok: false, ticks: CONFIG.costs.invalid };
+    m.cat = true;
+    m.work = Math.max(0, m.work - Math.round(enemyDef(m.type).materializationTicks * 1e3 * K.workCut));
+    s.eco.corruption++;
+    const corrupted = s.eco.corruption >= K.corruptionThreshold;
+    if (corrupted) {
+      m.corrupt = true;
+      s.eco.corruption = 0;
+    }
+    this.stats.catalystsUsed++;
+    this.emit({ type: "CATALYST_USED", tick: s.tick, x: s.x, y: s.y, corrupted });
+    return { ok: true, ticks: K.useTicks };
+  }
+  /** Aplica água sagrada na célula atual: +25% de bênção, custo de 1 água. Inválido se vazio ou já em 100%. */
+  useHolyWater() {
+    const s = this.state;
+    if (!this.has("holy_apply")) return { ok: false, ticks: CONFIG.costs.invalid };
+    const c2 = this.cell;
+    if (c2.bless >= 1e3 || !this.spend({ water: 1 })) return { ok: false, ticks: CONFIG.costs.invalid };
+    c2.bless = Math.min(1e3, c2.bless + CONFIG.holy.applyBonus);
+    this.stats.waterApplied++;
+    this.emit({ type: "WATER_APPLIED", tick: s.tick, x: s.x, y: s.y, bless: c2.bless });
+    return { ok: true, ticks: CONFIG.costs.useWater };
+  }
+  /** Capacidade de armazenamento do recurso (Infinity quando não há limite). */
+  capacity(id) {
+    if (id === "energy") return this.state.eco.caps.energy;
+    if (id === "water") return this.state.eco.caps.water;
+    return Infinity;
+  }
+  /** Entrada de recurso (autoridade única): respeita capacidade, registra produção e desperdício. Devolve o que coube. */
+  deposit(id, n) {
+    const s = this.state;
+    if (!validAmount(n) || n === 0) return 0;
+    const room = Math.max(0, this.capacity(id) - s[id]);
+    const stored = Math.min(n, room);
+    s[id] += stored;
+    record(s.eco.ledger, s.tick, 0, id, n);
+    const st = this.stats;
+    st.deposits++;
+    st.produced[id] = (st.produced[id] ?? 0) + stored;
+    if (id === "energy") st.energyGained += stored;
+    if (n > stored) {
+      record(s.eco.ledger, s.tick, 2, id, n - stored);
+      st.wasteTotal += n - stored;
+      if (id === "water") st.waterWasted += n - stored;
+    }
+    return stored;
+  }
+  /** Custo atômico: ou paga tudo ou não altera nada. Nunca deixa estoque negativo. */
+  canAfford(cost) {
+    if (!validCost(cost)) return false;
+    return RESOURCE_IDS.every((k) => this.state[k] >= (cost[k] ?? 0));
+  }
+  spend(cost) {
+    const s = this.state;
+    if (!this.canAfford(cost)) return false;
+    for (const k of RESOURCE_IDS) {
+      const v = cost[k] ?? 0;
+      if (v === 0) continue;
+      s[k] -= v;
+      record(s.eco.ledger, s.tick, 1, k, v);
+    }
+    return true;
+  }
+  stock(id) {
+    return this.state[id];
+  }
+  /** Avança 1 tick de tempo simulado. Ordem estável: células por índice. */
+  tick() {
+    const s = this.state;
+    s.tick++;
+    const { cells, tick, w } = s;
+    if (this.techsRef !== s.techs) {
+      this.techsRef = s.techs;
+      this.holyOn = s.techs.includes("holy_spring");
+    }
+    if (this.holyOn) this.passiveWater();
+    const decay = tick % CONFIG.holy.decayEvery === 0;
+    for (let i = 0; i < cells.length; i++) {
+      const c2 = cells[i];
+      if (decay && c2.bless > 0) c2.bless = Math.max(0, c2.bless - CONFIG.holy.decayAmount);
+      const m = c2.mon;
+      if (m === null) {
+        if (c2.alive || c2.mode !== "slime" || tick < c2.respawnAt) continue;
+        const [variant, rng] = nextRandom(s.rng);
+        s.rng = rng;
+        const fresh = newCell(variant, c2.loot);
+        fresh.surface = c2.surface;
+        cells[i] = fresh;
+        this.emit({ type: "ENEMY_RESPAWNED", tick, x: i % w, y: Math.floor(i / w) });
+      } else if (m.state === "MATERIALIZING") {
+        const rate = 1e3 + CONFIG.holy.maxBonus * c2.bless;
+        m.work -= rate;
+        if (m.work > 0) {
+          m.readyAt = tick + Math.ceil(m.work / rate);
+          continue;
+        }
+        m.work = 0;
+        m.readyAt = tick;
+        if (c2.bless > 0) this.stats.blessedMaterializations++;
+        m.state = m.willFail ? "FAILED" : "READY";
+        this.emit({
+          type: "MATERIALIZED",
+          tick,
+          x: i % w,
+          y: Math.floor(i / w),
+          enemy: m.type,
+          ok: !m.willFail
+        });
+      }
+    }
+  }
+  // ---------- sensores (puros: não alteram o estado) ----------
+  attackable(c2) {
+    return c2.mon ? c2.mon.state === "READY" || c2.mon.state === "FUSION_MEMBER" : c2.mode === "slime" && c2.alive;
+  }
+  enemyNearby() {
+    const c2 = this.cell;
+    return c2.mon ? c2.mon.state !== "DEFEATED" : c2.mode === "slime" && c2.alive;
+  }
+  enemyType() {
+    const c2 = this.cell;
+    if (c2.mon) return c2.mon.state === "DEFEATED" ? null : c2.mon.type;
+    return c2.mode === "slime" && c2.alive ? "Slime" : null;
+  }
+  enemyHealth() {
+    const c2 = this.cell;
+    if (c2.mon) {
+      if (c2.mon.state === "DEFEATED") return null;
+      return c2.mon.fusion !== null ? this.fusionOf(c2.mon)?.hp ?? c2.mon.hp : c2.mon.hp;
+    }
+    return c2.mode === "slime" && c2.alive ? c2.hp : null;
+  }
+  enemyState() {
+    const c2 = this.cell;
+    if (c2.mon) return STATE_NAME[c2.mon.state];
+    if (c2.mode === "slime") return c2.alive ? "Ready" : hasLoot(c2.loot) ? "Defeated" : "Empty";
+    return "Empty";
+  }
+  canAttack() {
+    return this.has("attack") && this.attackable(this.cell);
+  }
+  canCollect() {
+    return this.has("collect") && hasLoot(this.cell.loot);
+  }
+  /** Com bordas circulares, mover só é inútil se o eixo tem tamanho 1. */
+  canMove(d) {
+    const { dx } = DIRECTIONS[d];
+    return dx !== 0 ? this.state.w > 1 : this.state.h > 1;
+  }
+  tileType() {
+    return this.cell.surface;
+  }
+  /** Intensidade (Elemental de Energia) ou valor rúnico (Guardião). `d` consulta o vizinho físico. */
+  measure(d) {
+    const s = this.state;
+    const c2 = d ? this.neighbor(s.x, s.y, d)?.cell : this.cell;
+    const m = c2?.mon;
+    if (!m || m.state !== "READY") return null;
+    return m.type === "EnergyElemental" || m.type === "RuneGuardian" ? m.power : null;
+  }
+  synergy() {
+    const m = this.cell.mon;
+    if (!m?.syn || m.syn.used || m.state === "DEFEATED") return null;
+    return { type: m.syn.type, x: m.syn.x, y: m.syn.y };
+  }
+  fusionOf(m) {
+    return m.fusion === null ? void 0 : this.state.fusions.find((f) => f.id === m.fusion);
+  }
+  isFused() {
+    return this.cell.mon?.state === "FUSION_MEMBER";
+  }
+  fusionSize() {
+    const m = this.cell.mon;
+    return m ? this.fusionOf(m)?.size ?? 0 : 0;
+  }
+  summonCost(type) {
+    return { ...enemyDef(type)?.summonCost ?? {} };
+  }
+  /** Motivo pelo qual summon(type) falharia agora (null = pode). Puro. */
+  summonBlock(type) {
+    const def = enemyDef(type);
+    const s = this.state;
+    const c2 = this.cell;
+    if (!def || def.id === "Slime") return "Slimes n\xE3o podem ser invocados: eles renascem sozinhos.";
+    if (!this.has("summon_basic")) return "Invoca\xE7\xE3o ainda n\xE3o adquirida.";
+    if (def.requiredTechnology && !this.has(def.requiredTechnology))
+      return `${def.name} ainda n\xE3o foi adquirido.`;
+    if (def.requiresCircle && c2.surface !== "circle")
+      return "Esta criatura exige um c\xEDrculo m\xE1gico na c\xE9lula.";
+    if (c2.mode !== "summon") return "A c\xE9lula ainda tem um slime: limpe-a com clear_tile().";
+    if (c2.mon) return "A c\xE9lula j\xE1 est\xE1 ocupada.";
+    for (const k of RESOURCE_IDS) if (s[k] < (def.summonCost[k] ?? 0)) return `Faltam ${k}.`;
+    return null;
+  }
+  canSummon(type) {
+    return this.summonBlock(type) === null;
+  }
+  // ---------- ações ----------
+  attack() {
+    const s = this.state;
+    if (!this.has("attack")) return { ok: false, ticks: CONFIG.costs.invalid };
+    const c2 = this.cell;
+    if (c2.mon) return this.attackMonster(c2);
+    if (c2.mode !== "slime" || !c2.alive) {
+      this.emit({ type: "ATTACK_FAILED", tick: s.tick, x: s.x, y: s.y });
+      return { ok: false, ticks: this.scale(CONFIG.costs.attackMiss) };
+    }
+    const damage = Math.min(CONFIG.warrior.damage, c2.hp);
+    c2.hp -= damage;
+    this.emit({ type: "ENTITY_ATTACKED", tick: s.tick, x: s.x, y: s.y, damage });
+    if (c2.hp <= 0) this.defeat(c2);
+    return { ok: true, ticks: this.act(CONFIG.costs.attack) };
+  }
+  collect() {
+    const s = this.state;
+    if (!this.has("collect")) return { ok: false, ticks: CONFIG.costs.invalid };
+    const c2 = this.cell;
+    if (!hasLoot(c2.loot)) {
+      this.emit({ type: "COLLECT_FAILED", tick: s.tick });
+      return { ok: false, ticks: CONFIG.costs.invalid };
+    }
+    const got = c2.loot;
+    const { coins, jelly } = got;
+    let rest;
+    for (const k of RESOURCE_IDS) {
+      const v = got[k];
+      if (v === 0) continue;
+      got[k] = 0;
+      this.deposit(k, v);
+      if (k !== "coins" && k !== "jelly") (rest ??= {})[k] = v;
+    }
+    this.stats.crystalsCollected += rest?.crystals ?? 0;
+    this.emit({ type: "RESOURCE_COLLECTED", tick: s.tick, x: s.x, y: s.y, coins, jelly, extra: rest });
+    if (c2.mon?.state === "DEFEATED") c2.mon = null;
+    return { ok: true, ticks: this.act(CONFIG.costs.collect) };
+  }
+  move(d) {
+    const s = this.state;
+    if (!this.has("movement")) return { ok: false, ticks: CONFIG.costs.invalid };
+    const from = { x: s.x, y: s.y };
+    const { dx, dy } = DIRECTIONS[d];
+    const nx = mod(s.x + dx, s.w);
+    const ny = mod(s.y + dy, s.h);
+    const wrapped = s.x + dx !== nx || s.y + dy !== ny;
+    s.x = nx;
+    s.y = ny;
+    this.emit({ type: "MOVED", tick: s.tick, from, to: { x: nx, y: ny }, direction: d, wrapped });
+    return { ok: true, ticks: this.act(CONFIG.costs.move) };
+  }
+  /** Prepara um círculo mágico. Repetir não faz nada (e custa só 1 tick). */
+  prepareCircle() {
+    const s = this.state;
+    const c2 = this.cell;
+    if (!this.has("circle") || c2.surface === "circle") return { ok: false, ticks: CONFIG.costs.invalid };
+    c2.surface = "circle";
+    this.emit({ type: "CIRCLE_PREPARED", tick: s.tick, x: s.x, y: s.y });
+    return { ok: true, ticks: CONFIG.costs.prepareCircle };
+  }
+  /**
+   * Invoca uma criatura. Valida tudo ANTES de cobrar (atômico); falha = 1 tick e nenhum material consumido.
+   * O resultado do sorteio (falha de materialização, intensidade, valor, ressonância) nasce aqui e fica no estado.
+   */
+  summon(type) {
+    const s = this.state;
+    if (this.summonBlock(type) !== null) return { ok: false, ticks: CONFIG.costs.invalid };
+    const def = enemyDef(type);
+    const c2 = this.cell;
+    this.spend(def.summonCost);
+    const draw = () => {
+      const [r, rng] = nextRandom(s.rng);
+      s.rng = rng;
+      return r;
+    };
+    const E2 = CONFIG.enemies;
+    const m = {
+      id: s.nextId++,
+      type,
+      state: def.materializationTicks > 0 ? "MATERIALIZING" : "READY",
+      hp: def.maxHealth,
+      readyAt: s.tick + def.materializationTicks,
+      work: def.materializationTicks * 1e3,
+      willFail: false,
+      power: 0,
+      fusion: null,
+      cat: false,
+      corrupt: false,
+      syn: null
+    };
+    if (type === "Golem") m.willFail = draw() < E2.golem.failChance;
+    else if (type === "EnergyElemental")
+      m.power = E2.energy.minIntensity + Math.floor(draw() * (E2.energy.maxIntensity - E2.energy.minIntensity + 1));
+    else if (type === "RuneGuardian") m.power = Math.floor(draw() * E2.rune.values);
+    else if (type === "CrystalElemental") {
+      const around = this.neighbors(s.x, s.y);
+      if (around.length) {
+        const n = around[Math.floor(draw() * around.length)];
+        m.syn = { type: "Skeleton", x: n.x, y: n.y, used: false };
+      }
+    }
+    c2.mon = m;
+    this.stats.summons++;
+    this.emit({ type: "SUMMON_STARTED", tick: s.tick, x: s.x, y: s.y, enemy: type });
+    if (type === "Skeleton") this.noteIsolation();
+    return { ok: true, ticks: CONFIG.costs.summon };
+  }
+  /**
+   * Limpa a célula (sem reembolso de materiais, sem recompensas):
+   *  - célula de slime        → vira célula de invocação, vazia (o slime some; o chão fica);
+   *  - criatura (qualquer estado, menos fusão) → removida; célula de invocação vazia;
+   *  - célula de invocação vazia → volta a produzir slimes (o slime renasce em breve).
+   * Membros de uma fusão não podem ser limpos: derrote o colosso.
+   */
+  clearTile() {
+    const s = this.state;
+    const c2 = this.cell;
+    if (!this.has("tile_clear") || c2.mon?.state === "FUSION_MEMBER")
+      return { ok: false, ticks: CONFIG.costs.invalid };
+    if (c2.mode === "slime") {
+      c2.mode = "summon";
+      c2.alive = false;
+      c2.respawnAt = NEVER;
+      this.emit({ type: "TILE_CLEARED", tick: s.tick, x: s.x, y: s.y, toSlime: false });
+    } else if (c2.mon) {
+      if (c2.mon.state === "FAILED") this.stats.replacedFailed++;
+      c2.mon = null;
+      this.emit({ type: "TILE_CLEARED", tick: s.tick, x: s.x, y: s.y, toSlime: false });
+    } else {
+      c2.mode = "slime";
+      c2.alive = false;
+      c2.respawnAt = s.tick + CONFIG.slime.originRespawn;
+      this.emit({ type: "TILE_CLEARED", tick: s.tick, x: s.x, y: s.y, toSlime: true });
+    }
+    return { ok: true, ticks: this.act(CONFIG.costs.clearTile) };
+  }
+  /** Troca o guardião atual com o vizinho físico. Atômico; preserva as duas identidades. */
+  swap(d) {
+    const s = this.state;
+    const bad2 = { ok: false, ticks: CONFIG.costs.invalid };
+    if (!this.has("swap")) return bad2;
+    const n = this.neighbor(s.x, s.y, d);
+    const a = this.cell.mon;
+    const b = n?.cell.mon;
+    if (!n || !a || !b) return bad2;
+    if (a.type !== "RuneGuardian" || b.type !== "RuneGuardian") return bad2;
+    if (a.state !== "READY" || b.state !== "READY") return bad2;
+    this.cell.mon = b;
+    n.cell.mon = a;
+    this.emit({ type: "SWAPPED", tick: s.tick, a: { x: s.x, y: s.y }, b: { x: n.x, y: n.y } });
+    return { ok: true, ticks: this.act(CONFIG.costs.swap) };
+  }
+  // ---------- combate contra criaturas invocadas ----------
+  attackMonster(c2) {
+    const s = this.state;
+    const m = c2.mon;
+    if (m.state !== "READY" && m.state !== "FUSION_MEMBER") {
+      this.emit({ type: "ATTACK_FAILED", tick: s.tick, x: s.x, y: s.y });
+      return { ok: false, ticks: this.scale(CONFIG.costs.attackMiss) };
+    }
+    const ticks = this.act(CONFIG.costs.attack);
+    if (m.type === "Golem" && m.state === "READY") this.tryFuse(s.x, s.y);
+    if (m.state === "FUSION_MEMBER") {
+      this.attackFusion(m);
+      return { ok: true, ticks };
+    }
+    if (m.type === "RuneGuardian" && this.boardReady()) {
+      this.chainReaction(c2);
+      return { ok: true, ticks };
+    }
+    const E2 = CONFIG.enemies;
+    const n = m.type === "Skeleton" ? this.neighbors(s.x, s.y).filter(
+      (q) => q.cell.mon?.type === "Skeleton" && q.cell.mon.state === "READY"
+    ).length : 0;
+    const raw = n ? Math.max(1, Math.floor(CONFIG.warrior.damage / (1 + E2.skeleton.resistPerNeighbor * n))) : CONFIG.warrior.damage;
+    const damage = Math.min(raw, m.hp);
+    m.hp -= damage;
+    this.emit({ type: "ENTITY_ATTACKED", tick: s.tick, x: s.x, y: s.y, damage });
+    if (m.hp <= 0) this.defeatMonster(c2, s.x, s.y);
+    return { ok: true, ticks };
+  }
+  gain(c2, r) {
+    for (const k of RESOURCE_IDS) c2.loot[k] += r[k] ?? 0;
+  }
+  defeatMonster(c2, x, y) {
+    const s = this.state;
+    const m = c2.mon;
+    const def = enemyDef(m.type);
+    const reward = { ...def.rewards };
+    let bonus;
+    if (m.type === "EnergyElemental") {
+      reward.energy = m.power;
+      const elig = this.eligibleEnergy();
+      const max = Math.max(...elig.map((e) => e.power));
+      if (elig.length >= CONFIG.enemies.energy.minEligible && m.power === max) {
+        reward.energy = m.power * CONFIG.enemies.energy.multiplier;
+        bonus = "energy";
+        this.stats.energyBonuses++;
+        this.stats.energyStreak++;
+        this.stats.maxEnergyStreak = Math.max(this.stats.maxEnergyStreak, this.stats.energyStreak);
+      } else this.stats.energyStreak = 0;
+    }
+    if (m.type === "CrystalElemental" && m.syn && !m.syn.used) {
+      const at2 = this.cellAt(m.syn.x, m.syn.y)?.mon;
+      m.syn.used = true;
+      if (at2 && at2.type === m.syn.type && at2.state === "READY" && !at2.corrupt) {
+        reward.crystals = (reward.crystals ?? 0) * CONFIG.enemies.resonanceMultiplier;
+        bonus = "resonance";
+        this.stats.resonanceBonuses++;
+      }
+    }
+    if (m.corrupt) {
+      for (const k of Object.keys(reward))
+        if (k !== "coins") reward[k] = Math.floor((reward[k] ?? 0) / 2);
+      reward.essence = CONFIG.catalyst.essence[m.type] ?? 0;
+      this.stats.corruptedKills++;
+    }
+    m.state = "DEFEATED";
+    m.hp = 0;
+    this.gain(c2, reward);
+    this.stats.monsterKills[m.type] = (this.stats.monsterKills[m.type] ?? 0) + 1;
+    const { coins, jelly, ...rest } = c2.loot;
+    this.emit({ type: "LOOT_DROPPED", tick: s.tick, x, y, coins, jelly, extra: rest });
+    this.emit({ type: "MONSTER_DEFEATED", tick: s.tick, x, y, enemy: m.type, ...bonus ? { bonus } : {} });
+    this.gainXp(def.xp);
+  }
+  eligibleEnergy() {
+    return this.state.cells.map((c2) => c2.mon).filter((m) => !!m && m.type === "EnergyElemental" && m.state === "READY" && !m.corrupt);
+  }
+  /** Esqueletos vivos sem nenhum par cardinalmente adjacente (objetivo de formação). */
+  noteIsolation() {
+    const s = this.state;
+    const live = [];
+    for (let i = 0; i < s.cells.length; i++) {
+      const m = s.cells[i].mon;
+      if (m?.type === "Skeleton" && (m.state === "MATERIALIZING" || m.state === "READY"))
+        live.push([i % s.w, Math.floor(i / s.w)]);
+    }
+    const adj = live.some(([ax, ay]) => live.some(([bx, by]) => Math.abs(ax - bx) + Math.abs(ay - by) === 1));
+    if (!adj) this.stats.isolatedSkeletons = Math.max(this.stats.isolatedSkeletons, live.length);
+  }
+  // ---------- fusão de golens ----------
+  isFusible(x, y) {
+    const m = this.cellAt(x, y)?.mon;
+    return !!m && m.type === "Golem" && m.state === "READY" && m.fusion === null && !m.corrupt;
+  }
+  /**
+   * Tenta fundir golens ao redor de (cx, cy). Avaliada só quando um golem é atacado (não a cada tick).
+   * Regra de sobreposição: o MAIOR quadrado que contém a célula e está completo; empate pela menor (y, x) do canto sudoeste.
+   */
+  tryFuse(cx, cy) {
+    const s = this.state;
+    const max = Math.min(CONFIG.enemies.golem.maxFusion, s.w, s.h);
+    for (let n = max; n >= 2; n--) {
+      for (let y0 = Math.max(0, cy - n + 1); y0 <= Math.min(cy, s.h - n); y0++) {
+        for (let x0 = Math.max(0, cx - n + 1); x0 <= Math.min(cx, s.w - n); x0++) {
+          let ok = true;
+          for (let yy = y0; ok && yy < y0 + n; yy++)
+            for (let xx = x0; xx < x0 + n; xx++)
+              if (!this.isFusible(xx, yy)) {
+                ok = false;
+                break;
+              }
+          if (!ok) continue;
+          const f = {
+            id: s.nextId++,
+            size: n,
+            ax: x0,
+            ay: y0,
+            maxHp: CONFIG.enemies.golem.hp * n * n,
+            hp: CONFIG.enemies.golem.hp * n * n
+          };
+          for (let yy = y0; yy < y0 + n; yy++)
+            for (let xx = x0; xx < x0 + n; xx++) {
+              const m = this.cellAt(xx, yy).mon;
+              m.state = "FUSION_MEMBER";
+              m.fusion = f.id;
+            }
+          s.fusions = [...s.fusions, f];
+          this.emit({ type: "FUSION_FORMED", tick: s.tick, id: f.id, size: n, ax: x0, ay: y0 });
+          return f;
+        }
+      }
+    }
+    return null;
+  }
+  attackFusion(m) {
+    const s = this.state;
+    const f = this.fusionOf(m);
+    const damage = Math.min(CONFIG.warrior.damage, f.hp);
+    f.hp -= damage;
+    this.emit({ type: "ENTITY_ATTACKED", tick: s.tick, x: s.x, y: s.y, damage });
+    if (f.hp > 0) return;
+    const n = f.size;
+    const cores = fusionCores(n);
+    for (let yy = f.ay; yy < f.ay + n; yy++)
+      for (let xx = f.ax; xx < f.ax + n; xx++) {
+        const c2 = this.cellAt(xx, yy);
+        if (xx === f.ax && yy === f.ay) {
+          c2.mon.state = "DEFEATED";
+          c2.mon.fusion = null;
+          c2.mon.hp = 0;
+          this.gain(c2, { cores, coins: 2 * n * n });
+        } else c2.mon = null;
+      }
+    s.fusions = s.fusions.filter((q) => q.id !== f.id);
+    this.stats.maxFusionDefeated = Math.max(this.stats.maxFusionDefeated, n);
+    this.stats.monsterKills["Golem"] = (this.stats.monsterKills["Golem"] ?? 0) + 1;
+    const anchor = this.cellAt(f.ax, f.ay);
+    const { coins, jelly, ...rest } = anchor.loot;
+    this.emit({ type: "LOOT_DROPPED", tick: s.tick, x: f.ax, y: f.ay, coins, jelly, extra: rest });
+    this.emit({ type: "FUSION_DEFEATED", tick: s.tick, id: f.id, size: n, ax: f.ax, ay: f.ay, cores });
+    this.gainXp(enemyDef("Golem").xp * n * n);
+  }
+  // ---------- guardiões rúnicos ----------
+  /** Tabuleiro completo (todas as células) de guardiões prontos e ordenado em AMBAS as dimensões. Mínimo 2×2. */
+  boardReady() {
+    const s = this.state;
+    if (s.w < 2 || s.h < 2) return false;
+    const val = (x, y) => {
+      const m = this.cellAt(x, y)?.mon;
+      return m && m.type === "RuneGuardian" && m.state === "READY" && !m.corrupt ? m.power : null;
+    };
+    for (let y = 0; y < s.h; y++)
+      for (let x = 0; x < s.w; x++) {
+        const v = val(x, y);
+        if (v === null) return false;
+        const east = x + 1 < s.w ? val(x + 1, y) : v;
+        const north = y + 1 < s.h ? val(x, y + 1) : v;
+        if (east === null || north === null || v > east || v > north) return false;
+      }
+    return true;
+  }
+  chainReaction(hit) {
+    const s = this.state;
+    const guardians = s.w * s.h;
+    const runes = guardians * runeMultiplier(Math.min(s.w, s.h));
+    for (const c2 of s.cells) if (c2 !== hit) c2.mon = null;
+    hit.mon.state = "DEFEATED";
+    hit.mon.hp = 0;
+    this.gain(hit, { runes, coins: guardians });
+    this.stats.chainReactions++;
+    this.stats.monsterKills["RuneGuardian"] = (this.stats.monsterKills["RuneGuardian"] ?? 0) + guardians;
+    this.emit({ type: "CHAIN_REACTION", tick: s.tick, size: Math.min(s.w, s.h), guardians, runes });
+    const { coins, jelly, ...rest } = hit.loot;
+    this.emit({ type: "LOOT_DROPPED", tick: s.tick, x: s.x, y: s.y, coins, jelly, extra: rest });
+    this.gainXp(enemyDef("RuneGuardian").xp * guardians);
+  }
+  /** Compra atômica: valida tudo antes de alterar o estado. */
+  buyBlock(id) {
+    const s = this.state;
+    const def = techById(id);
+    if (!def) return "unknown";
+    if (s.techs.includes(id)) return "owned";
+    if (def.requires.some((r) => !s.techs.includes(r))) return "locked";
+    if (def.minLevel && s.level < def.minLevel) return "level";
+    if (s.coins < def.cost.coins) return "poor";
+    if (s.jelly < (def.cost.jelly ?? 0)) return "jelly";
+    for (const k of RESOURCE_IDS) if (s[k] < (def.cost[k] ?? 0)) return "materials";
+    return null;
+  }
+  /** Compra atômica (a mesma validação para a interface e para unlock() no código). */
+  buy(id) {
+    const s = this.state;
+    const block = this.buyBlock(id);
+    if (block) return { ok: false, reason: block };
+    const def = techById(id);
+    this.spend({ ...def.cost });
+    s.techs = [...s.techs, id];
+    this.emit({ type: "TECHNOLOGY_UNLOCKED", tick: s.tick, techId: id });
+    const size = arenaSize(s.techs);
+    if (size > s.w) this.expand(size);
+    return { ok: true };
+  }
+  /** Expande a arena para n×n preservando células, posição e recursos. Células novas nascem determinísticas, sem recompensa. */
+  expand(n) {
+    const s = this.state;
+    if (n <= s.w && n <= s.h) return;
+    const cells = [];
+    for (let y = 0; y < n; y++) {
+      for (let x = 0; x < n; x++) {
+        const old = this.cellAt(x, y);
+        if (old) cells.push(old);
+        else {
+          const [variant, rng] = nextRandom(s.rng);
+          s.rng = rng;
+          cells.push(newCell(variant));
+        }
+      }
+    }
+    s.cells = cells;
+    s.w = n;
+    s.h = n;
+    this.emit({ type: "ARENA_EXPANDED", tick: s.tick, w: n, h: n });
+  }
+  /** Avalia objetivos com as estatísticas da execução atual. Retorna os recém-concluídos. */
+  checkObjectives(stats) {
+    const s = this.state;
+    const done = [];
+    if (this.openFor !== s.objectives) {
+      this.openFor = s.objectives;
+      this.open = OBJECTIVES.filter((o) => !s.objectives.includes(o.id));
+    }
+    for (const o of this.open) {
+      if (s.objectives.includes(o.id) || !o.check(stats)) continue;
+      s.objectives = [...s.objectives, o.id];
+      this.deposit("coins", o.reward);
+      this.emit({ type: "OBJECTIVE_COMPLETED", tick: s.tick, id: o.id, reward: o.reward });
+      done.push(o.id);
+    }
+    return done;
+  }
+  emit(e) {
+    this.pending.push(e);
+  }
+  drainEvents() {
+    const out2 = this.pending;
+    this.pending = [];
+    return out2;
+  }
+  defeat(c2) {
+    const s = this.state;
+    const origin = s.x === 0 && s.y === 0;
+    c2.alive = false;
+    const intro = origin && !s.introDone;
+    const respawn = intro ? CONFIG.slime.introRespawn : origin ? CONFIG.slime.originRespawn : this.otherRespawn();
+    c2.respawnAt = s.tick + respawn;
+    this.emit({ type: "ENEMY_DEFEATED", tick: s.tick, x: s.x, y: s.y, intro });
+    if (intro) {
+      s.introDone = true;
+      this.deposit("coins", CONFIG.rewards.intro.coins);
+      this.emit({
+        type: "RESOURCE_COLLECTED",
+        tick: s.tick,
+        x: s.x,
+        y: s.y,
+        coins: CONFIG.rewards.intro.coins,
+        jelly: 0
+      });
+    } else {
+      const r = origin ? CONFIG.rewards.origin : CONFIG.rewards.other;
+      c2.loot.coins += r.coins;
+      c2.loot.jelly += r.jelly;
+      this.emit({ type: "LOOT_DROPPED", tick: s.tick, x: s.x, y: s.y, coins: r.coins, jelly: r.jelly });
+    }
+    this.gainXp(CONFIG.rewards.xp);
+  }
+  /** Respawn das demais células: 100..499 ticks, sorteio determinístico guardado no estado. */
+  otherRespawn() {
+    const [r, rng] = nextRandom(this.state.rng);
+    this.state.rng = rng;
+    return CONFIG.slime.otherRespawnMin + Math.floor(r * CONFIG.slime.otherRespawnSpread);
+  }
+  gainXp(amount) {
+    const s = this.state;
+    s.xp += amount;
+    this.emit({ type: "EXPERIENCE_GAINED", tick: s.tick, amount });
+    while (s.xp >= CONFIG.xpToNext(s.level)) {
+      s.xp -= CONFIG.xpToNext(s.level);
+      s.level++;
+      this.emit({ type: "LEVEL_UP", tick: s.tick, level: s.level });
+    }
+  }
+};
+
+// packages/engine/src/resources.ts
+var defs = {
+  coins: {
+    description: "Moeda do reino. Paga conhecimentos.",
+    category: "basico",
+    icon: "\u25CF",
+    origin: "Qualquer criatura derrotada",
+    unit: "moedas",
+    capped: false
+  },
+  jelly: {
+    description: "Gelatina de slime. Base de toda invoca\xE7\xE3o.",
+    category: "material",
+    icon: "\u25CD",
+    origin: "Slimes",
+    unit: "unidades",
+    capped: false
+  },
+  bones: {
+    description: "Ossos de esqueleto.",
+    category: "material",
+    icon: "\u{1F9B4}",
+    origin: "Esqueletos",
+    unit: "unidades",
+    unlockedBy: "skeleton",
+    capped: false
+  },
+  crystals: {
+    description: "Cristais de elementais.",
+    category: "material",
+    icon: "\u25C6",
+    origin: "Elementais de Cristal",
+    unit: "unidades",
+    unlockedBy: "crystal",
+    capped: false
+  },
+  cores: {
+    description: "N\xFAcleos de pedra de golens fundidos.",
+    category: "material",
+    icon: "\u2B22",
+    origin: "Golens",
+    unit: "unidades",
+    unlockedBy: "golem",
+    capped: false
+  },
+  energy: {
+    description: "Energia arcana: acelera a\xE7\xF5es do aventureiro.",
+    category: "arcano",
+    icon: "\u26A1",
+    origin: "Elementais de Energia",
+    unit: "unidades",
+    unlockedBy: "energy",
+    capped: true
+  },
+  runes: {
+    description: "Runas ancestrais de guardi\xF5es ordenados.",
+    category: "arcano",
+    icon: "\u16B1",
+    origin: "Guardi\xF5es R\xFAnicos",
+    unit: "unidades",
+    unlockedBy: "rune",
+    capped: false
+  },
+  water: {
+    description: "\xC1gua sagrada: acelera a materializa\xE7\xE3o.",
+    category: "arcano",
+    icon: "\u{1F4A7}",
+    origin: "Fonte sagrada (passiva)",
+    unit: "unidades",
+    unlockedBy: "holy_spring",
+    capped: true
+  },
+  catalyst: {
+    description: "Catalisador arcano: reduz o trabalho de materializa\xE7\xE3o.",
+    category: "arcano",
+    icon: "\u2726",
+    origin: "Fabrica\xE7\xE3o",
+    unit: "unidades",
+    unlockedBy: "catalysts",
+    capped: false
+  },
+  essence: {
+    description: "Ess\xEAncia corrompida de criaturas inst\xE1veis.",
+    category: "corrompido",
+    icon: "\u2623",
+    origin: "Criaturas corrompidas",
+    unit: "unidades",
+    unlockedBy: "catalysts",
+    capped: false
+  }
+};
+var RESOURCES = RESOURCE_IDS.map((id) => ({
+  id,
+  name: RESOURCE_NAMES[id],
+  constant: RESOURCE_ENUM[id],
+  ...defs[id]
+}));
+
+// packages/scripting/src/types.ts
+var ScriptError = class extends Error {
+  constructor(diagnostic) {
+    super(diagnostic.message);
+    this.diagnostic = diagnostic;
+  }
+  diagnostic;
+};
+var fail = (kind, message, p) => new ScriptError({ kind, message, line: p.line, column: p.column });
+
+// packages/scripting/src/tokenizer.ts
+var MAX_SOURCE_CHARS = 2e4;
+var MAX_LINES = 1e3;
+var OPS = [
+  "**=",
+  "//=",
+  ">>=",
+  "<<=",
+  "==",
+  "!=",
+  "<=",
+  ">=",
+  "+=",
+  "-=",
+  "*=",
+  "/=",
+  "%=",
+  "//",
+  "**",
+  "->",
+  ":=",
+  "<<",
+  ">>"
+];
+var SINGLE = "()[]{}:,.;=+-*/%<>&|^~@!";
+var ESCAPES = { n: "\n", t: "	", "\\": "\\", '"': '"', "'": "'" };
+function tokenize(source) {
+  const at2 = (line, column = 1) => ({ line, column });
+  if (source.length > MAX_SOURCE_CHARS)
+    throw fail("syntax", `O c\xF3digo \xE9 longo demais (m\xE1ximo de ${MAX_SOURCE_CHARS} caracteres).`, at2(1));
+  const lines = source.replace(/\r\n?/g, "\n").split("\n");
+  if (lines.length > MAX_LINES)
+    throw fail("syntax", `O c\xF3digo tem linhas demais (m\xE1ximo de ${MAX_LINES}).`, at2(MAX_LINES));
+  const tokens = [];
+  const indents = [0];
+  let depth = 0;
+  lines.forEach((text, i) => {
+    const line = i + 1;
+    let pos = 0;
+    if (depth === 0) {
+      let width = 0;
+      while (pos < text.length && (text[pos] === " " || text[pos] === "	")) {
+        width = text[pos] === "	" ? width + 4 - width % 4 : width + 1;
+        pos++;
+      }
+      const rest = text.slice(pos);
+      if (rest === "" || rest.startsWith("#")) return;
+      const top = indents[indents.length - 1];
+      if (width > top) {
+        indents.push(width);
+        tokens.push({ type: "INDENT", value: "", line, column: 1 });
+      } else if (width < top) {
+        while (width < indents[indents.length - 1]) {
+          indents.pop();
+          tokens.push({ type: "DEDENT", value: "", line, column: 1 });
+        }
+        if (width !== indents[indents.length - 1])
+          throw fail("syntax", "A indenta\xE7\xE3o desta linha n\xE3o corresponde a nenhum bloco anterior.", at2(line));
+      }
+    }
+    while (pos < text.length) {
+      const c2 = text[pos];
+      const column = pos + 1;
+      if (c2 === " " || c2 === "	") pos++;
+      else if (c2 === "#") break;
+      else if (/[0-9]/.test(c2)) {
+        const m = /^[0-9][0-9_]*(\.[0-9]+)?/.exec(text.slice(pos));
+        tokens.push({ type: m[1] ? "FLOAT" : "INT", value: m[0].replace(/_/g, ""), line, column });
+        pos += m[0].length;
+      } else if (/[A-Za-z_]/.test(c2) || c2.charCodeAt(0) > 127) {
+        const m = /^[\p{L}\p{N}_]+/u.exec(text.slice(pos));
+        if (!m) throw fail("syntax", `Caractere inesperado: '${c2}'.`, at2(line, column));
+        tokens.push({ type: "NAME", value: m[0], line, column });
+        pos += m[0].length;
+      } else if (c2 === '"' || c2 === "'") {
+        let out2 = "";
+        let j = pos + 1;
+        for (; j < text.length && text[j] !== c2; j++) {
+          if (text[j] === "\\") {
+            j++;
+            const e = ESCAPES[text[j] ?? ""];
+            if (e === void 0)
+              throw fail("syntax", `Sequ\xEAncia de escape inv\xE1lida: \\${text[j] ?? ""}.`, at2(line, j));
+            out2 += e;
+          } else out2 += text[j];
+        }
+        if (j >= text.length) throw fail("syntax", "Texto sem aspas de fechamento.", at2(line, column));
+        tokens.push({ type: "STRING", value: out2, line, column });
+        pos = j + 1;
+      } else {
+        const op = OPS.find((o) => text.startsWith(o, pos)) ?? (SINGLE.includes(c2) ? c2 : null);
+        if (!op) throw fail("syntax", `Caractere inesperado: '${c2}'.`, at2(line, column));
+        if ("([{".includes(op)) depth++;
+        if (")]}".includes(op)) depth = Math.max(0, depth - 1);
+        tokens.push({ type: "OP", value: op, line, column });
+        pos += op.length;
+      }
+    }
+    if (depth === 0) tokens.push({ type: "NEWLINE", value: "", line, column: text.length + 1 });
+  });
+  const last = lines.length;
+  if (depth > 0) throw fail("syntax", "Falta fechar um par\xEAntese, colchete ou chave.", at2(last));
+  if (tokens.length && tokens[tokens.length - 1].type !== "NEWLINE")
+    tokens.push({ type: "NEWLINE", value: "", line: last, column: 1 });
+  while (indents.length > 1) {
+    indents.pop();
+    tokens.push({ type: "DEDENT", value: "", line: last, column: 1 });
+  }
+  tokens.push({ type: "EOF", value: "", line: last, column: 1 });
+  return tokens;
+}
+
+// packages/scripting/src/parser.ts
+var MAX_STMT_DEPTH = 20;
+var MAX_EXPR_DEPTH = 40;
+var KEYWORDS = new Set(
+  "False None True and as assert async await break class continue def del elif else except finally for from global if import in is lambda nonlocal not or pass raise return try while with yield".split(
+    " "
+  )
+);
+var UNSUPPORTED_TABLE = {
+  class: "A defini\xE7\xE3o de classes",
+  import: "O comando import",
+  from: "O comando from",
+  try: "A estrutura try",
+  except: "A estrutura except",
+  finally: "A estrutura finally",
+  with: "A estrutura with",
+  lambda: "A express\xE3o lambda",
+  global: "O comando global",
+  nonlocal: "O comando nonlocal",
+  assert: "O comando assert",
+  del: "O comando del",
+  yield: "O comando yield",
+  async: "A palavra async",
+  await: "A palavra await",
+  raise: "O comando raise",
+  is: "O operador is",
+  as: "A palavra as",
+  if: "A express\xE3o condicional (x if c else y)"
+};
+var UNSUPPORTED = new Map(Object.entries(UNSUPPORTED_TABLE));
+var AUG_TABLE = {
+  "+=": "+",
+  "-=": "-",
+  "*=": "*",
+  "/=": "/",
+  "//=": "//",
+  "%=": "%",
+  "**=": "**"
+};
+var AUG = new Map(Object.entries(AUG_TABLE));
+var unsupported = (what, t2) => fail(
+  "unsupported",
+  `${what} \xE9 v\xE1lido em Python, mas ainda n\xE3o est\xE1 dispon\xEDvel nesta vers\xE3o do Dungeon.exe.`,
+  t2
+);
+function parse(source) {
+  const tokens = tokenize(source);
+  let i = 0;
+  let exprDepth = 0;
+  const peek = () => tokens[i];
+  const next = () => tokens[i++];
+  const isOp = (v) => peek().type === "OP" && peek().value === v;
+  const isKw = (v) => peek().type === "NAME" && peek().value === v;
+  const pos = (t2) => ({ line: t2.line, column: t2.column });
+  function parseBlockStatements(depth) {
+    const out2 = [];
+    while (peek().type !== "EOF" && peek().type !== "DEDENT") out2.push(parseStatement(depth));
+    return out2;
+  }
+  function parseStatement(depth) {
+    const t2 = peek();
+    if (t2.type === "INDENT")
+      throw fail("syntax", "Indenta\xE7\xE3o inesperada: esta linha n\xE3o pertence a nenhum bloco.", t2);
+    if (t2.type === "NAME") {
+      if (t2.value === "while") return parseWhile(depth);
+      if (t2.value === "if") return parseIf(depth);
+      if (t2.value === "for") return parseFor(depth);
+      if (t2.value === "def") return parseDef(depth);
+      if (t2.value === "elif" || t2.value === "else")
+        throw fail(
+          "syntax",
+          `Este '${t2.value}' n\xE3o tem um 'if' correspondente logo acima, na mesma indenta\xE7\xE3o.`,
+          t2
+        );
+    }
+    return parseSimple();
+  }
+  function parseHeaderAndBlock(kw, depth) {
+    if (depth >= MAX_STMT_DEPTH) throw fail("syntax", "Blocos aninhados demais.", kw);
+    return finishBlock(kw, depth);
+  }
+  function finishBlock(kw, depth) {
+    if (!isOp(":"))
+      throw fail(
+        "syntax",
+        `Na linha ${kw.line}, falta o caractere ':' ao final da declara\xE7\xE3o ${kw.value}.`,
+        kw
+      );
+    next();
+    if (peek().type !== "NEWLINE") return [parseSimple()];
+    next();
+    if (peek().type !== "INDENT")
+      throw fail(
+        "syntax",
+        `As instru\xE7\xF5es que pertencem ao bloco ${kw.value} precisam estar indentadas.`,
+        peek().type === "EOF" ? kw : peek()
+      );
+    next();
+    const body = parseBlockStatements(depth + 1);
+    if (peek().type === "DEDENT") next();
+    return body;
+  }
+  function parseWhile(depth) {
+    const kw = next();
+    const test = parseExpr();
+    return { type: "While", test, body: parseHeaderAndBlock(kw, depth), ...pos(kw) };
+  }
+  function parseIf(depth) {
+    const kw = next();
+    const test = parseExpr();
+    const body = parseHeaderAndBlock(kw, depth);
+    let orelse = [];
+    let hasElse = false;
+    if (isKw("elif")) {
+      orelse = [parseIf(depth)];
+      hasElse = true;
+      orelse[0].isElif = true;
+    } else if (isKw("else")) {
+      const e = next();
+      orelse = parseHeaderAndBlock(e, depth);
+      hasElse = true;
+    }
+    return { type: "If", test, body, orelse, hasElse, ...pos(kw) };
+  }
+  function parseFor(depth) {
+    const kw = next();
+    const target = parseForTarget();
+    if (!isKw("in"))
+      throw fail("syntax", `Na linha ${kw.line}, falta a palavra 'in' no for (ex.: for i in range(5):).`, kw);
+    next();
+    const iter = parseExprList();
+    return { type: "For", target, iter, body: parseHeaderAndBlock(kw, depth), ...pos(kw) };
+  }
+  function parseForTarget() {
+    const t2 = peek();
+    if (isOp("(")) {
+      next();
+      const items2 = [parseForTarget()];
+      while (isOp(",")) {
+        next();
+        if (isOp(")")) break;
+        items2.push(parseForTarget());
+      }
+      if (!isOp(")")) throw fail("syntax", "Falta fechar o par\xEAntese ')'.", peek());
+      next();
+      return { type: "Tuple", items: items2, ...pos(t2) };
+    }
+    if (t2.type !== "NAME" || KEYWORDS.has(t2.value))
+      throw fail("syntax", "O for precisa de um nome de vari\xE1vel: for i in ...", t2);
+    next();
+    const first = { type: "Name", name: t2.value, ...pos(t2) };
+    if (!isOp(",")) return first;
+    const items = [first];
+    while (isOp(",")) {
+      next();
+      if (isKw("in")) break;
+      items.push(parseForTarget());
+    }
+    return { type: "Tuple", items, ...pos(t2) };
+  }
+  function parseDef(depth) {
+    const kw = next();
+    const name = next();
+    if (name.type !== "NAME") throw fail("syntax", "Depois de def escreva o nome da fun\xE7\xE3o.", name);
+    if (!isOp("("))
+      throw fail(
+        "syntax",
+        `Depois do nome da fun\xE7\xE3o '${name.value}' faltam os par\xEAnteses: def ${name.value}():`,
+        peek()
+      );
+    next();
+    const params = [];
+    while (!isOp(")")) {
+      const p = next();
+      if (p.type === "OP" && (p.value === "*" || p.value === "**"))
+        throw unsupported("Par\xE2metros com * ou **", p);
+      if (p.type !== "NAME") throw fail("syntax", "Esperava o nome de um par\xE2metro.", p);
+      if (isOp("=")) throw unsupported("Valores padr\xE3o de par\xE2metros", peek());
+      if (isOp(":")) throw unsupported("Anota\xE7\xF5es de tipo", peek());
+      params.push(p.value);
+      if (isOp(",")) next();
+      else if (!isOp(")"))
+        throw fail("syntax", "Par\xE2metros s\xE3o separados por v\xEDrgula e a lista termina com ')'.", peek());
+    }
+    next();
+    if (isOp("->")) throw unsupported("Anota\xE7\xF5es de tipo", peek());
+    return { type: "Def", name: name.value, params, body: parseHeaderAndBlock(kw, depth), ...pos(kw) };
+  }
+  function endOfLine() {
+    const t2 = peek();
+    if (t2.type === "NEWLINE") {
+      next();
+      return;
+    }
+    if (t2.type === "OP" && t2.value === ";") throw unsupported("V\xE1rias instru\xE7\xF5es na mesma linha com ;", t2);
+    if (t2.type === "NAME" && UNSUPPORTED.has(t2.value)) throw unsupported(UNSUPPORTED.get(t2.value), t2);
+    if (t2.type === "STRING" || t2.type === "INT" || t2.type === "FLOAT" || t2.type === "NAME")
+      throw fail(
+        "syntax",
+        "Esperava o fim da linha, mas encontrei outra instru\xE7\xE3o. Cada instru\xE7\xE3o fica em uma linha.",
+        t2
+      );
+    throw fail("syntax", `N\xE3o esperava '${t2.value || t2.type}' aqui.`, t2);
+  }
+  function toTarget(e, at2) {
+    if (e.type === "Name") return { type: "Name", name: e.name, line: e.line, column: e.column };
+    if (e.type === "Index")
+      return { type: "Index", target: e.target, index: e.index, line: e.line, column: e.column };
+    if (e.type === "Tuple" || e.type === "List")
+      return { type: "Tuple", items: e.items.map((x) => toTarget(x, at2)), line: e.line, column: e.column };
+    throw fail(
+      "syntax",
+      "S\xF3 \xE9 poss\xEDvel atribuir a uma vari\xE1vel, a um item de lista/dicion\xE1rio ou a um grupo de vari\xE1veis.",
+      e
+    );
+  }
+  function parseSimple() {
+    const first = peek();
+    const p = pos(first);
+    if (first.type === "NAME") {
+      if (first.value === "break" || first.value === "continue" || first.value === "pass") {
+        next();
+        endOfLine();
+        return {
+          type: first.value === "break" ? "Break" : first.value === "continue" ? "Continue" : "Pass",
+          ...p
+        };
+      }
+      if (first.value === "return") {
+        next();
+        const value = peek().type === "NEWLINE" ? null : parseExprList();
+        endOfLine();
+        return { type: "Return", value, ...p };
+      }
+      if (UNSUPPORTED.has(first.value) && first.value !== "if")
+        throw unsupported(UNSUPPORTED.get(first.value), first);
+    }
+    const e = parseExprList();
+    const t2 = peek();
+    if (t2.type === "OP" && t2.value === "=") {
+      const targets = [toTarget(e, t2)];
+      let value = e;
+      while (isOp("=")) {
+        next();
+        value = parseExprList();
+        if (isOp("=")) targets.push(toTarget(value, peek()));
+      }
+      endOfLine();
+      return { type: "Assign", targets, value, ...p };
+    }
+    if (t2.type === "OP" && AUG.has(t2.value)) {
+      next();
+      const value = parseExprList();
+      endOfLine();
+      return { type: "AugAssign", target: toTarget(e, t2), op: AUG.get(t2.value), value, ...p };
+    }
+    endOfLine();
+    return { type: "Expr", expr: e, ...p };
+  }
+  function parseExprList() {
+    const t2 = peek();
+    const first = parseExpr();
+    if (!isOp(",")) return first;
+    const items = [first];
+    while (isOp(",")) {
+      next();
+      if (peek().type === "NEWLINE" || isOp("=") || isOp(":")) break;
+      items.push(parseExpr());
+    }
+    return { type: "Tuple", items, ...pos(t2) };
+  }
+  function parseExpr() {
+    if (++exprDepth > MAX_EXPR_DEPTH) throw fail("syntax", "Express\xE3o aninhada demais.", peek());
+    try {
+      return parseOr();
+    } finally {
+      exprDepth--;
+    }
+  }
+  function parseOr() {
+    let left = parseAnd();
+    while (isKw("or")) {
+      const t2 = next();
+      left = { type: "BoolOp", op: "or", left, right: parseAnd(), ...pos(t2) };
+    }
+    return left;
+  }
+  function parseAnd() {
+    let left = parseNot();
+    while (isKw("and")) {
+      const t2 = next();
+      left = { type: "BoolOp", op: "and", left, right: parseNot(), ...pos(t2) };
+    }
+    return left;
+  }
+  function parseNot() {
+    if (isKw("not")) {
+      const t2 = next();
+      if (++exprDepth > MAX_EXPR_DEPTH) throw fail("syntax", "Express\xE3o aninhada demais.", t2);
+      try {
+        return { type: "Unary", op: "not", operand: parseNot(), ...pos(t2) };
+      } finally {
+        exprDepth--;
+      }
+    }
+    return parseCompare();
+  }
+  function cmpOp() {
+    const t2 = peek();
+    if (t2.type === "OP" && ["==", "!=", "<", ">", "<=", ">="].includes(t2.value)) return t2.value;
+    if (t2.type === "NAME" && t2.value === "in") return "in";
+    if (t2.type === "NAME" && t2.value === "not" && tokens[i + 1]?.value === "in") return "not in";
+    if (t2.type === "NAME" && t2.value === "is") throw unsupported("O operador is", t2);
+    return null;
+  }
+  function parseCompare() {
+    const left = parseArith();
+    const ops = [];
+    const rights = [];
+    let op;
+    const start = peek();
+    while (op = cmpOp()) {
+      next();
+      if (op === "not in") next();
+      ops.push(op);
+      rights.push(parseArith());
+    }
+    return ops.length ? { type: "Compare", left, ops, rights, ...pos(start) } : left;
+  }
+  function parseArith() {
+    let left = parseTerm();
+    while (isOp("+") || isOp("-")) {
+      const t2 = next();
+      left = { type: "BinOp", op: t2.value, left, right: parseTerm(), ...pos(t2) };
+    }
+    return left;
+  }
+  function parseTerm() {
+    let left = parseFactor();
+    while (isOp("*") || isOp("/") || isOp("//") || isOp("%")) {
+      const t2 = next();
+      left = { type: "BinOp", op: t2.value, left, right: parseFactor(), ...pos(t2) };
+    }
+    return left;
+  }
+  function parseFactor() {
+    if (isOp("-") || isOp("+")) {
+      const t2 = next();
+      if (++exprDepth > MAX_EXPR_DEPTH) throw fail("syntax", "Express\xE3o aninhada demais.", t2);
+      try {
+        const operand = parseFactor();
+        if (t2.value === "-" && operand.type === "Const" && typeof operand.value === "number")
+          return { ...operand, value: -operand.value };
+        return { type: "Unary", op: t2.value, operand, ...pos(t2) };
+      } finally {
+        exprDepth--;
+      }
+    }
+    return parsePower();
+  }
+  function parsePower() {
+    const base = parsePostfix();
+    if (isOp("**")) {
+      const t2 = next();
+      return { type: "BinOp", op: "**", left: base, right: parseFactor(), ...pos(t2) };
+    }
+    return base;
+  }
+  function parseArgs() {
+    const args = [];
+    while (!isOp(")")) {
+      if (peek().type === "NEWLINE" || peek().type === "EOF")
+        throw fail("syntax", "Falta fechar o par\xEAntese ')'.", peek());
+      if (isOp("*") || isOp("**")) throw unsupported("Desempacotar argumentos com * ou **", peek());
+      args.push(parseExpr());
+      if (peek().type === "NAME" && tokens[i + 1]?.value === "=")
+        throw unsupported("Argumentos nomeados", peek());
+      if (isOp("=")) throw unsupported("Argumentos nomeados", peek());
+      if (isOp(",")) next();
+      else if (!isOp(")"))
+        throw fail("syntax", "Argumentos s\xE3o separados por v\xEDrgula e a chamada termina com ')'.", peek());
+    }
+    next();
+    return args;
+  }
+  function parsePostfix() {
+    let e = parseAtom();
+    for (; ; ) {
+      const t2 = peek();
+      if (t2.type !== "OP") return e;
+      if (t2.value === "(") {
+        next();
+        e = { type: "Call", func: e, args: parseArgs(), line: e.line, column: e.column };
+      } else if (t2.value === "[") {
+        next();
+        const index = parseExpr();
+        if (isOp(":")) throw unsupported("Fatiamento (slices)", peek());
+        if (!isOp("]")) throw fail("syntax", "Falta fechar o colchete ']'.", peek());
+        next();
+        e = { type: "Index", target: e, index, line: e.line, column: e.column };
+      } else if (t2.value === ".") {
+        next();
+        const name = next();
+        if (name.type !== "NAME") throw fail("syntax", "Depois do ponto escreva um nome.", name);
+        if (isOp("(")) {
+          next();
+          e = {
+            type: "Method",
+            target: e,
+            name: name.value,
+            args: parseArgs(),
+            line: name.line,
+            column: name.column
+          };
+        } else e = { type: "Attr", target: e, name: name.value, line: name.line, column: name.column };
+      } else return e;
+    }
+  }
+  function parseAtom() {
+    const t2 = next();
+    const p = pos(t2);
+    switch (t2.type) {
+      case "INT":
+        return { type: "Const", value: Number(t2.value), ...p };
+      case "FLOAT":
+        return { type: "Const", value: Number(t2.value), isFloat: true, ...p };
+      case "STRING":
+        return { type: "Const", value: t2.value, ...p };
+      case "NAME": {
+        if (t2.value === "True") return { type: "Const", value: true, ...p };
+        if (t2.value === "False") return { type: "Const", value: false, ...p };
+        if (t2.value === "None") return { type: "Const", value: null, ...p };
+        if (UNSUPPORTED.has(t2.value)) throw unsupported(UNSUPPORTED.get(t2.value), t2);
+        if (KEYWORDS.has(t2.value)) throw fail("syntax", `'${t2.value}' n\xE3o pode ser usado aqui.`, t2);
+        if (peek().type === "STRING" && /^[fFrRbBuU]$/.test(t2.value))
+          throw unsupported('Strings com prefixo (f"", r"", b"")', t2);
+        return { type: "Name", name: t2.value, ...p };
+      }
+      case "OP":
+        if (t2.value === "(") return parseParen(t2);
+        if (t2.value === "[") {
+          const items = [];
+          while (!isOp("]")) {
+            if (peek().type === "NEWLINE" || peek().type === "EOF")
+              throw fail("syntax", "Falta fechar o colchete ']'.", peek());
+            items.push(parseExpr());
+            if (isKw("for")) throw unsupported("Compreens\xE3o de listas", peek());
+            if (isOp(",")) next();
+            else if (!isOp("]")) throw fail("syntax", "Itens de lista s\xE3o separados por v\xEDrgula.", peek());
+          }
+          next();
+          return { type: "List", items, ...p };
+        }
+        if (t2.value === "{") return parseBrace(t2);
+        throw unsupported(`O s\xEDmbolo '${t2.value}'`, t2);
+      case "NEWLINE":
+      case "EOF":
+        throw fail("syntax", "Esperava uma express\xE3o aqui, mas a linha terminou.", t2);
+      default:
+        throw fail("syntax", `N\xE3o esperava '${t2.value || t2.type}' aqui.`, t2);
+    }
+  }
+  function parseParen(open) {
+    if (isOp(")")) {
+      next();
+      return { type: "Tuple", items: [], ...pos(open) };
+    }
+    const first = parseExpr();
+    if (isKw("for")) throw unsupported("Express\xF5es geradoras", peek());
+    if (isOp(",")) {
+      const items = [first];
+      while (isOp(",")) {
+        next();
+        if (isOp(")")) break;
+        items.push(parseExpr());
+      }
+      if (!isOp(")")) throw fail("syntax", "Falta fechar o par\xEAntese ')'.", peek());
+      next();
+      return { type: "Tuple", items, ...pos(open) };
+    }
+    if (!isOp(")")) throw fail("syntax", "Falta fechar o par\xEAntese ')'.", peek());
+    next();
+    return first;
+  }
+  function parseBrace(open) {
+    const p = pos(open);
+    if (isOp("}")) {
+      next();
+      return { type: "Dict", keys: [], values: [], ...p };
+    }
+    const first = parseExpr();
+    if (isOp(":")) {
+      const keys = [first];
+      const values = [];
+      next();
+      values.push(parseExpr());
+      while (isOp(",")) {
+        next();
+        if (isOp("}")) break;
+        keys.push(parseExpr());
+        if (!isOp(":")) throw fail("syntax", "Dicion\xE1rios usam 'chave: valor'. Falta o ':'.", peek());
+        next();
+        values.push(parseExpr());
+      }
+      if (!isOp("}")) throw fail("syntax", "Falta fechar a chave '}'.", peek());
+      next();
+      return { type: "Dict", keys, values, ...p };
+    }
+    const items = [first];
+    while (isOp(",")) {
+      next();
+      if (isOp("}")) break;
+      items.push(parseExpr());
+    }
+    if (!isOp("}")) throw fail("syntax", "Falta fechar a chave '}'.", peek());
+    next();
+    return { type: "Set", items, ...p };
+  }
+  const program = parseBlockStatements(0);
+  if (peek().type === "DEDENT") throw fail("syntax", "Indenta\xE7\xE3o inconsistente.", peek());
+  return program;
+}
+
+// packages/scripting/src/values.ts
+var LIMITS = {
+  collection: 1e3,
+  string: 2e3,
+  callDepth: 40,
+  variables: 200,
+  maxInt: Number.MAX_SAFE_INTEGER,
+  maxExponent: 1e3
+};
+var PyFloat = class {
+  constructor(v) {
+    this.v = v;
+  }
+  v;
+};
+var PyList = class {
+  constructor(items) {
+    this.items = items;
+  }
+  items;
+};
+var PyTuple = class {
+  constructor(items) {
+    this.items = items;
+  }
+  items;
+};
+var PyRange = class {
+  constructor(start, stop, step) {
+    this.start = start;
+    this.stop = stop;
+    this.step = step;
+  }
+  start;
+  stop;
+  step;
+};
+var PyDict = class {
+  map = /* @__PURE__ */ new Map();
+};
+var PySet = class {
+  map = /* @__PURE__ */ new Map();
+};
+var PyEnum = class {
+  constructor(type, name) {
+    this.type = type;
+    this.name = name;
+  }
+  type;
+  name;
+};
+var PyFunc = class {
+  constructor(name, params, body) {
+    this.name = name;
+    this.params = params;
+    this.body = body;
+  }
+  name;
+  params;
+  body;
+};
+var ValueError = class extends Error {
+};
+var bad = (m) => new ValueError(m);
+function typeName(v) {
+  if (v === null) return "None";
+  switch (typeof v) {
+    case "boolean":
+      return "bool";
+    case "number":
+      return "int";
+    case "string":
+      return "str";
+  }
+  if (v instanceof PyFloat) return "float";
+  if (v instanceof PyList) return "list";
+  if (v instanceof PyTuple) return "tuple";
+  if (v instanceof PyDict) return "dict";
+  if (v instanceof PySet) return "set";
+  if (v instanceof PyRange) return "range";
+  if (v instanceof PyEnum) return v.type;
+  return "fun\xE7\xE3o";
+}
+function truthy(v) {
+  if (v === null) return false;
+  if (typeof v === "boolean") return v;
+  if (typeof v === "number") return v !== 0;
+  if (typeof v === "string") return v.length > 0;
+  if (v instanceof PyFloat) return v.v !== 0;
+  if (v instanceof PyList || v instanceof PyTuple) return v.items.length > 0;
+  if (v instanceof PyDict || v instanceof PySet) return v.map.size > 0;
+  if (v instanceof PyRange) return rangeLen(v) > 0;
+  return true;
+}
+function rangeLen(r) {
+  const n = r.step > 0 ? Math.ceil((r.stop - r.start) / r.step) : Math.ceil((r.start - r.stop) / -r.step);
+  return Math.max(0, n);
+}
+function asNum(v) {
+  if (typeof v === "number") return v;
+  if (typeof v === "boolean") return v ? 1 : 0;
+  if (v instanceof PyFloat) return v.v;
+  return null;
+}
+function floatRepr(n) {
+  if (Number.isInteger(n) && Math.abs(n) < 1e16) return n.toFixed(1);
+  return String(n);
+}
+function quote(s) {
+  const q = s.includes("'") && !s.includes('"') ? '"' : "'";
+  const body = s.replaceAll("\\", "\\\\").replaceAll("\n", "\\n").replaceAll("	", "\\t");
+  return q + (q === "'" ? body.replaceAll("'", "\\'") : body) + q;
+}
+function repr(v, budget = { n: 200 }) {
+  if (budget.n <= 0) return "\u2026";
+  let out2;
+  if (v === null) out2 = "None";
+  else if (typeof v === "boolean") out2 = v ? "True" : "False";
+  else if (typeof v === "number") out2 = String(v);
+  else if (typeof v === "string") out2 = quote(v);
+  else if (v instanceof PyFloat) out2 = floatRepr(v.v);
+  else if (v instanceof PyList) out2 = "[" + v.items.map((x) => repr(x, budget)).join(", ") + "]";
+  else if (v instanceof PyTuple)
+    out2 = "(" + v.items.map((x) => repr(x, budget)).join(", ") + (v.items.length === 1 ? "," : "") + ")";
+  else if (v instanceof PyDict)
+    out2 = "{" + [...v.map.values()].map(([k, x]) => repr(k, budget) + ": " + repr(x, budget)).join(", ") + "}";
+  else if (v instanceof PySet)
+    out2 = v.map.size ? "{" + [...v.map.values()].map((x) => repr(x, budget)).join(", ") + "}" : "set()";
+  else if (v instanceof PyRange)
+    out2 = v.step === 1 ? `range(${v.start}, ${v.stop})` : `range(${v.start}, ${v.stop}, ${v.step})`;
+  else if (v instanceof PyEnum) out2 = `${v.type}.${v.name}`;
+  else out2 = `<fun\xE7\xE3o ${v.name}>`;
+  budget.n -= out2.length;
+  return out2;
+}
+var str = (v) => typeof v === "string" ? v : repr(v);
+function hashKey(v) {
+  if (v === null) return "N";
+  if (typeof v === "boolean") return "n:" + (v ? 1 : 0);
+  if (typeof v === "number") return "n:" + v;
+  if (typeof v === "string") return "s" + JSON.stringify(v);
+  if (v instanceof PyFloat) return "n:" + v.v;
+  if (v instanceof PyEnum) return `e:${v.type}.${v.name}`;
+  if (v instanceof PyTuple) {
+    const parts = [];
+    for (const x of v.items) {
+      const k = hashKey(x);
+      if (k === null) return null;
+      parts.push(k);
+    }
+    return "t(" + parts.join(",") + ")";
+  }
+  return null;
+}
+function keyOf(v) {
+  const k = hashKey(v);
+  if (k === null)
+    throw bad(
+      `O tipo ${typeName(v)} n\xE3o pode ser chave de dicion\xE1rio nem item de conjunto (n\xE3o \xE9 imut\xE1vel).`
+    );
+  return k;
+}
+var seqEq = (a, b) => a.length === b.length && a.every((x, i) => eq(x, b[i]));
+function eq(a, b) {
+  const x = asNum(a), y = asNum(b);
+  if (x !== null && y !== null) return x === y;
+  if (a === null || b === null) return a === b;
+  if (typeof a === "string" || typeof b === "string") return a === b;
+  if (a instanceof PyList && b instanceof PyList) return seqEq(a.items, b.items);
+  if (a instanceof PyTuple && b instanceof PyTuple) return seqEq(a.items, b.items);
+  if (a instanceof PyDict && b instanceof PyDict) {
+    if (a.map.size !== b.map.size) return false;
+    for (const [k, [, va]] of a.map) {
+      const e = b.map.get(k);
+      if (!e || !eq(va, e[1])) return false;
+    }
+    return true;
+  }
+  if (a instanceof PySet && b instanceof PySet) {
+    if (a.map.size !== b.map.size) return false;
+    for (const k of a.map.keys()) if (!b.map.has(k)) return false;
+    return true;
+  }
+  if (a instanceof PyEnum && b instanceof PyEnum) return a.type === b.type && a.name === b.name;
+  return a === b;
+}
+function compare(a, b) {
+  const x = asNum(a), y = asNum(b);
+  if (x !== null && y !== null) return x < y ? -1 : x > y ? 1 : 0;
+  if (typeof a === "string" && typeof b === "string") return a < b ? -1 : a > b ? 1 : 0;
+  if (a instanceof PyList && b instanceof PyList || a instanceof PyTuple && b instanceof PyTuple) {
+    const n = Math.min(a.items.length, b.items.length);
+    for (let i = 0; i < n; i++) {
+      const c2 = compare(a.items[i], b.items[i]);
+      if (c2) return c2;
+    }
+    return a.items.length - b.items.length;
+  }
+  throw bad(`N\xE3o \xE9 poss\xEDvel comparar ${typeName(a)} com ${typeName(b)} usando < ou >.`);
+}
+function contains(container, item) {
+  if (typeof container === "string") {
+    if (typeof item !== "string")
+      throw bad(`Em um texto s\xF3 \xE9 poss\xEDvel procurar outro texto, n\xE3o ${typeName(item)}.`);
+    return container.includes(item);
+  }
+  if (container instanceof PyList || container instanceof PyTuple)
+    return container.items.some((x) => eq(x, item));
+  if (container instanceof PyDict) return container.map.has(keyOf(item));
+  if (container instanceof PySet) return container.map.has(keyOf(item));
+  if (container instanceof PyRange) {
+    const n = asNum(item);
+    if (n === null || !Number.isInteger(n)) return false;
+    const { start, stop, step } = container;
+    return (step > 0 ? n >= start && n < stop : n <= start && n > stop) && (n - start) % step === 0;
+  }
+  throw bad(`O operador 'in' n\xE3o funciona com ${typeName(container)}.`);
+}
+function* iterate(v) {
+  if (v instanceof PyList) {
+    for (let i = 0; i < v.items.length; i++) yield v.items[i];
+  } else if (v instanceof PyTuple) yield* v.items;
+  else if (typeof v === "string") yield* v;
+  else if (v instanceof PyDict) yield* [...v.map.values()].map(([k]) => k);
+  else if (v instanceof PySet) yield* [...v.map.values()];
+  else if (v instanceof PyRange) {
+    const n = rangeLen(v);
+    for (let i = 0; i < n; i++) yield v.start + i * v.step;
+  } else throw bad(`${typeName(v)} n\xE3o pode ser percorrido com for (n\xE3o \xE9 uma cole\xE7\xE3o).`);
+}
+function length(v) {
+  if (typeof v === "string") return v.length;
+  if (v instanceof PyList || v instanceof PyTuple) return v.items.length;
+  if (v instanceof PyDict || v instanceof PySet) return v.map.size;
+  if (v instanceof PyRange) return rangeLen(v);
+  throw bad(`len() n\xE3o funciona com ${typeName(v)}.`);
+}
+
+// packages/scripting/src/interp.ts
+var HostError = class extends Error {
+};
+var PURE_BUILTINS = ["len", "range", "set", "print"];
+var rt = (msg, p) => fail("runtime", msg, p);
+function checkInt(n, p) {
+  if (!Number.isSafeInteger(n))
+    throw rt(`O resultado passou do limite de n\xFAmeros inteiros (\xB1${LIMITS.maxInt}).`, p);
+  return n;
+}
+function checkFloat(n, p) {
+  if (!Number.isFinite(n)) throw rt("O resultado n\xE3o \xE9 um n\xFAmero v\xE1lido (grande demais ou indefinido).", p);
+  return new PyFloat(n);
+}
+function lev(a, b) {
+  const d = Array.from({ length: a.length + 1 }, (_, i) => [i, ...Array(b.length).fill(0)]);
+  for (let j = 1; j <= b.length; j++) d[0][j] = j;
+  for (let i = 1; i <= a.length; i++)
+    for (let j = 1; j <= b.length; j++)
+      d[i][j] = Math.min(
+        d[i - 1][j] + 1,
+        d[i][j - 1] + 1,
+        d[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)
+      );
+  return d[a.length][b.length];
+}
+function suggest(name, options, suffix = "") {
+  let best = null;
+  let bd = 3;
+  for (const o of options) {
+    const d = lev(name, o);
+    if (d < bd) {
+      bd = d;
+      best = o;
+    }
+  }
+  return best ? ` Voc\xEA quis dizer ${best}${suffix}?` : "";
+}
+var wrap = (f, p) => {
+  try {
+    return f();
+  } catch (e) {
+    throw e instanceof ValueError ? rt(e.message, p) : e;
+  }
+};
+function createRunner(program, host) {
+  const globals = /* @__PURE__ */ new Map();
+  const frames = [{ fn: null, vars: globals, line: 0 }];
+  const stats = { userCalls: 0 };
+  let pending = 0;
+  const costs = host.costs;
+  const top = () => frames[frames.length - 1];
+  const take = () => {
+    const t2 = Math.max(1, pending);
+    pending = 0;
+    return t2;
+  };
+  function lookup(name, p) {
+    const f = top();
+    if (f.vars.has(name)) return f.vars.get(name);
+    if (f.fn && globals.has(name)) return globals.get(name);
+    const c2 = host.constant(name);
+    if (c2 !== void 0) return c2;
+    throw rt(
+      `A vari\xE1vel '${name}' n\xE3o existe. Atribua um valor a ela antes de usar.${suggest(name, [...f.vars.keys(), ...globals.keys()])}`,
+      p
+    );
+  }
+  function setVar(name, value, p) {
+    const vars = top().vars;
+    if (!vars.has(name) && vars.size >= LIMITS.variables)
+      throw rt(`Vari\xE1veis demais (m\xE1ximo de ${LIMITS.variables}).`, p);
+    vars.set(name, value);
+  }
+  const limitStr = (s, p) => {
+    if (s.length > LIMITS.string)
+      throw rt(`O texto ficou grande demais (m\xE1ximo de ${LIMITS.string} caracteres).`, p);
+    return s;
+  };
+  const limitList = (l, p) => {
+    if (l.items.length > LIMITS.collection)
+      throw rt(`A lista ficou grande demais (m\xE1ximo de ${LIMITS.collection} itens).`, p);
+    return l;
+  };
+  function binop(op, l, r, p) {
+    const bothNum = asNum(l) !== null && asNum(r) !== null;
+    if (op === "+") {
+      if (typeof l === "string" && typeof r === "string") return limitStr(l + r, p);
+      if (l instanceof PyList && r instanceof PyList)
+        return limitList(new PyList([...l.items, ...r.items]), p);
+      if (l instanceof PyTuple && r instanceof PyTuple) return new PyTuple([...l.items, ...r.items]);
+    }
+    if (op === "*" && !bothNum) {
+      const rn = typeof r === "number" ? r : null;
+      const [seq, n] = rn !== null ? [l, rn] : [r, typeof l === "number" ? l : null];
+      if (n !== null) {
+        const k = Math.max(0, n);
+        if (typeof seq === "string") {
+          if (seq.length * k > LIMITS.string) throw rt("O texto ficaria grande demais.", p);
+          return seq.repeat(k);
+        }
+        if (seq instanceof PyList || seq instanceof PyTuple) {
+          if (seq.items.length * k > LIMITS.collection) throw rt("A cole\xE7\xE3o ficaria grande demais.", p);
+          const items = Array.from({ length: k }, () => seq.items).flat();
+          return seq instanceof PyList ? new PyList(items) : new PyTuple(items);
+        }
+      }
+    }
+    if (!bothNum) throw rt(`N\xE3o \xE9 poss\xEDvel usar '${op}' entre ${typeName(l)} e ${typeName(r)}.`, p);
+    const a = asNum(l);
+    const b = asNum(r);
+    const isF = l instanceof PyFloat || r instanceof PyFloat;
+    switch (op) {
+      case "+":
+        return isF ? checkFloat(a + b, p) : checkInt(a + b, p);
+      case "-":
+        return isF ? checkFloat(a - b, p) : checkInt(a - b, p);
+      case "*":
+        return isF ? checkFloat(a * b, p) : checkInt(a * b, p);
+      case "/":
+        if (b === 0) throw rt("Divis\xE3o por zero.", p);
+        return checkFloat(a / b, p);
+      case "//":
+      case "%": {
+        if (b === 0) throw rt(op === "//" ? "Divis\xE3o inteira por zero." : "M\xF3dulo por zero.", p);
+        let m = a % b;
+        if (m !== 0 && m < 0 !== b < 0) m += b;
+        if (op === "%") return isF ? checkFloat(m, p) : m;
+        return isF ? checkFloat(Math.floor(a / b), p) : checkInt((a - m) / b, p);
+      }
+      case "**": {
+        if (!isF && b >= 0) {
+          if (Math.abs(a) > 1 && b > LIMITS.maxExponent) throw rt("Pot\xEAncia grande demais.", p);
+          const big = BigInt(a) ** BigInt(b);
+          if (big > BigInt(LIMITS.maxInt) || big < -BigInt(LIMITS.maxInt))
+            throw rt(`O resultado passou do limite de n\xFAmeros inteiros (\xB1${LIMITS.maxInt}).`, p);
+          return Number(big);
+        }
+        if (a === 0 && b < 0) throw rt("Zero n\xE3o pode ser elevado a um expoente negativo.", p);
+        return checkFloat(Math.pow(a, b), p);
+      }
+    }
+  }
+  function cmp(op, l, r, p) {
+    return wrap(() => {
+      switch (op) {
+        case "==":
+          return eq(l, r);
+        case "!=":
+          return !eq(l, r);
+        case "<":
+          return compare(l, r) < 0;
+        case ">":
+          return compare(l, r) > 0;
+        case "<=":
+          return compare(l, r) <= 0;
+        case ">=":
+          return compare(l, r) >= 0;
+        case "in":
+          return contains(r, l);
+        default:
+          return !contains(r, l);
+      }
+    }, p);
+  }
+  const keyAt = (v, p) => wrap(() => keyOf(v), p);
+  function index(target, idx, p) {
+    if (target instanceof PyDict) {
+      const e = target.map.get(keyAt(idx, p));
+      if (!e) throw rt(`A chave ${repr(idx)} n\xE3o existe no dicion\xE1rio.`, p);
+      return e[1];
+    }
+    const seq = target instanceof PyList || target instanceof PyTuple ? target.items : typeof target === "string" ? [...target] : null;
+    if (seq === null) throw rt(`${typeName(target)} n\xE3o aceita \xEDndice [ ].`, p);
+    if (typeof idx !== "number") throw rt(`O \xEDndice precisa ser um n\xFAmero inteiro, n\xE3o ${typeName(idx)}.`, p);
+    const i = idx < 0 ? seq.length + idx : idx;
+    if (i < 0 || i >= seq.length) throw rt(`\xCDndice ${idx} fora da sequ\xEAncia (tamanho ${seq.length}).`, p);
+    return seq[i];
+  }
+  function method(target, name, args, p) {
+    const need = (min, max = min) => {
+      if (args.length < min || args.length > max)
+        throw rt(
+          `${name}() espera ${min === max ? min : `${min} a ${max}`} argumento(s), recebeu ${args.length}.`,
+          p
+        );
+    };
+    pending += costs.collectionOp;
+    if (target instanceof PyList) {
+      if (name === "append") {
+        need(1);
+        if (target.items.length >= LIMITS.collection)
+          throw rt(`A lista ficou grande demais (m\xE1ximo de ${LIMITS.collection} itens).`, p);
+        target.items.push(args[0]);
+        return null;
+      }
+      if (name === "pop") {
+        need(0, 1);
+        if (!target.items.length) throw rt("pop() em uma lista vazia.", p);
+        const i = args.length ? args[0] : -1;
+        if (typeof i !== "number") throw rt(`O \xEDndice do pop() precisa ser inteiro, n\xE3o ${typeName(i)}.`, p);
+        const j = i < 0 ? target.items.length + i : i;
+        if (j < 0 || j >= target.items.length) throw rt(`\xCDndice ${i} inv\xE1lido para pop().`, p);
+        return target.items.splice(j, 1)[0];
+      }
+    } else if (target instanceof PyDict) {
+      if (name === "get") {
+        need(1, 2);
+        return target.map.get(keyAt(args[0], p))?.[1] ?? args[1] ?? null;
+      }
+      if (name === "keys") {
+        need(0);
+        return new PyList([...target.map.values()].map(([k]) => k));
+      }
+      if (name === "values") {
+        need(0);
+        return new PyList([...target.map.values()].map(([, v]) => v));
+      }
+      if (name === "items") {
+        need(0);
+        return new PyList([...target.map.values()].map(([k, v]) => new PyTuple([k, v])));
+      }
+    } else if (target instanceof PySet) {
+      if (name === "add") {
+        need(1);
+        const k = keyAt(args[0], p);
+        if (!target.map.has(k) && target.map.size >= LIMITS.collection)
+          throw rt(`O conjunto ficou grande demais (m\xE1ximo de ${LIMITS.collection} itens).`, p);
+        target.map.set(k, args[0]);
+        return null;
+      }
+      if (name === "remove") {
+        need(1);
+        if (!target.map.delete(keyAt(args[0], p)))
+          throw rt(`${repr(args[0])} n\xE3o est\xE1 no conjunto (use discard() para n\xE3o dar erro).`, p);
+        return null;
+      }
+      if (name === "discard") {
+        need(1);
+        target.map.delete(keyAt(args[0], p));
+        return null;
+      }
+    }
+    throw rt(`O tipo ${typeName(target)} n\xE3o tem o m\xE9todo ${name}().`, p);
+  }
+  function* evalList(items) {
+    const out2 = [];
+    for (const it of items) out2.push(yield* evalExpr(it));
+    return out2;
+  }
+  function* evalExpr(e) {
+    switch (e.type) {
+      case "Const":
+        return e.isFloat ? new PyFloat(e.value) : e.value;
+      case "Name":
+        return lookup(e.name, e);
+      case "BinOp": {
+        const l = yield* evalExpr(e.left);
+        const r = yield* evalExpr(e.right);
+        pending += costs.op;
+        return binop(e.op, l, r, e);
+      }
+      case "Unary": {
+        const v = yield* evalExpr(e.operand);
+        pending += costs.op;
+        if (e.op === "not") return !truthy(v);
+        const n = asNum(v);
+        if (n === null) throw rt(`O operador '${e.op}' n\xE3o funciona com ${typeName(v)}.`, e);
+        const r = e.op === "-" ? -n : n;
+        return v instanceof PyFloat ? new PyFloat(r) : r;
+      }
+      case "BoolOp": {
+        const l = yield* evalExpr(e.left);
+        pending += costs.op;
+        if (e.op === "and" ? !truthy(l) : truthy(l)) return l;
+        return yield* evalExpr(e.right);
+      }
+      case "Compare": {
+        let l = yield* evalExpr(e.left);
+        for (let i = 0; i < e.ops.length; i++) {
+          const r = yield* evalExpr(e.rights[i]);
+          pending += costs.op;
+          if (!cmp(e.ops[i], l, r, e)) return false;
+          l = r;
+        }
+        return true;
+      }
+      case "List":
+        pending += costs.collectionOp;
+        return limitList(new PyList(yield* evalList(e.items)), e);
+      case "Tuple":
+        pending += costs.collectionOp;
+        return new PyTuple(yield* evalList(e.items));
+      case "Set": {
+        pending += costs.collectionOp;
+        const s = new PySet();
+        for (const v of yield* evalList(e.items)) s.map.set(keyAt(v, e), v);
+        return s;
+      }
+      case "Dict": {
+        pending += costs.collectionOp;
+        const d = new PyDict();
+        for (let i = 0; i < e.keys.length; i++) {
+          const k = yield* evalExpr(e.keys[i]);
+          d.map.set(keyAt(k, e), [k, yield* evalExpr(e.values[i])]);
+        }
+        return d;
+      }
+      case "Index": {
+        const t2 = yield* evalExpr(e.target);
+        const i = yield* evalExpr(e.index);
+        pending += costs.collectionOp;
+        return index(t2, i, e);
+      }
+      case "Attr": {
+        if (e.target.type === "Name") {
+          const v = host.attr(e.target.name, e.name);
+          if (v !== void 0) return v;
+        }
+        throw rt(`'${e.name}' n\xE3o existe aqui.`, e);
+      }
+      case "Method": {
+        const t2 = yield* evalExpr(e.target);
+        const args = yield* evalList(e.args);
+        return method(t2, e.name, args, e);
+      }
+      case "Call":
+        return yield* evalCall(e);
+    }
+  }
+  function* evalCall(e) {
+    const name = e.func.type === "Name" ? e.func.name : null;
+    if (name && PURE_BUILTINS.includes(name))
+      return pure(name, yield* evalList(e.args), e);
+    if (name && host.isCallable(name)) {
+      const args2 = yield* evalList(e.args);
+      try {
+        const r = host.call(name, args2);
+        pending += r.ticks;
+        return r.value;
+      } catch (err) {
+        throw err instanceof HostError ? rt(err.message, e) : err;
+      }
+    }
+    const fn = yield* evalExpr(e.func);
+    if (!(fn instanceof PyFunc)) throw rt(`${repr(fn)} n\xE3o \xE9 uma fun\xE7\xE3o e n\xE3o pode ser chamado.`, e);
+    const args = yield* evalList(e.args);
+    if (args.length !== fn.params.length)
+      throw rt(`${fn.name}() espera ${fn.params.length} argumento(s), mas recebeu ${args.length}.`, e);
+    if (frames.some((f) => f.fn === fn))
+      throw rt(`${fn.name}() chamou a si mesma: a recurs\xE3o ainda n\xE3o est\xE1 dispon\xEDvel nesta vers\xE3o.`, e);
+    if (frames.length > LIMITS.callDepth)
+      throw rt(`Chamadas de fun\xE7\xE3o aninhadas demais (m\xE1ximo de ${LIMITS.callDepth}).`, e);
+    pending += costs.call;
+    stats.userCalls++;
+    const vars = /* @__PURE__ */ new Map();
+    fn.params.forEach((p, i) => vars.set(p, args[i]));
+    frames.push({ fn, vars, line: e.line });
+    try {
+      const sig = yield* execBlock(fn.body);
+      return sig && typeof sig === "object" ? sig.ret : null;
+    } finally {
+      frames.pop();
+    }
+  }
+  function pure(name, args, p) {
+    pending += name === "print" ? costs.print : costs.collectionOp;
+    const need = (min, max = min) => {
+      if (args.length < min || args.length > max)
+        throw rt(
+          `${name}() espera ${min === max ? min : `${min} a ${max}`} argumento(s), recebeu ${args.length}.`,
+          p
+        );
+    };
+    return wrap(() => {
+      if (name === "print") {
+        host.print(args.map(str).join(" ").slice(0, 200));
+        return null;
+      }
+      if (name === "len") {
+        need(1);
+        return length(args[0]);
+      }
+      if (name === "set") {
+        need(0, 1);
+        const s = new PySet();
+        if (args.length)
+          for (const v of iterate(args[0])) {
+            if (s.map.size >= LIMITS.collection) throw rt("O conjunto ficou grande demais.", p);
+            s.map.set(keyOf(v), v);
+          }
+        return s;
+      }
+      need(1, 3);
+      const ints = args.map((a) => {
+        if (typeof a !== "number") throw rt(`range() s\xF3 aceita n\xFAmeros inteiros, n\xE3o ${typeName(a)}.`, p);
+        return a;
+      });
+      const step = ints[2] ?? 1;
+      if (step === 0) throw rt("O passo do range() n\xE3o pode ser zero.", p);
+      return ints.length === 1 ? new PyRange(0, ints[0], 1) : new PyRange(ints[0], ints[1], step);
+    }, p);
+  }
+  function* execBlock(stmts) {
+    for (const s of stmts) {
+      const sig = yield* execStmt(s);
+      if (sig) return sig;
+    }
+    return void 0;
+  }
+  function* execStmt(s) {
+    top().line = s.line;
+    switch (s.type) {
+      case "Expr":
+        yield* evalExpr(s.expr);
+        yield { line: s.line, column: s.column, ticks: take() };
+        return void 0;
+      case "Assign": {
+        const v = yield* evalExpr(s.value);
+        pending += costs.assign;
+        for (const t2 of s.targets) yield* assign(t2, v);
+        yield { line: s.line, column: s.column, ticks: take() };
+        return void 0;
+      }
+      case "AugAssign": {
+        if (s.target.type === "Tuple")
+          throw rt("N\xE3o \xE9 poss\xEDvel usar += com v\xE1rias vari\xE1veis ao mesmo tempo.", s);
+        const cur = s.target.type === "Name" ? lookup(s.target.name, s) : index(yield* evalExpr(s.target.target), yield* evalExpr(s.target.index), s);
+        const r = yield* evalExpr(s.value);
+        pending += costs.op + costs.assign;
+        if (cur instanceof PyList && s.op === "+" && r instanceof PyList) {
+          if (cur.items.length + r.items.length > LIMITS.collection)
+            throw rt("A lista ficou grande demais.", s);
+          cur.items.push(...r.items);
+        } else yield* assign(s.target, binop(s.op, cur, r, s));
+        yield { line: s.line, column: s.column, ticks: take() };
+        return void 0;
+      }
+      case "If": {
+        const yes = truthy(yield* evalExpr(s.test));
+        pending += costs.condition;
+        yield { line: s.line, column: s.column, ticks: take() };
+        return yield* execBlock(yes ? s.body : s.orelse);
+      }
+      case "While":
+        for (; ; ) {
+          const yes = truthy(yield* evalExpr(s.test));
+          pending += costs.condition;
+          yield { line: s.line, column: s.column, ticks: take() };
+          if (!yes) return void 0;
+          const sig = yield* execBlock(s.body);
+          if (sig === "break") return void 0;
+          if (sig && sig !== "continue") return sig;
+        }
+      case "For": {
+        const it = yield* evalExpr(s.iter);
+        const gen2 = iterate(it);
+        for (; ; ) {
+          const next = wrap(() => gen2.next(), s);
+          pending += costs.iteration;
+          if (next.done) {
+            yield { line: s.line, column: s.column, ticks: take() };
+            return void 0;
+          }
+          yield* assign(s.target, next.value);
+          yield { line: s.line, column: s.column, ticks: take() };
+          const sig = yield* execBlock(s.body);
+          if (sig === "break") return void 0;
+          if (sig && sig !== "continue") return sig;
+        }
+      }
+      case "Def":
+        setVar(s.name, new PyFunc(s.name, s.params, s.body), s);
+        pending += costs.statement;
+        yield { line: s.line, column: s.column, ticks: take() };
+        return void 0;
+      case "Return": {
+        const v = s.value ? yield* evalExpr(s.value) : null;
+        pending += costs.return;
+        yield { line: s.line, column: s.column, ticks: take() };
+        return { ret: v };
+      }
+      default:
+        pending += costs.statement;
+        yield { line: s.line, column: s.column, ticks: take() };
+        return s.type === "Break" ? "break" : s.type === "Continue" ? "continue" : void 0;
+    }
+  }
+  function* assign(t2, v) {
+    if (t2.type === "Name") return setVar(t2.name, v, t2);
+    if (t2.type === "Tuple") {
+      if (!(v instanceof PyTuple || v instanceof PyList))
+        throw rt(`N\xE3o \xE9 poss\xEDvel desempacotar ${typeName(v)} em ${t2.items.length} vari\xE1veis.`, t2);
+      if (v.items.length !== t2.items.length)
+        throw rt(`Esperava ${t2.items.length} valores para desempacotar, mas recebeu ${v.items.length}.`, t2);
+      for (let i = 0; i < t2.items.length; i++) yield* assign(t2.items[i], v.items[i]);
+      return;
+    }
+    const container = yield* evalExpr(t2.target);
+    const idx = yield* evalExpr(t2.index);
+    pending += costs.collectionOp;
+    if (container instanceof PyDict) {
+      const k = keyAt(idx, t2);
+      if (!container.map.has(k) && container.map.size >= LIMITS.collection)
+        throw rt(`O dicion\xE1rio ficou grande demais (m\xE1ximo de ${LIMITS.collection} itens).`, t2);
+      container.map.set(k, [idx, v]);
+    } else if (container instanceof PyList) {
+      if (typeof idx !== "number")
+        throw rt(`O \xEDndice precisa ser um n\xFAmero inteiro, n\xE3o ${typeName(idx)}.`, t2);
+      const i = idx < 0 ? container.items.length + idx : idx;
+      if (i < 0 || i >= container.items.length)
+        throw rt(`\xCDndice ${idx} fora da lista (tamanho ${container.items.length}).`, t2);
+      container.items[i] = v;
+    } else throw rt(`${typeName(container)} n\xE3o permite alterar itens (tuplas e textos s\xE3o imut\xE1veis).`, t2);
+  }
+  const gen = execBlock(program);
+  return {
+    next() {
+      const r = gen.next();
+      return r.done ? { done: true, value: void 0 } : r;
+    },
+    stats,
+    inspect() {
+      return frames.map((f, i) => ({
+        name: i === 0 ? "GLOBAL" : `LOCAL: ${f.fn?.name}`,
+        vars: [...f.vars].slice(0, 40).map(([k, v]) => [k, repr(v, { n: 80 })])
+      }));
+    },
+    storedPositions() {
+      const found = /* @__PURE__ */ new Set();
+      const isPos = (v) => v instanceof PyTuple && v.items.length === 2 && v.items.every((x) => typeof x === "number");
+      const scan = (v) => {
+        const items = v instanceof PyList ? v.items : v instanceof PySet ? [...v.map.values()] : v instanceof PyDict ? [...v.map.values()].map(([k]) => k) : [];
+        for (const it of items) if (isPos(it)) found.add(repr(it));
+      };
+      for (const f of frames) for (const v of f.vars.values()) scan(v);
+      return found;
+    }
+  };
+}
+
+// packages/scripting/src/validate.ts
+var FEATURE_NAMES = {
+  while: "A estrutura while",
+  if: "A estrutura if",
+  else: "As estruturas else e elif",
+  for: "A estrutura for",
+  flow: "Os comandos break e continue",
+  def: "A defini\xE7\xE3o de fun\xE7\xF5es (def)",
+  params: "Os par\xE2metros de fun\xE7\xF5es",
+  return: "O comando return",
+  variables: "As vari\xE1veis",
+  math: "Os operadores matem\xE1ticos",
+  compare: "Os operadores de compara\xE7\xE3o",
+  bool: "Os operadores booleanos (and, or, not)",
+  list: "As listas",
+  tuple: "As tuplas",
+  dict: "Os dicion\xE1rios",
+  set: "Os conjuntos"
+};
+var METHODS_TABLE = {
+  append: "list",
+  pop: "list",
+  get: "dict",
+  keys: "dict",
+  values: "dict",
+  items: "dict",
+  add: "set",
+  remove: "set",
+  discard: "set"
+};
+var METHODS = new Map(Object.entries(METHODS_TABLE));
+function validate(program, caps) {
+  const out2 = [];
+  const seen = /* @__PURE__ */ new Set();
+  const known = /* @__PURE__ */ new Set([...caps.knownFunctions, ...PURE_BUILTINS]);
+  const unlockedFns = new Set(caps.unlockedFunctions);
+  const syntax = new Set(caps.unlockedSyntax);
+  const consts = new Set(caps.constants);
+  const push = (kind, message, p) => {
+    if (out2.length >= 20) return;
+    const key2 = `${kind}|${message}`;
+    if (kind === "locked" && seen.has(key2)) return;
+    seen.add(key2);
+    out2.push({ kind, message, line: p.line, column: p.column });
+  };
+  const feature = (f, p) => {
+    if (!syntax.has(f))
+      push(
+        "locked",
+        `${FEATURE_NAMES[f]} ainda n\xE3o est\xE1 desbloqueado. Consulte a \xC1rvore do Conhecimento.`,
+        p
+      );
+  };
+  const defined = /* @__PURE__ */ new Set();
+  const defs2 = /* @__PURE__ */ new Map();
+  const addTarget = (t2) => {
+    if (t2.type === "Name") defined.add(t2.name);
+    else if (t2.type === "Tuple") t2.items.forEach(addTarget);
+  };
+  const collect = (stmts) => {
+    for (const s of stmts) {
+      if (s.type === "Assign") s.targets.forEach(addTarget);
+      else if (s.type === "AugAssign") addTarget(s.target);
+      else if (s.type === "For") {
+        addTarget(s.target);
+        collect(s.body);
+      } else if (s.type === "Def") {
+        defined.add(s.name);
+        s.params.forEach((p) => defined.add(p));
+        defs2.set(s.name, s.params.length);
+        collect(s.body);
+      } else if (s.type === "If") {
+        collect(s.body);
+        collect(s.orelse);
+      } else if (s.type === "While") collect(s.body);
+    }
+  };
+  collect(program);
+  const reserved = (name, p) => {
+    if (KEYWORDS.has(name) || known.has(name))
+      push(
+        "syntax",
+        `O nome '${name}' \xE9 reservado pelo jogo/Python e n\xE3o pode ser usado como vari\xE1vel ou fun\xE7\xE3o.`,
+        p
+      );
+  };
+  const unknownName = (name, p, call) => push(
+    "unknown-name",
+    `${call ? "A fun\xE7\xE3o" : "O nome"} '${name}' n\xE3o existe no jogo.${suggest(name, [...known, ...defined], call ? "()" : "")}`,
+    p
+  );
+  function checkTarget(t2, loopVar = false) {
+    if (t2.type === "Name") {
+      reserved(t2.name, t2);
+      if (!loopVar) feature("variables", t2);
+    } else if (t2.type === "Tuple") {
+      feature("tuple", t2);
+      t2.items.forEach((i) => checkTarget(i, loopVar));
+    } else {
+      feature("variables", t2);
+      expr(t2.target);
+      expr(t2.index);
+    }
+  }
+  function expr(e) {
+    switch (e.type) {
+      case "Const":
+        return;
+      case "Name":
+        if (known.has(e.name)) {
+          if (!consts.has(e.name))
+            push(
+              "syntax",
+              `'${e.name}' \xE9 uma fun\xE7\xE3o: para execut\xE1-la escreva ${e.name}() com par\xEAnteses.`,
+              e
+            );
+          else if (!unlockedFns.has(e.name))
+            push("locked", `${e.name} ainda n\xE3o foi adquirido. Consulte a \xC1rvore do Conhecimento.`, e);
+        } else if (!defined.has(e.name)) unknownName(e.name, e, false);
+        return;
+      case "BinOp":
+        feature("math", e);
+        expr(e.left);
+        expr(e.right);
+        return;
+      case "Unary":
+        feature(e.op === "not" ? "bool" : "math", e);
+        expr(e.operand);
+        return;
+      case "BoolOp":
+        feature("bool", e);
+        expr(e.left);
+        expr(e.right);
+        return;
+      case "Compare":
+        feature("compare", e);
+        expr(e.left);
+        e.rights.forEach(expr);
+        return;
+      case "Call": {
+        if (e.func.type === "Name") {
+          const n = e.func.name;
+          if (known.has(n)) {
+            if (consts.has(n)) push("syntax", `'${n}' \xE9 um valor, n\xE3o uma fun\xE7\xE3o: n\xE3o use par\xEAnteses.`, e);
+            else if (!unlockedFns.has(n))
+              push(
+                "locked",
+                `A fun\xE7\xE3o ${n}() ainda n\xE3o foi adquirida. Consulte a \xC1rvore do Conhecimento.`,
+                e
+              );
+          } else if (defined.has(n)) {
+            const arity = defs2.get(n);
+            if (arity !== void 0 && arity !== e.args.length)
+              push("runtime", `${n}() espera ${arity} argumento(s), mas recebeu ${e.args.length}.`, e);
+          } else unknownName(n, e, true);
+        } else expr(e.func);
+        e.args.forEach(expr);
+        return;
+      }
+      case "Method": {
+        const f = METHODS.get(e.name);
+        if (!f)
+          push(
+            "unknown-name",
+            `O m\xE9todo .${e.name}() n\xE3o existe. Dispon\xEDveis: ${[...METHODS.keys()].join(", ")}.`,
+            e
+          );
+        else feature(f, e);
+        expr(e.target);
+        e.args.forEach(expr);
+        return;
+      }
+      case "Attr": {
+        const ns = e.target.type === "Name" && Object.hasOwn(caps.namespaces, e.target.name) ? caps.namespaces[e.target.name] : void 0;
+        if (!ns || e.target.type !== "Name") {
+          push(
+            "unsupported",
+            "Acessar atributos com ponto s\xF3 funciona com Resource (ex.: Resource.Gelatin) e com m\xE9todos (lista.append(x)).",
+            e
+          );
+          return;
+        }
+        expr(e.target);
+        if (!ns.includes(e.name))
+          push("unknown-name", `${e.target.name}.${e.name} n\xE3o existe. Op\xE7\xF5es: ${ns.join(", ")}.`, e);
+        return;
+      }
+      case "Index":
+        expr(e.target);
+        expr(e.index);
+        return;
+      case "List":
+        feature("list", e);
+        e.items.forEach(expr);
+        return;
+      case "Tuple":
+        feature("tuple", e);
+        e.items.forEach(expr);
+        return;
+      case "Set":
+        feature("set", e);
+        e.items.forEach(expr);
+        return;
+      case "Dict":
+        feature("dict", e);
+        e.keys.forEach(expr);
+        e.values.forEach(expr);
+        return;
+    }
+  }
+  function walk(stmts, ctx) {
+    for (const s of stmts) {
+      switch (s.type) {
+        case "Expr":
+          expr(s.expr);
+          break;
+        case "Assign":
+          s.targets.forEach((t2) => checkTarget(t2));
+          expr(s.value);
+          break;
+        case "AugAssign":
+          feature("math", s);
+          checkTarget(s.target);
+          expr(s.value);
+          break;
+        case "If":
+          feature("if", s);
+          if (s.hasElse) feature("else", s);
+          expr(s.test);
+          walk(s.body, ctx);
+          walk(s.orelse, ctx);
+          break;
+        case "While":
+          feature("while", s);
+          expr(s.test);
+          walk(s.body, { ...ctx, loop: true });
+          break;
+        case "For":
+          feature("for", s);
+          checkTarget(s.target, true);
+          expr(s.iter);
+          walk(s.body, { ...ctx, loop: true });
+          break;
+        case "Def":
+          feature("def", s);
+          if (s.params.length) feature("params", s);
+          reserved(s.name, s);
+          s.params.forEach((p) => reserved(p, s));
+          if (new Set(s.params).size !== s.params.length)
+            push("syntax", "H\xE1 par\xE2metros com o mesmo nome.", s);
+          if (ctx.fn)
+            push(
+              "unsupported",
+              "Definir uma fun\xE7\xE3o dentro de outra fun\xE7\xE3o \xE9 v\xE1lido em Python, mas ainda n\xE3o est\xE1 dispon\xEDvel nesta vers\xE3o.",
+              s
+            );
+          walk(s.body, { loop: false, fn: s.name });
+          break;
+        case "Return":
+          feature("return", s);
+          if (!ctx.fn) push("syntax", "O comando return s\xF3 pode ser usado dentro de uma fun\xE7\xE3o (def).", s);
+          if (s.value) expr(s.value);
+          break;
+        case "Break":
+        case "Continue":
+          feature("flow", s);
+          if (!ctx.loop)
+            push(
+              "syntax",
+              `O comando ${s.type === "Break" ? "break" : "continue"} s\xF3 pode ser usado dentro de um while ou for.`,
+              s
+            );
+          break;
+        case "Pass":
+          break;
+      }
+    }
+  }
+  walk(program, { loop: false, fn: null });
+  return out2;
+}
+
+// packages/scripting/src/index.ts
+function compile(source, caps) {
+  try {
+    const program = parse(source);
+    const diagnostics = validate(program, caps);
+    return diagnostics.length ? { ok: false, diagnostics } : { ok: true, program };
+  } catch (e) {
+    if (e instanceof ScriptError) return { ok: false, diagnostics: [e.diagnostic] };
+    throw e;
+  }
+}
+
+// apps/game/src/runtime/hostApi.ts
+var DIRS = ["North", "East", "South", "West"];
+var CALLABLE = /* @__PURE__ */ new Map([
+  ["attack", [0, 0]],
+  ["collect", [0, 0]],
+  ["move", [1, 1]],
+  ["can_move", [1, 1]],
+  ["get_position", [0, 0]],
+  ["get_pos_x", [0, 0]],
+  ["get_pos_y", [0, 0]],
+  ["get_width", [0, 0]],
+  ["get_height", [0, 0]],
+  ["enemy_nearby", [0, 0]],
+  ["get_enemy_type", [0, 0]],
+  ["can_attack", [0, 0]],
+  ["can_collect", [0, 0]],
+  ["get_enemy_health", [0, 0]],
+  ["get_health", [0, 0]],
+  ["get_max_health", [0, 0]],
+  ["get_gold", [0, 0]],
+  ["get_resource", [1, 1]],
+  ["get_level", [0, 0]],
+  ["get_experience", [0, 0]],
+  ["get_tick", [0, 0]],
+  ["wait", [1, 1]],
+  ["prepare_circle", [0, 0]],
+  ["summon", [1, 1]],
+  ["can_summon", [1, 1]],
+  ["clear_tile", [0, 0]],
+  ["get_tile_type", [0, 0]],
+  ["get_enemy_state", [0, 0]],
+  ["measure", [0, 1]],
+  ["swap", [1, 1]],
+  ["get_synergy", [0, 0]],
+  ["is_fused", [0, 0]],
+  ["get_fusion_size", [0, 0]],
+  ["get_cost", [1, 1]],
+  ["set_energy_mode", [1, 1]],
+  ["set_energy_reserve", [1, 1]],
+  ["is_energy_active", [0, 0]],
+  ["get_capacity", [1, 1]],
+  ["use_holy_water", [0, 0]],
+  ["get_blessing", [0, 0]],
+  ["is_unlocked", [1, 1]],
+  ["can_unlock", [1, 1]],
+  ["get_unlock_cost", [1, 1]],
+  ["unlock", [1, 1]],
+  ["craft_catalyst", [1, 1]],
+  ["use_catalyst", [0, 0]],
+  ["is_corrupted", [0, 0]],
+  ["get_corruption", [0, 0]]
+]);
+var costsFromConfig = () => ({
+  condition: CONFIG.costs.condition,
+  iteration: CONFIG.costs.iteration,
+  assign: CONFIG.costs.assign,
+  op: CONFIG.costs.op,
+  call: CONFIG.costs.call,
+  return: CONFIG.costs.return,
+  statement: CONFIG.costs.statement,
+  collectionOp: CONFIG.costs.collectionOp,
+  print: CONFIG.costs.print
+});
+var key = (x, y) => `${x},${y}`;
+function createHost(world, stats, print) {
+  const s = world.state;
+  const sense = (value) => {
+    stats.senses++;
+    return { value, ticks: CONFIG.costs.sense };
+  };
+  const resArg = (name, r) => {
+    const id = r instanceof PyEnum && r.type === "Resource" ? RESOURCE_IDS.find((k) => RESOURCE_ENUM[k] === r.name) : void 0;
+    if (!id) throw new HostError(`${name}() espera um recurso, como Resource.Coins ou Resource.Gelatin.`);
+    return id;
+  };
+  const techArg = (name, v) => {
+    const id = v instanceof PyEnum && v.type === "Technology" ? techFromConstant(v.name) : void 0;
+    if (!id) throw new HostError(`${name}() espera um conhecimento, como Technology.Skeleton.`);
+    return id;
+  };
+  const enemyArg = (name, v) => {
+    if (typeof v === "string" && isEnemyId(v)) return v;
+    throw new HostError(`${name}() espera uma criatura, como Enemy.Skeleton.`);
+  };
+  const act = (r) => {
+    if (!r.ok) stats.idleTicks += r.ticks;
+    return { value: r.ok, ticks: r.ticks };
+  };
+  const dirArg = (name, v) => {
+    if (v instanceof PyEnum && v.type === "Direction" && DIRS.includes(v.name))
+      return v.name;
+    throw new HostError(`${name}() espera uma dire\xE7\xE3o: North, South, East ou West.`);
+  };
+  const visit = () => {
+    const k = key(s.x, s.y);
+    if (!stats.visited.includes(k)) stats.visited.push(k);
+    stats.arena = Math.max(stats.arena, s.w);
+  };
+  return {
+    costs: costsFromConfig(),
+    isCallable: (n) => CALLABLE.has(n),
+    constant: (n) => DIRS.includes(n) ? new PyEnum("Direction", n) : void 0,
+    attr: (ns, n) => Object.hasOwn(NAMESPACES, ns) && NAMESPACES[ns].includes(n) ? ns === "Enemy" ? n : new PyEnum(ns, n) : void 0,
+    print,
+    call(name, args) {
+      const arity = CALLABLE.get(name);
+      if (!arity) throw new HostError(`A fun\xE7\xE3o ${name}() n\xE3o existe no jogo.`);
+      if (args.length < arity[0] || args.length > arity[1]) {
+        const n = arity[0];
+        throw new HostError(
+          `${name}() ${n === 0 ? "n\xE3o recebe argumentos" : `espera ${n} argumento${n > 1 ? "s" : ""}`}, mas recebeu ${args.length}.`
+        );
+      }
+      switch (name) {
+        case "attack": {
+          const wasAlive = world.cell.alive;
+          const r = world.attack();
+          if (r.ok) {
+            stats.validAttacks++;
+            if (wasAlive && !world.cell.alive) {
+              stats.kills++;
+              stats.killedAt.push(key(s.x, s.y));
+            }
+          } else {
+            stats.invalidAttacks++;
+            stats.idleTicks += r.ticks;
+          }
+          return { value: null, ticks: r.ticks };
+        }
+        case "collect": {
+          const r = world.collect();
+          if (r.ok) stats.validCollects++;
+          else {
+            stats.invalidCollects++;
+            stats.idleTicks += r.ticks;
+          }
+          return { value: null, ticks: r.ticks };
+        }
+        case "move": {
+          const r = world.move(dirArg(name, args[0]));
+          if (r.ok) {
+            stats.moves++;
+            visit();
+          }
+          return { value: null, ticks: r.ticks };
+        }
+        case "wait": {
+          const n = args[0];
+          if (typeof n !== "number") throw new HostError("wait() espera um n\xFAmero inteiro de ticks.");
+          if (n < 1 || n > 1e3) throw new HostError("wait() aceita de 1 a 1000 ticks por chamada.");
+          stats.idleTicks += n;
+          return { value: null, ticks: n };
+        }
+        case "prepare_circle":
+          return act(world.prepareCircle());
+        case "clear_tile":
+          return act(world.clearTile());
+        case "use_holy_water":
+          return act(world.useHolyWater());
+        case "is_unlocked":
+          return sense(s.techs.includes(techArg(name, args[0])));
+        case "can_unlock":
+          return sense(world.buyBlock(techArg(name, args[0])) === null);
+        case "get_unlock_cost":
+          return sense(techById(techArg(name, args[0])).cost.coins);
+        case "unlock": {
+          const r = world.buy(techArg(name, args[0]));
+          if (r.ok) stats.codeUnlocks++;
+          return act({ ok: r.ok, ticks: r.ok ? CONFIG.costs.unlock : CONFIG.costs.invalid });
+        }
+        case "craft_catalyst": {
+          const n = args[0];
+          if (typeof n !== "number" || !Number.isInteger(n))
+            throw new HostError("craft_catalyst() espera um n\xFAmero inteiro de fabrica\xE7\xF5es.");
+          return act(world.craftCatalyst(n));
+        }
+        case "use_catalyst":
+          return act(world.useCatalyst());
+        case "is_corrupted":
+          return sense(!!world.cell.mon?.corrupt);
+        case "get_corruption":
+          return sense(s.eco.corruption);
+        case "get_blessing":
+          return sense(new PyFloat(world.cell.bless / 1e3));
+        case "summon": {
+          const r = world.summon(enemyArg(name, args[0]));
+          if (r.ok) visit();
+          return act(r);
+        }
+        case "can_summon":
+          return sense(world.canSummon(enemyArg(name, args[0])));
+        case "get_tile_type":
+          return sense(new PyEnum("Tile", world.tileType() === "circle" ? "Circle" : "Stone"));
+        case "get_enemy_state":
+          return { value: new PyEnum("EnemyState", world.enemyState()), ticks: CONFIG.costs.enemyState };
+        case "measure": {
+          stats.senses++;
+          if (args.length) {
+            if (!world.has("measure_adjacent"))
+              throw new HostError("measure(dire\xE7\xE3o) exige o conhecimento Medi\xE7\xE3o adjacente.");
+            return { value: world.measure(dirArg(name, args[0])), ticks: CONFIG.costs.measure };
+          }
+          return { value: world.measure(), ticks: CONFIG.costs.measure };
+        }
+        case "swap":
+          return act(world.swap(dirArg(name, args[0])));
+        case "get_synergy": {
+          stats.senses++;
+          const g = world.synergy();
+          return {
+            value: g ? new PyTuple([g.type, new PyTuple([g.x, g.y])]) : null,
+            ticks: CONFIG.costs.synergy
+          };
+        }
+        case "is_fused":
+          return sense(world.isFused());
+        case "get_fusion_size":
+          return sense(world.fusionSize());
+        case "get_cost": {
+          stats.senses++;
+          const e = enemyArg(name, args[0]);
+          const d = new PyDict();
+          const cost = enemyDef(e)?.summonCost ?? {};
+          for (const k of RESOURCE_IDS) {
+            const v = cost[k];
+            if (!v) continue;
+            const key2 = new PyEnum("Resource", RESOURCE_ENUM[k]);
+            d.map.set(hashKey(key2), [key2, v]);
+          }
+          return { value: d, ticks: CONFIG.costs.getCost };
+        }
+        case "can_move":
+          return sense(world.canMove(dirArg(name, args[0])));
+        case "get_position":
+          return sense(new PyTuple([s.x, s.y]));
+        case "get_pos_x":
+          return sense(s.x);
+        case "get_pos_y":
+          return sense(s.y);
+        case "get_width":
+          return sense(s.w);
+        case "get_height":
+          return sense(s.h);
+        case "enemy_nearby":
+          return sense(world.enemyNearby());
+        case "get_enemy_type": {
+          const t2 = world.enemyType();
+          return sense(t2 ?? null);
+        }
+        case "can_attack":
+          return sense(world.canAttack());
+        case "can_collect":
+          return sense(world.canCollect());
+        case "get_enemy_health":
+          return sense(world.enemyHealth());
+        case "get_health":
+        case "get_max_health":
+          return sense(CONFIG.warrior.health);
+        case "get_gold":
+          return sense(s.coins);
+        case "get_resource":
+          return sense(s[resArg(name, args[0])]);
+        case "get_capacity": {
+          const cap = world.capacity(resArg(name, args[0]));
+          return sense(Number.isFinite(cap) ? cap : null);
+        }
+        case "is_energy_active":
+          return sense(s.eco.energyActive);
+        case "set_energy_mode": {
+          const m = args[0];
+          const mode = m instanceof PyEnum && m.type === "EnergyMode" ? { Off: "off", Auto: "auto", Reserve: "reserve" }[m.name] : void 0;
+          if (!mode) throw new HostError("set_energy_mode() espera um modo, como EnergyMode.Auto.");
+          world.setEnergyMode(mode);
+          return sense(null);
+        }
+        case "set_energy_reserve": {
+          const n = args[0];
+          if (typeof n !== "number" || !world.setEnergyReserve(n))
+            throw new HostError("set_energy_reserve() espera um inteiro maior ou igual a zero.");
+          return sense(null);
+        }
+        case "get_level":
+          return sense(s.level);
+        case "get_experience":
+          return sense(s.xp);
+        case "get_tick":
+          return sense(s.tick);
+      }
+      throw new HostError(`A fun\xE7\xE3o ${name}() n\xE3o existe no jogo.`);
+    }
+  };
+}
+var visitCurrent = (world, stats) => {
+  const k = key(world.state.x, world.state.y);
+  if (!stats.visited.includes(k)) stats.visited.push(k);
+  stats.arena = Math.max(stats.arena, world.state.w);
+};
+
+// apps/game/src/runtime/session.ts
+var LOG_LIMITS = { perSnapshot: 200, printsPerRun: 2e3 };
+var Session = class {
+  world;
+  runState = "IDLE";
+  line = null;
+  diagnostics = [];
+  stats = emptyStats();
+  rev = 0;
+  runner = null;
+  gen = null;
+  waitUntil = 0;
+  startTick = 0;
+  stepActive = false;
+  stepDone = false;
+  logs = [];
+  events = [];
+  scopes = [];
+  prints = 0;
+  steps = 0;
+  /** instruções (passos do interpretador) executadas desde a criação; usado por benchmarks */
+  get stepCount() {
+    return this.steps;
+  }
+  snaps = 0;
+  constructor(state, seed = 1) {
+    this.world = state ? new World(structuredClone(state)) : World.create(seed);
+  }
+  caps() {
+    const t2 = this.world.state.techs;
+    return {
+      knownFunctions: ALL_FUNCTIONS,
+      constants: CONSTANTS,
+      unlockedFunctions: unlockedFunctions(t2),
+      unlockedSyntax: unlockedSyntax(t2),
+      namespaces: NAMESPACES
+    };
+  }
+  fail(d) {
+    this.runState = "ERROR";
+    this.gen = null;
+    this.runner = null;
+    this.stepActive = false;
+    this.line = null;
+    this.diagnostics = [d];
+    this.log("error", `Linha ${d.line}, coluna ${d.column}: ${d.message}`);
+    this.world.emit({
+      type: "SCRIPT_ERROR",
+      tick: this.world.state.tick,
+      message: d.message,
+      line: d.line,
+      column: d.column
+    });
+  }
+  /** Compila e prepara o gerador. Retorna false e marca ERROR se o código for inválido. */
+  start(code) {
+    const r = compile(code, this.caps());
+    this.gen = null;
+    this.runner = null;
+    this.stepActive = this.stepDone = false;
+    this.scopes = [];
+    if (!r.ok) {
+      const [first, ...rest] = r.diagnostics;
+      this.fail(first);
+      this.diagnostics = r.diagnostics;
+      for (const d of rest) this.log("error", `Linha ${d.line}, coluna ${d.column}: ${d.message}`);
+      return false;
+    }
+    this.diagnostics = [];
+    this.stats = emptyStats();
+    this.prints = 0;
+    this.steps = 0;
+    this.world.stats = this.stats;
+    visitCurrent(this.world, this.stats);
+    this.startTick = this.world.state.tick;
+    this.waitUntil = this.startTick;
+    this.runner = createRunner(
+      r.program,
+      createHost(this.world, this.stats, (t2) => this.print(t2))
+    );
+    this.gen = this.runner;
+    return true;
+  }
+  print(text) {
+    this.prints++;
+    if (this.prints === LOG_LIMITS.printsPerRun + 1)
+      this.log(
+        "info",
+        `Limite de ${LOG_LIMITS.printsPerRun} prints por execu\xE7\xE3o atingido; o restante foi descartado.`
+      );
+    else if (this.prints <= LOG_LIMITS.printsPerRun) this.log("print", text);
+  }
+  /** Run: inicia do começo (IDLE/COMPLETED/ERROR) ou continua (PAUSED). */
+  runCode(code) {
+    if (this.runState === "RUNNING") return;
+    if (this.runState === "PAUSED" && this.gen) {
+      this.runState = "RUNNING";
+      this.log("info", "Execu\xE7\xE3o retomada.");
+      return;
+    }
+    if (this.start(code)) {
+      this.runState = "RUNNING";
+      this.log("info", "Executando o script\u2026");
+    }
+  }
+  pause() {
+    if (this.runState !== "RUNNING") return;
+    this.runState = "PAUSED";
+    this.stepActive = false;
+    this.refreshScopes();
+    this.log("info", "Execu\xE7\xE3o pausada.");
+  }
+  stop() {
+    if (this.runState === "IDLE") return;
+    this.gen = null;
+    this.runner = null;
+    this.stepActive = false;
+    this.runState = "IDLE";
+    this.line = null;
+    this.scopes = [];
+    this.log("info", "Execu\xE7\xE3o interrompida.");
+  }
+  /** Executa uma instrução e deixa o tempo simulado dela passar. */
+  step(code) {
+    if (this.runState === "RUNNING") return;
+    if (this.runState !== "PAUSED" || !this.gen) {
+      if (!this.start(code)) return;
+      this.log("info", "Modo passo a passo.");
+    }
+    this.runState = "PAUSED";
+    this.stepActive = true;
+    this.stepDone = false;
+  }
+  buy(id) {
+    const r = this.world.buy(id);
+    const name = techById(id)?.name ?? id;
+    if (r.ok) this.log("success", `Conhecimento adquirido: ${name}.`);
+    else
+      this.log(
+        "error",
+        {
+          poor: `Moedas insuficientes para ${name}.`,
+          jelly: `Gelatina insuficiente para ${name}.`,
+          level: `${name} exige um n\xEDvel maior.`,
+          locked: `${name} exige outro conhecimento antes.`,
+          materials: `Faltam materiais (ossos, cristais ou n\xFAcleos) para ${name}.`,
+          owned: `${name} j\xE1 foi adquirido.`,
+          unknown: "Conhecimento desconhecido."
+        }[r.reason]
+      );
+    return r;
+  }
+  upgrade(id) {
+    const r = this.world.upgrade(id);
+    const name = upgradeDef(id)?.name ?? id;
+    if (r.ok) this.log("success", `Melhoria ${name}: n\xEDvel ${r.level}.`);
+    else
+      this.log(
+        "error",
+        {
+          unknown: "Melhoria desconhecida.",
+          locked: `${name} exige outro conhecimento antes.`,
+          max: `${name} j\xE1 est\xE1 no n\xEDvel m\xE1ximo.`,
+          poor: `Faltam recursos para ${name}.`
+        }[r.reason ?? "unknown"] ?? "Melhoria indispon\xEDvel."
+      );
+    return r;
+  }
+  /** Configuração pela interface (a mesma do código): só vale com Controle de energia adquirido. */
+  setEnergy(mode, reserve) {
+    if (!this.world.has("energy_control")) return;
+    if (mode) this.world.setEnergyMode(mode);
+    if (reserve !== void 0) this.world.setEnergyReserve(reserve);
+  }
+  refreshScopes() {
+    this.scopes = this.runner ? this.runner.inspect() : [];
+    if (this.runner)
+      this.stats.storedPositions = Math.max(this.stats.storedPositions, this.runner.storedPositions().size);
+  }
+  /** Avança até `budget` ticks de tempo simulado. Só avança enquanto há execução ativa. */
+  advance(budget) {
+    const w = this.world;
+    for (let n = 0; n < budget; n++) {
+      const active = this.runState === "RUNNING" || this.runState === "PAUSED" && this.stepActive;
+      if (!active || !this.gen) break;
+      if (w.state.tick >= this.waitUntil) {
+        if (this.stepActive && this.stepDone) {
+          this.stepActive = false;
+          this.refreshScopes();
+          break;
+        }
+        let r;
+        try {
+          r = this.gen.next();
+        } catch (e) {
+          if (!(e instanceof ScriptError)) throw e;
+          this.refreshScopes();
+          this.finishStats();
+          this.fail(e.diagnostic);
+          break;
+        }
+        if (r.done) {
+          this.finishStats();
+          this.refreshScopes();
+          this.gen = null;
+          this.runner = null;
+          this.stepActive = false;
+          this.runState = "COMPLETED";
+          this.line = null;
+          this.log("success", "Script conclu\xEDdo.");
+          break;
+        }
+        this.line = r.value.line;
+        this.waitUntil = w.state.tick + r.value.ticks;
+        if (this.stepActive) this.stepDone = true;
+        if (++this.steps % 16 === 0) this.refreshScopes();
+        this.stats.userCalls = this.runner?.stats.userCalls ?? this.stats.userCalls;
+        this.stats.ticks = w.state.tick - this.startTick;
+        w.checkObjectives(this.stats);
+      }
+      w.tick();
+    }
+    this.stats.ticks = w.state.tick - this.startTick;
+    this.collectEvents();
+  }
+  finishStats() {
+    if (this.runner) {
+      this.stats.userCalls = this.runner.stats.userCalls;
+      this.stats.storedPositions = Math.max(this.stats.storedPositions, this.runner.storedPositions().size);
+    }
+    this.world.checkObjectives(this.stats);
+  }
+  /** Entrega (e limpa) o que mudou desde o último snapshot. */
+  snapshot() {
+    this.collectEvents();
+    if (this.runState !== "RUNNING" && this.runner && this.snaps % 4 === 0) this.refreshScopes();
+    else if (this.runState === "RUNNING" && this.snaps % 6 === 0) this.refreshScopes();
+    this.snaps++;
+    const logs = this.logs.length > LOG_LIMITS.perSnapshot ? this.logs.slice(-LOG_LIMITS.perSnapshot) : this.logs;
+    const snap = {
+      runState: this.runState,
+      line: this.line,
+      world: this.world.state,
+      events: this.events,
+      logs,
+      diagnostics: this.diagnostics,
+      scopes: this.scopes,
+      stats: this.stats,
+      rev: ++this.rev
+    };
+    this.events = [];
+    this.logs = [];
+    return snap;
+  }
+  log(kind, text) {
+    this.logs.push({ kind, text });
+  }
+  collectEvents() {
+    for (const e of this.world.drainEvents()) {
+      this.events.push(e);
+      const text = describe(e);
+      if (text)
+        this.log(
+          e.type === "SCRIPT_ERROR" ? "error" : e.type === "OBJECTIVE_COMPLETED" ? "success" : "event",
+          text
+        );
+    }
+  }
+};
+var at = (x, y) => `(${x}, ${y})`;
+var extraText = (x) => Object.entries(x ?? {}).filter(([, v]) => v).map(([k, v]) => `, ${v} ${RESOURCE_NAMES[k]?.toLowerCase() ?? k}`).join("");
+function describe(e) {
+  switch (e.type) {
+    case "ENTITY_ATTACKED":
+      return `Guerreiro atacou em ${at(e.x, e.y)}: ${e.damage} de dano.`;
+    case "ATTACK_FAILED":
+      return `attack() falhou em ${at(e.x, e.y)}: n\xE3o h\xE1 nada atac\xE1vel aqui agora.`;
+    case "ENEMY_DEFEATED":
+      return `Slime derrotado em ${at(e.x, e.y)}!`;
+    case "LOOT_DROPPED":
+      return `Recompensa no ch\xE3o de ${at(e.x, e.y)}: ${e.coins} moeda(s), ${e.jelly} gelatina(s)${extraText(e.extra)}. Use collect().`;
+    case "RESOURCE_COLLECTED":
+      return `Coletou ${e.coins} moeda(s)${e.jelly ? ` e ${e.jelly} gelatina(s)` : ""}${extraText(e.extra)}.`;
+    case "MOVED":
+      return null;
+    case "CIRCLE_PREPARED":
+      return `C\xEDrculo m\xE1gico preparado em ${at(e.x, e.y)}.`;
+    case "SUMMON_STARTED":
+      return `Invocando ${enemyDef(e.enemy)?.name ?? e.enemy} em ${at(e.x, e.y)}\u2026`;
+    case "MATERIALIZED":
+      return e.ok ? `${enemyDef(e.enemy)?.name} materializou em ${at(e.x, e.y)}.` : `A invoca\xE7\xE3o em ${at(e.x, e.y)} falhou: criatura defeituosa. Limpe a c\xE9lula e invoque de novo.`;
+    case "TILE_CLEARED":
+      return e.toSlime ? `C\xE9lula ${at(e.x, e.y)} devolvida aos slimes (eles renascem em breve).` : `C\xE9lula ${at(e.x, e.y)} limpa: pronta para invoca\xE7\xF5es.`;
+    case "MONSTER_DEFEATED":
+      return `${enemyDef(e.enemy)?.name} derrotado em ${at(e.x, e.y)}${e.bonus === "energy" ? " \u2014 b\xF4nus de energia \xD74!" : e.bonus === "resonance" ? " \u2014 resson\xE2ncia \xD73!" : ""}.`;
+    case "SWAPPED":
+      return `Guardi\xF5es trocados: ${at(e.a.x, e.a.y)} \u21C4 ${at(e.b.x, e.b.y)}.`;
+    case "FUSION_FORMED":
+      return `Fus\xE3o formada: Golem Colossal ${e.size}\xD7${e.size} a partir de ${at(e.ax, e.ay)}.`;
+    case "FUSION_DEFEATED":
+      return `Golem Colossal ${e.size}\xD7${e.size} derrotado! ${e.cores} n\xFAcleos em ${at(e.ax, e.ay)}.`;
+    case "CHAIN_REACTION":
+      return `Rea\xE7\xE3o em cadeia! ${e.guardians} guardi\xF5es ordenados renderam ${e.runes} runas.`;
+    case "ARENA_EXPANDED":
+      return `A arena agora \xE9 ${e.w}\xD7${e.h}.`;
+    case "EXPERIENCE_GAINED":
+      return `+${e.amount} XP.`;
+    case "LEVEL_UP":
+      return `N\xEDvel ${e.level} alcan\xE7ado!`;
+    case "OBJECTIVE_COMPLETED":
+      return `Objetivo conclu\xEDdo: ${OBJECTIVES.find((o) => o.id === e.id)?.title ?? e.id} (+${e.reward} moedas).`;
+    case "ENEMY_RESPAWNED":
+    case "COLLECT_FAILED":
+    case "TECHNOLOGY_UNLOCKED":
+    case "UPGRADE_BOUGHT":
+    case "WATER_APPLIED":
+    case "CATALYST_USED":
+    case "CATALYST_CRAFTED":
+    case "SCRIPT_ERROR":
+      return null;
+  }
+}
+
+// apps/game/src/bench/scenarios.ts
+var RICH = { jelly: 5e3, bones: 500, crystals: 500, cores: 100, runes: 100, coins: 5e4, energy: 200 };
+var SCRIPTS = {
+  cpu_loop_1x1: { code: "x = 0\nwhile True:\n    x = x + 1\n", arena: 1 },
+  slime_1x1: { code: "while True:\n    attack()\n    collect()\n", arena: 1 },
+  patrol_3x3: {
+    code: "while True:\n    for y in range(3):\n        for x in range(3):\n            if enemy_nearby():\n                attack()\n            if can_collect():\n                collect()\n            move(East)\n        move(North)\n",
+    arena: 3
+  },
+  patrol_8x8: {
+    code: "def work():\n    if enemy_nearby():\n        attack()\n    if can_collect():\n        collect()\n\nwhile True:\n    for y in range(8):\n        for x in range(8):\n            work()\n            move(East)\n        move(North)\n",
+    arena: 8
+  },
+  collections_8x8: {
+    code: "seen = set()\nxs = []\nwhile True:\n    for y in range(8):\n        for x in range(8):\n            seen.add(get_position())\n            xs.append(x * y)\n            if len(xs) > 50:\n                xs = []\n            move(East)\n        move(North)\n",
+    arena: 8
+  },
+  economia_agua_1x1: {
+    code: "while True:\n    wait(200)\n    if get_resource(Resource.HolyWater) > 0:\n        use_holy_water()\n    attack()\n    collect()\n",
+    arena: 1
+  },
+  economia_energia_3x3: {
+    code: "set_energy_mode(EnergyMode.Auto)\nwhile True:\n    for y in range(3):\n        for x in range(3):\n            attack()\n            collect()\n            move(East)\n        move(North)\n",
+    arena: 3,
+    res: { energy: 200 }
+  },
+  economia_criaturas_2x2: {
+    code: "while True:\n    if get_enemy_type() == Enemy.Slime:\n        clear_tile()\n    if get_tile_type() == Tile.Stone:\n        prepare_circle()\n    if can_summon(Enemy.Skeleton):\n        summon(Enemy.Skeleton)\n    while get_enemy_state() == EnemyState.Materializing:\n        wait(10)\n    while can_attack():\n        attack()\n    collect()\n    move(East)\n    if get_pos_x() == 0:\n        move(North)\n",
+    arena: 2,
+    res: RICH
+  }
+};
+
+// apps/game/src/bench/standalone.ts
+var which = process.argv[2] ?? "all";
+var REPEAT = Number(process.argv[3] ?? 7);
+var MS = Number(process.argv[4] ?? 600);
+var sorted = (xs) => [...xs].sort((a, b) => a - b);
+function once(name, ms) {
+  const sc = SCRIPTS[name];
+  const w = createWorldState(1);
+  w.techs = TECHS.filter((t2) => !/^arena[2-8]$/.test(t2.id) || Number(t2.id.slice(5)) <= sc.arena).map(
+    (t2) => t2.id
+  );
+  Object.assign(w, sc.res ?? {});
+  const s = new Session(w, 1);
+  if (sc.arena > 1) s.world.expand(sc.arena);
+  s.runCode(sc.code);
+  if (s.runState === "ERROR") throw new Error(name + ": " + s.diagnostics[0]?.message);
+  const t0 = performance.now();
+  while (performance.now() - t0 < ms) {
+    s.advance(2e3);
+    s.snapshot();
+  }
+  const dt = (performance.now() - t0) / 1e3;
+  return { tps: s.world.state.tick / dt, ips: s.stepCount / dt };
+}
+var out = {};
+for (const name of which === "all" ? Object.keys(SCRIPTS) : [which]) {
+  once(name, 300);
+  const runs = Array.from({ length: REPEAT }, () => once(name, MS));
+  const t2 = sorted(runs.map((r) => r.tps));
+  const i = sorted(runs.map((r) => r.ips));
+  out[name] = {
+    ticksPerSec: Math.round(t2[Math.floor(t2.length / 2)]),
+    min: Math.round(t2[0]),
+    max: Math.round(t2.at(-1)),
+    instrPerSec: Math.round(i[Math.floor(i.length / 2)])
+  };
+}
+console.log(JSON.stringify(out));

@@ -1,0 +1,542 @@
+{
+  "node": "v24.13.1",
+  "rounds": 4,
+  "reference": "tools/ref/pre-14.2.cjs",
+  "candidate": "tools/ref/post-14.2.cjs",
+  "summary": {
+    "preparo": {
+      "beforeMs": 0.32205138888888885,
+      "afterMs": 0.3195027777777778,
+      "changePercent": -0.79,
+      "sameBehavior": true,
+      "behavior": {
+        "state": "RUNNING",
+        "tick": 0,
+        "steps": 0,
+        "coins": 0,
+        "jelly": 0,
+        "outputs": []
+      }
+    },
+    "cpu": {
+      "beforeMs": 34.59363,
+      "afterMs": 33.6601,
+      "changePercent": -2.7,
+      "sameBehavior": true,
+      "behavior": {
+        "state": "COMPLETED",
+        "tick": 27004,
+        "steps": 27004,
+        "coins": 200,
+        "jelly": 0,
+        "outputs": ["495220"]
+      }
+    },
+    "callbacks": {
+      "beforeMs": 73.47274,
+      "afterMs": 73.84125,
+      "changePercent": 0.5,
+      "sameBehavior": true,
+      "behavior": {
+        "state": "COMPLETED",
+        "tick": 10865,
+        "steps": 10865,
+        "coins": 200,
+        "jelly": 0,
+        "outputs": ["140616", "140616", "140616", "140616"]
+      }
+    },
+    "patrulha": {
+      "beforeMs": 20.96802999999999,
+      "afterMs": 21.03237500000001,
+      "changePercent": 0.31,
+      "sameBehavior": true,
+      "behavior": {
+        "state": "RUNNING",
+        "tick": 50000,
+        "steps": 8433,
+        "coins": 942,
+        "jelly": 290,
+        "outputs": []
+      }
+    },
+    "economia": {
+      "beforeMs": 9.064295000000016,
+      "afterMs": 9.168860000000006,
+      "changePercent": 1.15,
+      "sameBehavior": true,
+      "behavior": {
+        "state": "RUNNING",
+        "tick": 50000,
+        "steps": 4306,
+        "coins": 588,
+        "jelly": 262,
+        "outputs": []
+      }
+    }
+  },
+  "behaviorDifferences": [],
+  "slowerThanFivePercent": [],
+  "results": [
+    [
+      {
+        "preparo": {
+          "ms": 0.31904166666666667,
+          "behavior": {
+            "state": "RUNNING",
+            "tick": 0,
+            "steps": 0,
+            "coins": 0,
+            "jelly": 0,
+            "outputs": []
+          }
+        },
+        "cpu": {
+          "ms": 33.797540000000005,
+          "behavior": {
+            "state": "COMPLETED",
+            "tick": 27004,
+            "steps": 27004,
+            "coins": 200,
+            "jelly": 0,
+            "outputs": ["495220"]
+          }
+        },
+        "callbacks": {
+          "ms": 73.49138,
+          "behavior": {
+            "state": "COMPLETED",
+            "tick": 10865,
+            "steps": 10865,
+            "coins": 200,
+            "jelly": 0,
+            "outputs": ["140616", "140616", "140616", "140616"]
+          }
+        },
+        "patrulha": {
+          "ms": 21.177549999999997,
+          "behavior": {
+            "state": "RUNNING",
+            "tick": 50000,
+            "steps": 8433,
+            "coins": 942,
+            "jelly": 290,
+            "outputs": []
+          }
+        },
+        "economia": {
+          "ms": 8.926400000000012,
+          "behavior": {
+            "state": "RUNNING",
+            "tick": 50000,
+            "steps": 4306,
+            "coins": 588,
+            "jelly": 262,
+            "outputs": []
+          }
+        }
+      },
+      {
+        "preparo": {
+          "ms": 0.3235122222222222,
+          "behavior": {
+            "state": "RUNNING",
+            "tick": 0,
+            "steps": 0,
+            "coins": 0,
+            "jelly": 0,
+            "outputs": []
+          }
+        },
+        "cpu": {
+          "ms": 34.768679999999996,
+          "behavior": {
+            "state": "COMPLETED",
+            "tick": 27004,
+            "steps": 27004,
+            "coins": 200,
+            "jelly": 0,
+            "outputs": ["495220"]
+          }
+        },
+        "callbacks": {
+          "ms": 77.88618,
+          "behavior": {
+            "state": "COMPLETED",
+            "tick": 10865,
+            "steps": 10865,
+            "coins": 200,
+            "jelly": 0,
+            "outputs": ["140616", "140616", "140616", "140616"]
+          }
+        },
+        "patrulha": {
+          "ms": 20.743280000000006,
+          "behavior": {
+            "state": "RUNNING",
+            "tick": 50000,
+            "steps": 8433,
+            "coins": 942,
+            "jelly": 290,
+            "outputs": []
+          }
+        },
+        "economia": {
+          "ms": 9.20219000000002,
+          "behavior": {
+            "state": "RUNNING",
+            "tick": 50000,
+            "steps": 4306,
+            "coins": 588,
+            "jelly": 262,
+            "outputs": []
+          }
+        }
+      },
+      {
+        "preparo": {
+          "ms": 0.32059055555555555,
+          "behavior": {
+            "state": "RUNNING",
+            "tick": 0,
+            "steps": 0,
+            "coins": 0,
+            "jelly": 0,
+            "outputs": []
+          }
+        },
+        "cpu": {
+          "ms": 34.41858,
+          "behavior": {
+            "state": "COMPLETED",
+            "tick": 27004,
+            "steps": 27004,
+            "coins": 200,
+            "jelly": 0,
+            "outputs": ["495220"]
+          }
+        },
+        "callbacks": {
+          "ms": 73.4541,
+          "behavior": {
+            "state": "COMPLETED",
+            "tick": 10865,
+            "steps": 10865,
+            "coins": 200,
+            "jelly": 0,
+            "outputs": ["140616", "140616", "140616", "140616"]
+          }
+        },
+        "patrulha": {
+          "ms": 21.39383,
+          "behavior": {
+            "state": "RUNNING",
+            "tick": 50000,
+            "steps": 8433,
+            "coins": 942,
+            "jelly": 290,
+            "outputs": []
+          }
+        },
+        "economia": {
+          "ms": 8.855780000000005,
+          "behavior": {
+            "state": "RUNNING",
+            "tick": 50000,
+            "steps": 4306,
+            "coins": 588,
+            "jelly": 262,
+            "outputs": []
+          }
+        }
+      },
+      {
+        "preparo": {
+          "ms": 0.32406722222222223,
+          "behavior": {
+            "state": "RUNNING",
+            "tick": 0,
+            "steps": 0,
+            "coins": 0,
+            "jelly": 0,
+            "outputs": []
+          }
+        },
+        "cpu": {
+          "ms": 36.046679999999995,
+          "behavior": {
+            "state": "COMPLETED",
+            "tick": 27004,
+            "steps": 27004,
+            "coins": 200,
+            "jelly": 0,
+            "outputs": ["495220"]
+          }
+        },
+        "callbacks": {
+          "ms": 72.92249999999999,
+          "behavior": {
+            "state": "COMPLETED",
+            "tick": 10865,
+            "steps": 10865,
+            "coins": 200,
+            "jelly": 0,
+            "outputs": ["140616", "140616", "140616", "140616"]
+          }
+        },
+        "patrulha": {
+          "ms": 20.75850999999999,
+          "behavior": {
+            "state": "RUNNING",
+            "tick": 50000,
+            "steps": 8433,
+            "coins": 942,
+            "jelly": 290,
+            "outputs": []
+          }
+        },
+        "economia": {
+          "ms": 9.55954999999999,
+          "behavior": {
+            "state": "RUNNING",
+            "tick": 50000,
+            "steps": 4306,
+            "coins": 588,
+            "jelly": 262,
+            "outputs": []
+          }
+        }
+      }
+    ],
+    [
+      {
+        "preparo": {
+          "ms": 0.31960444444444447,
+          "behavior": {
+            "state": "RUNNING",
+            "tick": 0,
+            "steps": 0,
+            "coins": 0,
+            "jelly": 0,
+            "outputs": []
+          }
+        },
+        "cpu": {
+          "ms": 33.12074,
+          "behavior": {
+            "state": "COMPLETED",
+            "tick": 27004,
+            "steps": 27004,
+            "coins": 200,
+            "jelly": 0,
+            "outputs": ["495220"]
+          }
+        },
+        "callbacks": {
+          "ms": 74.72858000000001,
+          "behavior": {
+            "state": "COMPLETED",
+            "tick": 10865,
+            "steps": 10865,
+            "coins": 200,
+            "jelly": 0,
+            "outputs": ["140616", "140616", "140616", "140616"]
+          }
+        },
+        "patrulha": {
+          "ms": 21.408630000000006,
+          "behavior": {
+            "state": "RUNNING",
+            "tick": 50000,
+            "steps": 8433,
+            "coins": 942,
+            "jelly": 290,
+            "outputs": []
+          }
+        },
+        "economia": {
+          "ms": 9.3577,
+          "behavior": {
+            "state": "RUNNING",
+            "tick": 50000,
+            "steps": 4306,
+            "coins": 588,
+            "jelly": 262,
+            "outputs": []
+          }
+        }
+      },
+      {
+        "preparo": {
+          "ms": 0.3195955555555556,
+          "behavior": {
+            "state": "RUNNING",
+            "tick": 0,
+            "steps": 0,
+            "coins": 0,
+            "jelly": 0,
+            "outputs": []
+          }
+        },
+        "cpu": {
+          "ms": 32.84014,
+          "behavior": {
+            "state": "COMPLETED",
+            "tick": 27004,
+            "steps": 27004,
+            "coins": 200,
+            "jelly": 0,
+            "outputs": ["495220"]
+          }
+        },
+        "callbacks": {
+          "ms": 77.11269999999999,
+          "behavior": {
+            "state": "COMPLETED",
+            "tick": 10865,
+            "steps": 10865,
+            "coins": 200,
+            "jelly": 0,
+            "outputs": ["140616", "140616", "140616", "140616"]
+          }
+        },
+        "patrulha": {
+          "ms": 20.887339999999995,
+          "behavior": {
+            "state": "RUNNING",
+            "tick": 50000,
+            "steps": 8433,
+            "coins": 942,
+            "jelly": 290,
+            "outputs": []
+          }
+        },
+        "economia": {
+          "ms": 9.535170000000017,
+          "behavior": {
+            "state": "RUNNING",
+            "tick": 50000,
+            "steps": 4306,
+            "coins": 588,
+            "jelly": 262,
+            "outputs": []
+          }
+        }
+      },
+      {
+        "preparo": {
+          "ms": 0.31941,
+          "behavior": {
+            "state": "RUNNING",
+            "tick": 0,
+            "steps": 0,
+            "coins": 0,
+            "jelly": 0,
+            "outputs": []
+          }
+        },
+        "cpu": {
+          "ms": 35.02878,
+          "behavior": {
+            "state": "COMPLETED",
+            "tick": 27004,
+            "steps": 27004,
+            "coins": 200,
+            "jelly": 0,
+            "outputs": ["495220"]
+          }
+        },
+        "callbacks": {
+          "ms": 71.92138,
+          "behavior": {
+            "state": "COMPLETED",
+            "tick": 10865,
+            "steps": 10865,
+            "coins": 200,
+            "jelly": 0,
+            "outputs": ["140616", "140616", "140616", "140616"]
+          }
+        },
+        "patrulha": {
+          "ms": 21.102150000000005,
+          "behavior": {
+            "state": "RUNNING",
+            "tick": 50000,
+            "steps": 8433,
+            "coins": 942,
+            "jelly": 290,
+            "outputs": []
+          }
+        },
+        "economia": {
+          "ms": 8.980020000000014,
+          "behavior": {
+            "state": "RUNNING",
+            "tick": 50000,
+            "steps": 4306,
+            "coins": 588,
+            "jelly": 262,
+            "outputs": []
+          }
+        }
+      },
+      {
+        "preparo": {
+          "ms": 0.3160344444444444,
+          "behavior": {
+            "state": "RUNNING",
+            "tick": 0,
+            "steps": 0,
+            "coins": 0,
+            "jelly": 0,
+            "outputs": []
+          }
+        },
+        "cpu": {
+          "ms": 34.199459999999995,
+          "behavior": {
+            "state": "COMPLETED",
+            "tick": 27004,
+            "steps": 27004,
+            "coins": 200,
+            "jelly": 0,
+            "outputs": ["495220"]
+          }
+        },
+        "callbacks": {
+          "ms": 72.95392000000001,
+          "behavior": {
+            "state": "COMPLETED",
+            "tick": 10865,
+            "steps": 10865,
+            "coins": 200,
+            "jelly": 0,
+            "outputs": ["140616", "140616", "140616", "140616"]
+          }
+        },
+        "patrulha": {
+          "ms": 20.96260000000001,
+          "behavior": {
+            "state": "RUNNING",
+            "tick": 50000,
+            "steps": 8433,
+            "coins": 942,
+            "jelly": 290,
+            "outputs": []
+          }
+        },
+        "economia": {
+          "ms": 8.871990000000006,
+          "behavior": {
+            "state": "RUNNING",
+            "tick": 50000,
+            "steps": 4306,
+            "coins": 588,
+            "jelly": 262,
+            "outputs": []
+          }
+        }
+      }
+    ]
+  ]
+}

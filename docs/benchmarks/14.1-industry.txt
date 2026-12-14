@@ -1,0 +1,81 @@
+
+ RUN  v3.2.7 C:/dev/dungeon-exe
+
+ ❯ apps/game/src/education/javascript.test.ts (51 tests | 1 failed | 50 skipped) 647ms
+   ↓ aprova a referência JavaScript de 'dobro'
+   ↓ aprova a referência JavaScript de 'sinal'
+   ↓ aprova a referência JavaScript de 'soma-ate'
+   ↓ aprova a referência JavaScript de 'custo'
+   ↓ aprova a referência JavaScript de 'prova-fundamentos'
+   ↓ aprova a referência JavaScript de 'positivos'
+   ↓ aprova a referência JavaScript de 'frequencias'
+   ↓ aprova a referência JavaScript de 'distintos'
+   ↓ aprova a referência JavaScript de 'pilha'
+   ↓ aprova a referência JavaScript de 'prova-estruturas'
+   ↓ aprova a referência JavaScript de 'ordenar'
+   ↓ aprova a referência JavaScript de 'busca'
+   ↓ aprova a referência JavaScript de 'alcance'
+   ↓ aprova a referência JavaScript de 'distancia'
+   ↓ aprova a referência JavaScript de 'prova-algoritmos'
+   ↓ aprova a referência JavaScript de 'estado-slime'
+   ↓ aprova a referência JavaScript de 'combate-limpo'
+   ↓ aprova a referência JavaScript de 'priorizar'
+   ↓ aprova a referência JavaScript de 'patrulha'
+   ↓ aprova a referência JavaScript de 'prova-estrategia'
+   ↓ aprova a referência JavaScript de 'contador'
+   ↓ aprova a referência JavaScript de 'sinal-guilda'
+   ↓ aprova a referência JavaScript de 'fila-guilda'
+   ↓ aprova a referência JavaScript de 'refinaria'
+   ↓ aprova a referência JavaScript de 'prova-sistemas'
+   ↓ aprova a referência JavaScript de 'testes-custo'
+   ↓ aprova a referência JavaScript de 'corrigir'
+   ↓ aprova a referência JavaScript de 'otimizar'
+   ↓ aprova a referência JavaScript de 'rocket'
+   ↓ aprova a referência JavaScript de 'prova-engenharia'
+   ↓ aprova a referência JavaScript de 'cartografia-criptas'
+   ↓ aprova a referência JavaScript de 'cavernas-ponderadas'
+   ↓ aprova a referência JavaScript de 'escaramuca-tatica'
+   ↓ aprova a referência JavaScript de 'capturar-ladrao'
+   ↓ aprova a referência JavaScript de 'vez-da-guilda'
+   ↓ aprova a referência JavaScript de 'mapa-cooperativo'
+   ↓ aprova a referência JavaScript de 'carga-hidraulica'
+   ↓ aprova a referência JavaScript de 'refino-em-cascata'
+   ↓ aprova a referência JavaScript de 'repor-pocoes'
+   ↓ aprova a referência JavaScript de 'orcamento-de-lotes'
+   × aprova a referência JavaScript de 'cadeia-renovavel' 646ms
+     → {"contract":"cadeia-renovavel","version":1,"language":"javascript","runtimeVersion":"javascript-1","costModel":"javascript-ast-1","engine":"impl10:1e5ac728","hashes":["598c9188","9ac8d107","3aecee6b","91284cd6","f1c9c3d8","96d7a624","2f6960a2","b0455612"],"configuration":"cadeia-renovavel@1","limits":{"ticks":36000,"instructions":40000,"events":8000},"verdict":"PARTIALLY_APPROVED","metrics":{"ticks":108000,"instructions":61231,"computeTicks":42577,"gameplayTicks":822742,"apiCalls":18654,"invalidActions":3,"validActions":2455,"events":7945},"actors":[{"id":1,"instructions":6678,"computeTicks":4008,"gameplayTicks":103992,"apiCalls":2670},{"id":2,"instructions":9523,"computeTicks":7007,"gameplayTicks":101000,"apiCalls":2516},{"id":3,"instructions":9718,"computeTicks":7191,"gameplayTicks":100940,"apiCalls":2527},{"id":4,"instructions":9594,"computeTicks":7089,"gameplayTicks":101118,"apiCalls":2505},{"id":5,"instructions":4278,"computeTicks":2874,"gameplayTicks":105210,"apiCalls":1404},{"id":6,"instructions":7863,"computeTicks":5347,"gameplayTicks":102941,"apiCalls":2516},{"id":7,"instructions":5552,"computeTicks":3925,"gameplayTicks":104563,"apiCalls":1627},{"id":8,"instructions":8025,"computeTicks":5136,"gameplayTicks":102978,"apiCalls":2889}],"publicCases":[{"verdict":"APPROVED"}],"hidden":{"passed":0,"total":2,"verdicts":{"OBJECTIVE_NOT_REACHED":2}}}: expected 'PARTIALLY_APPROVED' to be 'APPROVED' // Object.is equality
+   ↓ aprova a referência JavaScript de 'desafio-snake'
+   ↓ aprova a referência JavaScript de 'desafio-sokoban'
+   ↓ aprova a referência JavaScript de 'desafio-tetromino'
+   ↓ aprova a referência JavaScript de 'desafio-runes'
+   ↓ aprova a referência JavaScript de 'desafio-mirrors'
+   ↓ aprova a referência JavaScript de 'desafio-towers'
+   ↓ aprova a referência JavaScript de 'desafio-sudoku'
+   ↓ aprova a referência JavaScript de 'desafio-chess'
+   ↓ aprova a referência JavaScript de 'desafio-life'
+   ↓ chega ao andar 30 da Torre partindo do primeiro slime do Assassino
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  apps/game/src/education/javascript.test.ts > aprova a referência JavaScript de 'cadeia-renovavel'
+AssertionError: {"contract":"cadeia-renovavel","version":1,"language":"javascript","runtimeVersion":"javascript-1","costModel":"javascript-ast-1","engine":"impl10:1e5ac728","hashes":["598c9188","9ac8d107","3aecee6b","91284cd6","f1c9c3d8","96d7a624","2f6960a2","b0455612"],"configuration":"cadeia-renovavel@1","limits":{"ticks":36000,"instructions":40000,"events":8000},"verdict":"PARTIALLY_APPROVED","metrics":{"ticks":108000,"instructions":61231,"computeTicks":42577,"gameplayTicks":822742,"apiCalls":18654,"invalidActions":3,"validActions":2455,"events":7945},"actors":[{"id":1,"instructions":6678,"computeTicks":4008,"gameplayTicks":103992,"apiCalls":2670},{"id":2,"instructions":9523,"computeTicks":7007,"gameplayTicks":101000,"apiCalls":2516},{"id":3,"instructions":9718,"computeTicks":7191,"gameplayTicks":100940,"apiCalls":2527},{"id":4,"instructions":9594,"computeTicks":7089,"gameplayTicks":101118,"apiCalls":2505},{"id":5,"instructions":4278,"computeTicks":2874,"gameplayTicks":105210,"apiCalls":1404},{"id":6,"instructions":7863,"computeTicks":5347,"gameplayTicks":102941,"apiCalls":2516},{"id":7,"instructions":5552,"computeTicks":3925,"gameplayTicks":104563,"apiCalls":1627},{"id":8,"instructions":8025,"computeTicks":5136,"gameplayTicks":102978,"apiCalls":2889}],"publicCases":[{"verdict":"APPROVED"}],"hidden":{"passed":0,"total":2,"verdicts":{"OBJECTIVE_NOT_REACHED":2}}}: expected 'PARTIALLY_APPROVED' to be 'APPROVED' // Object.is equality
+
+Expected: "APPROVED"
+Received: "PARTIALLY_APPROVED"
+
+ ❯ apps/game/src/education/javascript.test.ts:14:50
+     12|   const scripts = [...JAVASCRIPT_REFERENCES[contract.id]!];
+     13|   const report = await evaluateContract(contract, scripts, options);
+     14|   expect(report.verdict, JSON.stringify(report)).toBe('APPROVED');
+       |                                                  ^
+     15|   expect(report.language).toBe('javascript');
+     16| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 50 skipped (51)
+   Start at  16:29:37
+   Duration  2.23s (transform 673ms, setup 0ms, collect 1.11s, tests 647ms, environment 0ms, prepare 174ms)
+

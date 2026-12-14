@@ -1,0 +1,3657 @@
+{
+  "catalogue": 339,
+  "compared": 339,
+  "languages": ["python", "javascript", "java", "csharp"],
+  "families": {
+    "recursos": {
+      "cases": 5,
+      "compared": [
+        "can_unlock",
+        "collect",
+        "get_capacity",
+        "get_gold",
+        "get_resource",
+        "get_unlock_cost",
+        "is_energy_active",
+        "is_unlocked",
+        "set_energy_mode",
+        "set_energy_reserve"
+      ],
+      "invoked": [
+        "can_unlock",
+        "collect",
+        "get_capacity",
+        "get_gold",
+        "get_resource",
+        "get_unlock_cost",
+        "is_energy_active",
+        "is_unlocked",
+        "set_energy_mode",
+        "set_energy_reserve"
+      ]
+    },
+    "equipamento": {
+      "cases": 5,
+      "compared": [
+        "can_craft",
+        "craft",
+        "equip",
+        "get_equipment",
+        "get_equipped",
+        "get_item_count",
+        "get_items",
+        "get_recipe_cost",
+        "get_stat",
+        "use_item"
+      ],
+      "invoked": [
+        "can_craft",
+        "craft",
+        "equip",
+        "get_equipment",
+        "get_equipped",
+        "get_item_count",
+        "get_items",
+        "get_recipe_cost",
+        "get_stat",
+        "use_item"
+      ]
+    },
+    "coordenadas": {
+      "cases": 3,
+      "compared": [
+        "can_move",
+        "get_height",
+        "get_pos_x",
+        "get_pos_y",
+        "get_position",
+        "get_tile_type",
+        "get_width",
+        "move"
+      ],
+      "invoked": [
+        "can_move",
+        "get_height",
+        "get_pos_x",
+        "get_pos_y",
+        "get_position",
+        "get_tile_type",
+        "get_width",
+        "move"
+      ]
+    },
+    "entidades": {
+      "cases": 3,
+      "compared": [
+        "attack",
+        "can_summon",
+        "enemy_nearby",
+        "enter_encounter",
+        "get_cost",
+        "get_encounter_state",
+        "get_enemies",
+        "get_enemy_health",
+        "get_enemy_max_health",
+        "get_enemy_state",
+        "get_enemy_type",
+        "get_incoming_attacks",
+        "prepare_circle"
+      ],
+      "invoked": [
+        "attack",
+        "can_summon",
+        "enemy_nearby",
+        "enter_encounter",
+        "get_cost",
+        "get_encounter_state",
+        "get_enemies",
+        "get_enemy_health",
+        "get_enemy_max_health",
+        "get_enemy_state",
+        "get_enemy_type",
+        "get_incoming_attacks",
+        "prepare_circle"
+      ]
+    },
+    "colecoes": {
+      "cases": 2,
+      "compared": [
+        "get_adventurers",
+        "get_artifacts",
+        "get_challenges",
+        "get_facilities",
+        "get_items",
+        "get_keys",
+        "get_objects",
+        "get_traps",
+        "get_visible_tiles"
+      ],
+      "invoked": [
+        "get_adventurers",
+        "get_artifacts",
+        "get_challenges",
+        "get_facilities",
+        "get_items",
+        "get_keys",
+        "get_objects",
+        "get_traps",
+        "get_visible_tiles"
+      ]
+    },
+    "mensagens": {
+      "cases": 4,
+      "compared": ["broadcast_message", "has_message", "receive_message", "send_message"],
+      "invoked": ["broadcast_message", "has_message", "receive_message", "send_message"]
+    },
+    "memoria": {
+      "cases": 4,
+      "compared": ["acquire_lock", "atomic_add", "enqueue_task", "shared_set"],
+      "invoked": ["acquire_lock", "atomic_add", "enqueue_task", "shared_set"]
+    },
+    "suspensao": {
+      "cases": 4,
+      "compared": [
+        "attack",
+        "enter_training",
+        "get_health",
+        "get_tick",
+        "is_training",
+        "leave_training",
+        "rest",
+        "wait"
+      ],
+      "invoked": [
+        "attack",
+        "enter_training",
+        "get_health",
+        "get_tick",
+        "is_training",
+        "leave_training",
+        "rest",
+        "wait"
+      ]
+    },
+    "recompensas": {
+      "cases": 2,
+      "compared": [
+        "attack",
+        "collect",
+        "get_blessing",
+        "get_experience",
+        "get_gold",
+        "get_level",
+        "use_holy_water"
+      ],
+      "invoked": [
+        "attack",
+        "collect",
+        "get_blessing",
+        "get_experience",
+        "get_gold",
+        "get_level",
+        "use_holy_water"
+      ]
+    },
+    "conhecimento": {
+      "cases": 4,
+      "compared": ["can_learn_tech", "has_tech", "learn_tech"],
+      "invoked": ["can_learn_tech", "has_tech", "learn_tech"]
+    },
+    "base": {
+      "cases": 3,
+      "compared": [
+        "can_build",
+        "get_base_width",
+        "get_build_cost",
+        "get_buy_price",
+        "get_energy_supply",
+        "get_market_stock"
+      ],
+      "invoked": [
+        "can_build",
+        "get_base_width",
+        "get_build_cost",
+        "get_buy_price",
+        "get_energy_supply",
+        "get_market_stock"
+      ]
+    },
+    "endgame": {
+      "cases": 6,
+      "compared": [
+        "enter_abyss",
+        "enter_arcane_arena",
+        "enter_boss_rush",
+        "enter_challenge",
+        "enter_dungeon",
+        "extract",
+        "forecast_event",
+        "get_abyss_depth",
+        "get_abyss_modifiers",
+        "get_active_events",
+        "get_challenge_state",
+        "get_endgame_stage",
+        "get_exit_position",
+        "get_exploration_progress",
+        "get_extraction_state",
+        "get_puzzle_cell",
+        "get_puzzle_size",
+        "get_world_type"
+      ],
+      "invoked": [
+        "enter_abyss",
+        "enter_arcane_arena",
+        "enter_boss_rush",
+        "enter_challenge",
+        "enter_dungeon",
+        "extract",
+        "forecast_event",
+        "get_abyss_depth",
+        "get_abyss_modifiers",
+        "get_active_events",
+        "get_challenge_state",
+        "get_endgame_stage",
+        "get_exit_position",
+        "get_exploration_progress",
+        "get_extraction_state",
+        "get_puzzle_cell",
+        "get_puzzle_size",
+        "get_world_type"
+      ]
+    }
+  },
+  "sweep": {
+    "has_tech": {
+      "call": "has_tech(\"attack\")",
+      "equal": ["python", "javascript", "java", "csharp"],
+      "outcome": "retorno"
+    },
+    "can_learn_tech": {
+      "call": "can_learn_tech(\"attack\")",
+      "equal": ["python", "javascript", "java", "csharp"],
+      "outcome": "retorno"
+    },
+    "learn_tech": {
+      "call": "learn_tech(\"attack\")",
+      "equal": ["python", "javascript", "java", "csharp"],
+      "outcome": "retorno"
+    },
+    "recruit_adventurer": {
+      "call": "recruit_adventurer(\"attack\")",
+      "equal": ["python", "javascript", "java", "csharp"],
+      "outcome": "retorno"
+    },
+    "get_registered_scripts": {
+      "call": "get_registered_scripts()",
+      "equal": ["python", "javascript", "java", "csharp"],
+      "outcome": "retorno"
+    },
+    "run_registered": {
+      "call": "run_registered(1, \"attack\")",
+      "equal": ["python", "javascript", "java", "csharp"],
+      "outcome": "erro"
+    },
+    "get_script_state": {
+      "call": "get_script_state(1)",
+      "equal": ["python", "javascript", "java", "csharp"],
+      "outcome": "retorno"
+    },
+    "stop_adventurer": {
+      "call": "stop_adventurer(1)",
+      "equal": ["python", "javascript", "java", "csharp"],
+      "outcome": "erro"
+    },
+    "get_available_resource": {
+      "call": "get_available_resource(Resource.Coins)",
+      "equal": ["python", "javascript", "java", "csharp"],
+      "outcome": "retorno"
+    },
+    "get_reserved_resource": {
+      "call": "get_reserved_resource(Resource.Coins)",
+      "equal": ["python", "javascript", "java", "csharp"],
+      "outcome": "retorno"
+    },
+    "reserve_resource": {
+      "call": "reserve_resource(Resource.Coins, 1)",
+      "equal": ["python", "javascript", "java", "csharp"],
+      "outcome": "retorno"
+    },
+    "release_reservation": {
+      "call": "release_reservation(1)",
+      "equal": ["python", "javascript", "java", "csharp"],
+      "outcome": "retorno"
+    },
+    "get_reservation_state": {
+      "call": "get_reservation_state(1)",
+      "equal": ["python", "javascript", "java", "csharp"],
+      "outcome": "retorno"
+    },
+    "send_message": {
+      "call": "send_message(1, 1)",
+      "equal": ["python", "javascript", "java", "csharp"],
+      "outcome": "retorno"
+    },
+    "receive_message": {
+      "call": "receive_message()",
+      "equal": ["python", "javascript", "java", "csharp"],
+      "outcome": "retorno"
+    },
+    "has_message": {
+      "call": "has_message()",
+      "equal": ["python", "javascript", "java", "csharp"],
+      "outcome": "retorno"
+    },
+    "broadcast_message": {
+      "call": "broadcast_message(1)",
+      "equal": ["python", "javascript", "java", "csharp"],
+      "outcome": "retorno"
+    },
+    "wait_message": {
+      "call": "wait_message(1)",
+      "equal": ["python", "javascript", "java", "csharp"],
+      "outcome": "retorno"
+    },
+    "shared_get": {
+      "call": "shared_get(\"attack\")",
+      "equal": ["python", "javascript", "java", "csharp"],
+      "outcome": "retorno"
+    },
+    "shared_set": {
+      "call": "shared_set(\"attack\", 1)",
+      "equal": ["python", "javascript", "java", "csharp"],
+      "outcome": "retorno"
+    },
+    "atomic_add": {
+      "call": "atomic_add(\"attack\", 1)",
+      "equal": ["python", "javascript", "java", "csharp"],
+      "outcome": "retorno"
+    },
+    "compare_and_set": {
+      "call": "compare_and_set(\"attack\", 1, 1)",
+      "equal": ["python", "javascript", "java", "csharp"],
+      "outcome": "retorno"
+    },
+    "acquire_lock": {
+      "call": "acquire_lock(\"attack\", 1)",
+      "equal": ["python", "javascript", "java", "csharp"],
+      "outcome": "retorno"
+    },
+    "release_lock": {
+      "call": "release_lock(\"attack\")",
+      "equal": ["python", "javascript", "java", "csharp"],
+      "outcome": "retorno"
+    },
+    "acquire_semaphore": {
+      "call": "acquire_semaphore(\"attack\", 1)",
+      "equal": ["python", "javascript", "java", "csharp"],
+      "outcome": "retorno"
+    },
+    "release_semaphore": {
+      "call": "release_semaphore(\"attack\")",
+      "equal": ["python", "javascript", "java", "csharp"],
+      "outcome": "retorno"
+    },
+    "enqueue_task": {
+      "call": "enqueue_task(\"attack\", 1)",
+      "equal": ["python", "javascript", "java", "csharp"],
+      "outcome": "retorno"
+    },
+    "claim_task": {
+      "call": "claim_task(\"attack\")",
+      "equal": ["python", "javascript", "java", "csharp"],
+      "outcome": "retorno"
+    },
+    "complete_task": {
+      "call": "complete_task(1)",
+      "equal": ["python", "javascript", "java", "csharp"],
+      "outcome": "retorno"
+    },
+    "fail_task": {
+      "call": "fail_task(1)",
+      "equal": ["python", "javascript", "java", "csharp"],
+      "outcome": "retorno"
+    },
+    "reserve_tile": {
+      "call": "reserve_tile(1, 1, 1)",
+      "equal": ["python", "javascript", "java", "csharp"],
+      "outcome": "erro"
+    },
+    "release_tile": {
+      "call": "release_tile(1, 1)",
+      "equal": ["python", "javascript", "java", "csharp"],
+      "outcome": "erro"
+    },
+    "join_ally_encounter": {
+      "call": "join_ally_encounter(1)",
+      "equal": ["python", "javascript", "java", "csharp"],
+      "outcome": "retorno"
+    },
+    "get_allies": {
+      "call": "get_allies()",
+      "equal": ["python", "javascript", "java", "csharp"],
+      "outcome": "retorno"
+    },
+    "get_ally_health": {
+      "call": "get_ally_health(1)",
+      "equal": ["python", "javascript", "java", "csharp"],
+      "outcome": "retorno"
+    },
+    "get_ally_position": {
+      "call": "get_ally_position(1)",
+      "equal": ["python", "javascript", "java", "csharp"],
+      "outcome": "retorno"
+    },
+    "heal_ally": {
+      "call": "heal_ally(1)",
+      "equal": ["python", "javascript", "java", "csharp"],
+      "outcome": "retorno"
+    },
+    "get_base_width": {
+      "call": "get_base_width()",
+      "equal": ["python", "javascript", "java", "csharp"],
+      "outcome": "retorno"
+    },
+    "get_base_height": {
+      "call": "get_base_height()",
+      "equal": ["python", "javascript", "java", "csharp"],
+      "outcome": "retorno"
+    },
+    "get_facilities": {
+      "call": "get_facilities()",
+      "equal": ["python", "javascript", "java", "csharp"],
+      "outcome": "retorno"
+    },
+    "can_build": {
+      "call": "can_build(Building.Headquarters, 1, 1)",
+      "equal": ["python", "javascript", "java", "csharp"],
+      "outcome": "retorno"
+    },
+    "build": {
+      "call": "build(Building.Headquarters, 1, 1)",
+      "equal": ["python", "javascript", "java", "csharp"],
+      "outcome": "retorno"
+    },
+    "get_facility_type": {
+      "call": "get_facility_type(1)",
+      "equal": ["python", "javascript", "java", "csharp"],
+      "outcome": "retorno"
+    },
+    "get_facility_level": {
+      "call": "get_facility_level(1)",
+      "equal": ["python", "javascript", "java", "csharp"],
+      "outcome": "retorno"
+    },
+    "get_facility_state": {
+      "call": "get_facility_state(1)",
+      "equal": ["python", "javascript", "java", "csharp"],
+      "outcome": "retorno"
+    },
+    "can_upgrade_facility": {
+      "call": "can_upgrade_facility(1)",
+      "equal": ["python", "javascript", "java", "csharp"],
+      "outcome": "retorno"
+    },
+    "upgrade_facility": {
+      "call": "upgrade_facility(1)",
+      "equal": ["python", "javascript", "java", "csharp"],
+      "outcome": "retorno"
+    },
+    "move_facility": {
+      "call": "move_facility(1, 1, 1)",
+      "equal": ["python", "javascript", "java", "csharp"],
+      "outcome": "retorno"
+    },
+    "dismantle_facility": {
+      "call": "dismantle_facility(1)",
+      "equal": ["python", "javascript", "java", "csharp"],
+      "outcome": "retorno"
+    },
+    "expand_base": {
+      "call": "expand_base()",
+      "equal": ["python", "javascript", "java", "csharp"],
+      "outcome": "retorno"
+    },
+    "get_build_cost": {
+      "call": "get_build_cost(Building.Headquarters)",
+      "equal": ["python", "javascript", "java", "csharp"],
+      "outcome": "retorno"
+    },
+    "get_production_queue": {
+      "call": "get_production_queue(1)",
+      "equal": ["python", "javascript", "java", "csharp"],
+      "outcome": "retorno"
+    },
+    "get_queue_capacity": {
+      "call": "get_queue_capacity(1)",
+      "equal": ["python", "javascript", "java", "csharp"],
+      "outcome": "retorno"
+    },
+    "can_enqueue_production": {
+      "call": "can_enqueue_production(1, IndustrialRecipe.MinorHealthPotion, 1)",
+      "equal": ["python", "javascript", "java", "csharp"],
+      "outcome": "retorno"
+    },
+    "enqueue_production": {
+      "call": "enqueue_production(1, IndustrialRecipe.MinorHealthPotion, 1)",
+      "equal": ["python", "javascript", "java", "csharp"],
+      "outcome": "retorno"
+    },
+    "get_job_state": {
+      "call": "get_job_state(1)",
+      "equal": ["python", "javascript", "java", "csharp"],
+      "outcome": "retorno"
+    },
+    "get_job_progress": {
+      "call": "get_job_progress(1)",
+      "equal": ["python", "javascript", "java", "csharp"],
+      "outcome": "retorno"
+    },
+    "set_job_priority": {
+      "call": "set_job_priority(1, 1)",
+      "equal": ["python", "javascript", "java", "csharp"],
+      "outcome": "retorno"
+    },
+    "cancel_job": {
+      "call": "cancel_job(1)",
+      "equal": ["python", "javascript", "java", "csharp"],
+      "outcome": "retorno"
+    },
+    "collect_production": {
+      "call": "collect_production(1)",
+      "equal": ["python", "javascript", "java", "csharp"],
+      "outcome": "retorno"
+    },
+    "get_industrial_cost": {
+      "call": "get_industrial_cost(IndustrialRecipe.MinorHealthPotion)",
+      "equal": ["python", "javascript", "java", "csharp"],
+      "outcome": "retorno"
+    },
+    "get_material_stock": {
+      "call": "get_material_stock(Material.gel)",
+      "equal": ["python", "javascript", "java", "csharp"],
+      "outcome": "retorno"
+    },
+    "get_material_capacity": {
+      "call": "get_material_capacity(Material.gel)",
+      "equal": ["python", "javascript", "java", "csharp"],
+      "outcome": "retorno"
+    },
+    "set_material_limit": {
+      "call": "set_material_limit(Material.gel, 1)",
+      "equal": ["python", "javascript", "java", "csharp"],
+      "outcome": "retorno"
+    },
+    "set_facility_priority": {
+      "call": "set_facility_priority(1, 1)",
+      "equal": ["python", "javascript", "java", "csharp"],
+      "outcome": "retorno"
+    },
+    "pause_facility": {
+      "call": "pause_facility(1)",
+      "equal": ["python", "javascript", "java", "csharp"],
+      "outcome": "retorno"
+    },
+    "resume_facility": {
+      "call": "resume_facility(1)",
+      "equal": ["python", "javascript", "java", "csharp"],
+      "outcome": "retorno"
+    },
+    "get_production_rate": {
+      "call": "get_production_rate(Resource.Coins)",
+      "equal": ["python", "javascript", "java", "csharp"],
+      "outcome": "retorno"
+    },
+    "get_consumption_rate": {
+      "call": "get_consumption_rate(Resource.Coins)",
+      "equal": ["python", "javascript", "java", "csharp"],
+      "outcome": "retorno"
+    },
+    "get_energy_supply": {
+      "call": "get_energy_supply()",
+      "equal": ["python", "javascript", "java", "csharp"],
+      "outcome": "retorno"
+    },
+    "get_energy_demand": {
+      "call": "get_energy_demand()",
+      "equal": ["python", "javascript", "java", "csharp"],
+      "outcome": "retorno"
+    },
+    "set_industrial_reserve": {
+      "call": "set_industrial_reserve(1)",
+      "equal": ["python", "javascript", "java", "csharp"],
+      "outcome": "retorno"
+    },
+    "set_facility_energy_limit": {
+      "call": "set_facility_energy_limit(1, 1)",
+      "equal": ["python", "javascript", "java", "csharp"],
+      "outcome": "retorno"
+    },
+    "research_at": {
+      "call": "research_at(1, Technology.ArcaneAcademy)",
+      "equal": ["python", "javascript", "java", "csharp"],
+      "outcome": "retorno"
+    },
+    "train_at": {
+      "call": "train_at(1, Enemy.Slime)",
+      "equal": ["python", "javascript", "java", "csharp"],
+      "outcome": "erro"
+    },
+    "recover_at": {
+      "call": "recover_at(1)",
+      "equal": ["python", "javascript", "java", "csharp"],
+      "outcome": "retorno"
+    },
+    "prepare_expedition": {
+      "call": "prepare_expedition(1, Dungeon.Crypt, 1)",
+      "equal": ["python", "javascript", "java", "csharp"],
+      "outcome": "retorno"
+    },
+    "travel_from_base": {
+      "call": "travel_from_base(1, Dungeon.Crypt)",
+      "equal": ["python", "javascript", "java", "csharp"],
+      "outcome": "retorno"
+    },
+    "workshop_upgrade": {
+      "call": "workshop_upgrade(1, 1)",
+      "equal": ["python", "javascript", "java", "csharp"],
+      "outcome": "retorno"
+    },
+    "workshop_recycle": {
+      "call": "workshop_recycle(1, 1)",
+      "equal": ["python", "javascript", "java", "csharp"],
+      "outcome": "retorno"
+    },
+    "workshop_enchant": {
+      "call": "workshop_enchant(1, 1, Enchant.Power)",
+      "equal": ["python", "javascript", "java", "csharp"],
+      "outcome": "retorno"
+    },
+    "get_market_stock": {
+      "call": "get_market_stock(Resource.Coins)",
+      "equal": ["python", "javascript", "java", "csharp"],
+      "outcome": "retorno"
+    },
+    "get_buy_price": {
+      "call": "get_buy_price(Resource.Coins)",
+      "equal": ["python", "javascript", "java", "csharp"],
+      "outcome": "retorno"
+    },
+    "get_sell_price": {
+      "call": "get_sell_price(Resource.Coins)",
+      "equal": ["python", "javascript", "java", "csharp"],
+      "outcome": "retorno"
+    },
+    "market_buy": {
+      "call": "market_buy(Resource.Coins, 1, 1)",
+      "equal": ["python", "javascript", "java", "csharp"],
+      "outcome": "retorno"
+    },
+    "market_sell": {
+      "call": "market_sell(Resource.Coins, 1, 1)",
+      "equal": ["python", "javascript", "java", "csharp"],
+      "outcome": "retorno"
+    },
+    "set_budget": {
+      "call": "set_budget(\"attack\", 1)",
+      "equal": ["python", "javascript", "java", "csharp"],
+      "outcome": "retorno"
+    },
+    "get_budget": {
+      "call": "get_budget(\"attack\")",
+      "equal": ["python", "javascript", "java", "csharp"],
+      "outcome": "retorno"
+    },
+    "reserve_budget": {
+      "call": "reserve_budget(\"attack\", 1, 1)",
+      "equal": ["python", "javascript", "java", "csharp"],
+      "outcome": "retorno"
+    },
+    "get_challenges": {
+      "call": "get_challenges()",
+      "equal": ["python", "javascript", "java", "csharp"],
+      "outcome": "retorno"
+    },
+    "enter_challenge": {
+      "call": "enter_challenge(Challenge.Sokoban)",
+      "equal": ["python", "javascript", "java", "csharp"],
+      "outcome": "retorno"
+    },
+    "leave_challenge": {
+      "call": "leave_challenge()",
+      "equal": ["python", "javascript", "java", "csharp"],
+      "outcome": "retorno"
+    },
+    "restart_challenge": {
+      "call": "restart_challenge()",
+      "equal": ["python", "javascript", "java", "csharp"],
+      "outcome": "erro"
+    },
+    "get_challenge_state": {
+      "call": "get_challenge_state()",
+      "equal": ["python", "javascript", "java", "csharp"],
+      "outcome": "retorno"
+    },
+    "get_challenge_score": {
+      "call": "get_challenge_score()",
+      "equal": ["python", "javascript", "java", "csharp"],
+      "outcome": "retorno"
+    },
+    "get_challenge_type": {
+      "call": "get_challenge_type()",
+      "equal": ["python", "javascript", "java", "csharp"],
+      "outcome": "retorno"
+    },
+    "get_challenge_deadline": {
+      "call": "get_challenge_deadline()",
+      "equal": ["python", "javascript", "java", "csharp"],
+      "outcome": "retorno"
+    },
+    "get_board_size": {
+      "call": "get_board_size()",
+      "equal": ["python", "javascript", "java", "csharp"],
+      "outcome": "retorno"
+    },
+    "get_challenge_record": {
+      "call": "get_challenge_record(Challenge.Sokoban)",
+      "equal": ["python", "javascript", "java", "csharp"],
+      "outcome": "retorno"
+    },
+    "get_scales": {
+      "call": "get_scales()",
+      "equal": ["python", "javascript", "java", "csharp"],
+      "outcome": "retorno"
+    },
+    "get_fragments": {
+      "call": "get_fragments()",
+      "equal": ["python", "javascript", "java", "csharp"],
+      "outcome": "retorno"
+    },
+    "get_artifacts": {
+      "call": "get_artifacts()",
+      "equal": ["python", "javascript", "java", "csharp"],
+      "outcome": "retorno"
+    },
+    "craft_artifact": {
+      "call": "craft_artifact(Artifact.SnakeCrown)",
+      "equal": ["python", "javascript", "java", "csharp"],
+      "outcome": "retorno"
+    },
+    "equip_artifact": {
+      "call": "equip_artifact(Artifact.SnakeCrown)",
+      "equal": ["python", "javascript", "java", "csharp"],
+      "outcome": "retorno"
+    },
+    "unequip_artifact": {
+      "call": "unequip_artifact()",
+      "equal": ["python", "javascript", "java", "csharp"],
+      "outcome": "retorno"
+    },
+    "get_active_artifact": {
+      "call": "get_active_artifact()",
+      "equal": ["python", "javascript", "java", "csharp"],
+      "outcome": "retorno"
+    },
+    "get_direction_transform": {
+      "call": "get_direction_transform(East)",
+      "equal": ["python", "javascript", "java", "csharp"],
+      "outcome": "retorno"
+    },
+    "get_snake_length": {
+      "call": "get_snake_length()",
+      "equal": ["python", "javascript", "java", "csharp"],
+      "outcome": "erro"
+    },
+    "get_snake_head": {
+      "call": "get_snake_head()",
+      "equal": ["python", "javascript", "java", "csharp"],
+      "outcome": "erro"
+    },
+    "get_snake_body": {
+      "call": "get_snake_body()",
+      "equal": ["python", "javascript", "java", "csharp"],
+      "outcome": "erro"
+    },
+    "get_orb_position": {
+      "call": "get_orb_position()",
+      "equal": ["python", "javascript", "java", "csharp"],
+      "outcome": "erro"
+    },
+    "get_snake_direction": {
+      "call": "get_snake_direction()",
+      "equal": ["python", "javascript", "java", "csharp"],
+      "outcome": "erro"
+    },
+    "get_blocks": {
+      "call": "get_blocks()",
+      "equal": ["python", "javascript", "java", "csharp"],
+      "outcome": "erro"
+    },
+    "get_goals": {
+      "call": "get_goals()",
+      "equal": ["python", "javascript", "java", "csharp"],
+      "outcome": "erro"
+    },
+    "get_keeper_position": {
+      "call": "get_keeper_position()",
+      "equal": ["python", "javascript", "java", "csharp"],
+      "outcome": "erro"
+    },
+    "get_board_cell": {
+      "call": "get_board_cell(1, 1)",
+      "equal": ["python", "javascript", "java", "csharp"],
+      "outcome": "erro"
+    },
+    "get_board": {
+      "call": "get_board()",
+      "equal": ["python", "javascript", "java", "csharp"],
+      "outcome": "erro"
+    },
+    "get_current_piece": {
+      "call": "get_current_piece()",
+      "equal": ["python", "javascript", "java", "csharp"],
+      "outcome": "erro"
+    },
+    "get_next_piece": {
+      "call": "get_next_piece()",
+      "equal": ["python", "javascript", "java", "csharp"],
+      "outcome": "erro"
+    },
+    "get_piece_position": {
+      "call": "get_piece_position()",
+      "equal": ["python", "javascript", "java", "csharp"],
+      "outcome": "erro"
+    },
+    "get_piece_rotation": {
+      "call": "get_piece_rotation()",
+      "equal": ["python", "javascript", "java", "csharp"],
+      "outcome": "erro"
+    },
+    "get_piece_cells": {
+      "call": "get_piece_cells()",
+      "equal": ["python", "javascript", "java", "csharp"],
+      "outcome": "erro"
+    },
+    "get_piece_shape": {
+      "call": "get_piece_shape(Piece.I)",
+      "equal": ["python", "javascript", "java", "csharp"],
+      "outcome": "erro"
+    },
+    "get_lines_cleared": {
+      "call": "get_lines_cleared()",
+      "equal": ["python", "javascript", "java", "csharp"],
+      "outcome": "erro"
+    },
+    "rotate_piece": {
+      "call": "rotate_piece()",
+      "equal": ["python", "javascript", "java", "csharp"],
+      "outcome": "erro"
+    },
+    "move_piece": {
+      "call": "move_piece(East)",
+      "equal": ["python", "javascript", "java", "csharp"],
+      "outcome": "erro"
+    },
+    "drop_piece": {
+      "call": "drop_piece()",
+      "equal": ["python", "javascript", "java", "csharp"],
+      "outcome": "erro"
+    },
+    "get_rune_count": {
+      "call": "get_rune_count()",
+      "equal": ["python", "javascript", "java", "csharp"],
+      "outcome": "erro"
+    },
+    "is_deducible": {
+      "call": "is_deducible()",
+      "equal": ["python", "javascript", "java", "csharp"],
+      "outcome": "erro"
+    },
+    "get_cell_state": {
+      "call": "get_cell_state(1, 1)",
+      "equal": ["python", "javascript", "java", "csharp"],
+      "outcome": "erro"
+    },
+    "get_adjacent_count": {
+      "call": "get_adjacent_count(1, 1)",
+      "equal": ["python", "javascript", "java", "csharp"],
+      "outcome": "erro"
+    },
+    "reveal_tile": {
+      "call": "reveal_tile(1, 1)",
+      "equal": ["python", "javascript", "java", "csharp"],
+      "outcome": "erro"
+    },
+    "flag_tile": {
+      "call": "flag_tile(1, 1)",
+      "equal": ["python", "javascript", "java", "csharp"],
+      "outcome": "erro"
+    },
+    "unflag_tile": {
+      "call": "unflag_tile(1, 1)",
+      "equal": ["python", "javascript", "java", "csharp"],
+      "outcome": "erro"
+    },
+    "get_mirrors": {
+      "call": "get_mirrors()",
+      "equal": ["python", "javascript", "java", "csharp"],
+      "outcome": "erro"
+    },
+    "get_mirror_position": {
+      "call": "get_mirror_position(1)",
+      "equal": ["python", "javascript", "java", "csharp"],
+      "outcome": "erro"
+    },
+    "get_mirror_orientation": {
+      "call": "get_mirror_orientation(1)",
+      "equal": ["python", "javascript", "java", "csharp"],
+      "outcome": "erro"
+    },
+    "get_resonance_links": {
+      "call": "get_resonance_links(1)",
+      "equal": ["python", "javascript", "java", "csharp"],
+      "outcome": "erro"
+    },
+    "get_emitters": {
+      "call": "get_emitters()",
+      "equal": ["python", "javascript", "java", "csharp"],
+      "outcome": "erro"
+    },
+    "get_receivers": {
+      "call": "get_receivers()",
+      "equal": ["python", "javascript", "java", "csharp"],
+      "outcome": "erro"
+    },
+    "get_receiver_position": {
+      "call": "get_receiver_position(1)",
+      "equal": ["python", "javascript", "java", "csharp"],
+      "outcome": "erro"
+    },
+    "get_receiver_color": {
+      "call": "get_receiver_color(1)",
+      "equal": ["python", "javascript", "java", "csharp"],
+      "outcome": "erro"
+    },
+    "get_receiver_state": {
+      "call": "get_receiver_state(1)",
+      "equal": ["python", "javascript", "java", "csharp"],
+      "outcome": "erro"
+    },
+    "get_obstacles": {
+      "call": "get_obstacles()",
+      "equal": ["python", "javascript", "java", "csharp"],
+      "outcome": "erro"
+    },
+    "get_splitters": {
+      "call": "get_splitters()",
+      "equal": ["python", "javascript", "java", "csharp"],
+      "outcome": "erro"
+    },
+    "get_filters": {
+      "call": "get_filters()",
+      "equal": ["python", "javascript", "java", "csharp"],
+      "outcome": "erro"
+    },
+    "rotate_mirror": {
+      "call": "rotate_mirror(1)",
+      "equal": ["python", "javascript", "java", "csharp"],
+      "outcome": "erro"
+    },
+    "start_siege": {
+      "call": "start_siege()",
+      "equal": ["python", "javascript", "java", "csharp"],
+      "outcome": "erro"
+    },
+    "is_siege_started": {
+      "call": "is_siege_started()",
+      "equal": ["python", "javascript", "java", "csharp"],
+      "outcome": "erro"
+    },
+    "get_wave": {
+      "call": "get_wave()",
+      "equal": ["python", "javascript", "java", "csharp"],
+      "outcome": "erro"
+    },
+    "get_wave_count": {
+      "call": "get_wave_count()",
+      "equal": ["python", "javascript", "java", "csharp"],
+      "outcome": "erro"
+    },
+    "get_fortress_health": {
+      "call": "get_fortress_health()",
+      "equal": ["python", "javascript", "java", "csharp"],
+      "outcome": "erro"
+    },
+    "get_siege_gold": {
+      "call": "get_siege_gold()",
+      "equal": ["python", "javascript", "java", "csharp"],
+      "outcome": "erro"
+    },
+    "get_path": {
+      "call": "get_path()",
+      "equal": ["python", "javascript", "java", "csharp"],
+      "outcome": "erro"
+    },
+    "get_invaders": {
+      "call": "get_invaders()",
+      "equal": ["python", "javascript", "java", "csharp"],
+      "outcome": "erro"
+    },
+    "get_invader_health": {
+      "call": "get_invader_health(1)",
+      "equal": ["python", "javascript", "java", "csharp"],
+      "outcome": "erro"
+    },
+    "get_invader_kind": {
+      "call": "get_invader_kind(1)",
+      "equal": ["python", "javascript", "java", "csharp"],
+      "outcome": "erro"
+    },
+    "get_invader_position": {
+      "call": "get_invader_position(1)",
+      "equal": ["python", "javascript", "java", "csharp"],
+      "outcome": "erro"
+    },
+    "get_invader_distance": {
+      "call": "get_invader_distance(1)",
+      "equal": ["python", "javascript", "java", "csharp"],
+      "outcome": "erro"
+    },
+    "get_towers": {
+      "call": "get_towers()",
+      "equal": ["python", "javascript", "java", "csharp"],
+      "outcome": "erro"
+    },
+    "get_tower_info": {
+      "call": "get_tower_info(1)",
+      "equal": ["python", "javascript", "java", "csharp"],
+      "outcome": "erro"
+    },
+    "get_tower_cost": {
+      "call": "get_tower_cost(Tower.Physical)",
+      "equal": ["python", "javascript", "java", "csharp"],
+      "outcome": "erro"
+    },
+    "build_tower": {
+      "call": "build_tower(Tower.Physical, 1, 1)",
+      "equal": ["python", "javascript", "java", "csharp"],
+      "outcome": "erro"
+    },
+    "upgrade_tower": {
+      "call": "upgrade_tower(1)",
+      "equal": ["python", "javascript", "java", "csharp"],
+      "outcome": "erro"
+    },
+    "set_tower_target": {
+      "call": "set_tower_target(1, 1)",
+      "equal": ["python", "javascript", "java", "csharp"],
+      "outcome": "erro"
+    },
+    "get_inputs": {
+      "call": "get_inputs()",
+      "equal": ["python", "javascript", "java", "csharp"],
+      "outcome": "erro"
+    },
+    "get_outputs": {
+      "call": "get_outputs()",
+      "equal": ["python", "javascript", "java", "csharp"],
+      "outcome": "erro"
+    },
+    "get_allowed_components": {
+      "call": "get_allowed_components()",
+      "equal": ["python", "javascript", "java", "csharp"],
+      "outcome": "erro"
+    },
+    "get_component_limit": {
+      "call": "get_component_limit()",
+      "equal": ["python", "javascript", "java", "csharp"],
+      "outcome": "erro"
+    },
+    "place_component": {
+      "call": "place_component(Component.And)",
+      "equal": ["python", "javascript", "java", "csharp"],
+      "outcome": "erro"
+    },
+    "connect_components": {
+      "call": "connect_components(1, 1)",
+      "equal": ["python", "javascript", "java", "csharp"],
+      "outcome": "erro"
+    },
+    "set_input": {
+      "call": "set_input(1, true)",
+      "equal": ["python", "javascript", "java", "csharp"],
+      "outcome": "erro"
+    },
+    "simulate_circuit": {
+      "call": "simulate_circuit()",
+      "equal": ["python", "javascript", "java", "csharp"],
+      "outcome": "erro"
+    },
+    "get_output": {
+      "call": "get_output(1)",
+      "equal": ["python", "javascript", "java", "csharp"],
+      "outcome": "erro"
+    },
+    "submit_circuit": {
+      "call": "submit_circuit()",
+      "equal": ["python", "javascript", "java", "csharp"],
+      "outcome": "erro"
+    },
+    "get_puzzle_size": {
+      "call": "get_puzzle_size()",
+      "equal": ["python", "javascript", "java", "csharp"],
+      "outcome": "erro"
+    },
+    "get_puzzle_cell": {
+      "call": "get_puzzle_cell(1, 1)",
+      "equal": ["python", "javascript", "java", "csharp"],
+      "outcome": "erro"
+    },
+    "is_fixed_cell": {
+      "call": "is_fixed_cell(1, 1)",
+      "equal": ["python", "javascript", "java", "csharp"],
+      "outcome": "erro"
+    },
+    "set_puzzle_cell": {
+      "call": "set_puzzle_cell(1, 1, 1)",
+      "equal": ["python", "javascript", "java", "csharp"],
+      "outcome": "erro"
+    },
+    "clear_puzzle_cell": {
+      "call": "clear_puzzle_cell(1, 1)",
+      "equal": ["python", "javascript", "java", "csharp"],
+      "outcome": "erro"
+    },
+    "get_chess_board": {
+      "call": "get_chess_board()",
+      "equal": ["python", "javascript", "java", "csharp"],
+      "outcome": "erro"
+    },
+    "get_piece": {
+      "call": "get_piece(1, 1)",
+      "equal": ["python", "javascript", "java", "csharp"],
+      "outcome": "erro"
+    },
+    "get_legal_moves": {
+      "call": "get_legal_moves()",
+      "equal": ["python", "javascript", "java", "csharp"],
+      "outcome": "erro"
+    },
+    "get_chess_turn": {
+      "call": "get_chess_turn()",
+      "equal": ["python", "javascript", "java", "csharp"],
+      "outcome": "erro"
+    },
+    "is_in_check": {
+      "call": "is_in_check()",
+      "equal": ["python", "javascript", "java", "csharp"],
+      "outcome": "erro"
+    },
+    "get_moves_left": {
+      "call": "get_moves_left()",
+      "equal": ["python", "javascript", "java", "csharp"],
+      "outcome": "erro"
+    },
+    "get_last_opponent_move": {
+      "call": "get_last_opponent_move()",
+      "equal": ["python", "javascript", "java", "csharp"],
+      "outcome": "erro"
+    },
+    "get_chess_result": {
+      "call": "get_chess_result()",
+      "equal": ["python", "javascript", "java", "csharp"],
+      "outcome": "erro"
+    },
+    "play_chess_move": {
+      "call": "play_chess_move(PAR, PAR)",
+      "equal": ["python", "javascript", "java", "csharp"],
+      "outcome": "erro"
+    },
+    "get_cell": {
+      "call": "get_cell(1, 1)",
+      "equal": ["python", "javascript", "java", "csharp"],
+      "outcome": "erro"
+    },
+    "set_cell": {
+      "call": "set_cell(1, 1, true)",
+      "equal": ["python", "javascript", "java", "csharp"],
+      "outcome": "erro"
+    },
+    "get_generation": {
+      "call": "get_generation()",
+      "equal": ["python", "javascript", "java", "csharp"],
+      "outcome": "erro"
+    },
+    "get_population": {
+      "call": "get_population()",
+      "equal": ["python", "javascript", "java", "csharp"],
+      "outcome": "erro"
+    },
+    "get_edit_budget": {
+      "call": "get_edit_budget()",
+      "equal": ["python", "javascript", "java", "csharp"],
+      "outcome": "erro"
+    },
+    "get_life_goal": {
+      "call": "get_life_goal()",
+      "equal": ["python", "javascript", "java", "csharp"],
+      "outcome": "erro"
+    },
+    "get_fractal_order": {
+      "call": "get_fractal_order()",
+      "equal": ["python", "javascript", "java", "csharp"],
+      "outcome": "erro"
+    },
+    "get_automaton_rule": {
+      "call": "get_automaton_rule()",
+      "equal": ["python", "javascript", "java", "csharp"],
+      "outcome": "erro"
+    },
+    "advance_generation": {
+      "call": "advance_generation()",
+      "equal": ["python", "javascript", "java", "csharp"],
+      "outcome": "erro"
+    },
+    "enter_abyss": {
+      "call": "enter_abyss()",
+      "equal": ["python", "javascript", "java", "csharp"],
+      "outcome": "retorno"
+    },
+    "get_abyss_depth": {
+      "call": "get_abyss_depth()",
+      "equal": ["python", "javascript", "java", "csharp"],
+      "outcome": "retorno"
+    },
+    "get_abyss_modifiers": {
+      "call": "get_abyss_modifiers()",
+      "equal": ["python", "javascript", "java", "csharp"],
+      "outcome": "retorno"
+    },
+    "get_abyss_objective": {
+      "call": "get_abyss_objective()",
+      "equal": ["python", "javascript", "java", "csharp"],
+      "outcome": "retorno"
+    },
+    "get_extraction_state": {
+      "call": "get_extraction_state()",
+      "equal": ["python", "javascript", "java", "csharp"],
+      "outcome": "retorno"
+    },
+    "can_descend": {
+      "call": "can_descend()",
+      "equal": ["python", "javascript", "java", "csharp"],
+      "outcome": "retorno"
+    },
+    "descend": {
+      "call": "descend()",
+      "equal": ["python", "javascript", "java", "csharp"],
+      "outcome": "retorno"
+    },
+    "extract": {
+      "call": "extract()",
+      "equal": ["python", "javascript", "java", "csharp"],
+      "outcome": "retorno"
+    },
+    "enter_boss_rush": {
+      "call": "enter_boss_rush()",
+      "equal": ["python", "javascript", "java", "csharp"],
+      "outcome": "retorno"
+    },
+    "enter_arcane_arena": {
+      "call": "enter_arcane_arena()",
+      "equal": ["python", "javascript", "java", "csharp"],
+      "outcome": "retorno"
+    },
+    "continue_endgame": {
+      "call": "continue_endgame()",
+      "equal": ["python", "javascript", "java", "csharp"],
+      "outcome": "retorno"
+    },
+    "get_endgame_stage": {
+      "call": "get_endgame_stage()",
+      "equal": ["python", "javascript", "java", "csharp"],
+      "outcome": "retorno"
+    },
+    "get_endgame_supplies_left": {
+      "call": "get_endgame_supplies_left()",
+      "equal": ["python", "javascript", "java", "csharp"],
+      "outcome": "retorno"
+    },
+    "get_active_events": {
+      "call": "get_active_events()",
+      "equal": ["python", "javascript", "java", "csharp"],
+      "outcome": "retorno"
+    },
+    "get_event_type": {
+      "call": "get_event_type(1)",
+      "equal": ["python", "javascript", "java", "csharp"],
+      "outcome": "retorno"
+    },
+    "get_event_duration": {
+      "call": "get_event_duration(1)",
+      "equal": ["python", "javascript", "java", "csharp"],
+      "outcome": "retorno"
+    },
+    "get_event_modifiers": {
+      "call": "get_event_modifiers(1)",
+      "equal": ["python", "javascript", "java", "csharp"],
+      "outcome": "retorno"
+    },
+    "forecast_event": {
+      "call": "forecast_event()",
+      "equal": ["python", "javascript", "java", "csharp"],
+      "outcome": "retorno"
+    },
+    "get_self_id": {
+      "call": "get_self_id()",
+      "equal": ["python", "javascript", "java", "csharp"],
+      "outcome": "retorno"
+    },
+    "get_self_name": {
+      "call": "get_self_name()",
+      "equal": ["python", "javascript", "java", "csharp"],
+      "outcome": "retorno"
+    },
+    "get_adventurers": {
+      "call": "get_adventurers()",
+      "equal": ["python", "javascript", "java", "csharp"],
+      "outcome": "retorno"
+    },
+    "get_adventurer_state": {
+      "call": "get_adventurer_state(1)",
+      "equal": ["python", "javascript", "java", "csharp"],
+      "outcome": "retorno"
+    },
+    "attack": {
+      "call": "attack()",
+      "equal": ["python", "javascript", "java", "csharp"],
+      "outcome": "retorno"
+    },
+    "collect": {
+      "call": "collect()",
+      "equal": ["python", "javascript", "java", "csharp"],
+      "outcome": "retorno"
+    },
+    "move": {
+      "call": "move(East)",
+      "equal": ["python", "javascript", "java", "csharp"],
+      "outcome": "retorno"
+    },
+    "can_move": {
+      "call": "can_move(East)",
+      "equal": ["python", "javascript", "java", "csharp"],
+      "outcome": "retorno"
+    },
+    "get_position": {
+      "call": "get_position()",
+      "equal": ["python", "javascript", "java", "csharp"],
+      "outcome": "retorno"
+    },
+    "get_pos_x": {
+      "call": "get_pos_x()",
+      "equal": ["python", "javascript", "java", "csharp"],
+      "outcome": "retorno"
+    },
+    "get_pos_y": {
+      "call": "get_pos_y()",
+      "equal": ["python", "javascript", "java", "csharp"],
+      "outcome": "retorno"
+    },
+    "get_width": {
+      "call": "get_width()",
+      "equal": ["python", "javascript", "java", "csharp"],
+      "outcome": "retorno"
+    },
+    "get_height": {
+      "call": "get_height()",
+      "equal": ["python", "javascript", "java", "csharp"],
+      "outcome": "retorno"
+    },
+    "enemy_nearby": {
+      "call": "enemy_nearby()",
+      "equal": ["python", "javascript", "java", "csharp"],
+      "outcome": "retorno"
+    },
+    "get_enemy_type": {
+      "call": "get_enemy_type()",
+      "equal": ["python", "javascript", "java", "csharp"],
+      "outcome": "retorno"
+    },
+    "can_attack": {
+      "call": "can_attack()",
+      "equal": ["python", "javascript", "java", "csharp"],
+      "outcome": "retorno"
+    },
+    "can_collect": {
+      "call": "can_collect()",
+      "equal": ["python", "javascript", "java", "csharp"],
+      "outcome": "retorno"
+    },
+    "get_enemy_health": {
+      "call": "get_enemy_health()",
+      "equal": ["python", "javascript", "java", "csharp"],
+      "outcome": "retorno"
+    },
+    "get_health": {
+      "call": "get_health()",
+      "equal": ["python", "javascript", "java", "csharp"],
+      "outcome": "retorno"
+    },
+    "get_max_health": {
+      "call": "get_max_health()",
+      "equal": ["python", "javascript", "java", "csharp"],
+      "outcome": "retorno"
+    },
+    "is_alive": {
+      "call": "is_alive()",
+      "equal": ["python", "javascript", "java", "csharp"],
+      "outcome": "retorno"
+    },
+    "get_mana": {
+      "call": "get_mana()",
+      "equal": ["python", "javascript", "java", "csharp"],
+      "outcome": "retorno"
+    },
+    "get_max_mana": {
+      "call": "get_max_mana()",
+      "equal": ["python", "javascript", "java", "csharp"],
+      "outcome": "retorno"
+    },
+    "get_stat": {
+      "call": "get_stat(Stat.MaxHealth)",
+      "equal": ["python", "javascript", "java", "csharp"],
+      "outcome": "retorno"
+    },
+    "equip": {
+      "call": "equip(1)",
+      "equal": ["python", "javascript", "java", "csharp"],
+      "outcome": "retorno"
+    },
+    "unequip": {
+      "call": "unequip(Slot.Weapon)",
+      "equal": ["python", "javascript", "java", "csharp"],
+      "outcome": "retorno"
+    },
+    "get_equipped": {
+      "call": "get_equipped(Slot.Weapon)",
+      "equal": ["python", "javascript", "java", "csharp"],
+      "outcome": "retorno"
+    },
+    "get_equipment": {
+      "call": "get_equipment()",
+      "equal": ["python", "javascript", "java", "csharp"],
+      "outcome": "retorno"
+    },
+    "get_items": {
+      "call": "get_items()",
+      "equal": ["python", "javascript", "java", "csharp"],
+      "outcome": "retorno"
+    },
+    "get_item_type": {
+      "call": "get_item_type(1)",
+      "equal": ["python", "javascript", "java", "csharp"],
+      "outcome": "retorno"
+    },
+    "get_item_stat": {
+      "call": "get_item_stat(1, Stat.MaxHealth)",
+      "equal": ["python", "javascript", "java", "csharp"],
+      "outcome": "retorno"
+    },
+    "enter_training": {
+      "call": "enter_training(Enemy.Slime)",
+      "equal": ["python", "javascript", "java", "csharp"],
+      "outcome": "retorno"
+    },
+    "leave_training": {
+      "call": "leave_training()",
+      "equal": ["python", "javascript", "java", "csharp"],
+      "outcome": "retorno"
+    },
+    "is_training": {
+      "call": "is_training()",
+      "equal": ["python", "javascript", "java", "csharp"],
+      "outcome": "retorno"
+    },
+    "rest": {
+      "call": "rest()",
+      "equal": ["python", "javascript", "java", "csharp"],
+      "outcome": "retorno"
+    },
+    "craft": {
+      "call": "craft(Recipe.MinorHealthPotion)",
+      "equal": ["python", "javascript", "java", "csharp"],
+      "outcome": "retorno"
+    },
+    "can_craft": {
+      "call": "can_craft(Recipe.MinorHealthPotion)",
+      "equal": ["python", "javascript", "java", "csharp"],
+      "outcome": "retorno"
+    },
+    "get_recipe_cost": {
+      "call": "get_recipe_cost(Recipe.MinorHealthPotion, Resource.Coins)",
+      "equal": ["python", "javascript", "java", "csharp"],
+      "outcome": "retorno"
+    },
+    "get_item_count": {
+      "call": "get_item_count(Item.MinorHealthPotion)",
+      "equal": ["python", "javascript", "java", "csharp"],
+      "outcome": "retorno"
+    },
+    "can_use_item": {
+      "call": "can_use_item(Item.MinorHealthPotion)",
+      "equal": ["python", "javascript", "java", "csharp"],
+      "outcome": "retorno"
+    },
+    "use_item": {
+      "call": "use_item(Item.MinorHealthPotion)",
+      "equal": ["python", "javascript", "java", "csharp"],
+      "outcome": "retorno"
+    },
+    "upgrade_item": {
+      "call": "upgrade_item(1)",
+      "equal": ["python", "javascript", "java", "csharp"],
+      "outcome": "retorno"
+    },
+    "get_item_level": {
+      "call": "get_item_level(1)",
+      "equal": ["python", "javascript", "java", "csharp"],
+      "outcome": "retorno"
+    },
+    "recycle_item": {
+      "call": "recycle_item(1)",
+      "equal": ["python", "javascript", "java", "csharp"],
+      "outcome": "retorno"
+    },
+    "enchant": {
+      "call": "enchant(1, Enchant.Power)",
+      "equal": ["python", "javascript", "java", "csharp"],
+      "outcome": "retorno"
+    },
+    "cast": {
+      "call": "cast(Skill.PowerStrike)",
+      "equal": ["python", "javascript", "java", "csharp"],
+      "outcome": "retorno"
+    },
+    "can_cast": {
+      "call": "can_cast(Skill.PowerStrike)",
+      "equal": ["python", "javascript", "java", "csharp"],
+      "outcome": "retorno"
+    },
+    "get_cooldown": {
+      "call": "get_cooldown(Skill.PowerStrike)",
+      "equal": ["python", "javascript", "java", "csharp"],
+      "outcome": "retorno"
+    },
+    "has_effect": {
+      "call": "has_effect(Effect.Guard)",
+      "equal": ["python", "javascript", "java", "csharp"],
+      "outcome": "retorno"
+    },
+    "get_effect_duration": {
+      "call": "get_effect_duration(Effect.Guard)",
+      "equal": ["python", "javascript", "java", "csharp"],
+      "outcome": "retorno"
+    },
+    "get_enemy_max_health": {
+      "call": "get_enemy_max_health()",
+      "equal": ["python", "javascript", "java", "csharp"],
+      "outcome": "retorno"
+    },
+    "get_enemy_attack": {
+      "call": "get_enemy_attack()",
+      "equal": ["python", "javascript", "java", "csharp"],
+      "outcome": "retorno"
+    },
+    "get_enemy_resistance": {
+      "call": "get_enemy_resistance(DamageType.Physical)",
+      "equal": ["python", "javascript", "java", "csharp"],
+      "outcome": "retorno"
+    },
+    "enter_encounter": {
+      "call": "enter_encounter(Encounter.Skirmish)",
+      "equal": ["python", "javascript", "java", "csharp"],
+      "outcome": "retorno"
+    },
+    "leave_encounter": {
+      "call": "leave_encounter()",
+      "equal": ["python", "javascript", "java", "csharp"],
+      "outcome": "retorno"
+    },
+    "get_encounter_state": {
+      "call": "get_encounter_state()",
+      "equal": ["python", "javascript", "java", "csharp"],
+      "outcome": "retorno"
+    },
+    "get_enemies": {
+      "call": "get_enemies()",
+      "equal": ["python", "javascript", "java", "csharp"],
+      "outcome": "retorno"
+    },
+    "get_enemy_position": {
+      "call": "get_enemy_position(1)",
+      "equal": ["python", "javascript", "java", "csharp"],
+      "outcome": "retorno"
+    },
+    "get_enemy_distance": {
+      "call": "get_enemy_distance(1)",
+      "equal": ["python", "javascript", "java", "csharp"],
+      "outcome": "retorno"
+    },
+    "get_enemy_behavior": {
+      "call": "get_enemy_behavior(1)",
+      "equal": ["python", "javascript", "java", "csharp"],
+      "outcome": "retorno"
+    },
+    "dodge": {
+      "call": "dodge(East)",
+      "equal": ["python", "javascript", "java", "csharp"],
+      "outcome": "retorno"
+    },
+    "get_incoming_attacks": {
+      "call": "get_incoming_attacks()",
+      "equal": ["python", "javascript", "java", "csharp"],
+      "outcome": "retorno"
+    },
+    "get_attack_cells": {
+      "call": "get_attack_cells(1)",
+      "equal": ["python", "javascript", "java", "csharp"],
+      "outcome": "retorno"
+    },
+    "get_attack_impact_tick": {
+      "call": "get_attack_impact_tick(1)",
+      "equal": ["python", "javascript", "java", "csharp"],
+      "outcome": "retorno"
+    },
+    "get_recent_actions": {
+      "call": "get_recent_actions()",
+      "equal": ["python", "javascript", "java", "csharp"],
+      "outcome": "retorno"
+    },
+    "get_damage_taken": {
+      "call": "get_damage_taken()",
+      "equal": ["python", "javascript", "java", "csharp"],
+      "outcome": "retorno"
+    },
+    "get_boss_phase": {
+      "call": "get_boss_phase()",
+      "equal": ["python", "javascript", "java", "csharp"],
+      "outcome": "retorno"
+    },
+    "get_boss_health": {
+      "call": "get_boss_health()",
+      "equal": ["python", "javascript", "java", "csharp"],
+      "outcome": "retorno"
+    },
+    "get_boss_parts": {
+      "call": "get_boss_parts()",
+      "equal": ["python", "javascript", "java", "csharp"],
+      "outcome": "retorno"
+    },
+    "get_gold": {
+      "call": "get_gold()",
+      "equal": ["python", "javascript", "java", "csharp"],
+      "outcome": "retorno"
+    },
+    "get_resource": {
+      "call": "get_resource(Resource.Coins)",
+      "equal": ["python", "javascript", "java", "csharp"],
+      "outcome": "retorno"
+    },
+    "get_level": {
+      "call": "get_level()",
+      "equal": ["python", "javascript", "java", "csharp"],
+      "outcome": "retorno"
+    },
+    "get_experience": {
+      "call": "get_experience()",
+      "equal": ["python", "javascript", "java", "csharp"],
+      "outcome": "retorno"
+    },
+    "get_tick": {
+      "call": "get_tick()",
+      "equal": ["python", "javascript", "java", "csharp"],
+      "outcome": "retorno"
+    },
+    "wait": {
+      "call": "wait(1)",
+      "equal": ["python", "javascript", "java", "csharp"],
+      "outcome": "retorno"
+    },
+    "prepare_circle": {
+      "call": "prepare_circle()",
+      "equal": ["python", "javascript", "java", "csharp"],
+      "outcome": "retorno"
+    },
+    "summon": {
+      "call": "summon(Enemy.Slime)",
+      "equal": ["python", "javascript", "java", "csharp"],
+      "outcome": "retorno"
+    },
+    "can_summon": {
+      "call": "can_summon(Enemy.Slime)",
+      "equal": ["python", "javascript", "java", "csharp"],
+      "outcome": "retorno"
+    },
+    "clear_tile": {
+      "call": "clear_tile()",
+      "equal": ["python", "javascript", "java", "csharp"],
+      "outcome": "retorno"
+    },
+    "get_tile_type": {
+      "call": "get_tile_type()",
+      "equal": ["python", "javascript", "java", "csharp"],
+      "outcome": "retorno"
+    },
+    "get_enemy_state": {
+      "call": "get_enemy_state()",
+      "equal": ["python", "javascript", "java", "csharp"],
+      "outcome": "retorno"
+    },
+    "measure": {
+      "call": "measure()",
+      "equal": ["python", "javascript", "java", "csharp"],
+      "outcome": "retorno"
+    },
+    "swap": {
+      "call": "swap(East)",
+      "equal": ["python", "javascript", "java", "csharp"],
+      "outcome": "retorno"
+    },
+    "get_synergy": {
+      "call": "get_synergy()",
+      "equal": ["python", "javascript", "java", "csharp"],
+      "outcome": "retorno"
+    },
+    "is_fused": {
+      "call": "is_fused()",
+      "equal": ["python", "javascript", "java", "csharp"],
+      "outcome": "retorno"
+    },
+    "get_fusion_size": {
+      "call": "get_fusion_size()",
+      "equal": ["python", "javascript", "java", "csharp"],
+      "outcome": "retorno"
+    },
+    "get_cost": {
+      "call": "get_cost(Enemy.Slime)",
+      "equal": ["python", "javascript", "java", "csharp"],
+      "outcome": "retorno"
+    },
+    "set_energy_mode": {
+      "call": "set_energy_mode(EnergyMode.Off)",
+      "equal": ["python", "javascript", "java", "csharp"],
+      "outcome": "retorno"
+    },
+    "set_energy_reserve": {
+      "call": "set_energy_reserve(1)",
+      "equal": ["python", "javascript", "java", "csharp"],
+      "outcome": "retorno"
+    },
+    "is_energy_active": {
+      "call": "is_energy_active()",
+      "equal": ["python", "javascript", "java", "csharp"],
+      "outcome": "retorno"
+    },
+    "get_capacity": {
+      "call": "get_capacity(Resource.Coins)",
+      "equal": ["python", "javascript", "java", "csharp"],
+      "outcome": "retorno"
+    },
+    "use_holy_water": {
+      "call": "use_holy_water()",
+      "equal": ["python", "javascript", "java", "csharp"],
+      "outcome": "retorno"
+    },
+    "get_blessing": {
+      "call": "get_blessing()",
+      "equal": ["python", "javascript", "java", "csharp"],
+      "outcome": "retorno"
+    },
+    "is_unlocked": {
+      "call": "is_unlocked(Technology.ArcaneAcademy)",
+      "equal": ["python", "javascript", "java", "csharp"],
+      "outcome": "retorno"
+    },
+    "can_unlock": {
+      "call": "can_unlock(Technology.ArcaneAcademy)",
+      "equal": ["python", "javascript", "java", "csharp"],
+      "outcome": "retorno"
+    },
+    "get_unlock_cost": {
+      "call": "get_unlock_cost(Technology.ArcaneAcademy)",
+      "equal": ["python", "javascript", "java", "csharp"],
+      "outcome": "retorno"
+    },
+    "unlock": {
+      "call": "unlock(Technology.ArcaneAcademy)",
+      "equal": ["python", "javascript", "java", "csharp"],
+      "outcome": "retorno"
+    },
+    "craft_catalyst": {
+      "call": "craft_catalyst(1)",
+      "equal": ["python", "javascript", "java", "csharp"],
+      "outcome": "retorno"
+    },
+    "use_catalyst": {
+      "call": "use_catalyst()",
+      "equal": ["python", "javascript", "java", "csharp"],
+      "outcome": "retorno"
+    },
+    "is_corrupted": {
+      "call": "is_corrupted()",
+      "equal": ["python", "javascript", "java", "csharp"],
+      "outcome": "retorno"
+    },
+    "get_corruption": {
+      "call": "get_corruption()",
+      "equal": ["python", "javascript", "java", "csharp"],
+      "outcome": "retorno"
+    },
+    "enter_dungeon": {
+      "call": "enter_dungeon(Dungeon.Crypt)",
+      "equal": ["python", "javascript", "java", "csharp"],
+      "outcome": "retorno"
+    },
+    "leave_dungeon": {
+      "call": "leave_dungeon()",
+      "equal": ["python", "javascript", "java", "csharp"],
+      "outcome": "retorno"
+    },
+    "get_world_type": {
+      "call": "get_world_type()",
+      "equal": ["python", "javascript", "java", "csharp"],
+      "outcome": "retorno"
+    },
+    "get_dungeon_id": {
+      "call": "get_dungeon_id()",
+      "equal": ["python", "javascript", "java", "csharp"],
+      "outcome": "retorno"
+    },
+    "get_visible_tiles": {
+      "call": "get_visible_tiles()",
+      "equal": ["python", "javascript", "java", "csharp"],
+      "outcome": "retorno"
+    },
+    "is_visible": {
+      "call": "is_visible(1, 1)",
+      "equal": ["python", "javascript", "java", "csharp"],
+      "outcome": "retorno"
+    },
+    "is_discovered": {
+      "call": "is_discovered(1, 1)",
+      "equal": ["python", "javascript", "java", "csharp"],
+      "outcome": "retorno"
+    },
+    "get_move_cost": {
+      "call": "get_move_cost(East)",
+      "equal": ["python", "javascript", "java", "csharp"],
+      "outcome": "retorno"
+    },
+    "get_exit_position": {
+      "call": "get_exit_position()",
+      "equal": ["python", "javascript", "java", "csharp"],
+      "outcome": "retorno"
+    },
+    "get_exploration_progress": {
+      "call": "get_exploration_progress()",
+      "equal": ["python", "javascript", "java", "csharp"],
+      "outcome": "retorno"
+    },
+    "get_objects": {
+      "call": "get_objects()",
+      "equal": ["python", "javascript", "java", "csharp"],
+      "outcome": "retorno"
+    },
+    "get_object_type": {
+      "call": "get_object_type(1)",
+      "equal": ["python", "javascript", "java", "csharp"],
+      "outcome": "retorno"
+    },
+    "get_object_position": {
+      "call": "get_object_position(1)",
+      "equal": ["python", "javascript", "java", "csharp"],
+      "outcome": "retorno"
+    },
+    "get_object_info": {
+      "call": "get_object_info(1)",
+      "equal": ["python", "javascript", "java", "csharp"],
+      "outcome": "retorno"
+    },
+    "interact": {
+      "call": "interact(1)",
+      "equal": ["python", "javascript", "java", "csharp"],
+      "outcome": "retorno"
+    },
+    "get_keys": {
+      "call": "get_keys()",
+      "equal": ["python", "javascript", "java", "csharp"],
+      "outcome": "retorno"
+    },
+    "get_traps": {
+      "call": "get_traps()",
+      "equal": ["python", "javascript", "java", "csharp"],
+      "outcome": "retorno"
+    },
+    "get_trap_state": {
+      "call": "get_trap_state(1)",
+      "equal": ["python", "javascript", "java", "csharp"],
+      "outcome": "retorno"
+    },
+    "get_trap_next_activation": {
+      "call": "get_trap_next_activation(1)",
+      "equal": ["python", "javascript", "java", "csharp"],
+      "outcome": "retorno"
+    },
+    "get_trap_cells": {
+      "call": "get_trap_cells(1)",
+      "equal": ["python", "javascript", "java", "csharp"],
+      "outcome": "retorno"
+    },
+    "create_maze": {
+      "call": "create_maze(1)",
+      "equal": ["python", "javascript", "java", "csharp"],
+      "outcome": "retorno"
+    },
+    "reuse_maze": {
+      "call": "reuse_maze()",
+      "equal": ["python", "javascript", "java", "csharp"],
+      "outcome": "retorno"
+    }
+  },
+  "inventory": [
+    {
+      "id": "guild.has_tech",
+      "operation": "has_tech",
+      "compared": true
+    },
+    {
+      "id": "guild.can_learn_tech",
+      "operation": "can_learn_tech",
+      "compared": true
+    },
+    {
+      "id": "guild.learn_tech",
+      "operation": "learn_tech",
+      "compared": true
+    },
+    {
+      "id": "guild.recruit_adventurer",
+      "operation": "recruit_adventurer",
+      "compared": true
+    },
+    {
+      "id": "guild.get_registered_scripts",
+      "operation": "get_registered_scripts",
+      "compared": true
+    },
+    {
+      "id": "guild.run_registered",
+      "operation": "run_registered",
+      "compared": true
+    },
+    {
+      "id": "guild.get_script_state",
+      "operation": "get_script_state",
+      "compared": true
+    },
+    {
+      "id": "guild.stop_adventurer",
+      "operation": "stop_adventurer",
+      "compared": true
+    },
+    {
+      "id": "guild.get_available_resource",
+      "operation": "get_available_resource",
+      "compared": true
+    },
+    {
+      "id": "guild.get_reserved_resource",
+      "operation": "get_reserved_resource",
+      "compared": true
+    },
+    {
+      "id": "guild.reserve_resource",
+      "operation": "reserve_resource",
+      "compared": true
+    },
+    {
+      "id": "guild.release_reservation",
+      "operation": "release_reservation",
+      "compared": true
+    },
+    {
+      "id": "guild.get_reservation_state",
+      "operation": "get_reservation_state",
+      "compared": true
+    },
+    {
+      "id": "guild.send_message",
+      "operation": "send_message",
+      "compared": true
+    },
+    {
+      "id": "guild.receive_message",
+      "operation": "receive_message",
+      "compared": true
+    },
+    {
+      "id": "guild.has_message",
+      "operation": "has_message",
+      "compared": true
+    },
+    {
+      "id": "guild.broadcast_message",
+      "operation": "broadcast_message",
+      "compared": true
+    },
+    {
+      "id": "guild.wait_message",
+      "operation": "wait_message",
+      "compared": true
+    },
+    {
+      "id": "guild.shared_get",
+      "operation": "shared_get",
+      "compared": true
+    },
+    {
+      "id": "guild.shared_set",
+      "operation": "shared_set",
+      "compared": true
+    },
+    {
+      "id": "guild.atomic_add",
+      "operation": "atomic_add",
+      "compared": true
+    },
+    {
+      "id": "guild.compare_and_set",
+      "operation": "compare_and_set",
+      "compared": true
+    },
+    {
+      "id": "guild.acquire_lock",
+      "operation": "acquire_lock",
+      "compared": true
+    },
+    {
+      "id": "guild.release_lock",
+      "operation": "release_lock",
+      "compared": true
+    },
+    {
+      "id": "guild.acquire_semaphore",
+      "operation": "acquire_semaphore",
+      "compared": true
+    },
+    {
+      "id": "guild.release_semaphore",
+      "operation": "release_semaphore",
+      "compared": true
+    },
+    {
+      "id": "guild.enqueue_task",
+      "operation": "enqueue_task",
+      "compared": true
+    },
+    {
+      "id": "guild.claim_task",
+      "operation": "claim_task",
+      "compared": true
+    },
+    {
+      "id": "guild.complete_task",
+      "operation": "complete_task",
+      "compared": true
+    },
+    {
+      "id": "guild.fail_task",
+      "operation": "fail_task",
+      "compared": true
+    },
+    {
+      "id": "guild.reserve_tile",
+      "operation": "reserve_tile",
+      "compared": true
+    },
+    {
+      "id": "guild.release_tile",
+      "operation": "release_tile",
+      "compared": true
+    },
+    {
+      "id": "guild.join_ally_encounter",
+      "operation": "join_ally_encounter",
+      "compared": true
+    },
+    {
+      "id": "guild.get_allies",
+      "operation": "get_allies",
+      "compared": true
+    },
+    {
+      "id": "guild.get_ally_health",
+      "operation": "get_ally_health",
+      "compared": true
+    },
+    {
+      "id": "guild.get_ally_position",
+      "operation": "get_ally_position",
+      "compared": true
+    },
+    {
+      "id": "guild.heal_ally",
+      "operation": "heal_ally",
+      "compared": true
+    },
+    {
+      "id": "base.get_base_width",
+      "operation": "get_base_width",
+      "compared": true
+    },
+    {
+      "id": "base.get_base_height",
+      "operation": "get_base_height",
+      "compared": true
+    },
+    {
+      "id": "base.get_facilities",
+      "operation": "get_facilities",
+      "compared": true
+    },
+    {
+      "id": "base.can_build",
+      "operation": "can_build",
+      "compared": true
+    },
+    {
+      "id": "base.build",
+      "operation": "build",
+      "compared": true
+    },
+    {
+      "id": "base.get_facility_type",
+      "operation": "get_facility_type",
+      "compared": true
+    },
+    {
+      "id": "base.get_facility_level",
+      "operation": "get_facility_level",
+      "compared": true
+    },
+    {
+      "id": "base.get_facility_state",
+      "operation": "get_facility_state",
+      "compared": true
+    },
+    {
+      "id": "base.can_upgrade_facility",
+      "operation": "can_upgrade_facility",
+      "compared": true
+    },
+    {
+      "id": "base.upgrade_facility",
+      "operation": "upgrade_facility",
+      "compared": true
+    },
+    {
+      "id": "base.move_facility",
+      "operation": "move_facility",
+      "compared": true
+    },
+    {
+      "id": "base.dismantle_facility",
+      "operation": "dismantle_facility",
+      "compared": true
+    },
+    {
+      "id": "base.expand_base",
+      "operation": "expand_base",
+      "compared": true
+    },
+    {
+      "id": "base.get_build_cost",
+      "operation": "get_build_cost",
+      "compared": true
+    },
+    {
+      "id": "base.get_production_queue",
+      "operation": "get_production_queue",
+      "compared": true
+    },
+    {
+      "id": "base.get_queue_capacity",
+      "operation": "get_queue_capacity",
+      "compared": true
+    },
+    {
+      "id": "base.can_enqueue_production",
+      "operation": "can_enqueue_production",
+      "compared": true
+    },
+    {
+      "id": "base.enqueue_production",
+      "operation": "enqueue_production",
+      "compared": true
+    },
+    {
+      "id": "base.get_job_state",
+      "operation": "get_job_state",
+      "compared": true
+    },
+    {
+      "id": "base.get_job_progress",
+      "operation": "get_job_progress",
+      "compared": true
+    },
+    {
+      "id": "base.set_job_priority",
+      "operation": "set_job_priority",
+      "compared": true
+    },
+    {
+      "id": "base.cancel_job",
+      "operation": "cancel_job",
+      "compared": true
+    },
+    {
+      "id": "base.collect_production",
+      "operation": "collect_production",
+      "compared": true
+    },
+    {
+      "id": "base.get_industrial_cost",
+      "operation": "get_industrial_cost",
+      "compared": true
+    },
+    {
+      "id": "base.get_material_stock",
+      "operation": "get_material_stock",
+      "compared": true
+    },
+    {
+      "id": "base.get_material_capacity",
+      "operation": "get_material_capacity",
+      "compared": true
+    },
+    {
+      "id": "base.set_material_limit",
+      "operation": "set_material_limit",
+      "compared": true
+    },
+    {
+      "id": "base.set_facility_priority",
+      "operation": "set_facility_priority",
+      "compared": true
+    },
+    {
+      "id": "base.pause_facility",
+      "operation": "pause_facility",
+      "compared": true
+    },
+    {
+      "id": "base.resume_facility",
+      "operation": "resume_facility",
+      "compared": true
+    },
+    {
+      "id": "base.get_production_rate",
+      "operation": "get_production_rate",
+      "compared": true
+    },
+    {
+      "id": "base.get_consumption_rate",
+      "operation": "get_consumption_rate",
+      "compared": true
+    },
+    {
+      "id": "base.get_energy_supply",
+      "operation": "get_energy_supply",
+      "compared": true
+    },
+    {
+      "id": "base.get_energy_demand",
+      "operation": "get_energy_demand",
+      "compared": true
+    },
+    {
+      "id": "base.set_industrial_reserve",
+      "operation": "set_industrial_reserve",
+      "compared": true
+    },
+    {
+      "id": "base.set_facility_energy_limit",
+      "operation": "set_facility_energy_limit",
+      "compared": true
+    },
+    {
+      "id": "base.research_at",
+      "operation": "research_at",
+      "compared": true
+    },
+    {
+      "id": "base.train_at",
+      "operation": "train_at",
+      "compared": true
+    },
+    {
+      "id": "base.recover_at",
+      "operation": "recover_at",
+      "compared": true
+    },
+    {
+      "id": "base.prepare_expedition",
+      "operation": "prepare_expedition",
+      "compared": true
+    },
+    {
+      "id": "base.travel_from_base",
+      "operation": "travel_from_base",
+      "compared": true
+    },
+    {
+      "id": "base.workshop_upgrade",
+      "operation": "workshop_upgrade",
+      "compared": true
+    },
+    {
+      "id": "base.workshop_recycle",
+      "operation": "workshop_recycle",
+      "compared": true
+    },
+    {
+      "id": "base.workshop_enchant",
+      "operation": "workshop_enchant",
+      "compared": true
+    },
+    {
+      "id": "base.get_market_stock",
+      "operation": "get_market_stock",
+      "compared": true
+    },
+    {
+      "id": "base.get_buy_price",
+      "operation": "get_buy_price",
+      "compared": true
+    },
+    {
+      "id": "base.get_sell_price",
+      "operation": "get_sell_price",
+      "compared": true
+    },
+    {
+      "id": "base.market_buy",
+      "operation": "market_buy",
+      "compared": true
+    },
+    {
+      "id": "base.market_sell",
+      "operation": "market_sell",
+      "compared": true
+    },
+    {
+      "id": "base.set_budget",
+      "operation": "set_budget",
+      "compared": true
+    },
+    {
+      "id": "base.get_budget",
+      "operation": "get_budget",
+      "compared": true
+    },
+    {
+      "id": "base.reserve_budget",
+      "operation": "reserve_budget",
+      "compared": true
+    },
+    {
+      "id": "challenge.get_challenges",
+      "operation": "get_challenges",
+      "compared": true
+    },
+    {
+      "id": "challenge.enter_challenge",
+      "operation": "enter_challenge",
+      "compared": true
+    },
+    {
+      "id": "challenge.leave_challenge",
+      "operation": "leave_challenge",
+      "compared": true
+    },
+    {
+      "id": "challenge.restart_challenge",
+      "operation": "restart_challenge",
+      "compared": true
+    },
+    {
+      "id": "challenge.get_challenge_state",
+      "operation": "get_challenge_state",
+      "compared": true
+    },
+    {
+      "id": "challenge.get_challenge_score",
+      "operation": "get_challenge_score",
+      "compared": true
+    },
+    {
+      "id": "challenge.get_challenge_type",
+      "operation": "get_challenge_type",
+      "compared": true
+    },
+    {
+      "id": "challenge.get_challenge_deadline",
+      "operation": "get_challenge_deadline",
+      "compared": true
+    },
+    {
+      "id": "challenge.get_board_size",
+      "operation": "get_board_size",
+      "compared": true
+    },
+    {
+      "id": "challenge.get_challenge_record",
+      "operation": "get_challenge_record",
+      "compared": true
+    },
+    {
+      "id": "challenge.get_scales",
+      "operation": "get_scales",
+      "compared": true
+    },
+    {
+      "id": "challenge.get_fragments",
+      "operation": "get_fragments",
+      "compared": true
+    },
+    {
+      "id": "challenge.get_artifacts",
+      "operation": "get_artifacts",
+      "compared": true
+    },
+    {
+      "id": "challenge.craft_artifact",
+      "operation": "craft_artifact",
+      "compared": true
+    },
+    {
+      "id": "challenge.equip_artifact",
+      "operation": "equip_artifact",
+      "compared": true
+    },
+    {
+      "id": "challenge.unequip_artifact",
+      "operation": "unequip_artifact",
+      "compared": true
+    },
+    {
+      "id": "challenge.get_active_artifact",
+      "operation": "get_active_artifact",
+      "compared": true
+    },
+    {
+      "id": "challenge.get_direction_transform",
+      "operation": "get_direction_transform",
+      "compared": true
+    },
+    {
+      "id": "challenge.get_snake_length",
+      "operation": "get_snake_length",
+      "compared": true
+    },
+    {
+      "id": "challenge.get_snake_head",
+      "operation": "get_snake_head",
+      "compared": true
+    },
+    {
+      "id": "challenge.get_snake_body",
+      "operation": "get_snake_body",
+      "compared": true
+    },
+    {
+      "id": "challenge.get_orb_position",
+      "operation": "get_orb_position",
+      "compared": true
+    },
+    {
+      "id": "challenge.get_snake_direction",
+      "operation": "get_snake_direction",
+      "compared": true
+    },
+    {
+      "id": "challenge.get_blocks",
+      "operation": "get_blocks",
+      "compared": true
+    },
+    {
+      "id": "challenge.get_goals",
+      "operation": "get_goals",
+      "compared": true
+    },
+    {
+      "id": "challenge.get_keeper_position",
+      "operation": "get_keeper_position",
+      "compared": true
+    },
+    {
+      "id": "challenge.get_board_cell",
+      "operation": "get_board_cell",
+      "compared": true
+    },
+    {
+      "id": "challenge.get_board",
+      "operation": "get_board",
+      "compared": true
+    },
+    {
+      "id": "challenge.get_current_piece",
+      "operation": "get_current_piece",
+      "compared": true
+    },
+    {
+      "id": "challenge.get_next_piece",
+      "operation": "get_next_piece",
+      "compared": true
+    },
+    {
+      "id": "challenge.get_piece_position",
+      "operation": "get_piece_position",
+      "compared": true
+    },
+    {
+      "id": "challenge.get_piece_rotation",
+      "operation": "get_piece_rotation",
+      "compared": true
+    },
+    {
+      "id": "challenge.get_piece_cells",
+      "operation": "get_piece_cells",
+      "compared": true
+    },
+    {
+      "id": "challenge.get_piece_shape",
+      "operation": "get_piece_shape",
+      "compared": true
+    },
+    {
+      "id": "challenge.get_lines_cleared",
+      "operation": "get_lines_cleared",
+      "compared": true
+    },
+    {
+      "id": "challenge.rotate_piece",
+      "operation": "rotate_piece",
+      "compared": true
+    },
+    {
+      "id": "challenge.move_piece",
+      "operation": "move_piece",
+      "compared": true
+    },
+    {
+      "id": "challenge.drop_piece",
+      "operation": "drop_piece",
+      "compared": true
+    },
+    {
+      "id": "challenge.get_rune_count",
+      "operation": "get_rune_count",
+      "compared": true
+    },
+    {
+      "id": "challenge.is_deducible",
+      "operation": "is_deducible",
+      "compared": true
+    },
+    {
+      "id": "challenge.get_cell_state",
+      "operation": "get_cell_state",
+      "compared": true
+    },
+    {
+      "id": "challenge.get_adjacent_count",
+      "operation": "get_adjacent_count",
+      "compared": true
+    },
+    {
+      "id": "challenge.reveal_tile",
+      "operation": "reveal_tile",
+      "compared": true
+    },
+    {
+      "id": "challenge.flag_tile",
+      "operation": "flag_tile",
+      "compared": true
+    },
+    {
+      "id": "challenge.unflag_tile",
+      "operation": "unflag_tile",
+      "compared": true
+    },
+    {
+      "id": "challenge.get_mirrors",
+      "operation": "get_mirrors",
+      "compared": true
+    },
+    {
+      "id": "challenge.get_mirror_position",
+      "operation": "get_mirror_position",
+      "compared": true
+    },
+    {
+      "id": "challenge.get_mirror_orientation",
+      "operation": "get_mirror_orientation",
+      "compared": true
+    },
+    {
+      "id": "challenge.get_resonance_links",
+      "operation": "get_resonance_links",
+      "compared": true
+    },
+    {
+      "id": "challenge.get_emitters",
+      "operation": "get_emitters",
+      "compared": true
+    },
+    {
+      "id": "challenge.get_receivers",
+      "operation": "get_receivers",
+      "compared": true
+    },
+    {
+      "id": "challenge.get_receiver_position",
+      "operation": "get_receiver_position",
+      "compared": true
+    },
+    {
+      "id": "challenge.get_receiver_color",
+      "operation": "get_receiver_color",
+      "compared": true
+    },
+    {
+      "id": "challenge.get_receiver_state",
+      "operation": "get_receiver_state",
+      "compared": true
+    },
+    {
+      "id": "challenge.get_obstacles",
+      "operation": "get_obstacles",
+      "compared": true
+    },
+    {
+      "id": "challenge.get_splitters",
+      "operation": "get_splitters",
+      "compared": true
+    },
+    {
+      "id": "challenge.get_filters",
+      "operation": "get_filters",
+      "compared": true
+    },
+    {
+      "id": "challenge.rotate_mirror",
+      "operation": "rotate_mirror",
+      "compared": true
+    },
+    {
+      "id": "challenge.start_siege",
+      "operation": "start_siege",
+      "compared": true
+    },
+    {
+      "id": "challenge.is_siege_started",
+      "operation": "is_siege_started",
+      "compared": true
+    },
+    {
+      "id": "challenge.get_wave",
+      "operation": "get_wave",
+      "compared": true
+    },
+    {
+      "id": "challenge.get_wave_count",
+      "operation": "get_wave_count",
+      "compared": true
+    },
+    {
+      "id": "challenge.get_fortress_health",
+      "operation": "get_fortress_health",
+      "compared": true
+    },
+    {
+      "id": "challenge.get_siege_gold",
+      "operation": "get_siege_gold",
+      "compared": true
+    },
+    {
+      "id": "challenge.get_path",
+      "operation": "get_path",
+      "compared": true
+    },
+    {
+      "id": "challenge.get_invaders",
+      "operation": "get_invaders",
+      "compared": true
+    },
+    {
+      "id": "challenge.get_invader_health",
+      "operation": "get_invader_health",
+      "compared": true
+    },
+    {
+      "id": "challenge.get_invader_kind",
+      "operation": "get_invader_kind",
+      "compared": true
+    },
+    {
+      "id": "challenge.get_invader_position",
+      "operation": "get_invader_position",
+      "compared": true
+    },
+    {
+      "id": "challenge.get_invader_distance",
+      "operation": "get_invader_distance",
+      "compared": true
+    },
+    {
+      "id": "challenge.get_towers",
+      "operation": "get_towers",
+      "compared": true
+    },
+    {
+      "id": "challenge.get_tower_info",
+      "operation": "get_tower_info",
+      "compared": true
+    },
+    {
+      "id": "challenge.get_tower_cost",
+      "operation": "get_tower_cost",
+      "compared": true
+    },
+    {
+      "id": "challenge.build_tower",
+      "operation": "build_tower",
+      "compared": true
+    },
+    {
+      "id": "challenge.upgrade_tower",
+      "operation": "upgrade_tower",
+      "compared": true
+    },
+    {
+      "id": "challenge.set_tower_target",
+      "operation": "set_tower_target",
+      "compared": true
+    },
+    {
+      "id": "challenge.get_inputs",
+      "operation": "get_inputs",
+      "compared": true
+    },
+    {
+      "id": "challenge.get_outputs",
+      "operation": "get_outputs",
+      "compared": true
+    },
+    {
+      "id": "challenge.get_allowed_components",
+      "operation": "get_allowed_components",
+      "compared": true
+    },
+    {
+      "id": "challenge.get_component_limit",
+      "operation": "get_component_limit",
+      "compared": true
+    },
+    {
+      "id": "challenge.place_component",
+      "operation": "place_component",
+      "compared": true
+    },
+    {
+      "id": "challenge.connect_components",
+      "operation": "connect_components",
+      "compared": true
+    },
+    {
+      "id": "challenge.set_input",
+      "operation": "set_input",
+      "compared": true
+    },
+    {
+      "id": "challenge.simulate_circuit",
+      "operation": "simulate_circuit",
+      "compared": true
+    },
+    {
+      "id": "challenge.get_output",
+      "operation": "get_output",
+      "compared": true
+    },
+    {
+      "id": "challenge.submit_circuit",
+      "operation": "submit_circuit",
+      "compared": true
+    },
+    {
+      "id": "challenge.get_puzzle_size",
+      "operation": "get_puzzle_size",
+      "compared": true
+    },
+    {
+      "id": "challenge.get_puzzle_cell",
+      "operation": "get_puzzle_cell",
+      "compared": true
+    },
+    {
+      "id": "challenge.is_fixed_cell",
+      "operation": "is_fixed_cell",
+      "compared": true
+    },
+    {
+      "id": "challenge.set_puzzle_cell",
+      "operation": "set_puzzle_cell",
+      "compared": true
+    },
+    {
+      "id": "challenge.clear_puzzle_cell",
+      "operation": "clear_puzzle_cell",
+      "compared": true
+    },
+    {
+      "id": "challenge.get_chess_board",
+      "operation": "get_chess_board",
+      "compared": true
+    },
+    {
+      "id": "challenge.get_piece",
+      "operation": "get_piece",
+      "compared": true
+    },
+    {
+      "id": "challenge.get_legal_moves",
+      "operation": "get_legal_moves",
+      "compared": true
+    },
+    {
+      "id": "challenge.get_chess_turn",
+      "operation": "get_chess_turn",
+      "compared": true
+    },
+    {
+      "id": "challenge.is_in_check",
+      "operation": "is_in_check",
+      "compared": true
+    },
+    {
+      "id": "challenge.get_moves_left",
+      "operation": "get_moves_left",
+      "compared": true
+    },
+    {
+      "id": "challenge.get_last_opponent_move",
+      "operation": "get_last_opponent_move",
+      "compared": true
+    },
+    {
+      "id": "challenge.get_chess_result",
+      "operation": "get_chess_result",
+      "compared": true
+    },
+    {
+      "id": "challenge.play_chess_move",
+      "operation": "play_chess_move",
+      "compared": true
+    },
+    {
+      "id": "challenge.get_cell",
+      "operation": "get_cell",
+      "compared": true
+    },
+    {
+      "id": "challenge.set_cell",
+      "operation": "set_cell",
+      "compared": true
+    },
+    {
+      "id": "challenge.get_generation",
+      "operation": "get_generation",
+      "compared": true
+    },
+    {
+      "id": "challenge.get_population",
+      "operation": "get_population",
+      "compared": true
+    },
+    {
+      "id": "challenge.get_edit_budget",
+      "operation": "get_edit_budget",
+      "compared": true
+    },
+    {
+      "id": "challenge.get_life_goal",
+      "operation": "get_life_goal",
+      "compared": true
+    },
+    {
+      "id": "challenge.get_fractal_order",
+      "operation": "get_fractal_order",
+      "compared": true
+    },
+    {
+      "id": "challenge.get_automaton_rule",
+      "operation": "get_automaton_rule",
+      "compared": true
+    },
+    {
+      "id": "challenge.advance_generation",
+      "operation": "advance_generation",
+      "compared": true
+    },
+    {
+      "id": "dungeon.enter_abyss",
+      "operation": "enter_abyss",
+      "compared": true
+    },
+    {
+      "id": "dungeon.get_abyss_depth",
+      "operation": "get_abyss_depth",
+      "compared": true
+    },
+    {
+      "id": "dungeon.get_abyss_modifiers",
+      "operation": "get_abyss_modifiers",
+      "compared": true
+    },
+    {
+      "id": "dungeon.get_abyss_objective",
+      "operation": "get_abyss_objective",
+      "compared": true
+    },
+    {
+      "id": "dungeon.get_extraction_state",
+      "operation": "get_extraction_state",
+      "compared": true
+    },
+    {
+      "id": "dungeon.can_descend",
+      "operation": "can_descend",
+      "compared": true
+    },
+    {
+      "id": "dungeon.descend",
+      "operation": "descend",
+      "compared": true
+    },
+    {
+      "id": "dungeon.extract",
+      "operation": "extract",
+      "compared": true
+    },
+    {
+      "id": "dungeon.enter_boss_rush",
+      "operation": "enter_boss_rush",
+      "compared": true
+    },
+    {
+      "id": "dungeon.enter_arcane_arena",
+      "operation": "enter_arcane_arena",
+      "compared": true
+    },
+    {
+      "id": "dungeon.continue_endgame",
+      "operation": "continue_endgame",
+      "compared": true
+    },
+    {
+      "id": "dungeon.get_endgame_stage",
+      "operation": "get_endgame_stage",
+      "compared": true
+    },
+    {
+      "id": "dungeon.get_endgame_supplies_left",
+      "operation": "get_endgame_supplies_left",
+      "compared": true
+    },
+    {
+      "id": "dungeon.get_active_events",
+      "operation": "get_active_events",
+      "compared": true
+    },
+    {
+      "id": "dungeon.get_event_type",
+      "operation": "get_event_type",
+      "compared": true
+    },
+    {
+      "id": "dungeon.get_event_duration",
+      "operation": "get_event_duration",
+      "compared": true
+    },
+    {
+      "id": "dungeon.get_event_modifiers",
+      "operation": "get_event_modifiers",
+      "compared": true
+    },
+    {
+      "id": "dungeon.forecast_event",
+      "operation": "forecast_event",
+      "compared": true
+    },
+    {
+      "id": "guild.get_self_id",
+      "operation": "get_self_id",
+      "compared": true
+    },
+    {
+      "id": "guild.get_self_name",
+      "operation": "get_self_name",
+      "compared": true
+    },
+    {
+      "id": "guild.get_adventurers",
+      "operation": "get_adventurers",
+      "compared": true
+    },
+    {
+      "id": "guild.get_adventurer_state",
+      "operation": "get_adventurer_state",
+      "compared": true
+    },
+    {
+      "id": "combat.attack",
+      "operation": "attack",
+      "compared": true
+    },
+    {
+      "id": "resources.collect",
+      "operation": "collect",
+      "compared": true
+    },
+    {
+      "id": "movement.move",
+      "operation": "move",
+      "compared": true
+    },
+    {
+      "id": "observation.can_move",
+      "operation": "can_move",
+      "compared": true
+    },
+    {
+      "id": "position.read",
+      "operation": "get_position",
+      "compared": true
+    },
+    {
+      "id": "position.get_pos_x",
+      "operation": "get_pos_x",
+      "compared": true
+    },
+    {
+      "id": "position.get_pos_y",
+      "operation": "get_pos_y",
+      "compared": true
+    },
+    {
+      "id": "position.get_width",
+      "operation": "get_width",
+      "compared": true
+    },
+    {
+      "id": "position.get_height",
+      "operation": "get_height",
+      "compared": true
+    },
+    {
+      "id": "observation.enemy_nearby",
+      "operation": "enemy_nearby",
+      "compared": true
+    },
+    {
+      "id": "observation.get_enemy_type",
+      "operation": "get_enemy_type",
+      "compared": true
+    },
+    {
+      "id": "observation.can_attack",
+      "operation": "can_attack",
+      "compared": true
+    },
+    {
+      "id": "observation.can_collect",
+      "operation": "can_collect",
+      "compared": true
+    },
+    {
+      "id": "combat.get_enemy_health",
+      "operation": "get_enemy_health",
+      "compared": true
+    },
+    {
+      "id": "combat.get_health",
+      "operation": "get_health",
+      "compared": true
+    },
+    {
+      "id": "combat.get_max_health",
+      "operation": "get_max_health",
+      "compared": true
+    },
+    {
+      "id": "combat.is_alive",
+      "operation": "is_alive",
+      "compared": true
+    },
+    {
+      "id": "combat.get_mana",
+      "operation": "get_mana",
+      "compared": true
+    },
+    {
+      "id": "combat.get_max_mana",
+      "operation": "get_max_mana",
+      "compared": true
+    },
+    {
+      "id": "combat.get_stat",
+      "operation": "get_stat",
+      "compared": true
+    },
+    {
+      "id": "combat.equip",
+      "operation": "equip",
+      "compared": true
+    },
+    {
+      "id": "combat.unequip",
+      "operation": "unequip",
+      "compared": true
+    },
+    {
+      "id": "combat.get_equipped",
+      "operation": "get_equipped",
+      "compared": true
+    },
+    {
+      "id": "combat.get_equipment",
+      "operation": "get_equipment",
+      "compared": true
+    },
+    {
+      "id": "combat.get_items",
+      "operation": "get_items",
+      "compared": true
+    },
+    {
+      "id": "combat.get_item_type",
+      "operation": "get_item_type",
+      "compared": true
+    },
+    {
+      "id": "combat.get_item_stat",
+      "operation": "get_item_stat",
+      "compared": true
+    },
+    {
+      "id": "combat.enter_training",
+      "operation": "enter_training",
+      "compared": true
+    },
+    {
+      "id": "combat.leave_training",
+      "operation": "leave_training",
+      "compared": true
+    },
+    {
+      "id": "combat.is_training",
+      "operation": "is_training",
+      "compared": true
+    },
+    {
+      "id": "combat.rest",
+      "operation": "rest",
+      "compared": true
+    },
+    {
+      "id": "combat.craft",
+      "operation": "craft",
+      "compared": true
+    },
+    {
+      "id": "combat.can_craft",
+      "operation": "can_craft",
+      "compared": true
+    },
+    {
+      "id": "combat.get_recipe_cost",
+      "operation": "get_recipe_cost",
+      "compared": true
+    },
+    {
+      "id": "combat.get_item_count",
+      "operation": "get_item_count",
+      "compared": true
+    },
+    {
+      "id": "combat.can_use_item",
+      "operation": "can_use_item",
+      "compared": true
+    },
+    {
+      "id": "combat.use_item",
+      "operation": "use_item",
+      "compared": true
+    },
+    {
+      "id": "combat.upgrade_item",
+      "operation": "upgrade_item",
+      "compared": true
+    },
+    {
+      "id": "combat.get_item_level",
+      "operation": "get_item_level",
+      "compared": true
+    },
+    {
+      "id": "combat.recycle_item",
+      "operation": "recycle_item",
+      "compared": true
+    },
+    {
+      "id": "combat.enchant",
+      "operation": "enchant",
+      "compared": true
+    },
+    {
+      "id": "combat.cast",
+      "operation": "cast",
+      "compared": true
+    },
+    {
+      "id": "combat.can_cast",
+      "operation": "can_cast",
+      "compared": true
+    },
+    {
+      "id": "combat.get_cooldown",
+      "operation": "get_cooldown",
+      "compared": true
+    },
+    {
+      "id": "combat.has_effect",
+      "operation": "has_effect",
+      "compared": true
+    },
+    {
+      "id": "combat.get_effect_duration",
+      "operation": "get_effect_duration",
+      "compared": true
+    },
+    {
+      "id": "combat.get_enemy_max_health",
+      "operation": "get_enemy_max_health",
+      "compared": true
+    },
+    {
+      "id": "combat.get_enemy_attack",
+      "operation": "get_enemy_attack",
+      "compared": true
+    },
+    {
+      "id": "combat.get_enemy_resistance",
+      "operation": "get_enemy_resistance",
+      "compared": true
+    },
+    {
+      "id": "encounter.enter_encounter",
+      "operation": "enter_encounter",
+      "compared": true
+    },
+    {
+      "id": "encounter.leave_encounter",
+      "operation": "leave_encounter",
+      "compared": true
+    },
+    {
+      "id": "encounter.get_encounter_state",
+      "operation": "get_encounter_state",
+      "compared": true
+    },
+    {
+      "id": "encounter.get_enemies",
+      "operation": "get_enemies",
+      "compared": true
+    },
+    {
+      "id": "encounter.get_enemy_position",
+      "operation": "get_enemy_position",
+      "compared": true
+    },
+    {
+      "id": "encounter.get_enemy_distance",
+      "operation": "get_enemy_distance",
+      "compared": true
+    },
+    {
+      "id": "encounter.get_enemy_behavior",
+      "operation": "get_enemy_behavior",
+      "compared": true
+    },
+    {
+      "id": "encounter.dodge",
+      "operation": "dodge",
+      "compared": true
+    },
+    {
+      "id": "encounter.get_incoming_attacks",
+      "operation": "get_incoming_attacks",
+      "compared": true
+    },
+    {
+      "id": "encounter.get_attack_cells",
+      "operation": "get_attack_cells",
+      "compared": true
+    },
+    {
+      "id": "encounter.get_attack_impact_tick",
+      "operation": "get_attack_impact_tick",
+      "compared": true
+    },
+    {
+      "id": "encounter.get_recent_actions",
+      "operation": "get_recent_actions",
+      "compared": true
+    },
+    {
+      "id": "encounter.get_damage_taken",
+      "operation": "get_damage_taken",
+      "compared": true
+    },
+    {
+      "id": "encounter.get_boss_phase",
+      "operation": "get_boss_phase",
+      "compared": true
+    },
+    {
+      "id": "encounter.get_boss_health",
+      "operation": "get_boss_health",
+      "compared": true
+    },
+    {
+      "id": "encounter.get_boss_parts",
+      "operation": "get_boss_parts",
+      "compared": true
+    },
+    {
+      "id": "resources.get_gold",
+      "operation": "get_gold",
+      "compared": true
+    },
+    {
+      "id": "resources.get_resource",
+      "operation": "get_resource",
+      "compared": true
+    },
+    {
+      "id": "resources.get_level",
+      "operation": "get_level",
+      "compared": true
+    },
+    {
+      "id": "resources.get_experience",
+      "operation": "get_experience",
+      "compared": true
+    },
+    {
+      "id": "time.get_tick",
+      "operation": "get_tick",
+      "compared": true
+    },
+    {
+      "id": "time.wait",
+      "operation": "wait",
+      "compared": true
+    },
+    {
+      "id": "summoning.prepare_circle",
+      "operation": "prepare_circle",
+      "compared": true
+    },
+    {
+      "id": "summoning.summon",
+      "operation": "summon",
+      "compared": true
+    },
+    {
+      "id": "summoning.can_summon",
+      "operation": "can_summon",
+      "compared": true
+    },
+    {
+      "id": "summoning.clear_tile",
+      "operation": "clear_tile",
+      "compared": true
+    },
+    {
+      "id": "observation.get_tile_type",
+      "operation": "get_tile_type",
+      "compared": true
+    },
+    {
+      "id": "creatures.get_enemy_state",
+      "operation": "get_enemy_state",
+      "compared": true
+    },
+    {
+      "id": "creatures.measure",
+      "operation": "measure",
+      "compared": true
+    },
+    {
+      "id": "creatures.swap",
+      "operation": "swap",
+      "compared": true
+    },
+    {
+      "id": "creatures.get_synergy",
+      "operation": "get_synergy",
+      "compared": true
+    },
+    {
+      "id": "creatures.is_fused",
+      "operation": "is_fused",
+      "compared": true
+    },
+    {
+      "id": "creatures.get_fusion_size",
+      "operation": "get_fusion_size",
+      "compared": true
+    },
+    {
+      "id": "summoning.get_cost",
+      "operation": "get_cost",
+      "compared": true
+    },
+    {
+      "id": "resources.set_energy_mode",
+      "operation": "set_energy_mode",
+      "compared": true
+    },
+    {
+      "id": "resources.set_energy_reserve",
+      "operation": "set_energy_reserve",
+      "compared": true
+    },
+    {
+      "id": "resources.is_energy_active",
+      "operation": "is_energy_active",
+      "compared": true
+    },
+    {
+      "id": "resources.get_capacity",
+      "operation": "get_capacity",
+      "compared": true
+    },
+    {
+      "id": "resources.use_holy_water",
+      "operation": "use_holy_water",
+      "compared": true
+    },
+    {
+      "id": "resources.get_blessing",
+      "operation": "get_blessing",
+      "compared": true
+    },
+    {
+      "id": "resources.is_unlocked",
+      "operation": "is_unlocked",
+      "compared": true
+    },
+    {
+      "id": "resources.can_unlock",
+      "operation": "can_unlock",
+      "compared": true
+    },
+    {
+      "id": "resources.get_unlock_cost",
+      "operation": "get_unlock_cost",
+      "compared": true
+    },
+    {
+      "id": "resources.unlock",
+      "operation": "unlock",
+      "compared": true
+    },
+    {
+      "id": "resources.craft_catalyst",
+      "operation": "craft_catalyst",
+      "compared": true
+    },
+    {
+      "id": "resources.use_catalyst",
+      "operation": "use_catalyst",
+      "compared": true
+    },
+    {
+      "id": "resources.is_corrupted",
+      "operation": "is_corrupted",
+      "compared": true
+    },
+    {
+      "id": "resources.get_corruption",
+      "operation": "get_corruption",
+      "compared": true
+    },
+    {
+      "id": "dungeon.enter_dungeon",
+      "operation": "enter_dungeon",
+      "compared": true
+    },
+    {
+      "id": "dungeon.leave_dungeon",
+      "operation": "leave_dungeon",
+      "compared": true
+    },
+    {
+      "id": "dungeon.get_world_type",
+      "operation": "get_world_type",
+      "compared": true
+    },
+    {
+      "id": "dungeon.get_dungeon_id",
+      "operation": "get_dungeon_id",
+      "compared": true
+    },
+    {
+      "id": "dungeon.get_visible_tiles",
+      "operation": "get_visible_tiles",
+      "compared": true
+    },
+    {
+      "id": "dungeon.is_visible",
+      "operation": "is_visible",
+      "compared": true
+    },
+    {
+      "id": "dungeon.is_discovered",
+      "operation": "is_discovered",
+      "compared": true
+    },
+    {
+      "id": "dungeon.get_move_cost",
+      "operation": "get_move_cost",
+      "compared": true
+    },
+    {
+      "id": "dungeon.get_exit_position",
+      "operation": "get_exit_position",
+      "compared": true
+    },
+    {
+      "id": "dungeon.get_exploration_progress",
+      "operation": "get_exploration_progress",
+      "compared": true
+    },
+    {
+      "id": "dungeon.get_objects",
+      "operation": "get_objects",
+      "compared": true
+    },
+    {
+      "id": "dungeon.get_object_type",
+      "operation": "get_object_type",
+      "compared": true
+    },
+    {
+      "id": "dungeon.get_object_position",
+      "operation": "get_object_position",
+      "compared": true
+    },
+    {
+      "id": "dungeon.get_object_info",
+      "operation": "get_object_info",
+      "compared": true
+    },
+    {
+      "id": "dungeon.interact",
+      "operation": "interact",
+      "compared": true
+    },
+    {
+      "id": "dungeon.get_keys",
+      "operation": "get_keys",
+      "compared": true
+    },
+    {
+      "id": "dungeon.get_traps",
+      "operation": "get_traps",
+      "compared": true
+    },
+    {
+      "id": "dungeon.get_trap_state",
+      "operation": "get_trap_state",
+      "compared": true
+    },
+    {
+      "id": "dungeon.get_trap_next_activation",
+      "operation": "get_trap_next_activation",
+      "compared": true
+    },
+    {
+      "id": "dungeon.get_trap_cells",
+      "operation": "get_trap_cells",
+      "compared": true
+    },
+    {
+      "id": "dungeon.create_maze",
+      "operation": "create_maze",
+      "compared": true
+    },
+    {
+      "id": "dungeon.reuse_maze",
+      "operation": "reuse_maze",
+      "compared": true
+    }
+  ]
+}

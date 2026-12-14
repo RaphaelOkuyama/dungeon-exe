@@ -1,0 +1,128 @@
+cpu_loop_1x1                4.73    5.55   17.3%
+slime_1x1                  26.83   27.80    3.6%
+patrol_3x3                  9.96   10.41    4.5%
+patrol_8x8                  7.11    8.17   14.9%
+collections_8x8             1.84    1.97    6.9%
+economia_agua_1x1          42.51   46.17    8.6%
+economia_energia_3x3       13.88   15.41     11%
+economia_criaturas_2x2      4.59    4.48   -2.4%
+treino_slime               14.30   15.11    5.7%
+habilidades_treino          8.40    9.19    9.4%
+efeitos_periodicos         25.75   28.15    9.3%
+crafting_ciclo             15.01   15.59    3.9%
+preparo: 0.335 → 0.340 ms (1.67%)
+cpu: 34.220 → 34.927 ms (2.07%)
+callbacks: 76.136 → 77.756 ms (2.13%)
+patrulha: 21.203 → 21.549 ms (1.63%)
+economia: 9.435 → 9.254 ms (-1.92%)
+[stdin]:37059
+    throw new Error(name + ': ' + JSON.stringify(snapshot.diagnostics));
+    ^
+
+Error: preparo: [{"kind":"unknown-name","message":"Método Main.attack indisponível no perfil Java.","line":3,"column":24}]
+    at [stdin]:37059:11
+    at Array.map (<anonymous>)
+    at [stdin]:37041:46
+    at runScriptInThisContext (node:internal/vm:219:10)
+    at node:internal/process/execution:451:12
+    at [stdin]-wrapper:6:24
+    at runScriptInContext (node:internal/process/execution:449:60)
+    at evalFunction (node:internal/process/execution:92:30)
+    at evalScript (node:internal/process/execution:104:3)
+    at node:internal/main/eval_stdin:51:5
+
+Node.js v24.13.1
+node:internal/errors:985
+  const err = new Error(message);
+              ^
+
+Error: Command failed: C:\Program Files\nodejs\node.exe --input-type=commonjs -
+[stdin]:37059
+
+    throw new Error(name + ': ' + JSON.stringify(snapshot.diagnostics));
+
+    ^
+
+
+
+Error: preparo: [{"kind":"unknown-name","message":"Método Main.attack indisponível no perfil Java.","line":3,"column":24}]
+
+    at [stdin]:37059:11
+
+    at Array.map (<anonymous>)
+
+    at [stdin]:37041:46
+
+    at runScriptInThisContext (node:internal/vm:219:10)
+
+    at node:internal/process/execution:451:12
+
+    at [stdin]-wrapper:6:24
+
+    at runScriptInContext (node:internal/process/execution:449:60)
+
+    at evalFunction (node:internal/process/execution:92:30)
+
+    at evalScript (node:internal/process/execution:104:3)
+
+    at node:internal/main/eval_stdin:51:5
+
+
+
+Node.js v24.13.1
+
+
+    at genericNodeError (node:internal/errors:985:15)
+    at wrappedFn (node:internal/errors:539:14)
+    at checkExecSyncError (node:child_process:925:11)
+    at execFileSync (node:child_process:961:15)
+    at benchmark (file:///C:/dev/dungeon-exe/tools/ab-compare-javascript.mjs:113:5)
+    at file:///C:/dev/dungeon-exe/tools/ab-compare-javascript.mjs:123:78
+    at ModuleJob.run (node:internal/modules/esm/module_job:430:25)
+    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:661:26)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5) {
+  status: 1,
+  signal: null,
+  output: [
+    null,
+    '',
+    '[stdin]:37059\r\n' +
+      "    throw new Error(name + ': ' + JSON.stringify(snapshot.diagnostics));\r\n" +
+      '    ^\r\n' +
+      '\r\n' +
+      'Error: preparo: [{"kind":"unknown-name","message":"Método Main.attack indisponível no perfil Java.","line":3,"column":24}]\r\n' +
+      '    at [stdin]:37059:11\r\n' +
+      '    at Array.map (<anonymous>)\r\n' +
+      '    at [stdin]:37041:46\r\n' +
+      '    at runScriptInThisContext (node:internal/vm:219:10)\r\n' +
+      '    at node:internal/process/execution:451:12\r\n' +
+      '    at [stdin]-wrapper:6:24\r\n' +
+      '    at runScriptInContext (node:internal/process/execution:449:60)\r\n' +
+      '    at evalFunction (node:internal/process/execution:92:30)\r\n' +
+      '    at evalScript (node:internal/process/execution:104:3)\r\n' +
+      '    at node:internal/main/eval_stdin:51:5\r\n' +
+      '\r\n' +
+      'Node.js v24.13.1\r\n'
+  ],
+  pid: 32400,
+  stdout: '',
+  stderr: '[stdin]:37059\r\n' +
+    "    throw new Error(name + ': ' + JSON.stringify(snapshot.diagnostics));\r\n" +
+    '    ^\r\n' +
+    '\r\n' +
+    'Error: preparo: [{"kind":"unknown-name","message":"Método Main.attack indisponível no perfil Java.","line":3,"column":24}]\r\n' +
+    '    at [stdin]:37059:11\r\n' +
+    '    at Array.map (<anonymous>)\r\n' +
+    '    at [stdin]:37041:46\r\n' +
+    '    at runScriptInThisContext (node:internal/vm:219:10)\r\n' +
+    '    at node:internal/process/execution:451:12\r\n' +
+    '    at [stdin]-wrapper:6:24\r\n' +
+    '    at runScriptInContext (node:internal/process/execution:449:60)\r\n' +
+    '    at evalFunction (node:internal/process/execution:92:30)\r\n' +
+    '    at evalScript (node:internal/process/execution:104:3)\r\n' +
+    '    at node:internal/main/eval_stdin:51:5\r\n' +
+    '\r\n' +
+    'Node.js v24.13.1\r\n'
+}
+
+Node.js v24.13.1

@@ -1,0 +1,2599 @@
+{
+  "sdk": "8.0.428",
+  "approved": 614,
+  "rejected": 0,
+  "cases": [
+    {
+      "id": "int 13 + 7",
+      "equal": true
+    },
+    {
+      "id": "int 13 - 7",
+      "equal": true
+    },
+    {
+      "id": "int 13 * 7",
+      "equal": true
+    },
+    {
+      "id": "int 13 / 7",
+      "equal": true
+    },
+    {
+      "id": "int 13 % 7",
+      "equal": true
+    },
+    {
+      "id": "int 13 & 7",
+      "equal": true
+    },
+    {
+      "id": "int 13 | 7",
+      "equal": true
+    },
+    {
+      "id": "int 13 ^ 7",
+      "equal": true
+    },
+    {
+      "id": "int 13 == 7",
+      "equal": true
+    },
+    {
+      "id": "int 13 != 7",
+      "equal": true
+    },
+    {
+      "id": "int 13 < 7",
+      "equal": true
+    },
+    {
+      "id": "int 13 > 7",
+      "equal": true
+    },
+    {
+      "id": "int 13 >= 7",
+      "equal": true
+    },
+    {
+      "id": "int 13 <= 7",
+      "equal": true
+    },
+    {
+      "id": "int -13 + 7",
+      "equal": true
+    },
+    {
+      "id": "int -13 - 7",
+      "equal": true
+    },
+    {
+      "id": "int -13 * 7",
+      "equal": true
+    },
+    {
+      "id": "int -13 / 7",
+      "equal": true
+    },
+    {
+      "id": "int -13 % 7",
+      "equal": true
+    },
+    {
+      "id": "int -13 & 7",
+      "equal": true
+    },
+    {
+      "id": "int -13 | 7",
+      "equal": true
+    },
+    {
+      "id": "int -13 ^ 7",
+      "equal": true
+    },
+    {
+      "id": "int -13 == 7",
+      "equal": true
+    },
+    {
+      "id": "int -13 != 7",
+      "equal": true
+    },
+    {
+      "id": "int -13 < 7",
+      "equal": true
+    },
+    {
+      "id": "int -13 > 7",
+      "equal": true
+    },
+    {
+      "id": "int -13 >= 7",
+      "equal": true
+    },
+    {
+      "id": "int -13 <= 7",
+      "equal": true
+    },
+    {
+      "id": "int 13 + -7",
+      "equal": true
+    },
+    {
+      "id": "int 13 - -7",
+      "equal": true
+    },
+    {
+      "id": "int 13 * -7",
+      "equal": true
+    },
+    {
+      "id": "int 13 / -7",
+      "equal": true
+    },
+    {
+      "id": "int 13 % -7",
+      "equal": true
+    },
+    {
+      "id": "int 13 & -7",
+      "equal": true
+    },
+    {
+      "id": "int 13 | -7",
+      "equal": true
+    },
+    {
+      "id": "int 13 ^ -7",
+      "equal": true
+    },
+    {
+      "id": "int 13 == -7",
+      "equal": true
+    },
+    {
+      "id": "int 13 != -7",
+      "equal": true
+    },
+    {
+      "id": "int 13 < -7",
+      "equal": true
+    },
+    {
+      "id": "int 13 > -7",
+      "equal": true
+    },
+    {
+      "id": "int 13 >= -7",
+      "equal": true
+    },
+    {
+      "id": "int 13 <= -7",
+      "equal": true
+    },
+    {
+      "id": "int -13 + -7",
+      "equal": true
+    },
+    {
+      "id": "int -13 - -7",
+      "equal": true
+    },
+    {
+      "id": "int -13 * -7",
+      "equal": true
+    },
+    {
+      "id": "int -13 / -7",
+      "equal": true
+    },
+    {
+      "id": "int -13 % -7",
+      "equal": true
+    },
+    {
+      "id": "int -13 & -7",
+      "equal": true
+    },
+    {
+      "id": "int -13 | -7",
+      "equal": true
+    },
+    {
+      "id": "int -13 ^ -7",
+      "equal": true
+    },
+    {
+      "id": "int -13 == -7",
+      "equal": true
+    },
+    {
+      "id": "int -13 != -7",
+      "equal": true
+    },
+    {
+      "id": "int -13 < -7",
+      "equal": true
+    },
+    {
+      "id": "int -13 > -7",
+      "equal": true
+    },
+    {
+      "id": "int -13 >= -7",
+      "equal": true
+    },
+    {
+      "id": "int -13 <= -7",
+      "equal": true
+    },
+    {
+      "id": "int 2147483647 + 19",
+      "equal": true
+    },
+    {
+      "id": "int 2147483647 - 19",
+      "equal": true
+    },
+    {
+      "id": "int 2147483647 * 19",
+      "equal": true
+    },
+    {
+      "id": "int 2147483647 / 19",
+      "equal": true
+    },
+    {
+      "id": "int 2147483647 % 19",
+      "equal": true
+    },
+    {
+      "id": "int 2147483647 & 19",
+      "equal": true
+    },
+    {
+      "id": "int 2147483647 | 19",
+      "equal": true
+    },
+    {
+      "id": "int 2147483647 ^ 19",
+      "equal": true
+    },
+    {
+      "id": "int 2147483647 == 19",
+      "equal": true
+    },
+    {
+      "id": "int 2147483647 != 19",
+      "equal": true
+    },
+    {
+      "id": "int 2147483647 < 19",
+      "equal": true
+    },
+    {
+      "id": "int 2147483647 > 19",
+      "equal": true
+    },
+    {
+      "id": "int 2147483647 >= 19",
+      "equal": true
+    },
+    {
+      "id": "int 2147483647 <= 19",
+      "equal": true
+    },
+    {
+      "id": "int -2147483648 + 2",
+      "equal": true
+    },
+    {
+      "id": "int -2147483648 - 2",
+      "equal": true
+    },
+    {
+      "id": "int -2147483648 * 2",
+      "equal": true
+    },
+    {
+      "id": "int -2147483648 / 2",
+      "equal": true
+    },
+    {
+      "id": "int -2147483648 % 2",
+      "equal": true
+    },
+    {
+      "id": "int -2147483648 & 2",
+      "equal": true
+    },
+    {
+      "id": "int -2147483648 | 2",
+      "equal": true
+    },
+    {
+      "id": "int -2147483648 ^ 2",
+      "equal": true
+    },
+    {
+      "id": "int -2147483648 == 2",
+      "equal": true
+    },
+    {
+      "id": "int -2147483648 != 2",
+      "equal": true
+    },
+    {
+      "id": "int -2147483648 < 2",
+      "equal": true
+    },
+    {
+      "id": "int -2147483648 > 2",
+      "equal": true
+    },
+    {
+      "id": "int -2147483648 >= 2",
+      "equal": true
+    },
+    {
+      "id": "int -2147483648 <= 2",
+      "equal": true
+    },
+    {
+      "id": "int 0 + 2",
+      "equal": true
+    },
+    {
+      "id": "int 0 - 2",
+      "equal": true
+    },
+    {
+      "id": "int 0 * 2",
+      "equal": true
+    },
+    {
+      "id": "int 0 / 2",
+      "equal": true
+    },
+    {
+      "id": "int 0 % 2",
+      "equal": true
+    },
+    {
+      "id": "int 0 & 2",
+      "equal": true
+    },
+    {
+      "id": "int 0 | 2",
+      "equal": true
+    },
+    {
+      "id": "int 0 ^ 2",
+      "equal": true
+    },
+    {
+      "id": "int 0 == 2",
+      "equal": true
+    },
+    {
+      "id": "int 0 != 2",
+      "equal": true
+    },
+    {
+      "id": "int 0 < 2",
+      "equal": true
+    },
+    {
+      "id": "int 0 > 2",
+      "equal": true
+    },
+    {
+      "id": "int 0 >= 2",
+      "equal": true
+    },
+    {
+      "id": "int 0 <= 2",
+      "equal": true
+    },
+    {
+      "id": "int 1073741824 + 3",
+      "equal": true
+    },
+    {
+      "id": "int 1073741824 - 3",
+      "equal": true
+    },
+    {
+      "id": "int 1073741824 * 3",
+      "equal": true
+    },
+    {
+      "id": "int 1073741824 / 3",
+      "equal": true
+    },
+    {
+      "id": "int 1073741824 % 3",
+      "equal": true
+    },
+    {
+      "id": "int 1073741824 & 3",
+      "equal": true
+    },
+    {
+      "id": "int 1073741824 | 3",
+      "equal": true
+    },
+    {
+      "id": "int 1073741824 ^ 3",
+      "equal": true
+    },
+    {
+      "id": "int 1073741824 == 3",
+      "equal": true
+    },
+    {
+      "id": "int 1073741824 != 3",
+      "equal": true
+    },
+    {
+      "id": "int 1073741824 < 3",
+      "equal": true
+    },
+    {
+      "id": "int 1073741824 > 3",
+      "equal": true
+    },
+    {
+      "id": "int 1073741824 >= 3",
+      "equal": true
+    },
+    {
+      "id": "int 1073741824 <= 3",
+      "equal": true
+    },
+    {
+      "id": "uint 13U + 7U",
+      "equal": true
+    },
+    {
+      "id": "uint 13U - 7U",
+      "equal": true
+    },
+    {
+      "id": "uint 13U * 7U",
+      "equal": true
+    },
+    {
+      "id": "uint 13U / 7U",
+      "equal": true
+    },
+    {
+      "id": "uint 13U % 7U",
+      "equal": true
+    },
+    {
+      "id": "uint 13U & 7U",
+      "equal": true
+    },
+    {
+      "id": "uint 13U | 7U",
+      "equal": true
+    },
+    {
+      "id": "uint 13U ^ 7U",
+      "equal": true
+    },
+    {
+      "id": "uint 13U == 7U",
+      "equal": true
+    },
+    {
+      "id": "uint 13U != 7U",
+      "equal": true
+    },
+    {
+      "id": "uint 13U < 7U",
+      "equal": true
+    },
+    {
+      "id": "uint 13U > 7U",
+      "equal": true
+    },
+    {
+      "id": "uint 13U >= 7U",
+      "equal": true
+    },
+    {
+      "id": "uint 13U <= 7U",
+      "equal": true
+    },
+    {
+      "id": "uint 4294967295U + 127U",
+      "equal": true
+    },
+    {
+      "id": "uint 4294967295U - 127U",
+      "equal": true
+    },
+    {
+      "id": "uint 4294967295U * 127U",
+      "equal": true
+    },
+    {
+      "id": "uint 4294967295U / 127U",
+      "equal": true
+    },
+    {
+      "id": "uint 4294967295U % 127U",
+      "equal": true
+    },
+    {
+      "id": "uint 4294967295U & 127U",
+      "equal": true
+    },
+    {
+      "id": "uint 4294967295U | 127U",
+      "equal": true
+    },
+    {
+      "id": "uint 4294967295U ^ 127U",
+      "equal": true
+    },
+    {
+      "id": "uint 4294967295U == 127U",
+      "equal": true
+    },
+    {
+      "id": "uint 4294967295U != 127U",
+      "equal": true
+    },
+    {
+      "id": "uint 4294967295U < 127U",
+      "equal": true
+    },
+    {
+      "id": "uint 4294967295U > 127U",
+      "equal": true
+    },
+    {
+      "id": "uint 4294967295U >= 127U",
+      "equal": true
+    },
+    {
+      "id": "uint 4294967295U <= 127U",
+      "equal": true
+    },
+    {
+      "id": "uint 2147483648U + 39U",
+      "equal": true
+    },
+    {
+      "id": "uint 2147483648U - 39U",
+      "equal": true
+    },
+    {
+      "id": "uint 2147483648U * 39U",
+      "equal": true
+    },
+    {
+      "id": "uint 2147483648U / 39U",
+      "equal": true
+    },
+    {
+      "id": "uint 2147483648U % 39U",
+      "equal": true
+    },
+    {
+      "id": "uint 2147483648U & 39U",
+      "equal": true
+    },
+    {
+      "id": "uint 2147483648U | 39U",
+      "equal": true
+    },
+    {
+      "id": "uint 2147483648U ^ 39U",
+      "equal": true
+    },
+    {
+      "id": "uint 2147483648U == 39U",
+      "equal": true
+    },
+    {
+      "id": "uint 2147483648U != 39U",
+      "equal": true
+    },
+    {
+      "id": "uint 2147483648U < 39U",
+      "equal": true
+    },
+    {
+      "id": "uint 2147483648U > 39U",
+      "equal": true
+    },
+    {
+      "id": "uint 2147483648U >= 39U",
+      "equal": true
+    },
+    {
+      "id": "uint 2147483648U <= 39U",
+      "equal": true
+    },
+    {
+      "id": "uint 0U + 2U",
+      "equal": true
+    },
+    {
+      "id": "uint 0U - 2U",
+      "equal": true
+    },
+    {
+      "id": "uint 0U * 2U",
+      "equal": true
+    },
+    {
+      "id": "uint 0U / 2U",
+      "equal": true
+    },
+    {
+      "id": "uint 0U % 2U",
+      "equal": true
+    },
+    {
+      "id": "uint 0U & 2U",
+      "equal": true
+    },
+    {
+      "id": "uint 0U | 2U",
+      "equal": true
+    },
+    {
+      "id": "uint 0U ^ 2U",
+      "equal": true
+    },
+    {
+      "id": "uint 0U == 2U",
+      "equal": true
+    },
+    {
+      "id": "uint 0U != 2U",
+      "equal": true
+    },
+    {
+      "id": "uint 0U < 2U",
+      "equal": true
+    },
+    {
+      "id": "uint 0U > 2U",
+      "equal": true
+    },
+    {
+      "id": "uint 0U >= 2U",
+      "equal": true
+    },
+    {
+      "id": "uint 0U <= 2U",
+      "equal": true
+    },
+    {
+      "id": "long 13L + 7L",
+      "equal": true
+    },
+    {
+      "id": "long 13L - 7L",
+      "equal": true
+    },
+    {
+      "id": "long 13L * 7L",
+      "equal": true
+    },
+    {
+      "id": "long 13L / 7L",
+      "equal": true
+    },
+    {
+      "id": "long 13L % 7L",
+      "equal": true
+    },
+    {
+      "id": "long 13L & 7L",
+      "equal": true
+    },
+    {
+      "id": "long 13L | 7L",
+      "equal": true
+    },
+    {
+      "id": "long 13L ^ 7L",
+      "equal": true
+    },
+    {
+      "id": "long 13L == 7L",
+      "equal": true
+    },
+    {
+      "id": "long 13L != 7L",
+      "equal": true
+    },
+    {
+      "id": "long 13L < 7L",
+      "equal": true
+    },
+    {
+      "id": "long 13L > 7L",
+      "equal": true
+    },
+    {
+      "id": "long 13L >= 7L",
+      "equal": true
+    },
+    {
+      "id": "long 13L <= 7L",
+      "equal": true
+    },
+    {
+      "id": "long -9223372036854775808L + 2L",
+      "equal": true
+    },
+    {
+      "id": "long -9223372036854775808L - 2L",
+      "equal": true
+    },
+    {
+      "id": "long -9223372036854775808L * 2L",
+      "equal": true
+    },
+    {
+      "id": "long -9223372036854775808L / 2L",
+      "equal": true
+    },
+    {
+      "id": "long -9223372036854775808L % 2L",
+      "equal": true
+    },
+    {
+      "id": "long -9223372036854775808L & 2L",
+      "equal": true
+    },
+    {
+      "id": "long -9223372036854775808L | 2L",
+      "equal": true
+    },
+    {
+      "id": "long -9223372036854775808L ^ 2L",
+      "equal": true
+    },
+    {
+      "id": "long -9223372036854775808L == 2L",
+      "equal": true
+    },
+    {
+      "id": "long -9223372036854775808L != 2L",
+      "equal": true
+    },
+    {
+      "id": "long -9223372036854775808L < 2L",
+      "equal": true
+    },
+    {
+      "id": "long -9223372036854775808L > 2L",
+      "equal": true
+    },
+    {
+      "id": "long -9223372036854775808L >= 2L",
+      "equal": true
+    },
+    {
+      "id": "long -9223372036854775808L <= 2L",
+      "equal": true
+    },
+    {
+      "id": "long 9223372036854775807L + 31L",
+      "equal": true
+    },
+    {
+      "id": "long 9223372036854775807L - 31L",
+      "equal": true
+    },
+    {
+      "id": "long 9223372036854775807L * 31L",
+      "equal": true
+    },
+    {
+      "id": "long 9223372036854775807L / 31L",
+      "equal": true
+    },
+    {
+      "id": "long 9223372036854775807L % 31L",
+      "equal": true
+    },
+    {
+      "id": "long 9223372036854775807L & 31L",
+      "equal": true
+    },
+    {
+      "id": "long 9223372036854775807L | 31L",
+      "equal": true
+    },
+    {
+      "id": "long 9223372036854775807L ^ 31L",
+      "equal": true
+    },
+    {
+      "id": "long 9223372036854775807L == 31L",
+      "equal": true
+    },
+    {
+      "id": "long 9223372036854775807L != 31L",
+      "equal": true
+    },
+    {
+      "id": "long 9223372036854775807L < 31L",
+      "equal": true
+    },
+    {
+      "id": "long 9223372036854775807L > 31L",
+      "equal": true
+    },
+    {
+      "id": "long 9223372036854775807L >= 31L",
+      "equal": true
+    },
+    {
+      "id": "long 9223372036854775807L <= 31L",
+      "equal": true
+    },
+    {
+      "id": "long 9007199254740993L + 5L",
+      "equal": true
+    },
+    {
+      "id": "long 9007199254740993L - 5L",
+      "equal": true
+    },
+    {
+      "id": "long 9007199254740993L * 5L",
+      "equal": true
+    },
+    {
+      "id": "long 9007199254740993L / 5L",
+      "equal": true
+    },
+    {
+      "id": "long 9007199254740993L % 5L",
+      "equal": true
+    },
+    {
+      "id": "long 9007199254740993L & 5L",
+      "equal": true
+    },
+    {
+      "id": "long 9007199254740993L | 5L",
+      "equal": true
+    },
+    {
+      "id": "long 9007199254740993L ^ 5L",
+      "equal": true
+    },
+    {
+      "id": "long 9007199254740993L == 5L",
+      "equal": true
+    },
+    {
+      "id": "long 9007199254740993L != 5L",
+      "equal": true
+    },
+    {
+      "id": "long 9007199254740993L < 5L",
+      "equal": true
+    },
+    {
+      "id": "long 9007199254740993L > 5L",
+      "equal": true
+    },
+    {
+      "id": "long 9007199254740993L >= 5L",
+      "equal": true
+    },
+    {
+      "id": "long 9007199254740993L <= 5L",
+      "equal": true
+    },
+    {
+      "id": "ulong 13UL + 7UL",
+      "equal": true
+    },
+    {
+      "id": "ulong 13UL - 7UL",
+      "equal": true
+    },
+    {
+      "id": "ulong 13UL * 7UL",
+      "equal": true
+    },
+    {
+      "id": "ulong 13UL / 7UL",
+      "equal": true
+    },
+    {
+      "id": "ulong 13UL % 7UL",
+      "equal": true
+    },
+    {
+      "id": "ulong 13UL & 7UL",
+      "equal": true
+    },
+    {
+      "id": "ulong 13UL | 7UL",
+      "equal": true
+    },
+    {
+      "id": "ulong 13UL ^ 7UL",
+      "equal": true
+    },
+    {
+      "id": "ulong 13UL == 7UL",
+      "equal": true
+    },
+    {
+      "id": "ulong 13UL != 7UL",
+      "equal": true
+    },
+    {
+      "id": "ulong 13UL < 7UL",
+      "equal": true
+    },
+    {
+      "id": "ulong 13UL > 7UL",
+      "equal": true
+    },
+    {
+      "id": "ulong 13UL >= 7UL",
+      "equal": true
+    },
+    {
+      "id": "ulong 13UL <= 7UL",
+      "equal": true
+    },
+    {
+      "id": "ulong 18446744073709551615UL + 3UL",
+      "equal": true
+    },
+    {
+      "id": "ulong 18446744073709551615UL - 3UL",
+      "equal": true
+    },
+    {
+      "id": "ulong 18446744073709551615UL * 3UL",
+      "equal": true
+    },
+    {
+      "id": "ulong 18446744073709551615UL / 3UL",
+      "equal": true
+    },
+    {
+      "id": "ulong 18446744073709551615UL % 3UL",
+      "equal": true
+    },
+    {
+      "id": "ulong 18446744073709551615UL & 3UL",
+      "equal": true
+    },
+    {
+      "id": "ulong 18446744073709551615UL | 3UL",
+      "equal": true
+    },
+    {
+      "id": "ulong 18446744073709551615UL ^ 3UL",
+      "equal": true
+    },
+    {
+      "id": "ulong 18446744073709551615UL == 3UL",
+      "equal": true
+    },
+    {
+      "id": "ulong 18446744073709551615UL != 3UL",
+      "equal": true
+    },
+    {
+      "id": "ulong 18446744073709551615UL < 3UL",
+      "equal": true
+    },
+    {
+      "id": "ulong 18446744073709551615UL > 3UL",
+      "equal": true
+    },
+    {
+      "id": "ulong 18446744073709551615UL >= 3UL",
+      "equal": true
+    },
+    {
+      "id": "ulong 18446744073709551615UL <= 3UL",
+      "equal": true
+    },
+    {
+      "id": "ulong 9223372036854775808UL + 63UL",
+      "equal": true
+    },
+    {
+      "id": "ulong 9223372036854775808UL - 63UL",
+      "equal": true
+    },
+    {
+      "id": "ulong 9223372036854775808UL * 63UL",
+      "equal": true
+    },
+    {
+      "id": "ulong 9223372036854775808UL / 63UL",
+      "equal": true
+    },
+    {
+      "id": "ulong 9223372036854775808UL % 63UL",
+      "equal": true
+    },
+    {
+      "id": "ulong 9223372036854775808UL & 63UL",
+      "equal": true
+    },
+    {
+      "id": "ulong 9223372036854775808UL | 63UL",
+      "equal": true
+    },
+    {
+      "id": "ulong 9223372036854775808UL ^ 63UL",
+      "equal": true
+    },
+    {
+      "id": "ulong 9223372036854775808UL == 63UL",
+      "equal": true
+    },
+    {
+      "id": "ulong 9223372036854775808UL != 63UL",
+      "equal": true
+    },
+    {
+      "id": "ulong 9223372036854775808UL < 63UL",
+      "equal": true
+    },
+    {
+      "id": "ulong 9223372036854775808UL > 63UL",
+      "equal": true
+    },
+    {
+      "id": "ulong 9223372036854775808UL >= 63UL",
+      "equal": true
+    },
+    {
+      "id": "ulong 9223372036854775808UL <= 63UL",
+      "equal": true
+    },
+    {
+      "id": "ulong 0UL + 2UL",
+      "equal": true
+    },
+    {
+      "id": "ulong 0UL - 2UL",
+      "equal": true
+    },
+    {
+      "id": "ulong 0UL * 2UL",
+      "equal": true
+    },
+    {
+      "id": "ulong 0UL / 2UL",
+      "equal": true
+    },
+    {
+      "id": "ulong 0UL % 2UL",
+      "equal": true
+    },
+    {
+      "id": "ulong 0UL & 2UL",
+      "equal": true
+    },
+    {
+      "id": "ulong 0UL | 2UL",
+      "equal": true
+    },
+    {
+      "id": "ulong 0UL ^ 2UL",
+      "equal": true
+    },
+    {
+      "id": "ulong 0UL == 2UL",
+      "equal": true
+    },
+    {
+      "id": "ulong 0UL != 2UL",
+      "equal": true
+    },
+    {
+      "id": "ulong 0UL < 2UL",
+      "equal": true
+    },
+    {
+      "id": "ulong 0UL > 2UL",
+      "equal": true
+    },
+    {
+      "id": "ulong 0UL >= 2UL",
+      "equal": true
+    },
+    {
+      "id": "ulong 0UL <= 2UL",
+      "equal": true
+    },
+    {
+      "id": "shift << -35",
+      "equal": true
+    },
+    {
+      "id": "shift << 0",
+      "equal": true
+    },
+    {
+      "id": "shift << 2",
+      "equal": true
+    },
+    {
+      "id": "shift << 32",
+      "equal": true
+    },
+    {
+      "id": "shift << 75",
+      "equal": true
+    },
+    {
+      "id": "shift >> -35",
+      "equal": true
+    },
+    {
+      "id": "shift >> 0",
+      "equal": true
+    },
+    {
+      "id": "shift >> 2",
+      "equal": true
+    },
+    {
+      "id": "shift >> 32",
+      "equal": true
+    },
+    {
+      "id": "shift >> 75",
+      "equal": true
+    },
+    {
+      "id": "shift >>> -35",
+      "equal": true
+    },
+    {
+      "id": "shift >>> 0",
+      "equal": true
+    },
+    {
+      "id": "shift >>> 2",
+      "equal": true
+    },
+    {
+      "id": "shift >>> 32",
+      "equal": true
+    },
+    {
+      "id": "shift >>> 75",
+      "equal": true
+    },
+    {
+      "id": "matriz",
+      "equal": true
+    },
+    {
+      "id": "array jagged",
+      "equal": true
+    },
+    {
+      "id": "nullable",
+      "equal": true
+    },
+    {
+      "id": "checked",
+      "equal": true
+    },
+    {
+      "id": "unchecked",
+      "equal": true
+    },
+    {
+      "id": "boxing",
+      "equal": true
+    },
+    {
+      "id": "referência de array",
+      "equal": true
+    },
+    {
+      "id": "captura de local",
+      "equal": true
+    },
+    {
+      "id": "captura de foreach",
+      "equal": true
+    },
+    {
+      "id": "tipos genéricos reificados",
+      "equal": true
+    },
+    {
+      "id": "fila e pilha",
+      "equal": true
+    },
+    {
+      "id": "switch",
+      "equal": true
+    },
+    {
+      "id": "não captura bloco lógico",
+      "equal": true
+    },
+    {
+      "id": "code units de char",
+      "equal": true
+    },
+    {
+      "id": "cópia de struct com referência",
+      "equal": true
+    },
+    {
+      "id": "propriedade com acessores",
+      "equal": true
+    },
+    {
+      "id": "arredondamento float antes da soma",
+      "equal": true
+    },
+    {
+      "id": "formatação de double",
+      "equal": true
+    },
+    {
+      "id": "formatação de float",
+      "equal": true
+    },
+    {
+      "id": "real em texto",
+      "equal": true
+    },
+    {
+      "id": "interpolação",
+      "equal": true
+    },
+    {
+      "id": "interpolação com null",
+      "equal": true
+    },
+    {
+      "id": "byte em contexto unchecked",
+      "equal": true
+    },
+    {
+      "id": "conversão checked",
+      "equal": true
+    },
+    {
+      "id": "promoção de byte",
+      "equal": true
+    },
+    {
+      "id": "char aritmético",
+      "equal": true
+    },
+    {
+      "id": "uint com int",
+      "equal": true
+    },
+    {
+      "id": "const dobrada",
+      "equal": true
+    },
+    {
+      "id": "divisão por zero",
+      "equal": true
+    },
+    {
+      "id": "resto com sinal",
+      "equal": true
+    },
+    {
+      "id": "parse",
+      "equal": true
+    },
+    {
+      "id": "parse inválido",
+      "equal": true
+    },
+    {
+      "id": "arredondamento bancário",
+      "equal": true
+    },
+    {
+      "id": "Math",
+      "equal": true
+    },
+    {
+      "id": "struct com construtor e método",
+      "equal": true
+    },
+    {
+      "id": "struct em array e em List",
+      "equal": true
+    },
+    {
+      "id": "struct em propriedade devolve cópia",
+      "equal": true
+    },
+    {
+      "id": "struct passado por valor e por ref",
+      "equal": true
+    },
+    {
+      "id": "struct aninhado copia fundo e referência compartilha",
+      "equal": true
+    },
+    {
+      "id": "boxing de struct por interface",
+      "equal": true
+    },
+    {
+      "id": "unboxing exige o tipo exato",
+      "equal": true
+    },
+    {
+      "id": "igualdade em object",
+      "equal": true
+    },
+    {
+      "id": "struct como chave",
+      "equal": true
+    },
+    {
+      "id": "array é referência",
+      "equal": true
+    },
+    {
+      "id": "retorno de struct é cópia",
+      "equal": true
+    },
+    {
+      "id": "ref em local",
+      "equal": true
+    },
+    {
+      "id": "out declarado na chamada",
+      "equal": true
+    },
+    {
+      "id": "ref em posição de array e campo",
+      "equal": true
+    },
+    {
+      "id": "troca com ref genérico",
+      "equal": true
+    },
+    {
+      "id": "dois ref para a mesma variável",
+      "equal": true
+    },
+    {
+      "id": "in lê sem copiar de volta",
+      "equal": true
+    },
+    {
+      "id": "encadeamento base e this",
+      "equal": true
+    },
+    {
+      "id": "ordem de inicialização",
+      "equal": true
+    },
+    {
+      "id": "protected e private",
+      "equal": true
+    },
+    {
+      "id": "propriedade virtual",
+      "equal": true
+    },
+    {
+      "id": "propriedade de interface",
+      "equal": true
+    },
+    {
+      "id": "private set e init",
+      "equal": true
+    },
+    {
+      "id": "base.Metodo e override em três níveis",
+      "equal": true
+    },
+    {
+      "id": "new oculta sem despacho virtual",
+      "equal": true
+    },
+    {
+      "id": "ToString do jogador",
+      "equal": true
+    },
+    {
+      "id": "ToString padrão",
+      "equal": true
+    },
+    {
+      "id": "static e construtor static",
+      "equal": true
+    },
+    {
+      "id": "sobrecarga",
+      "equal": true
+    },
+    {
+      "id": "operadores do usuário",
+      "equal": true
+    },
+    {
+      "id": "enum com valores",
+      "equal": true
+    },
+    {
+      "id": "enum em switch",
+      "equal": true
+    },
+    {
+      "id": "is, as e padrão",
+      "equal": true
+    },
+    {
+      "id": "is em negação",
+      "equal": true
+    },
+    {
+      "id": "cast de classe",
+      "equal": true
+    },
+    {
+      "id": "GetType e typeof",
+      "equal": true
+    },
+    {
+      "id": "classe genérica",
+      "equal": true
+    },
+    {
+      "id": "static por instância genérica",
+      "equal": true
+    },
+    {
+      "id": "default(T)",
+      "equal": true
+    },
+    {
+      "id": "inferência e restrição IComparable",
+      "equal": true
+    },
+    {
+      "id": "inferência por lambda",
+      "equal": true
+    },
+    {
+      "id": "interface genérica e restrição new()",
+      "equal": true
+    },
+    {
+      "id": "genérico aninhado e recursivo",
+      "equal": true
+    },
+    {
+      "id": "struct genérico copia",
+      "equal": true
+    },
+    {
+      "id": "IComparable do jogador em Sort",
+      "equal": true
+    },
+    {
+      "id": "delegate declarado",
+      "equal": true
+    },
+    {
+      "id": "delegate genérico",
+      "equal": true
+    },
+    {
+      "id": "Action e bloco",
+      "equal": true
+    },
+    {
+      "id": "grupo de métodos com instância",
+      "equal": true
+    },
+    {
+      "id": "captura compartilhada",
+      "equal": true
+    },
+    {
+      "id": "captura no for e no corpo",
+      "equal": true
+    },
+    {
+      "id": "closure devolvida",
+      "equal": true
+    },
+    {
+      "id": "função local recursiva e uso antes da declaração",
+      "equal": true
+    },
+    {
+      "id": "função local captura variável posterior",
+      "equal": true
+    },
+    {
+      "id": "lambda recursiva",
+      "equal": true
+    },
+    {
+      "id": "delegate nulo",
+      "equal": true
+    },
+    {
+      "id": "lambda em campo",
+      "equal": true
+    },
+    {
+      "id": "inicializadores",
+      "equal": true
+    },
+    {
+      "id": "foreach em Dictionary",
+      "equal": true
+    },
+    {
+      "id": "Remove durante foreach em Dictionary",
+      "equal": true
+    },
+    {
+      "id": "mudança durante foreach",
+      "equal": true
+    },
+    {
+      "id": "new virtual abre outra posição",
+      "equal": true
+    },
+    {
+      "id": "interface parte da classe que a declara",
+      "equal": true
+    },
+    {
+      "id": "CompareTo escondido e IComparer por interface própria",
+      "equal": true
+    },
+    {
+      "id": "TryGetValue e GetValueOrDefault",
+      "equal": true
+    },
+    {
+      "id": "chave ausente",
+      "equal": true
+    },
+    {
+      "id": "ordem de Stack e Queue",
+      "equal": true
+    },
+    {
+      "id": "TryPop e TryDequeue",
+      "equal": true
+    },
+    {
+      "id": "PriorityQueue por texto e por comparador",
+      "equal": true
+    },
+    {
+      "id": "Sort com Comparison e IComparer",
+      "equal": true
+    },
+    {
+      "id": "Sort sem IComparable",
+      "equal": true
+    },
+    {
+      "id": "operações de List",
+      "equal": true
+    },
+    {
+      "id": "conjuntos",
+      "equal": true
+    },
+    {
+      "id": "cópia de coleção",
+      "equal": true
+    },
+    {
+      "id": "IEnumerable como parâmetro",
+      "equal": true
+    },
+    {
+      "id": "matriz por foreach",
+      "equal": true
+    },
+    {
+      "id": "texto",
+      "equal": true
+    },
+    {
+      "id": "comparação ordinal",
+      "equal": true
+    },
+    {
+      "id": "array covariante",
+      "equal": true
+    },
+    {
+      "id": "acesso condicional",
+      "equal": true
+    },
+    {
+      "id": "operadores elevados",
+      "equal": true
+    },
+    {
+      "id": "nullable sem valor",
+      "equal": true
+    },
+    {
+      "id": "while(true) sem retorno final",
+      "equal": true
+    },
+    {
+      "id": "switch exaustivo com retorno",
+      "equal": true
+    },
+    {
+      "id": "atribuição definitiva por ramos",
+      "equal": true
+    },
+    {
+      "id": "continue em for e do",
+      "equal": true
+    },
+    {
+      "id": "switch com goto do fluxo em laço",
+      "equal": true
+    },
+    {
+      "id": "switch por texto e null",
+      "equal": true
+    },
+    {
+      "id": "ordem de avaliação",
+      "equal": true
+    },
+    {
+      "id": "exceção do jogador",
+      "equal": true
+    },
+    {
+      "id": "mensagem padrão e InnerException",
+      "equal": true
+    },
+    {
+      "id": "finally em retorno e relançamento",
+      "equal": true
+    },
+    {
+      "id": "finally em break",
+      "equal": true
+    },
+    {
+      "id": "finally troca a exceção",
+      "equal": true
+    },
+    {
+      "id": "IEquatable e Equals",
+      "equal": true
+    },
+    {
+      "id": "lado direito antes da falha do destino",
+      "equal": true
+    },
+    {
+      "id": "unários elevados",
+      "equal": true
+    },
+    {
+      "id": "atribuição com deslocamento",
+      "equal": true
+    },
+    {
+      "id": "??= e curto-circuito",
+      "equal": true
+    },
+    {
+      "id": "struct com propriedade automática e this",
+      "equal": true
+    },
+    {
+      "id": "struct dentro de classe por campo",
+      "equal": true
+    },
+    {
+      "id": "struct readonly em campo não muda",
+      "equal": true
+    },
+    {
+      "id": "foreach de struct não muda a origem",
+      "equal": true
+    },
+    {
+      "id": "captura de struct compartilha a variável",
+      "equal": true
+    },
+    {
+      "id": "struct por interface genérica sem boxing",
+      "equal": true
+    },
+    {
+      "id": "array de arrays e cópia rasa",
+      "equal": true
+    },
+    {
+      "id": "índice fora",
+      "equal": true
+    },
+    {
+      "id": "coleções vazias",
+      "equal": true
+    },
+    {
+      "id": "RemoveAt e Remove",
+      "equal": true
+    },
+    {
+      "id": "interface como parâmetro e lista polimórfica",
+      "equal": true
+    },
+    {
+      "id": "classe abstrata com construtor",
+      "equal": true
+    },
+    {
+      "id": "campo static compartilhado e instância",
+      "equal": true
+    },
+    {
+      "id": "interface herdada",
+      "equal": true
+    },
+    {
+      "id": "propriedade calculada e set com validação",
+      "equal": true
+    },
+    {
+      "id": "incremento em propriedade e índice",
+      "equal": true
+    },
+    {
+      "id": "lambda que captura this",
+      "equal": true
+    },
+    {
+      "id": "lista de ações",
+      "equal": true
+    },
+    {
+      "id": "função de ordem superior",
+      "equal": true
+    },
+    {
+      "id": "delegate como parâmetro genérico",
+      "equal": true
+    },
+    {
+      "id": "função local com ref e captura",
+      "equal": true
+    },
+    {
+      "id": "funções locais mutuamente recursivas",
+      "equal": true
+    },
+    {
+      "id": "out em método de classe e estrutura",
+      "equal": true
+    },
+    {
+      "id": "classe genérica com duas restrições",
+      "equal": true
+    },
+    {
+      "id": "herança de classe genérica",
+      "equal": true
+    },
+    {
+      "id": "Nullable genérico e struct default",
+      "equal": true
+    },
+    {
+      "id": "IComparer de struct e ordenação estável por chave",
+      "equal": true
+    },
+    {
+      "id": "comparador que lança",
+      "equal": true
+    },
+    {
+      "id": "exceção atravessa métodos e finally",
+      "equal": true
+    },
+    {
+      "id": "retorno em finally aninhado preserva valor",
+      "equal": true
+    },
+    {
+      "id": "exceção em construtor static de campo",
+      "equal": true
+    },
+    {
+      "id": "switch com enum, retorno e laço",
+      "equal": true
+    },
+    {
+      "id": "enum como chave e comparação",
+      "equal": true
+    },
+    {
+      "id": "conversões em chamadas",
+      "equal": true
+    },
+    {
+      "id": "ternário numérico",
+      "equal": true
+    },
+    {
+      "id": "operadores lógicos sem curto",
+      "equal": true
+    },
+    {
+      "id": "laços aninhados com break e continue",
+      "equal": true
+    },
+    {
+      "id": "for com várias variáveis",
+      "equal": true
+    },
+    {
+      "id": "sombreamento de campo por parâmetro",
+      "equal": true
+    },
+    {
+      "id": "texto imutável e índices",
+      "equal": true
+    },
+    {
+      "id": "concatenação com tipos",
+      "equal": true
+    },
+    {
+      "id": "is com null e tipo valor anulável",
+      "equal": true
+    },
+    {
+      "id": "igualdade de referência e string",
+      "equal": true
+    },
+    {
+      "id": "matriz de struct e por ref",
+      "equal": true
+    },
+    {
+      "id": "ponto flutuante especial",
+      "equal": true
+    },
+    {
+      "id": "inteiros no limite",
+      "equal": true
+    },
+    {
+      "id": "checked em expressão e bloco",
+      "equal": true
+    },
+    {
+      "id": "lista de listas",
+      "equal": true
+    },
+    {
+      "id": "dicionário de listas",
+      "equal": true
+    },
+    {
+      "id": "busca em largura",
+      "equal": true
+    },
+    {
+      "id": "fora do perfil: decimal",
+      "equal": true,
+      "outside": true
+    },
+    {
+      "id": "fora do perfil: tupla",
+      "equal": true,
+      "outside": true
+    },
+    {
+      "id": "fora do perfil: switch como expressão",
+      "equal": true,
+      "outside": true
+    },
+    {
+      "id": "fora do perfil: throw como expressão",
+      "equal": true,
+      "outside": true
+    },
+    {
+      "id": "fora do perfil: expressão de coleção",
+      "equal": true,
+      "outside": true
+    },
+    {
+      "id": "fora do perfil: texto literal",
+      "equal": true,
+      "outside": true
+    },
+    {
+      "id": "fora do perfil: formato na interpolação",
+      "equal": true,
+      "outside": true
+    },
+    {
+      "id": "fora do perfil: goto",
+      "equal": true,
+      "outside": true
+    },
+    {
+      "id": "fora do perfil: lock",
+      "equal": true,
+      "outside": true
+    },
+    {
+      "id": "fora do perfil: parâmetro opcional",
+      "equal": true,
+      "outside": true
+    },
+    {
+      "id": "fora do perfil: argumento nomeado",
+      "equal": true,
+      "outside": true
+    },
+    {
+      "id": "fora do perfil: função local genérica",
+      "equal": true,
+      "outside": true
+    },
+    {
+      "id": "fora do perfil: padrão relacional",
+      "equal": true,
+      "outside": true
+    },
+    {
+      "id": "fora do perfil: evento",
+      "equal": true,
+      "outside": true
+    },
+    {
+      "id": "fora do perfil: indexador do usuário",
+      "equal": true,
+      "outside": true
+    },
+    {
+      "id": "fora do perfil: método de extensão",
+      "equal": true,
+      "outside": true
+    },
+    {
+      "id": "fora do perfil: record",
+      "equal": true,
+      "outside": true
+    },
+    {
+      "id": "fora do perfil: tipo aninhado",
+      "equal": true,
+      "outside": true
+    },
+    {
+      "id": "fora do perfil: construtor primário",
+      "equal": true,
+      "outside": true
+    },
+    {
+      "id": "fora do perfil: conversão do usuário",
+      "equal": true,
+      "outside": true
+    },
+    {
+      "id": "fora do perfil: params",
+      "equal": true,
+      "outside": true
+    },
+    {
+      "id": "fora do perfil: iterador",
+      "equal": true,
+      "outside": true
+    },
+    {
+      "id": "estático 0",
+      "equal": true,
+      "dotnet": "CS0029"
+    },
+    {
+      "id": "estático 1",
+      "equal": true,
+      "dotnet": "CS0165"
+    },
+    {
+      "id": "estático 2",
+      "equal": true,
+      "dotnet": "CS0029"
+    },
+    {
+      "id": "estático 3",
+      "equal": true,
+      "dotnet": "CS0029"
+    },
+    {
+      "id": "estático 4",
+      "equal": true,
+      "dotnet": "CS0266"
+    },
+    {
+      "id": "estático 5",
+      "equal": true,
+      "dotnet": "CS0031"
+    },
+    {
+      "id": "estático 6",
+      "equal": true,
+      "dotnet": "CS0266"
+    },
+    {
+      "id": "estático 7",
+      "equal": true,
+      "dotnet": "CS0266"
+    },
+    {
+      "id": "estático 8",
+      "equal": true,
+      "dotnet": "CS0037"
+    },
+    {
+      "id": "estático 9",
+      "equal": true,
+      "dotnet": "CS0029"
+    },
+    {
+      "id": "estático 10",
+      "equal": true,
+      "dotnet": "CS0029"
+    },
+    {
+      "id": "estático 11",
+      "equal": true,
+      "dotnet": "CS0029"
+    },
+    {
+      "id": "estático 12",
+      "equal": true,
+      "dotnet": "CS0131"
+    },
+    {
+      "id": "estático 13",
+      "equal": true,
+      "dotnet": "CS0127"
+    },
+    {
+      "id": "estático 14",
+      "equal": true,
+      "dotnet": "CS0019"
+    },
+    {
+      "id": "estático 15",
+      "equal": true,
+      "dotnet": "CS0019"
+    },
+    {
+      "id": "estático 16",
+      "equal": true,
+      "dotnet": "CS0034"
+    },
+    {
+      "id": "estático 17",
+      "equal": true,
+      "dotnet": "CS0128"
+    },
+    {
+      "id": "estático 18",
+      "equal": true,
+      "dotnet": "CS0136"
+    },
+    {
+      "id": "estático 19",
+      "equal": true,
+      "dotnet": "CS0103"
+    },
+    {
+      "id": "estático 20",
+      "equal": true,
+      "dotnet": "CS0266"
+    },
+    {
+      "id": "estático 21",
+      "equal": true,
+      "dotnet": "CS0029"
+    },
+    {
+      "id": "estático 22",
+      "equal": true,
+      "dotnet": "CS0019"
+    },
+    {
+      "id": "estático 23",
+      "equal": true,
+      "dotnet": "CS0201"
+    },
+    {
+      "id": "estático 24",
+      "equal": true,
+      "dotnet": "CS0220"
+    },
+    {
+      "id": "estático 25",
+      "equal": true,
+      "dotnet": "CS1612"
+    },
+    {
+      "id": "estático 26",
+      "equal": true,
+      "dotnet": "CS0122"
+    },
+    {
+      "id": "estático 27",
+      "equal": true,
+      "dotnet": "CS0122"
+    },
+    {
+      "id": "estático 28",
+      "equal": true,
+      "dotnet": "CS0453"
+    },
+    {
+      "id": "estático 29",
+      "equal": true,
+      "dotnet": "CS0311"
+    },
+    {
+      "id": "estático 30",
+      "equal": true,
+      "dotnet": "CS0029"
+    },
+    {
+      "id": "estático 31",
+      "equal": true,
+      "dotnet": "CS0177"
+    },
+    {
+      "id": "estático 32",
+      "equal": true,
+      "dotnet": "CS1620"
+    },
+    {
+      "id": "estático 33",
+      "equal": true,
+      "dotnet": "CS0165"
+    },
+    {
+      "id": "estático 34",
+      "equal": true,
+      "dotnet": "CS0165"
+    },
+    {
+      "id": "estático 35",
+      "equal": true,
+      "dotnet": "CS0161"
+    },
+    {
+      "id": "estático 36",
+      "equal": true,
+      "dotnet": "CS1656"
+    },
+    {
+      "id": "estático 37",
+      "equal": true,
+      "dotnet": "CS0144"
+    },
+    {
+      "id": "estático 38",
+      "equal": true,
+      "dotnet": "CS0535"
+    },
+    {
+      "id": "estático 39",
+      "equal": true,
+      "dotnet": "CS7036"
+    },
+    {
+      "id": "estático 40",
+      "equal": true,
+      "dotnet": "CS0272"
+    },
+    {
+      "id": "estático 41",
+      "equal": true,
+      "dotnet": "CS0019"
+    },
+    {
+      "id": "estático 42",
+      "equal": true,
+      "dotnet": "CS1662"
+    },
+    {
+      "id": "estático 43",
+      "equal": true,
+      "dotnet": "CS1593"
+    },
+    {
+      "id": "estático 44",
+      "equal": true,
+      "dotnet": "CS1678"
+    },
+    {
+      "id": "estático 45",
+      "equal": true,
+      "dotnet": "CS8070"
+    },
+    {
+      "id": "estático 46",
+      "equal": true,
+      "dotnet": "CS0152"
+    },
+    {
+      "id": "estático 47",
+      "equal": true,
+      "dotnet": "CS0160"
+    },
+    {
+      "id": "estático 48",
+      "equal": true,
+      "dotnet": "CS0157"
+    },
+    {
+      "id": "estático 49",
+      "equal": true,
+      "dotnet": "CS0266"
+    },
+    {
+      "id": "estático 50",
+      "equal": true,
+      "dotnet": "CS0266"
+    },
+    {
+      "id": "estático 51",
+      "equal": true,
+      "dotnet": "CS0019"
+    },
+    {
+      "id": "estático 52",
+      "equal": true,
+      "dotnet": "CS0266"
+    },
+    {
+      "id": "estático 53",
+      "equal": true,
+      "dotnet": "CS0815"
+    },
+    {
+      "id": "estático 54",
+      "equal": true,
+      "dotnet": "CS8917"
+    },
+    {
+      "id": "estático 55",
+      "equal": true,
+      "dotnet": "CS0139"
+    },
+    {
+      "id": "estático 56",
+      "equal": true,
+      "dotnet": "CS0847"
+    },
+    {
+      "id": "estático 57",
+      "equal": true,
+      "dotnet": "CS1579"
+    },
+    {
+      "id": "estático 58",
+      "equal": true,
+      "dotnet": "CS0030"
+    },
+    {
+      "id": "estático 59",
+      "equal": true,
+      "dotnet": "CS0266"
+    },
+    {
+      "id": "estático 60",
+      "equal": true,
+      "dotnet": "CS0506"
+    },
+    {
+      "id": "estático 61",
+      "equal": true,
+      "dotnet": "CS0131"
+    },
+    {
+      "id": "estático 62",
+      "equal": true,
+      "dotnet": "CS0191"
+    },
+    {
+      "id": "estático 63",
+      "equal": true,
+      "dotnet": "CS1628"
+    },
+    {
+      "id": "estático 64",
+      "equal": true,
+      "dotnet": "CS0019"
+    },
+    {
+      "id": "estático 65",
+      "equal": true,
+      "dotnet": "CS0023"
+    },
+    {
+      "id": "estático 66",
+      "equal": true,
+      "dotnet": "CS0165"
+    },
+    {
+      "id": "estático 67",
+      "equal": true,
+      "dotnet": "CS0019"
+    },
+    {
+      "id": "estático 68",
+      "equal": true,
+      "dotnet": "CS0201"
+    },
+    {
+      "id": "estático 69",
+      "equal": true,
+      "dotnet": "CS1643"
+    },
+    {
+      "id": "estático 70",
+      "equal": true,
+      "dotnet": "CS0161"
+    },
+    {
+      "id": "estático 71",
+      "equal": true,
+      "dotnet": "CS0122"
+    },
+    {
+      "id": "estático 72",
+      "equal": true,
+      "dotnet": "CS0120"
+    },
+    {
+      "id": "estático 73",
+      "equal": true,
+      "dotnet": "CS0176"
+    },
+    {
+      "id": "estático 74",
+      "equal": true,
+      "dotnet": "CS1729"
+    },
+    {
+      "id": "estático 75",
+      "equal": true,
+      "dotnet": "CS0737"
+    },
+    {
+      "id": "estático 76",
+      "equal": true,
+      "dotnet": "CS1061"
+    },
+    {
+      "id": "estático 77",
+      "equal": true,
+      "dotnet": "CS1061"
+    },
+    {
+      "id": "estático 78",
+      "equal": true,
+      "dotnet": "CS0037"
+    },
+    {
+      "id": "estático 79",
+      "equal": true,
+      "dotnet": "CS0453"
+    },
+    {
+      "id": "estático 80",
+      "equal": true,
+      "dotnet": "CS0246"
+    },
+    {
+      "id": "estático 81",
+      "equal": true,
+      "dotnet": "CS1061"
+    },
+    {
+      "id": "estático 82",
+      "equal": true,
+      "dotnet": "CS1503"
+    },
+    {
+      "id": "estático 83",
+      "equal": true,
+      "dotnet": "CS1503"
+    },
+    {
+      "id": "estático 84",
+      "equal": true,
+      "dotnet": "CS0163"
+    },
+    {
+      "id": "estático 85",
+      "equal": true,
+      "dotnet": "CS0266"
+    },
+    {
+      "id": "estático 86",
+      "equal": true,
+      "dotnet": "CS0156"
+    },
+    {
+      "id": "estático 87",
+      "equal": true,
+      "dotnet": "CS0155"
+    },
+    {
+      "id": "estático 88",
+      "equal": true,
+      "dotnet": "CS1656"
+    },
+    {
+      "id": "estático 89",
+      "equal": true,
+      "dotnet": "CS0201"
+    },
+    {
+      "id": "estático 90",
+      "equal": true,
+      "dotnet": "CS1503"
+    },
+    {
+      "id": "estático 91",
+      "equal": true,
+      "dotnet": "CS7036"
+    },
+    {
+      "id": "estático 92",
+      "equal": true,
+      "dotnet": "CS0200"
+    },
+    {
+      "id": "estático 93",
+      "equal": true,
+      "dotnet": "CS0121"
+    },
+    {
+      "id": "estático 94",
+      "equal": true,
+      "dotnet": "CS0029"
+    },
+    {
+      "id": "estático 95",
+      "equal": true,
+      "dotnet": "CS0030"
+    },
+    {
+      "id": "estático 96",
+      "equal": true,
+      "dotnet": "CS0030"
+    },
+    {
+      "id": "estático 97",
+      "equal": true,
+      "dotnet": "CS0019"
+    },
+    {
+      "id": "estático 98",
+      "equal": true,
+      "dotnet": "CS0117"
+    },
+    {
+      "id": "estático 99",
+      "equal": true,
+      "dotnet": "CS0103"
+    },
+    {
+      "id": "estático 100",
+      "equal": true,
+      "dotnet": "CS0136"
+    },
+    {
+      "id": "estático 101",
+      "equal": true,
+      "dotnet": "CS0139"
+    },
+    {
+      "id": "estático 102",
+      "equal": true,
+      "dotnet": "CS0139"
+    },
+    {
+      "id": "estático 103",
+      "equal": true,
+      "dotnet": "CS0133"
+    },
+    {
+      "id": "estático 104",
+      "equal": true,
+      "dotnet": "CS0029"
+    },
+    {
+      "id": "estático 105",
+      "equal": true,
+      "dotnet": "CS0120"
+    },
+    {
+      "id": "estático 106",
+      "equal": true,
+      "dotnet": "CS0023"
+    },
+    {
+      "id": "estático 107",
+      "equal": true,
+      "dotnet": "CS0266"
+    },
+    {
+      "id": "estático 108",
+      "equal": true,
+      "dotnet": "CS0664"
+    },
+    {
+      "id": "estático 109",
+      "equal": true,
+      "dotnet": "CS0266"
+    },
+    {
+      "id": "estático 110",
+      "equal": true,
+      "dotnet": "CS0266"
+    },
+    {
+      "id": "estático 111",
+      "equal": true,
+      "dotnet": "CS0029"
+    },
+    {
+      "id": "estático 112",
+      "equal": true,
+      "dotnet": "CS0509"
+    },
+    {
+      "id": "estático 113",
+      "equal": true,
+      "dotnet": "CS0122"
+    }
+  ]
+}

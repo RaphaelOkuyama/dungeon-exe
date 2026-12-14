@@ -1,0 +1,92 @@
+{
+  "source": "const a = []; for (let i = 0; i < 900; i++) a.push(i); for (let k = 0; k < 5; k++) a.map((x) => x * 2).filter((x) => x % 3 === 0).reduce((p, x) => p + x, 0);",
+  "warmupsPerBatch": 2,
+  "samplesPerBatch": 4,
+  "node": "v24.13.1",
+  "results": [
+    {
+      "bundle": "tools/ref/post-14.1c.cjs",
+      "medianMs": 225.71915,
+      "batches": [
+        {
+          "times": [231.31309999999996, 229.0815, 225.34289999999987, 218.71589999999992],
+          "meter": {
+            "instructions": 18104,
+            "computeTicks": 18104,
+            "gameplayTicks": 0,
+            "apiCalls": 0
+          }
+        },
+        {
+          "times": [206.015, 225.69309999999996, 241.44449999999995, 220.7944],
+          "meter": {
+            "instructions": 18104,
+            "computeTicks": 18104,
+            "gameplayTicks": 0,
+            "apiCalls": 0
+          }
+        },
+        {
+          "times": [234.41379999999992, 230.21799999999996, 241.05169999999998, 222.8010999999999],
+          "meter": {
+            "instructions": 18104,
+            "computeTicks": 18104,
+            "gameplayTicks": 0,
+            "apiCalls": 0
+          }
+        },
+        {
+          "times": [225.74520000000007, 231.55640000000005, 219.83569999999997, 218.88969999999995],
+          "meter": {
+            "instructions": 18104,
+            "computeTicks": 18104,
+            "gameplayTicks": 0,
+            "apiCalls": 0
+          }
+        }
+      ]
+    },
+    {
+      "bundle": "tools/ref/post-14.1-stabilization.cjs",
+      "medianMs": 224.58334999999994,
+      "batches": [
+        {
+          "times": [235.0729, 218.26560000000006, 221.41409999999996, 206.2392000000002],
+          "meter": {
+            "instructions": 18104,
+            "computeTicks": 18104,
+            "gameplayTicks": 0,
+            "apiCalls": 0
+          }
+        },
+        {
+          "times": [228.00549999999998, 219.07389999999998, 229.99159999999995, 216.40049999999997],
+          "meter": {
+            "instructions": 18104,
+            "computeTicks": 18104,
+            "gameplayTicks": 0,
+            "apiCalls": 0
+          }
+        },
+        {
+          "times": [225.26689999999996, 229.0684, 233.36760000000004, 223.8997999999999],
+          "meter": {
+            "instructions": 18104,
+            "computeTicks": 18104,
+            "gameplayTicks": 0,
+            "apiCalls": 0
+          }
+        },
+        {
+          "times": [225.39800000000002, 235.885, 212.2233000000001, 214.7482],
+          "meter": {
+            "instructions": 18104,
+            "computeTicks": 18104,
+            "gameplayTicks": 0,
+            "apiCalls": 0
+          }
+        }
+      ]
+    }
+  ]
+}
