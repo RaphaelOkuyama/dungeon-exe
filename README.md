@@ -2,6 +2,8 @@
 
 RPG incremental em que você controla aventureiros só com código. Escreva um programa, execute e veja o herói lutar, coletar e explorar a masmorra.
 
+**Jogue em [dungeon-exe.vercel.app](https://dungeon-exe.vercel.app)**
+
 ![Campanha do Feiticeiro, com o editor C# aberto](docs/screenshots/14.3-feiticeiro-1440x860.png)
 
 ## Como funciona
