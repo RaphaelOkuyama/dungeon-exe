@@ -7,9 +7,13 @@ test('vitrine de classes, tour guiado, abas multi-arquivo, quick-sim, heatmap e 
   await page.goto('/');
   await page.getByTestId('menu-new').click();
 
-  // 1. Vitrine de classes em viewport curto (1280×680): alterna para Rust e garante Começar acessível
+  // 1. Vitrine de classes em viewport 1280×680: 4×2 sem scroll vertical e Começar acessível
   const showcase = page.getByTestId('class-showcase');
   await expect(showcase).toBeVisible();
+  const hasScroll = await page.evaluate(
+    () => document.documentElement.scrollHeight > document.documentElement.clientHeight + 2,
+  );
+  expect(hasScroll).toBe(false);
   await page.getByLabel(/Cavaleiro Rúnico/).check();
   await expect(showcase).toContainText('Runas e brasas incandescentes');
   await page.getByTestId('campaign-name').fill('Teste TFWR');

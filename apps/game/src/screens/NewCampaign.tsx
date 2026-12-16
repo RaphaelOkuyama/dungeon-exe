@@ -26,7 +26,7 @@ export function NewCampaign() {
   }
   return (
     <form
-      className="panel-screen"
+      className="panel-screen new-campaign"
       onSubmit={(e) => {
         e.preventDefault();
         if (!busy) void create();

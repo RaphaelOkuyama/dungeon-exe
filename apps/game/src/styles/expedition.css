@@ -217,23 +217,28 @@
   line-height: 1.7;
   color: var(--dim);
 }
+.panel-screen.new-campaign {
+  width: min(740px, 94vw);
+  gap: 12px;
+  padding: 18px 22px;
+}
 .campaign-classes {
   border: 0;
   padding: 0;
-  margin: 0 0 12px;
+  margin: 0 0 8px;
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 10px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
   min-width: 0;
 }
 .campaign-classes legend {
-  padding: 0 0 10px;
+  padding: 0 0 6px;
 }
 .campaign-class {
   position: relative;
   cursor: pointer;
   align-items: center;
-  padding: 16px 0;
+  padding: 10px 4px;
   border-radius: 6px;
   background: #102134;
   border: 1px solid var(--line);
@@ -243,14 +248,14 @@
 }
 .campaign-class input {
   position: absolute;
-  top: 8px;
-  right: 8px;
+  top: 6px;
+  right: 6px;
   margin: 0;
 }
 .campaign-class .portrait {
-  width: 72px;
+  width: 52px;
   filter: drop-shadow(0 4px 0 #030d17);
-  margin: 4px 0 10px;
+  margin: 2px 0 6px;
   transition: transform 0.2s;
 }
 .campaign-class:hover,
@@ -266,7 +271,11 @@
 }
 .campaign-class span {
   font-weight: 650;
-  font-size: 16px;
+  font-size: 14px;
+  text-align: center;
+}
+.campaign-class small {
+  font-size: 11px;
 }
 .save {
   flex-wrap: wrap;
