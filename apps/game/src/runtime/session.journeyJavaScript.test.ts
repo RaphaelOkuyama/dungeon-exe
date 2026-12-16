@@ -1,8 +1,22 @@
 import { writeFileSync } from 'node:fs';
 import { expect, it } from 'vitest';
 import { RELICS, TECHS, blockReason, closureOf, createWorldState } from '@dungeon/engine';
-import { csharpSource, javaSource } from '@dungeon/scripting';
+import {
+  cEnumerator,
+  cSource,
+  cppEnumerator,
+  cppSource,
+  rustEnumerator,
+  rustSource,
+  csharpSource,
+  goSource,
+  javaSource,
+} from '@dungeon/scripting';
 import { abyssCSharp, csharpEndgameProgram, exploreCSharp, fightCSharp } from '../balance/csharpStrategies';
+import { abyssGo, exploreGo, fightGo, goEndgameProgram } from '../balance/goStrategies';
+import { abyssC, cEndgameProgram, exploreC, fightC } from '../balance/cStrategies';
+import { abyssCpp, cppEndgameProgram, exploreCpp, fightCpp } from '../balance/cppStrategies';
+import { abyssRust, exploreRust, fightRust, rustEndgameProgram } from '../balance/rustStrategies';
 import { javaEndgameProgram, javaMagic } from '../balance/javaBosses';
 import { abyssJava, mazeJava } from '../balance/javaStrategies';
 import { jsEndgameProgram, jsMagic } from '../balance/javascriptBosses';
@@ -17,6 +31,66 @@ import { Session } from './session';
  * conhecimentos ou chefes). Mesmo roteiro das jornadas Python 07 e 13.
  * JOURNEY_JS=1 e JOURNEY_JAVA=1 escolhem a linguagem; *_OUT grava o relatório.
  */
+/** Traduz os comandos curtos do roteiro (só as formas que ele usa) para o corpo de main em Go. */
+function goBody(body: string) {
+  const lines: string[] = [];
+  const statements = (text: string) =>
+    text
+      .split(';')
+      .map((x) => x.trim())
+      .filter(Boolean)
+      .forEach((x) => lines.push(x));
+  for (let line of body
+    .replace(/while \(true\) \{ (.*?) \}/g, (_, inner: string) => `for {\n${inner}\n}`)
+    .split('\n')) {
+    line = line.trim();
+    const loop = /^for \(let (\w+) = ([^;]+); ([^;]+); \w+\+\+\) (.*)$/.exec(line);
+    const branch = /^if \((.*)\) (.*)$/.exec(line);
+    if (loop) {
+      lines.push(`for ${loop[1]} := ${loop[2]}; ${loop[3]}; ${loop[1]}++ {`);
+      if (loop[4] !== '{') {
+        statements(loop[4]!);
+        lines.push('}');
+      }
+    } else if (branch) {
+      lines.push(`if ${branch[1]} {`);
+      if (branch[2] !== '{') {
+        statements(branch[2]!);
+        lines.push('}');
+      }
+    } else statements(line);
+  }
+  return lines.map((line) => '\t' + line).join('\n');
+}
+
+/** O roteiro já é C quase literal: só os enums viram enumeradores e os arrays da API expõem .items. */
+const cBody = (body: string) =>
+  body
+    .replaceAll('let ', 'int ')
+    .replace(/\b(Enemy|Recipe|Slot)\.(\w+)/g, (_, ns: string, member: string) => cEnumerator(ns, member))
+    .replace(/\)\[(\d+)\]/g, ').items[$1]')
+    .replace(/\b(North|East|South|West)\b/g, (d: string) => d.toUpperCase())
+    .replace(/^(?=.)/gm, '    ');
+
+const cppBody = (body: string) =>
+  body
+    .replaceAll('let ', 'int ')
+    .replace(/\b(Enemy|Recipe|Slot)\.(\w+)/g, (_, ns: string, member: string) => cppEnumerator(ns, member))
+    .replace(/^(?=.)/gm, '    ');
+
+const rustBody = (body: string) =>
+  body
+    .replaceAll('while (true)', 'loop')
+    .replace(/for \(let (\w+) = 0; \1 < (\d+); \1\+\+\)/g, 'for _ in 0..$2')
+    .replace(
+      /for \(let (\w+) = 0; \1 < (\d+) && ([^;]+); \1\+\+\) ([^;]+);/g,
+      'for _ in 0..$2 { if !($3) { break; } $4; }',
+    )
+    .replace(/if \((.+)\) ([^;{]+);/g, 'if $1 { $2; }')
+    .replace(/if \((.+)\) \{/g, 'if $1 {')
+    .replace(/\b(Enemy|Recipe|Slot)\.(\w+)/g, (_, ns: string, member: string) => rustEnumerator(ns, member))
+    .replace(/^(?=.)/gm, '    ');
+
 const LANGUAGES = [
   {
     language: 'javascript',
@@ -48,6 +122,46 @@ const LANGUAGES = [
     maze: (size: number) => exploreCSharp('Maze', size),
     abyss: abyssCSharp,
     endgame: csharpEndgameProgram,
+  },
+  {
+    language: 'go',
+    env: 'JOURNEY_GO',
+    className: 'Necromante',
+    write: (body: string) => goSource(goBody(body)),
+    magic: fightGo,
+    maze: (size: number) => exploreGo('Maze', size),
+    abyss: abyssGo,
+    endgame: goEndgameProgram,
+  },
+  {
+    language: 'c',
+    env: 'JOURNEY_C',
+    className: 'Guardião',
+    write: (body: string) => cSource(cBody(body)),
+    magic: fightC,
+    maze: (size: number) => exploreC('Maze', size),
+    abyss: abyssC,
+    endgame: cEndgameProgram,
+  },
+  {
+    language: 'cpp',
+    env: 'JOURNEY_CPP',
+    className: 'Arquimago',
+    write: (body: string) => cppSource(cppBody(body)),
+    magic: fightCpp,
+    maze: (size: number) => exploreCpp('Maze', size),
+    abyss: abyssCpp,
+    endgame: cppEndgameProgram,
+  },
+  {
+    language: 'rust',
+    env: 'JOURNEY_RUST',
+    className: 'Cavaleiro Rúnico',
+    write: (body: string) => rustSource(rustBody(body)),
+    magic: fightRust,
+    maze: (size: number) => exploreRust('Maze', size),
+    abyss: abyssRust,
+    endgame: rustEndgameProgram,
   },
 ] as const;
 const FARM = 'while (true) { attack(); collect(); }';

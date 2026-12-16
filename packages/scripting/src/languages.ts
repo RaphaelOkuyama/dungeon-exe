@@ -23,23 +23,30 @@ export const LANGUAGES = [
     editor: 'java',
     availability: 'available',
   },
-  { id: 'c', name: 'C', className: 'Guardião', extension: '.c', editor: 'c', availability: 'planned' },
+  { id: 'c', name: 'C', className: 'Guardião', extension: '.c', editor: 'c', availability: 'available' },
   {
     id: 'cpp',
     name: 'C++',
     className: 'Arquimago',
     extension: '.cpp',
     editor: 'cpp',
-    availability: 'planned',
+    availability: 'available',
   },
-  { id: 'go', name: 'Go', className: 'Necromante', extension: '.go', editor: 'go', availability: 'planned' },
+  {
+    id: 'go',
+    name: 'Go',
+    className: 'Necromante',
+    extension: '.go',
+    editor: 'go',
+    availability: 'available',
+  },
   {
     id: 'rust',
     name: 'Rust',
     className: 'Cavaleiro Rúnico',
     extension: '.rs',
     editor: 'rust',
-    availability: 'planned',
+    availability: 'available',
   },
   {
     id: 'csharp',
@@ -60,6 +67,10 @@ export const AVAILABLE_LANGUAGES = [
   'javascript',
   'java',
   'csharp',
+  'go',
+  'c',
+  'cpp',
+  'rust',
 ] as const satisfies readonly AvailableLanguage[];
 
 export function isAvailableLanguage(value: unknown): value is AvailableLanguage {

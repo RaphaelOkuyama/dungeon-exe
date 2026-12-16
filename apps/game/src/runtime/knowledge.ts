@@ -61,6 +61,13 @@ export function validationContext(
       ...(language !== 'python' && techs.includes('debugger') ? ['exceptions'] : []),
     ].filter((feature) => runtime.capabilities.includes(feature)),
     namespaces: NAMESPACES,
-    ...(language === 'java' || language === 'csharp' ? { javaSignatures: JAVA_HOST_SIGNATURES } : {}),
+    ...(language === 'java' ||
+    language === 'csharp' ||
+    language === 'go' ||
+    language === 'c' ||
+    language === 'cpp' ||
+    language === 'rust'
+      ? { javaSignatures: JAVA_HOST_SIGNATURES }
+      : {}),
   };
 }

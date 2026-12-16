@@ -1,10 +1,23 @@
 import { useEffect, useState } from 'react';
 import { techById, type EducationReport, type EducationSubmission } from '@dungeon/engine';
 import { lessonFor } from '../lessons';
-import { csharpSource, javaSource, languageDefinition, type AvailableLanguage } from '@dungeon/scripting';
+import {
+  cSource,
+  cppSource,
+  rustSource,
+  csharpSource,
+  goSource,
+  javaSource,
+  languageDefinition,
+  type AvailableLanguage,
+} from '@dungeon/scripting';
 import { JAVASCRIPT_REFERENCES } from '../education/javascriptReferences';
 import { JAVA_REFERENCES } from '../education/javaReferences';
 import { CSHARP_REFERENCES } from '../education/csharpReferences';
+import { GO_REFERENCES } from '../education/goReferences';
+import { C_REFERENCES } from '../education/cReferences';
+import { CPP_REFERENCES } from '../education/cppReferences';
+import { RUST_REFERENCES } from '../education/rustReferences';
 import { useGame } from '../store';
 import {
   CONTRACTS,
@@ -147,6 +160,110 @@ function typedDraft(contract: Contract, names: string[], language: 'java' | 'csh
   );
 }
 
+/** Rascunho Go com os tipos que os casos públicos mostram. */
+function goDraft(contract: Contract, names: string[]) {
+  const typeOf = (samples: readonly Input[]): string => {
+    const known = samples.filter((value) => value !== null);
+    const first = known[0];
+    if (Array.isArray(first))
+      return '[]' + typeOf(known.flatMap((value) => (Array.isArray(value) ? value : [])));
+    if (typeof first === 'boolean') return 'bool';
+    if (typeof first === 'string') return 'string';
+    if (first && typeof first === 'object') return 'map[string]int';
+    return known.every(Number.isInteger) ? 'int' : 'float64';
+  };
+  const params = names.map((name, i) => `${name} ${typeOf(contract.cases.map((c) => c.args?.[i] ?? null))}`);
+  const result = typeOf(contract.cases.map((c) => c.output ?? null));
+  const empty =
+    result === 'bool'
+      ? 'false'
+      : result === 'int' || result === 'float64'
+        ? '0'
+        : result === 'string'
+          ? '""'
+          : 'nil';
+  return goSource(
+    '',
+    `func resolver(${params.join(', ')}) ${result} {\n\t// Calcule e retorne o resultado.\n\treturn ${empty}\n}`,
+  );
+}
+
+/** Rascunho C: listas entram como ponteiro + tamanho e voltam como IntArray. */
+function cDraft(contract: Contract, names: string[]) {
+  const kind = (samples: readonly Input[]) => {
+    const first = samples.find((value) => value !== null);
+    if (Array.isArray(first)) return 'list';
+    if (typeof first === 'boolean') return 'bool';
+    if (typeof first === 'string') return 'const char *';
+    if (first && typeof first === 'object') return 'Value';
+    return samples.every((value) => value === null || Number.isInteger(value)) ? 'int' : 'double';
+  };
+  const params = names.map((name, i) => {
+    const type = kind(contract.cases.map((c) => c.args?.[i] ?? null));
+    if (type === 'list') return `const int *${name}, int ${name}_len`;
+    return type.endsWith('*') ? `${type}${name}` : `${type} ${name}`;
+  });
+  const result = kind(contract.cases.map((c) => c.output ?? null));
+  const body =
+    result === 'list'
+      ? 'IntArray vazio = {0, NULL};\n    return vazio;'
+      : `return ${result === 'bool' ? 'false' : result === 'const char *' ? '""' : result === 'Value' ? 'value_null()' : '0'};`;
+  const type = result === 'list' ? 'IntArray ' : result.endsWith('*') ? result : result + ' ';
+  return cSource(
+    '',
+    `${type}resolver(${params.join(', ') || 'void'}) {\n    // Calcule e retorne o resultado.\n    ${body}\n}`,
+  );
+}
+
+function rustDraft(contract: Contract, names: string[]) {
+  const kind = (samples: readonly Input[]) => {
+    const first = samples.find((value) => value !== null);
+    if (Array.isArray(first)) return 'Vec<i32>';
+    if (typeof first === 'string') return 'String';
+    if (typeof first === 'boolean') return 'bool';
+    if (typeof first === 'number' && !Number.isInteger(first)) return 'f64';
+    return 'i32';
+  };
+  const params = names.map((name, i) => `${name}: ${kind(contract.cases.map((c) => c.args?.[i] ?? null))}`);
+  const result = kind(contract.cases.map((c) => c.output ?? null));
+  const empty =
+    result === 'bool'
+      ? 'false'
+      : result === 'i32'
+        ? '0'
+        : result === 'f64'
+          ? '0.0'
+          : result === 'String'
+            ? 'String::new()'
+            : 'Vec::new()';
+  return rustSource(
+    '',
+    `fn resolver(${params.join(', ')}) -> ${result} {\n    // Calcule e retorne o resultado.\n    ${empty}\n}`,
+  );
+}
+
+/** Rascunho C++: listas entram como const std::vector<int>& e voltam como std::vector<int>. */
+function cppDraft(contract: Contract, names: string[]) {
+  const kind = (samples: readonly Input[]) => {
+    const first = samples.find((value) => value !== null);
+    if (Array.isArray(first)) return 'std::vector<int>';
+    if (typeof first === 'boolean') return 'bool';
+    if (typeof first === 'string') return 'std::string';
+    if (first && typeof first === 'object') return 'Value';
+    return samples.every((value) => value === null || Number.isInteger(value)) ? 'int' : 'double';
+  };
+  const params = names.map((name, i) => {
+    const type = kind(contract.cases.map((c) => c.args?.[i] ?? null));
+    return /^(int|double|bool)$/.test(type) ? `${type} ${name}` : `const ${type}& ${name}`;
+  });
+  const result = kind(contract.cases.map((c) => c.output ?? null));
+  const empty = result === 'bool' ? 'false' : /^(int|double)$/.test(result) ? '0' : '{}';
+  return cppSource(
+    '',
+    `${result} resolver(${params.join(', ')}) {\n    // Calcule e retorne o resultado.\n    return ${empty};\n}`,
+  );
+}
+
 function firstDraft(contract: Contract, code: string, language?: AvailableLanguage) {
   if (contract.modality === 'Função') {
     const params = contract.cases[0]?.args?.map(
@@ -157,10 +274,22 @@ function firstDraft(contract: Contract, code: string, language?: AvailableLangua
         'function resolver(' + (params ?? []).join(', ') + ') {\n  // Calcule e retorne o resultado.\n}\n',
       ];
     if (language === 'java' || language === 'csharp') return [typedDraft(contract, params ?? [], language)];
+    if (language === 'go') return [goDraft(contract, params ?? [])];
+    if (language === 'c') return [cDraft(contract, params ?? [])];
+    if (language === 'cpp') return [cppDraft(contract, params ?? [])];
+    if (language === 'rust') return [rustDraft(contract, params ?? [])];
     return ['def resolver(' + params?.join(', ') + '):\n    pass\n'];
   }
   if (contract.modality === 'Testes' && language === 'java')
     return [javaSource('', 'static void test_exemplo() {\n    // Verifique um resultado.\n}')];
+  if (contract.modality === 'Testes' && language === 'go')
+    return [goSource('', 'func test_exemplo() {\n\t// Verifique um resultado.\n}')];
+  if (contract.modality === 'Testes' && language === 'c')
+    return [cSource('', 'void test_exemplo(void) {\n    // Verifique um resultado.\n}')];
+  if (contract.modality === 'Testes' && language === 'cpp')
+    return [cppSource('', 'void test_exemplo() {\n    // Verifique um resultado.\n}')];
+  if (contract.modality === 'Testes' && language === 'rust')
+    return [rustSource('', 'fn test_exemplo() {\n    // Verifique um resultado.\n}')];
   if (contract.modality === 'Testes' && language === 'csharp')
     return [csharpSource('', 'static void test_exemplo() {\n    // Verifique um resultado.\n}')];
   if (contract.modality === 'Testes')
@@ -632,9 +761,21 @@ export default function Academy() {
                                 ? JAVA_REFERENCES
                                 : language === 'csharp'
                                   ? CSHARP_REFERENCES
-                                  : undefined)?.[selected.id]?.join('\n\n') ??
-                              (language === 'csharp'
-                                ? 'Referência C# pendente para este contrato.'
+                                  : language === 'go'
+                                    ? GO_REFERENCES
+                                    : language === 'c'
+                                      ? C_REFERENCES
+                                      : language === 'cpp'
+                                        ? CPP_REFERENCES
+                                        : language === 'rust'
+                                          ? RUST_REFERENCES
+                                          : undefined)?.[selected.id]?.join('\n\n') ??
+                              (language === 'csharp' ||
+                              language === 'go' ||
+                              language === 'c' ||
+                              language === 'cpp' ||
+                              language === 'rust'
+                                ? 'Referência pendente para este contrato.'
                                 : selected.example)}
                           </pre>
                         </details>

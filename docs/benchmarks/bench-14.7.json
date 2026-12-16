@@ -1,0 +1,309 @@
+{
+  "cpu": {
+    "rust": {
+      "ms": 122,
+      "ticks": 40000,
+      "state": "COMPLETED",
+      "diagnostics": 0
+    },
+    "cpp": {
+      "ms": 123.3,
+      "ticks": 80002,
+      "state": "COMPLETED",
+      "diagnostics": 0
+    },
+    "c": {
+      "ms": 91.6,
+      "ticks": 70003,
+      "state": "COMPLETED",
+      "diagnostics": 0
+    },
+    "go": {
+      "ms": 87.6,
+      "ticks": 65002,
+      "state": "COMPLETED",
+      "diagnostics": 0
+    },
+    "python": {
+      "ms": 33.3,
+      "ticks": 100003,
+      "state": "COMPLETED",
+      "diagnostics": 0
+    },
+    "javascript": {
+      "ms": 75.4,
+      "ticks": 70002,
+      "state": "COMPLETED",
+      "diagnostics": 0
+    },
+    "java": {
+      "ms": 88.1,
+      "ticks": 70002,
+      "state": "COMPLETED",
+      "diagnostics": 0
+    }
+  },
+  "funcoes": {
+    "rust": {
+      "ms": 35.6,
+      "ticks": 8750,
+      "state": "COMPLETED",
+      "diagnostics": 0
+    },
+    "cpp": {
+      "ms": 48.5,
+      "ticks": 18752,
+      "state": "COMPLETED",
+      "diagnostics": 0
+    },
+    "c": {
+      "ms": 30.8,
+      "ticks": 16253,
+      "state": "COMPLETED",
+      "diagnostics": 0
+    },
+    "go": {
+      "ms": 32.9,
+      "ticks": 13752,
+      "state": "COMPLETED",
+      "diagnostics": 0
+    },
+    "python": {
+      "ms": 13.6,
+      "ticks": 30004,
+      "state": "COMPLETED",
+      "diagnostics": 0
+    },
+    "javascript": {
+      "ms": 41.7,
+      "ticks": 18753,
+      "state": "COMPLETED",
+      "diagnostics": 0
+    },
+    "java": {
+      "ms": 35.7,
+      "ticks": 16252,
+      "state": "COMPLETED",
+      "diagnostics": 0
+    }
+  },
+  "recursao": {
+    "rust": {
+      "ms": 60.8,
+      "ticks": 5587,
+      "state": "COMPLETED",
+      "diagnostics": 0
+    },
+    "cpp": {
+      "ms": 56.9,
+      "ticks": 7983,
+      "state": "COMPLETED",
+      "diagnostics": 0
+    },
+    "c": {
+      "ms": 39.4,
+      "ticks": 7983,
+      "state": "COMPLETED",
+      "diagnostics": 0
+    },
+    "go": {
+      "ms": 68.7,
+      "ticks": 11574,
+      "state": "COMPLETED",
+      "diagnostics": 0
+    },
+    "python": {
+      "ms": 24.1,
+      "ticks": 20755,
+      "state": "COMPLETED",
+      "diagnostics": 0
+    },
+    "javascript": {
+      "ms": 48.8,
+      "ticks": 9579,
+      "state": "COMPLETED",
+      "diagnostics": 0
+    },
+    "java": {
+      "ms": 39.2,
+      "ticks": 7983,
+      "state": "COMPLETED",
+      "diagnostics": 0
+    }
+  },
+  "objetos": {
+    "rust": {
+      "ms": 24.2,
+      "ticks": 2476,
+      "state": "COMPLETED",
+      "diagnostics": 0
+    },
+    "cpp": {
+      "ms": 27.6,
+      "ticks": 4278,
+      "state": "COMPLETED",
+      "diagnostics": 0
+    },
+    "c": {
+      "ms": 19.5,
+      "ticks": 5407,
+      "state": "COMPLETED",
+      "diagnostics": 0
+    },
+    "go": {
+      "ms": 17.9,
+      "ticks": 3828,
+      "state": "COMPLETED",
+      "diagnostics": 0
+    },
+    "python": null,
+    "javascript": {
+      "ms": 23,
+      "ticks": 4279,
+      "state": "COMPLETED",
+      "diagnostics": 0
+    },
+    "java": {
+      "ms": 26.8,
+      "ticks": 4728,
+      "state": "COMPLETED",
+      "diagnostics": 0
+    }
+  },
+  "arrays": {
+    "rust": {
+      "ms": 12.8,
+      "ticks": 4235,
+      "state": "COMPLETED",
+      "diagnostics": 0
+    },
+    "cpp": {
+      "ms": 20.2,
+      "ticks": 5567,
+      "state": "COMPLETED",
+      "diagnostics": 0
+    },
+    "c": {
+      "ms": 49.5,
+      "ticks": 21714,
+      "state": "COMPLETED",
+      "diagnostics": 0
+    },
+    "go": {
+      "ms": 8.4,
+      "ticks": 3313,
+      "state": "COMPLETED",
+      "diagnostics": 0
+    },
+    "python": {
+      "ms": 5.8,
+      "ticks": 10806,
+      "state": "COMPLETED",
+      "diagnostics": 0
+    },
+    "javascript": {
+      "ms": 117,
+      "ticks": 13587,
+      "state": "COMPLETED",
+      "diagnostics": 0
+    },
+    "java": {
+      "ms": 23.8,
+      "ticks": 8230,
+      "state": "COMPLETED",
+      "diagnostics": 0
+    }
+  },
+  "map_set": {
+    "rust": {
+      "ms": 16.1,
+      "ticks": 2251,
+      "state": "COMPLETED",
+      "diagnostics": 0
+    },
+    "cpp": {
+      "ms": 20.8,
+      "ticks": 7096,
+      "state": "COMPLETED",
+      "diagnostics": 0
+    },
+    "c": {
+      "ms": 13.3,
+      "ticks": 3378,
+      "state": "COMPLETED",
+      "diagnostics": 0
+    },
+    "go": {
+      "ms": 7,
+      "ticks": 2702,
+      "state": "COMPLETED",
+      "diagnostics": 0
+    },
+    "python": {
+      "ms": 14,
+      "ticks": 4506,
+      "state": "COMPLETED",
+      "diagnostics": 0
+    },
+    "javascript": {
+      "ms": 21.2,
+      "ticks": 4504,
+      "state": "COMPLETED",
+      "diagnostics": 0
+    },
+    "java": {
+      "ms": 24.8,
+      "ticks": 4053,
+      "state": "COMPLETED",
+      "diagnostics": 0
+    }
+  },
+  "slime": {
+    "rust": {
+      "ms": 20.5,
+      "ticks": 200000,
+      "state": "RUNNING",
+      "diagnostics": 0
+    },
+    "cpp": {
+      "ms": 27.9,
+      "ticks": 200000,
+      "state": "RUNNING",
+      "diagnostics": 0
+    },
+    "c": {
+      "ms": 17.7,
+      "ticks": 200000,
+      "state": "RUNNING",
+      "diagnostics": 0
+    },
+    "go": {
+      "ms": 17.8,
+      "ticks": 200000,
+      "state": "RUNNING",
+      "diagnostics": 0
+    },
+    "python": {
+      "ms": 10.9,
+      "ticks": 200000,
+      "state": "RUNNING",
+      "diagnostics": 0
+    },
+    "javascript": {
+      "ms": 25,
+      "ticks": 200000,
+      "state": "RUNNING",
+      "diagnostics": 0
+    },
+    "java": {
+      "ms": 18.5,
+      "ticks": 200000,
+      "state": "RUNNING",
+      "diagnostics": 0
+    }
+  },
+  "preparo_cripta": {
+    "ms": 1.92,
+    "chars": 8383
+  }
+}

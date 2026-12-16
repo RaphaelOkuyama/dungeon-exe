@@ -598,3 +598,44 @@ Pedido: completar a 14.1 (A→H) sem iniciar a 14.2.
 - Evidência final: 614/614 casos contra o .NET, 339/339 operações comparadas nas quatro linguagens, matrizes repetidas com os mesmos ticks, A/B ocioso entre −1,1% e +1,4%, Vitest com 3.146 aprovados e zero falhas, Playwright com 1 e 4 workers.
 
 [Conclusão](completion-14.3.md) · [Relatório](report-14.3.md) · [Balanceamento](balance-14.3.md) · [Benchmarks](benchmarks-14.3.md) · [Preparação Go](go-readiness.md)
+
+## Implementação 14.4 — Go (Necromante) — concluída
+
+- Runtime próprio em `packages/scripting/src/go/` (`go-1`, `go-ast-1`): lexer, parser, verificador de tipos e VM cooperativa. Goroutines, canais, `select`, `WaitGroup`, `Mutex` e deadlock num agendador determinístico; só a goroutine principal age no mundo.
+- 339 operações comparadas nas cinco linguagens, 141 páginas de Grimório, 50 contratos, Torre 30/30, dez artefatos.
+- Gênesis 25/25 (Absoluto 101–110 incluso), chefes 120/120, Arena e Rush 50/50, Abismo 36/40, jornada até New Game+ em 1.463.604 ticks, guilda de 32 agentes por 600 mil ticks, determinismo 18 cenários × 6 variantes.
+- Decisões: custo por instrução e por nó de expressão (a versão só por instrução deixava Go 2,8× mais barato e foi corrigida antes das matrizes); enums da API como `int`; maps em ordem de inserção.
+- Pendente: comparação com o toolchain Go real (`GO_BIN`), que não estava instalado.
+
+[Relatório](report-14.4.md) · [Subconjunto](go-subset.md) · [Runtime](go-runtime.md)
+
+## Implementação 14.5 — C (Guardião) — concluída
+
+- Runtime próprio em `packages/scripting/src/c/` (`c-1`, `c-ast-1`): pré-processador (`#include` e `#define` de objeto), parser, verificador de tipos LP64 e VM cooperativa. Memória virtual com blocos, ponteiros `{bloco, deslocamento}`, mapa-sombra e mapa de inicialização; comportamento indefinido detectado vira erro em português.
+- 339 operações comparadas nas seis linguagens, 141 páginas de Grimório, 50 contratos, Torre 30/30, dez artefatos.
+- Gênesis 25/25 (Absoluto 101–110 incluso), Abismo 36/40, jornada até New Game+ em 1.453.409 ticks no nível 81, guilda de 32 agentes por 600 mil ticks com zero erros, determinismo 18 cenários × 6 variantes (matriz das cinco linguagens 87/87).
+- Chefes 80/120: Rei dos Slimes e Imperador Esqueleto 0/10 em corpo a corpo e defesa. Arena e Rush solo 20/30 (Rush mestre 0/10); grupo 20/20. Estratégias fiéis às Go; balanceamento não alterado. Registrado como dívida da 14.8.
+- Decisões: `c-ast-1` = esquema de `go-ast-1` mais 1 unidade por volta de laço, biblioteca por 8 bytes e 4 unidades por linha impressa; enumeradores `PREFIXO_MEMBRO` como `int`; resultado anulável por ponteiro de saída (`bool f(..., T *out)`).
+- Pendente: oráculo com compilador real (`C_CC`), que nunca rodou por falta de gcc ou clang nesta máquina.
+
+[Relatório](report-14.5.md) · [Subconjunto](c-subset.md) · [Runtime](c-runtime.md) · [Memória](c-memory.md)
+
+## Implementação 14.6 — C++ (Arquimago) — concluída
+
+- Runtime próprio em `packages/scripting/src/cpp/` (`cpp-1`, `cpp-ast-1`): lexer, parser, verificador com templates instanciados na compilação e VM geradora. Classes, herança, polimorfismo, referências, ponteiros, sobrecarga, namespaces, exceções, `new`/`delete` e biblioteca padrão. Memória virtual com RAII; uso depois de destruir, `delete` duplo e vazamento detectados.
+- 339 operações na matriz das sete linguagens, 141 páginas de Grimório, Mentor, 50 contratos, Torre 30/30, dez artefatos, nove minijogos.
+- Gênesis 25/25 (Absoluto 101–110 incluso), Abismo 36/40, jornada até New Game+ em 1.480.820 ticks no nível 81, guilda de 32 agentes por 600 mil ticks com zero erros, determinismo 18 cenários.
+- Chefes 100/120 (Rei dos Slimes 0/10 em corpo a corpo e defesa). Arena e Rush solo 20/30 (Rush mestre 0/10); grupo 20/20. Estratégias portadas das C; balanceamento não alterado. Dívida da 14.8.
+- Pendente: oráculo com compilador real (`CPP_CXX`), que não rodou por falta de g++ ou clang.
+
+[Relatório](report-14.6.md) · [Subconjunto](cpp-subset.md) · [Runtime](cpp-runtime.md)
+
+## Implementação 14.7 — Rust (Cavaleiro Rúnico) — concluída
+
+- Runtime próprio em `packages/scripting/src/rust/` (`rust-1`, `rust-ast-1`): lexer, parser, verificador semântico/de tipos, borrow checker estático (`borrow.ts`) e VM cooperativa. Ownership, moves, `Copy`, `let mut`, empréstimos `&T`/`&mut T` (exclusividade + NLL por bloco), lifetimes (sem referências pendentes), structs, enums, traits, generics com bounds, `match`, `Option`/`Result`/`?`, closures, iteradores, `Box<T>` e `Drop` LIFO determinístico. `unsafe` e APIs de host recusados com `unsupported`.
+- Oráculo diferencial validado contra `rustc 1.100.0` real (12/12 idênticos + 18/18 `unsupported`).
+- 339 operações na matriz das oito linguagens, 141 páginas de Grimório, Mentor (15 dicas), 50 contratos, Torre 30/30, dez artefatos, nove minijogos.
+- Gênesis 25/25 (Absoluto 101–110 incluso), Abismo 36/40, chefes 120/120, Arena e Rush 50/50, jornada até New Game+ em 1.469.056 ticks no nível 82, guilda de 32 agentes por 600 mil ticks com zero erros (11,96 s), determinismo 17 cenários.
+- Dívida de calibração de ticks computacionais (`rust-ast-1` em laços/funções) e todas as pendências anteriores preservadas para a 14.8.
+
+[Relatório](report-14.7.md) · [Subconjunto](rust-subset.md) · [Runtime](rust-runtime.md)

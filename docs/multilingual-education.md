@@ -45,3 +45,27 @@ Os testes executaram os exemplos das 141 tecnologias com seu fecho de pré-requi
 ## C# (14.3)
 
 O Grimório usa `lessonsCSharp.ts` para conceitos do idioma e `lessonsCSharpGameplay.ts` para o catálogo de tecnologias. A Academia gera esboços tipados, prepara a implementação do contrato na mesma classe e versiona as submissões por linguagem. O teste do Grimório valida a execução e a rejeição de exemplos com o fecho de conhecimentos de cada página. A Torre passa por 30 andares com a campanha C# e recompensa serializada.
+
+## C (14.5)
+
+- `lessonsC.ts` (25 páginas de linguagem) e `lessonsCGameplay.ts` (116 páginas de gameplay, geradas com `cPrototype`/`cApiType`/`cEnumerator`) cobrem as 141 tecnologias. `lessons.c.test.ts` aplica as checagens das outras camadas e recusa marcadores de Python, JavaScript, Java e Go. `cDoc` traduz a documentação da API (`Resource.Gold` → `RESOURCE_GOLD`, `None` → `NULL`).
+- Os conceitos de C entram nas tecnologias existentes, na ordem em que o runtime os cobra:
+
+  | Tecnologia          | Conceito C                                                                            |
+  | ------------------- | ------------------------------------------------------------------------------------- |
+  | `variables`, `math` | tipos, inicialização, valor indeterminado, divisão inteira, estouro (UB)              |
+  | `functions`         | funções antes do uso, protótipos, `typedef`, `enum`, `static` global                  |
+  | `params`, `returns` | passagem por valor; um retorno, códigos de erro e o padrão `bool f(..., T *out)`      |
+  | `lists`             | arrays, ponteiros, `&`, `*`, `sizeof`, limites e `NULL`                               |
+  | `tuples`            | `struct`, cópia de valor, `->`, structs da API (`IntArray`)                           |
+  | `dicts`             | tabela indexada por enum, arrays paralelos com `strcmp`, `ValueMap`                   |
+  | `sets`              | array de `bool` e máscara de bits                                                     |
+  | `debugger`          | sem exceções: `assert`, códigos de erro, comportamento indefinido detectado           |
+  | `laboratory`        | testes `void test_nome(void)` e variável `static` local                               |
+  | `numeric_tools`     | ternário no lugar de `min`/`max`, `abs`, `<math.h>`, cast para `int`                  |
+  | `list_tools`        | `malloc`/`calloc`/`realloc`/`free`, uso após free, filas, pilhas, `qsort`, `string.h` |
+  | `recursion`         | pilha de chamadas, limite de 48 quadros, estouro de `int`                             |
+
+- O cabeçalho de contagem do `for` (`for (int i = 0; i < n; i++)`) só exige `for`, como em Java e no `range()` do Python (correção da 14.5 em `c/checker.ts`).
+- O Mentor C lê o erro real da VM: `NULL`, acesso fora dos limites, uso após `free`, `free` duplo ou inválido, leitura não inicializada, estouro com sinal, escrita em literal ou `const`, memória esgotada, ponteiro de saída da API, tipos e ponto e vírgula.
+- O catálogo de exercícios da Academia é neutro (sem campo por linguagem). C não tem exercícios próprios; os 50 contratos usam as referências de `education/cReferences.ts`.

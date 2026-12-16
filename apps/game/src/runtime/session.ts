@@ -35,6 +35,10 @@ import {
   type Runner,
   type JavaExecution,
   type CSharpExecution,
+  type GoExecution,
+  type CExecution,
+  type CppExecution,
+  type RustExecution,
   type JavaScriptExecution,
   type PendingAction,
   type ScopeView,
@@ -170,8 +174,27 @@ export class Session {
   diagnostics: Diagnostic[] = [];
   stats: RunStats = emptyStats();
   private rev = 0;
-  private runner: Runner | JavaScriptExecution | JavaExecution | CSharpExecution | null = null;
-  private gen: Pick<Runner | JavaScriptExecution | JavaExecution | CSharpExecution, 'next'> | null = null;
+  private runner:
+    | Runner
+    | JavaScriptExecution
+    | JavaExecution
+    | CSharpExecution
+    | GoExecution
+    | CExecution
+    | CppExecution
+    | RustExecution
+    | null = null;
+  private gen: Pick<
+    | Runner
+    | JavaScriptExecution
+    | JavaExecution
+    | CSharpExecution
+    | GoExecution
+    | CExecution
+    | CppExecution
+    | RustExecution,
+    'next'
+  > | null = null;
   private waitUntil = 0;
   private waiting: PendingAction<unknown> | null = null;
   private generation = 0;
@@ -207,8 +230,19 @@ export class Session {
   onPulse: (() => boolean) | null = null;
   /** observador de diagnóstico (timeline); nunca altera os eventos */
   onEvents: ((batch: readonly GameEvent[]) => void) | null = null;
-  onCompleted: ((runner: Runner | JavaScriptExecution | JavaExecution | CSharpExecution) => void) | null =
-    null;
+  onCompleted:
+    | ((
+        runner:
+          | Runner
+          | JavaScriptExecution
+          | JavaExecution
+          | CSharpExecution
+          | GoExecution
+          | CExecution
+          | CppExecution
+          | RustExecution,
+      ) => void)
+    | null = null;
   rejectSource(message: string) {
     this.log('error', message);
   }
@@ -372,6 +406,22 @@ export class Session {
       this.runner = this.runtime.createExecution(r.program, adapter, meter);
       this.dbg.attach(this.runner, this.hash, this.runtime.observe(this.runner, adapter));
     } else if (this.runtime.language === 'csharp') {
+      const adapter = javaScriptHost(host, world, LAB_SET);
+      this.runner = this.runtime.createExecution(r.program, adapter, meter);
+      this.dbg.attach(this.runner, this.hash, this.runtime.observe(this.runner, adapter));
+    } else if (this.runtime.language === 'go') {
+      const adapter = javaScriptHost(host, world, LAB_SET);
+      this.runner = this.runtime.createExecution(r.program, adapter, meter);
+      this.dbg.attach(this.runner, this.hash, this.runtime.observe(this.runner, adapter));
+    } else if (this.runtime.language === 'cpp') {
+      const adapter = javaScriptHost(host, world, LAB_SET);
+      this.runner = this.runtime.createExecution(r.program, adapter, meter);
+      this.dbg.attach(this.runner, this.hash, this.runtime.observe(this.runner, adapter));
+    } else if (this.runtime.language === 'rust') {
+      const adapter = javaScriptHost(host, world, LAB_SET);
+      this.runner = this.runtime.createExecution(r.program, adapter, meter);
+      this.dbg.attach(this.runner, this.hash, this.runtime.observe(this.runner, adapter));
+    } else if (this.runtime.language === 'c') {
       const adapter = javaScriptHost(host, world, LAB_SET);
       this.runner = this.runtime.createExecution(r.program, adapter, meter);
       this.dbg.attach(this.runner, this.hash, this.runtime.observe(this.runner, adapter));

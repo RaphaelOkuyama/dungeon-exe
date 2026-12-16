@@ -69,16 +69,6 @@ export function NewCampaign() {
           {active.name} · {active.className}
         </strong>
         <small>A linguagem fica definida para toda a campanha.</small>
-        <details>
-          <summary>Linguagens planejadas</summary>
-          <ul aria-label="Linguagens planejadas">
-            {LANGUAGES.filter((language) => language.availability === 'planned').map((language) => (
-              <li key={language.id}>
-                {language.name} · {language.className} · indisponível
-              </li>
-            ))}
-          </ul>
-        </details>
       </div>
       {err && <p className="error">{err}</p>}
       <div className="row">

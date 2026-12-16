@@ -309,10 +309,9 @@ export const sprites = {
   javascript: rogue,
   java: paladin,
   csharp: sorcerer,
-  // Prontos para as classes planejadas, que ainda não são jogáveis.
+  go: necromancer,
   c: guardian,
   cpp: archmage,
-  go: necromancer,
   rust: runeKnight,
   slime,
 };

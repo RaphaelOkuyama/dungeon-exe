@@ -1,0 +1,225 @@
+{
+  "cpu": {
+    "c": {
+      "ms": 128,
+      "ticks": 70003,
+      "state": "COMPLETED",
+      "diagnostics": 0
+    },
+    "go": {
+      "ms": 115.2,
+      "ticks": 65002,
+      "state": "COMPLETED",
+      "diagnostics": 0
+    },
+    "python": {
+      "ms": 49.7,
+      "ticks": 100003,
+      "state": "COMPLETED",
+      "diagnostics": 0
+    },
+    "javascript": {
+      "ms": 106.8,
+      "ticks": 70002,
+      "state": "COMPLETED",
+      "diagnostics": 0
+    },
+    "java": {
+      "ms": 128.5,
+      "ticks": 70002,
+      "state": "COMPLETED",
+      "diagnostics": 0
+    }
+  },
+  "funcoes": {
+    "c": {
+      "ms": 43.5,
+      "ticks": 16253,
+      "state": "COMPLETED",
+      "diagnostics": 0
+    },
+    "go": {
+      "ms": 44.4,
+      "ticks": 13752,
+      "state": "COMPLETED",
+      "diagnostics": 0
+    },
+    "python": {
+      "ms": 20.8,
+      "ticks": 30004,
+      "state": "COMPLETED",
+      "diagnostics": 0
+    },
+    "javascript": {
+      "ms": 62.2,
+      "ticks": 18753,
+      "state": "COMPLETED",
+      "diagnostics": 0
+    },
+    "java": {
+      "ms": 51.7,
+      "ticks": 16252,
+      "state": "COMPLETED",
+      "diagnostics": 0
+    }
+  },
+  "recursao": {
+    "c": {
+      "ms": 52.5,
+      "ticks": 7983,
+      "state": "COMPLETED",
+      "diagnostics": 0
+    },
+    "go": {
+      "ms": 83.3,
+      "ticks": 11574,
+      "state": "COMPLETED",
+      "diagnostics": 0
+    },
+    "python": {
+      "ms": 29.7,
+      "ticks": 20755,
+      "state": "COMPLETED",
+      "diagnostics": 0
+    },
+    "javascript": {
+      "ms": 70,
+      "ticks": 9579,
+      "state": "COMPLETED",
+      "diagnostics": 0
+    },
+    "java": {
+      "ms": 54.8,
+      "ticks": 7983,
+      "state": "COMPLETED",
+      "diagnostics": 0
+    }
+  },
+  "objetos": {
+    "c": {
+      "ms": 19.8,
+      "ticks": 5407,
+      "state": "COMPLETED",
+      "diagnostics": 0
+    },
+    "go": {
+      "ms": 21.9,
+      "ticks": 3828,
+      "state": "COMPLETED",
+      "diagnostics": 0
+    },
+    "python": null,
+    "javascript": {
+      "ms": 30.9,
+      "ticks": 4279,
+      "state": "COMPLETED",
+      "diagnostics": 0
+    },
+    "java": {
+      "ms": 41.6,
+      "ticks": 4728,
+      "state": "COMPLETED",
+      "diagnostics": 0
+    }
+  },
+  "arrays": {
+    "c": {
+      "ms": 60.6,
+      "ticks": 21714,
+      "state": "COMPLETED",
+      "diagnostics": 0
+    },
+    "go": {
+      "ms": 11.2,
+      "ticks": 3313,
+      "state": "COMPLETED",
+      "diagnostics": 0
+    },
+    "python": {
+      "ms": 7.3,
+      "ticks": 10806,
+      "state": "COMPLETED",
+      "diagnostics": 0
+    },
+    "javascript": {
+      "ms": 162.4,
+      "ticks": 13587,
+      "state": "COMPLETED",
+      "diagnostics": 0
+    },
+    "java": {
+      "ms": 33.7,
+      "ticks": 8230,
+      "state": "COMPLETED",
+      "diagnostics": 0
+    }
+  },
+  "map_set": {
+    "c": {
+      "ms": 16.2,
+      "ticks": 3378,
+      "state": "COMPLETED",
+      "diagnostics": 0
+    },
+    "go": {
+      "ms": 11.2,
+      "ticks": 2702,
+      "state": "COMPLETED",
+      "diagnostics": 0
+    },
+    "python": {
+      "ms": 19.9,
+      "ticks": 4506,
+      "state": "COMPLETED",
+      "diagnostics": 0
+    },
+    "javascript": {
+      "ms": 26.9,
+      "ticks": 4504,
+      "state": "COMPLETED",
+      "diagnostics": 0
+    },
+    "java": {
+      "ms": 31.7,
+      "ticks": 4053,
+      "state": "COMPLETED",
+      "diagnostics": 0
+    }
+  },
+  "slime": {
+    "c": {
+      "ms": 28.7,
+      "ticks": 200000,
+      "state": "RUNNING",
+      "diagnostics": 0
+    },
+    "go": {
+      "ms": 21.6,
+      "ticks": 200000,
+      "state": "RUNNING",
+      "diagnostics": 0
+    },
+    "python": {
+      "ms": 16.6,
+      "ticks": 200000,
+      "state": "RUNNING",
+      "diagnostics": 0
+    },
+    "javascript": {
+      "ms": 29.7,
+      "ticks": 200000,
+      "state": "RUNNING",
+      "diagnostics": 0
+    },
+    "java": {
+      "ms": 25.4,
+      "ticks": 200000,
+      "state": "RUNNING",
+      "diagnostics": 0
+    }
+  },
+  "preparo_cripta": {
+    "ms": 3.59,
+    "chars": 6861
+  }
+}

@@ -42,7 +42,7 @@ export interface EducationReport {
   contract: string;
   version: number;
   engine: string;
-  language: 'python' | 'javascript' | 'java' | 'csharp';
+  language: 'python' | 'javascript' | 'java' | 'csharp' | 'go' | 'c' | 'cpp' | 'rust';
   runtimeVersion?: string;
   costModel?: string;
   hashes: string[];

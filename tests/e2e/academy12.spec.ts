@@ -157,7 +157,8 @@ test('leva o caso isolado ao Laboratório e protege a campanha durante erro e ex
   await exercise(page).fill('def f(x):\n    while True:\n        pass');
   await page.getByTestId('academy-submit').click();
   const cancel = page.getByTestId('academy-cancel');
-  if (await cancel.isVisible()) await cancel.click();
+  // a avaliação pode terminar entre a checagem e o clique; o aviso abaixo é o que importa
+  if (await cancel.isVisible()) await cancel.click({ timeout: 2_000 }).catch(() => undefined);
   await expect(academyNotice(page)).toBeVisible();
   expect(await num(page, 'coins')).toBe(coins);
 });

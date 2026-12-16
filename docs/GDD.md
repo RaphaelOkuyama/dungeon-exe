@@ -150,3 +150,11 @@ Campanhas das três linguagens convivem na lista de saves, que mostra a linguage
 ## C# e Feiticeiro (14.3)
 
 O Feiticeiro é a quarta classe jogável. Usa chapéu e manto vermelhos, cachecol e detalhes dourados e uma chama na mão. Seus atributos e regras são os mesmos do Guerreiro, Assassino e Paladino. A campanha C# tem editor local, Grimório, Academia, Torre, guilda, indústria, artefatos e endgame. [Subconjunto C#](csharp-subset.md)
+
+## Go e Necromante (14.4)
+
+O Necromante é a quinta classe jogável e usa Go. Atributos e regras são os mesmos das outras classes, e o conteúdo também: 141 tecnologias, Academia, Torre, minijogos, artefatos, guilda, base, endgame e Gênesis. Goroutines e canais rodam num agendador determinístico, mas só a goroutine principal age no mundo. [Subconjunto Go](go-subset.md)
+
+## C e Guardião (14.5)
+
+O Guardião é a sexta classe jogável e usa C. Atributos, regras e conteúdo são os mesmos das outras classes. O jogador gerencia memória com `malloc` e `free` numa memória virtual: ponteiro `NULL`, acesso fora dos limites, uso após `free` e leitura não inicializada param o script com uma explicação em português, em vez de corromper o jogo. Campanhas das seis linguagens convivem na lista de saves; C++ e Rust continuam indisponíveis. [Subconjunto C](c-subset.md)

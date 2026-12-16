@@ -9,9 +9,20 @@ import {
   codeHash,
   javaLibraryMethods,
   csharpApiType,
+  goApiType,
+  cEnumerator,
+  cppEnumerator,
+  cppPrototype,
+  rustEnumerator,
+  rustPrototype,
+  cPrototype,
   languageDefinition,
 } from '@dungeon/scripting';
 import { csharpDoc } from '../lessonsCSharp';
+import { goDoc } from '../lessonsGo';
+import { cDoc } from '../lessonsC';
+import { cppDoc } from '../lessonsCpp';
+import { rustDoc } from '../lessonsRust';
 import { JAVA_HOST_SIGNATURES } from '../runtime/javaSignatures';
 import { useGame } from '../store';
 
@@ -136,7 +147,40 @@ function guessType(text: string, name: string): 'list' | 'dict' | 'set' | null {
   return null;
 }
 
-function registerCurlyCompletions(language: 'javascript' | 'java' | 'csharp', keywords: typeof JS_KEYWORDS) {
+/** Assinatura da API na linguagem do editor (Java é a fonte única das assinaturas). */
+function apiSignature(
+  language: 'java' | 'csharp' | 'go' | 'c' | 'cpp' | 'rust',
+  name: string,
+  result: string,
+  params: readonly string[],
+) {
+  if (language === 'c') return cPrototype(name, { result, params });
+  if (language === 'cpp') return cppPrototype(name, { result, params });
+  if (language === 'rust') return rustPrototype(name, { result, params });
+  if (language === 'go') {
+    const out = goApiType(result);
+    return `func ${name}(${params.map(goApiType).join(', ')})${out ? ' ' + out : ''}`;
+  }
+  const type = (value: string) => (language === 'csharp' ? csharpApiType(value) : value);
+  return `${type(result)} ${name}(${params.map(type).join(', ')})`;
+}
+const languageDoc = (language: string, text: string) =>
+  language === 'csharp'
+    ? csharpDoc(text)
+    : language === 'go'
+      ? goDoc(text)
+      : language === 'c'
+        ? cDoc(text)
+        : language === 'cpp'
+          ? cppDoc(text)
+          : language === 'rust'
+            ? rustDoc(text)
+            : text;
+
+function registerCurlyCompletions(
+  language: 'javascript' | 'java' | 'csharp' | 'go' | 'c' | 'cpp' | 'rust',
+  keywords: typeof JS_KEYWORDS,
+) {
   monaco.languages.registerCompletionItemProvider(language, {
     triggerCharacters: ['.'],
     provideCompletionItems(model, position) {
@@ -197,13 +241,25 @@ function registerCurlyCompletions(language: 'javascript' | 'java' | 'csharp', ke
             insertText: isFunction ? `${name}($0)` : label,
             detail:
               language !== 'javascript' && signature
-                ? `${language === 'csharp' ? csharpApiType(signature.result) : signature.result} ${name}(${signature.params.map((type) => (language === 'csharp' ? csharpApiType(type) : type)).join(', ')})`
+                ? apiSignature(language, name, signature.result, signature.params)
                 : undefined,
             insertTextRules: monaco.languages.CompletionItemInsertTextRule.InsertAsSnippet,
             range,
-            documentation: doc?.summary,
+            documentation: doc && languageDoc(language, doc.summary),
           };
         });
+      // C não tem Namespace.Membro: os enumeradores (NORTH, RESOURCE_CATALYST) entram direto
+      if (language === 'c' || language === 'cpp' || language === 'rust')
+        for (const id of enabled)
+          for (const member of Object.hasOwn(NAMESPACES, id) ? (NAMESPACES[id] ?? []) : []) {
+            const name =
+              language === 'c'
+                ? cEnumerator(id, member)
+                : language === 'cpp'
+                  ? cppEnumerator(id, member)
+                  : rustEnumerator(id, member);
+            suggestions.push({ label: name, kind: K.EnumMember, insertText: name, range });
+          }
       for (const keyword of keywords)
         if (syntax.includes(keyword.syntax))
           suggestions.push({
@@ -237,7 +293,46 @@ function registerCompletions() {
     { text: 'struct', syntax: 'def', template: 'struct ${1:Nome} {\n    $0\n}' },
     { text: 'interface', syntax: 'def', template: 'interface ${1:INome} {\n    $0\n}' },
   ]);
-  for (const language of ['java', 'csharp'] as const)
+  registerCurlyCompletions('go', [
+    { text: 'if', syntax: 'if', template: 'if ${1:condicao} {\n\t$0\n}' },
+    { text: 'for', syntax: 'while', template: 'for ${1:condicao} {\n\t$0\n}' },
+    { text: 'for range', syntax: 'for', template: 'for ${1:_}, ${2:item} := range ${3:colecao} {\n\t$0\n}' },
+    { text: ':=', syntax: 'variables', template: '${1:nome} := ${2:valor}' },
+    { text: 'func', syntax: 'def', template: 'func ${1:nome}(${2}) {\n\t$0\n}' },
+    { text: 'struct', syntax: 'tuple', template: 'type ${1:Nome} struct {\n\t$0\n}' },
+    { text: 'go', syntax: 'def', template: 'go ${1:tarefa}()' },
+  ]);
+  registerCurlyCompletions('c', [
+    { text: 'if', syntax: 'if', template: 'if (${1:condicao}) {\n    $0\n}' },
+    { text: 'while', syntax: 'while', template: 'while (${1:true}) {\n    $0\n}' },
+    { text: 'for', syntax: 'for', template: 'for (int ${1:i} = 0; ${1:i} < ${2:n}; ${1:i}++) {\n    $0\n}' },
+    { text: 'int', syntax: 'variables', template: 'int ${1:nome} = ${2:valor};' },
+    { text: 'função', syntax: 'def', template: '${1:int} ${2:nome}(${3:void}) {\n    $0\n}' },
+    { text: 'struct', syntax: 'tuple', template: 'typedef struct {\n    $0\n} ${1:Nome};' },
+  ]);
+  registerCurlyCompletions('cpp', [
+    { text: 'if', syntax: 'if', template: 'if (${1:condicao}) {\n    $0\n}' },
+    { text: 'while', syntax: 'while', template: 'while (${1:true}) {\n    $0\n}' },
+    { text: 'for', syntax: 'for', template: 'for (const auto& ${1:item} : ${2:colecao}) {\n    $0\n}' },
+    { text: 'auto', syntax: 'variables', template: 'auto ${1:nome} = ${2:valor};' },
+    { text: 'função', syntax: 'def', template: '${1:void} ${2:nome}() {\n    $0\n}' },
+    { text: 'class', syntax: 'tuple', template: 'class ${1:Nome} {\npublic:\n    $0\n};' },
+    { text: 'try', syntax: 'exceptions', template: 'try {\n    $0\n} catch (const std::exception& e) {\n}' },
+  ]);
+  registerCurlyCompletions('rust', [
+    { text: 'if', syntax: 'if', template: 'if ${1:condicao} {\n    $0\n}' },
+    { text: 'match', syntax: 'if', template: 'match ${1:valor} {\n    $0\n}' },
+    { text: 'while', syntax: 'while', template: 'while ${1:true} {\n    $0\n}' },
+    { text: 'for', syntax: 'for', template: 'for ${1:i} in 0..${2:n} {\n    $0\n}' },
+    { text: 'let', syntax: 'variables', template: 'let ${1:nome} = ${2:valor};' },
+    { text: 'let mut', syntax: 'variables', template: 'let mut ${1:nome} = ${2:valor};' },
+    { text: 'fn', syntax: 'def', template: 'fn ${1:nome}() {\n    $0\n}' },
+    { text: 'struct', syntax: 'def', template: 'struct ${1:Nome} {\n    $0\n}' },
+    { text: 'enum', syntax: 'def', template: 'enum ${1:Nome} {\n    $0\n}' },
+    { text: 'trait', syntax: 'def', template: 'trait ${1:Nome} {\n    $0\n}' },
+    { text: 'impl', syntax: 'def', template: 'impl ${1:Tipo} {\n    $0\n}' },
+  ]);
+  for (const language of ['java', 'csharp', 'go', 'c', 'cpp', 'rust'] as const)
     monaco.languages.registerHoverProvider(language, {
       provideHover(model, position) {
         const word = model.getWordAtPosition(position);
@@ -245,16 +340,15 @@ function registerCompletions() {
         if (!doc) return null;
         const techs = useGame.getState().snapshot?.world.techs ?? ['attack'];
         const owned = unlockedFunctions(techs).includes(doc.name);
-        const signatures = (JAVA_HOST_SIGNATURES[doc.name] ?? []).map(({ result, params }) => {
-          const type = (value: string) => (language === 'csharp' ? csharpApiType(value) : value);
-          return `${type(result)} ${doc.name}(${params.map(type).join(', ')})`;
-        });
+        const signatures = (JAVA_HOST_SIGNATURES[doc.name] ?? []).map(({ result, params }) =>
+          apiSignature(language, doc.name, result, params),
+        );
         return {
           range: new monaco.Range(position.lineNumber, word.startColumn, position.lineNumber, word.endColumn),
           contents: [
             { value: '```' + language + '\n' + (signatures.join('\n') || doc.name) + '\n```' },
             {
-              value: `${language === 'csharp' ? csharpDoc(doc.summary) : doc.summary}\n\n**Custo:** ${doc.cost}`,
+              value: `${languageDoc(language, doc.summary)}\n\n**Custo:** ${doc.cost}`,
             },
             ...(owned ? [] : [{ value: '*ainda não adquirido — veja a Árvore do Conhecimento*' }]),
           ],

@@ -19,3 +19,35 @@ export type { JavaScriptExecution, JavaScriptHost } from './javascript/execution
 export { CSHARP_STARTER, appendCSharpMain, csharpSource, insertCSharpMembers } from './csharp/runtime';
 export { javaToCSharp as csharpApiType } from './csharp/types';
 export type { CSharpExecution, CSharpHost } from './csharp/execution';
+export { GO_STARTER, appendGoMain, goApiType, goSource, insertGoMembers } from './go/runtime';
+export type { GoExecution, GoHost } from './go/vm';
+export {
+  C_STARTER,
+  appendCMain,
+  cApiType,
+  cEnumerator,
+  cPrototype,
+  cSource,
+  insertCMembers,
+} from './c/runtime';
+export type { CExecution, CHost } from './c/vm';
+export {
+  CPP_STARTER,
+  appendCppMain,
+  cppApiType,
+  cppEnumerator,
+  cppPrototype,
+  cppSource,
+  insertCppMembers,
+} from './cpp/runtime';
+export type { CppExecution, CppHost } from './cpp/vm';
+export {
+  RUST_STARTER,
+  appendRustMain,
+  insertRustMembers,
+  rustApiType,
+  rustEnumerator,
+  rustPrototype,
+  rustSource,
+} from './rust/runtime';
+export type { RustExecution, RustHost } from './rust/vm';

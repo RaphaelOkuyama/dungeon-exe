@@ -1,0 +1,340 @@
+
+> dungeon-exe@0.1.0 test C:\dev\dungeon-exe
+> vitest run
+
+
+[1m[46m RUN [49m[22m [36mv3.2.7 [39m[90mC:/dev/dungeon-exe[39m
+
+ [2m[90m↓[39m[22m apps/game/src/runtime/java.diff.test.ts [2m([22m[2m291 tests[22m[2m | [22m[33m291 skipped[39m[2m)[22m
+ [2m[90m↓[39m[22m apps/game/src/runtime/csharp.diff.test.ts [2m([22m[2m614 tests[22m[2m | [22m[33m614 skipped[39m[2m)[22m
+ [2m[90m↓[39m[22m apps/game/src/runtime/guildJavaScript.prolonged.test.ts [2m([22m[2m4 tests[22m[2m | [22m[33m4 skipped[39m[2m)[22m
+ [2m[90m↓[39m[22m apps/game/src/balance/abyss13.balance.test.ts [2m([22m[2m0 test[22m[2m)[22m
+ [32m✓[39m apps/game/src/endgame/genesisGo.test.ts [2m([22m[2m1 test[22m[2m)[22m[32m 4[2mms[22m[39m
+ [32m✓[39m apps/game/src/balance/bossesJava.balance.test.ts [2m([22m[2m4 tests[22m[2m | [22m[33m1 skipped[39m[2m)[22m[33m 1627[2mms[22m[39m
+   [33m[2m✓[22m[39m chefes com o Paladino[2m > [22mslime_king: corpo a corpo, escudo, magia e híbrido vencem em Java com sementes novas [33m 518[2mms[22m[39m
+   [33m[2m✓[22m[39m chefes com o Paladino[2m > [22mskeleton_emperor: corpo a corpo, escudo, magia e híbrido vencem em Java com sementes novas [33m 519[2mms[22m[39m
+   [33m[2m✓[22m[39m chefes com o Paladino[2m > [22mancient_hydra: corpo a corpo, escudo, magia e híbrido vencem em Java com sementes novas [33m 585[2mms[22m[39m
+[90mstdout[2m | apps/game/src/runtime/guildSession.journey.test.ts[2m > [22m[2mforma a Grande Guilda a partir de uma campanha nova
+[22m[39mJOURNEY_08 {"seed":7,"fourAt":179600,"tick":605146,"capacity":32,"activeMembers":32,"techs":["attack","collect","while","enemy_sense","if","movement","arena2","variables","compare","for_range","math","bool_ops","print_tech","resource_sense","time_sense","tile_clear","summon_basic","skeleton","guild_company","lists","guild_reservations","guild_messages","guild_memory","dicts","cost_sense","guild_sync","guild_group","guild_tasks","else_elif","pos_sense","arena3","flow","arena4","tuples","sets","circle","tile_sense","crystal","vitals","catalysts","training_field","encounters","target_sense","position_sense","behavior_sense","threat_sense","numeric_tools","list_tools","dungeon_entry","creature_state","golem","vision","object_sense","mechanisms","vision_range","maze_craft","guild_squad","guild_order","guild_grand"],"produced":{"coins":16901,"jelly":5253,"bones":282,"crystals":231,"cores":44,"energy":0,"runes":0,"water":0,"catalyst":15,"essence":6,"ancient":2},"consumed":{"coins":13431,"jelly":1436,"bones":269,"crystals":146,"cores":30,"energy":0,"runes":0,"water":0,"catalyst":15,"essence":2,"ancient":2}}
+
+ [32m✓[39m apps/game/src/runtime/test262.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 1488[2mms[22m[39m
+   [33m[2m✓[22m[39m amostra do Test262 mantém os resultados registrados [33m 1487[2mms[22m[39m
+[90mstdout[2m | apps/game/src/endgame/abyss.strategy.test.ts[2m > [22m[2mAbismo classic · seed 11: o script desce 6 andares e extrai
+[22m[39mABYSS_RUN {"seed":11,"difficulty":"classic","result":"extracted","stage":6,"cleared":6,"coins":147,"mods":[["Névoa profunda","Armadilhas afiadas"]],"deaths":0}
+
+ [32m✓[39m packages/engine/src/dungeon.test.ts [2m([22m[2m4 tests[22m[2m)[22m[33m 3309[2mms[22m[39m
+   [33m[2m✓[22m[39m geração de masmorras[2m > [22mseeds geram masmorras válidas (amostra) [33m 789[2mms[22m[39m
+   [33m[2m✓[22m[39m geração de masmorras[2m > [22m1000 seeds reproduzíveis entre tipos e tamanhos: todas válidas, entrada fora de armadilhas, determinísticas [33m 2495[2mms[22m[39m
+[90mstdout[2m | apps/game/src/runtime/guildSession.journey.test.ts[2m > [22m[2mconstrói e abastece uma base industrial na mesma jornada legítima de 32 membros
+[22m[39mJOURNEY_08 {"seed":7,"fourAt":179600,"tick":605146,"capacity":32,"activeMembers":32,"techs":["attack","collect","while","enemy_sense","if","movement","arena2","variables","compare","for_range","math","bool_ops","print_tech","resource_sense","time_sense","tile_clear","summon_basic","skeleton","guild_company","lists","guild_reservations","guild_messages","guild_memory","dicts","cost_sense","guild_sync","guild_group","guild_tasks","else_elif","pos_sense","arena3","flow","arena4","tuples","sets","circle","tile_sense","crystal","vitals","catalysts","training_field","encounters","target_sense","position_sense","behavior_sense","threat_sense","numeric_tools","list_tools","dungeon_entry","creature_state","golem","vision","object_sense","mechanisms","vision_range","maze_craft","guild_squad","guild_order","guild_grand"],"produced":{"coins":16901,"jelly":5253,"bones":282,"crystals":231,"cores":44,"energy":0,"runes":0,"water":0,"catalyst":15,"essence":6,"ancient":2},"consumed":{"coins":13431,"jelly":1436,"bones":269,"crystals":146,"cores":30,"energy":0,"runes":0,"water":0,"catalyst":15,"essence":2,"ancient":2}}
+JOURNEY_09 {"seed":7,"tick":1064573,"count":32,"facilities":["Headquarters","Refinery","ArcaneTower","Blacksmith","Alchemist","Warehouse","Market","Treasury","ExpeditionHall"],"gel":9,"completed":12,"market":[{"tick":1060973,"actor":1,"resource":"jelly","count":10,"coins":10,"side":"sell"}]}
+
+ [32m✓[39m apps/game/src/runtime/guildSession.journey.test.ts [2m([22m[2m2 tests[22m[2m)[22m[33m 2829[2mms[22m[39m
+   [33m[2m✓[22m[39m forma a Grande Guilda a partir de uma campanha nova [33m 994[2mms[22m[39m
+   [33m[2m✓[22m[39m constrói e abastece uma base industrial na mesma jornada legítima de 32 membros [33m 1833[2mms[22m[39m
+[90mstdout[2m | apps/game/src/runtime/session.journey13.test.ts[2m > [22m[2mjornada tradicional até o New Game+[2m > [22m[2mvence Imperador e Hidra, abre o Portal, extrai do Abismo, vence a Arena, compra relíquia e cria o NG+
+[22m[39mJOURNEY13 {"from":"docs/benchmarks/journey-07-world.json","steps":{"Imperador Esqueleto":1265271,"Hidra Ancestral":1268505,"Portal das Três Marcas":1268505,"conhecimentos de endgame":1268505,"extração do Abismo":1555630,"vitória na Arena":1556123,"relíquia":1556123,"New Game+":1556123,"dois slots retomados":1556123},"level":80,"coins":5273,"spent":{"abyss_portal":220,"endgame_combat":260,"trap_disarm":140,"swift1":150,"swift2":400,"print_tech":10},"abyss":{"result":"extracted","cleared":5,"coins":109},"arena":{"result":"victory","cleared":1},"relic":"lantern","plus":{"seed":113,"rules":["scarce_resources","complex_expeditions"]},"objectives":["endgame_portal","endgame_depth5","endgame_extract","endgame_arena","endgame_relic"]}
+
+ [32m✓[39m apps/game/src/runtime/session.journey13.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 2684[2mms[22m[39m
+   [33m[2m✓[22m[39m jornada tradicional até o New Game+[2m > [22mvence Imperador e Hidra, abre o Portal, extrai do Abismo, vence a Arena, compra relíquia e cria o NG+ [33m 2683[2mms[22m[39m
+ [32m✓[39m apps/game/src/endgame/abyss.test.ts [2m([22m[2m7 tests[22m[2m)[22m[33m 4926[2mms[22m[39m
+   [33m[2m✓[22m[39m Abismo: modificadores e elites[2m > [22mtodo andar sorteia só combinações compatíveis, e os 12 modificadores aparecem [33m 528[2mms[22m[39m
+   [33m[2m✓[22m[39m Abismo: modificadores e elites[2m > [22m1000 seeds estruturais: cada andar gera um mapa validado [33m 4365[2mms[22m[39m
+ [32m✓[39m apps/game/src/runtime/csharp.test.ts [2m([22m[2m70 tests[22m[2m)[22m[33m 5325[2mms[22m[39m
+   [33m[2m✓[22m[39m aprova o contrato C# 'cartografia-criptas' em casos públicos e ocultos [33m 983[2mms[22m[39m
+   [33m[2m✓[22m[39m aprova o contrato C# 'cadeia-renovavel' em casos públicos e ocultos [33m 760[2mms[22m[39m
+   [33m[2m✓[22m[39m aprova o contrato C# 'desafio-sokoban' em casos públicos e ocultos [33m 353[2mms[22m[39m
+   [33m[2m✓[22m[39m aprova o contrato C# 'desafio-tetromino' em casos públicos e ocultos [33m 320[2mms[22m[39m
+   [33m[2m✓[22m[39m sobe a Torre com um Feiticeiro novo e persiste as recompensas dos 30 andares [33m 612[2mms[22m[39m
+   [33m[2m✓[22m[39m oferece as 339 operações no compilador tipado da campanha [33m 350[2mms[22m[39m
+ [32m✓[39m apps/game/src/endgame/abyss.strategy.test.ts [2m([22m[2m2 tests[22m[2m)[22m[33m 6681[2mms[22m[39m
+   [33m[2m✓[22m[39m Abismo classic · seed 11: o script desce 6 andares e extrai [33m 2869[2mms[22m[39m
+   [33m[2m✓[22m[39m especialista em profundidade (E, conhecimentos v2) conclui os 8 andares clássicos da seed 1 e extrai [33m 3810[2mms[22m[39m
+ [2m[90m↓[39m[22m apps/game/src/balance/bench141.test.ts [2m([22m[2m3 tests[22m[2m | [22m[33m3 skipped[39m[2m)[22m
+ [32m✓[39m apps/game/src/runtime/session.skip.test.ts [2m([22m[2m21 tests[22m[2m)[22m[33m 2254[2mms[22m[39m
+   [33m[2m✓[22m[39m salto de ticks ociosos == tick a tick[2m > [22mmasmorra_cripta (seed 1): lotes 1, 8, 100 e 5000 com e sem salto produzem o mesmo estado [33m 311[2mms[22m[39m
+   [33m[2m✓[22m[39m salto de ticks ociosos == tick a tick[2m > [22mmasmorra_cripta (seed 2): lotes 1, 8, 100 e 5000 com e sem salto produzem o mesmo estado [33m 339[2mms[22m[39m
+   [33m[2m✓[22m[39m salto de ticks ociosos == tick a tick[2m > [22mmasmorra_cripta (seed 3): lotes 1, 8, 100 e 5000 com e sem salto produzem o mesmo estado [33m 346[2mms[22m[39m
+   [33m[2m✓[22m[39m salto de ticks ociosos == tick a tick[2m > [22mlabirinto_minotauro (seed 1): lotes 1, 8, 100 e 5000 com e sem salto produzem o mesmo estado [33m 332[2mms[22m[39m
+   [33m[2m✓[22m[39m salto de ticks ociosos == tick a tick[2m > [22mlabirinto_minotauro (seed 2): lotes 1, 8, 100 e 5000 com e sem salto produzem o mesmo estado [33m 314[2mms[22m[39m
+   [33m[2m✓[22m[39m salto de ticks ociosos == tick a tick[2m > [22mlabirinto_minotauro (seed 3): lotes 1, 8, 100 e 5000 com e sem salto produzem o mesmo estado [33m 322[2mms[22m[39m
+ [32m✓[39m apps/game/src/education/judge.test.ts [2m([22m[2m58 tests[22m[2m | [22m[33m1 skipped[39m[2m)[22m[33m 6532[2mms[22m[39m
+   [33m[2m✓[22m[39m Academia e Torre da Computação[2m > [22maprova a referência do contrato cartografia-criptas [33m 1780[2mms[22m[39m
+   [33m[2m✓[22m[39m Academia e Torre da Computação[2m > [22maprova a referência do contrato cadeia-renovavel [33m 1026[2mms[22m[39m
+   [33m[2m✓[22m[39m Academia e Torre da Computação[2m > [22maprova a referência do contrato desafio-sokoban [33m 1000[2mms[22m[39m
+   [33m[2m✓[22m[39m Academia e Torre da Computação[2m > [22maprova a referência do contrato desafio-tetromino [33m 524[2mms[22m[39m
+   [33m[2m✓[22m[39m Academia e Torre da Computação[2m > [22mconclui os seis setores em uma campanha nova, sem injetar conhecimentos ou moedas [33m 437[2mms[22m[39m
+ [2m[90m↓[39m[22m apps/game/src/balance/arena13.balance.test.ts [2m([22m[2m0 test[22m[2m)[22m
+ [32m✓[39m apps/game/src/education/javascript.test.ts [2m([22m[2m52 tests[22m[2m)[22m[33m 7319[2mms[22m[39m
+   [33m[2m✓[22m[39m aprova a referência JavaScript de 'cartografia-criptas' [33m 2825[2mms[22m[39m
+   [33m[2m✓[22m[39m aprova a referência JavaScript de 'cadeia-renovavel' [33m 1412[2mms[22m[39m
+   [33m[2m✓[22m[39m aprova a referência JavaScript de 'desafio-sokoban' [33m 395[2mms[22m[39m
+   [33m[2m✓[22m[39m aprova a referência JavaScript de 'desafio-tetromino' [33m 474[2mms[22m[39m
+   [33m[2m✓[22m[39m chega ao andar 30 da Torre partindo do primeiro slime do Assassino [33m 649[2mms[22m[39m
+ [32m✓[39m apps/game/src/balance/dungeons.balance.test.ts [2m([22m[2m5 tests[22m[2m | [22m[33m1 skipped[39m[2m)[22m[33m 1047[2mms[22m[39m
+   [33m[2m✓[22m[39m garantias de exploração[2m > [22ma estratégia adaptativa (H) conclui Cripta e Cavernas por código (inclui sair pela saída via get_objects) [33m 336[2mms[22m[39m
+   [33m[2m✓[22m[39m garantias de exploração[2m > [22mo movimento ingênuo (A) não conclui a Cripta (porta trancada exige chave) [33m 439[2mms[22m[39m
+ [2m[90m↓[39m[22m apps/game/src/runtime/session.journeyJavaScript.test.ts [2m([22m[2m4 tests[22m[2m | [22m[33m4 skipped[39m[2m)[22m
+ [32m✓[39m apps/game/src/lessons.java.test.ts [2m([22m[2m283 tests[22m[2m)[22m[33m 983[2mms[22m[39m
+ [32m✓[39m apps/game/src/lessons.javascript.test.ts [2m([22m[2m283 tests[22m[2m)[22m[33m 838[2mms[22m[39m
+ [32m✓[39m apps/game/src/balance/selfsuff10.test.ts [2m([22m[2m3 tests[22m[2m | [22m[33m2 skipped[39m[2m)[22m[33m 509[2mms[22m[39m
+   [33m[2m✓[22m[39m mede as políticas industriais no laboratório (janela curta) [33m 508[2mms[22m[39m
+ [32m✓[39m apps/game/src/runtime/csharp.limits.test.ts [2m([22m[2m34 tests[22m[2m)[22m[33m 489[2mms[22m[39m
+ [32m✓[39m apps/game/src/lessons.test.ts [2m([22m[2m285 tests[22m[2m)[22m[33m 599[2mms[22m[39m
+ [32m✓[39m apps/game/src/runtime/go.test.ts [2m([22m[2m68 tests[22m[2m)[22m[33m 4938[2mms[22m[39m
+   [33m[2m✓[22m[39m oferece as 339 operações no compilador tipado da campanha [33m 319[2mms[22m[39m
+   [33m[2m✓[22m[39m aprova o contrato Go 'cartografia-criptas' em casos públicos e ocultos [33m 680[2mms[22m[39m
+   [33m[2m✓[22m[39m aprova o contrato Go 'cadeia-renovavel' em casos públicos e ocultos [33m 740[2mms[22m[39m
+   [33m[2m✓[22m[39m aprova o contrato Go 'desafio-sokoban' em casos públicos e ocultos [33m 922[2mms[22m[39m
+   [33m[2m✓[22m[39m sobe a Torre com um Necromante novo e persiste as recompensas dos 30 andares [33m 525[2mms[22m[39m
+ [32m✓[39m apps/game/src/runtime/operationMatrix.test.ts [2m([22m[2m13 tests[22m[2m)[22m[33m 4326[2mms[22m[39m
+   [33m[2m✓[22m[39m matriz de operações Python × JavaScript × Java × C# × Go[2m > [22mvarre uma chamada válida de cada operação nas cinco linguagens [33m 3396[2mms[22m[39m
+ [32m✓[39m apps/game/src/balance/bossesJavaScript.balance.test.ts [2m([22m[2m5 tests[22m[2m | [22m[33m1 skipped[39m[2m)[22m[33m 632[2mms[22m[39m
+ [32m✓[39m apps/game/src/education/java.test.ts [2m([22m[2m52 tests[22m[2m)[22m[33m 9760[2mms[22m[39m
+   [33m[2m✓[22m[39m aprova a referência Java de 'cartografia-criptas' incluindo os casos ocultos [33m 3899[2mms[22m[39m
+   [33m[2m✓[22m[39m aprova a referência Java de 'cadeia-renovavel' incluindo os casos ocultos [33m 1385[2mms[22m[39m
+   [33m[2m✓[22m[39m aprova a referência Java de 'desafio-sokoban' incluindo os casos ocultos [33m 1014[2mms[22m[39m
+   [33m[2m✓[22m[39m aprova a referência Java de 'desafio-tetromino' incluindo os casos ocultos [33m 745[2mms[22m[39m
+   [33m[2m✓[22m[39m chega ao andar 30 da Torre partindo do primeiro slime do Paladino [33m 548[2mms[22m[39m
+ [32m✓[39m apps/game/src/runtime/guildSession.test.ts [2m([22m[2m26 tests[22m[2m)[22m[33m 771[2mms[22m[39m
+ [32m✓[39m apps/game/src/balance/encounters.balance.test.ts [2m([22m[2m6 tests[22m[2m | [22m[33m1 skipped[39m[2m)[22m[33m 355[2mms[22m[39m
+ [32m✓[39m apps/game/src/balance/boss-final.balance.test.ts [2m([22m[2m2 tests[22m[2m | [22m[33m1 skipped[39m[2m)[22m[33m 351[2mms[22m[39m
+   [33m[2m✓[22m[39m cada chefe aceita magia e combate físico; o ataque ingênuo continua em desvantagem [33m 350[2mms[22m[39m
+ [32m✓[39m apps/game/src/lab/lab.test.ts [2m([22m[2m23 tests[22m[2m)[22m[33m 507[2mms[22m[39m
+ [32m✓[39m apps/game/src/challenges/system11.test.ts [2m([22m[2m26 tests[22m[2m)[22m[33m 575[2mms[22m[39m
+   [33m[2m✓[22m[39m desafios: persistência, ocultação, determinismo[2m > [22mmesmo código e semente: mesmo estado de desafio [33m 355[2mms[22m[39m
+ [32m✓[39m apps/game/src/runtime/java.test.ts [2m([22m[2m12 tests[22m[2m)[22m[33m 621[2mms[22m[39m
+   [33m[2m✓[22m[39m alcança cada uma das 339 operações com argumentos do tipo declarado [33m 473[2mms[22m[39m
+ [32m✓[39m apps/game/src/runtime/javascript.diff.test.ts [2m([22m[2m66 tests[22m[2m)[22m[33m 932[2mms[22m[39m
+ [32m✓[39m apps/game/src/persistence/endgame.persist.test.ts [2m([22m[2m7 tests[22m[2m)[22m[33m 405[2mms[22m[39m
+ [32m✓[39m apps/game/src/lessons.csharp.test.ts [2m([22m[2m143 tests[22m[2m)[22m[33m 513[2mms[22m[39m
+ [32m✓[39m apps/game/src/balance/minotaur.balance.test.ts [2m([22m[2m3 tests[22m[2m | [22m[33m1 skipped[39m[2m)[22m[33m 356[2mms[22m[39m
+   [33m[2m✓[22m[39m garantias do Minotauro[2m > [22minteligente vence e o ingênuo morre (nível 8, peças básicas, sementes de validação) [33m 307[2mms[22m[39m
+ [32m✓[39m apps/game/src/education/sustainability.test.ts [2m([22m[2m2 tests[22m[2m | [22m[33m1 skipped[39m[2m)[22m[32m 289[2mms[22m[39m
+ [32m✓[39m apps/game/src/runtime/javascript.test.ts [2m([22m[2m8 tests[22m[2m)[22m[33m 368[2mms[22m[39m
+[90mstdout[2m | apps/game/src/runtime/session.journey-final.test.ts[2m > [22m[2mcampanha legítima da implementação 07[2m > [22m[2mparte de uma campanha nova, vence o Rei, extrai ouro ancestral e reutiliza o mapa
+[22m[39mJOURNEY_FINAL {"seed":7,"steps":{"primeiro ataque":100,"primeira coleta":1600,"automação":13600,"arena 2×2":13600,"ossos":177016,"cristais":232907,"núcleos":340227,"runas":1166613,"equipamentos e consumíveis":1231410,"acesso ao Rei":1231410,"vitória e recompensa do Rei":1232646,"catalisadores":1233146,"essência":1245140,"entrada no labirinto":1245200,"primeiro ouro ancestral":1250266,"retorno com ouro ancestral":1252766,"retorno à produção":1262766,"reuso":1262826},"level":79,"techs":["attack","collect","while","enemy_sense","if","movement","else_elif","arena2","variables","compare","for_range","math","resource_sense","pos_sense","bool_ops","flow","functions","params","time_sense","tile_clear","returns","summon_basic","skeleton","vitals","mana_sense","circle","tile_sense","crystal","equipment","creature_state","crafting","lists","numeric_tools","golem","stat_sense","measure","swap","tuples","catalysts","training_field","skill_basics","rest","skill_support","enemy_analysis","skill_magic","effect_sense","alchemy","item_sense","dicts","gear_upgrade","antidote","encounters","target_sense","position_sense","dodge","charge","behavior_sense","threat_sense","weakness_sense","list_tools","dungeon_entry","sets","vision","object_sense","mechanisms","trap_sense","vision_range","rune","boss_sense","maze_craft"],"items":[{"uid":1,"def":"apprentice_sword","level":0,"ench":[]},{"uid":2,"def":"arcane_staff","level":0,"ench":[]},{"uid":3,"def":"crystal_armor","level":0,"ench":[]},{"uid":4,"def":"runic_shield","level":0,"ench":[]}],"produced":{"coins":11105,"jelly":7358,"bones":240,"crystals":241,"cores":30,"energy":0,"runes":8,"water":0,"catalyst":15,"essence":6,"ancient":2},"consumed":{"coins":7981,"jelly":726,"bones":239,"crystals":157,"cores":10,"energy":0,"runes":3,"water":0,"catalyst":15,"essence":3,"ancient":0},"maze":{"id":"maze-1","gen":3,"seed":3191800254,"completed":1,"evadable":true},"ancient":2,"ms":258}
+
+ [32m✓[39m apps/game/src/runtime/session.journey-final.test.ts [2m([22m[2m1 test[22m[2m)[22m[32m 261[2mms[22m[39m
+ [32m✓[39m packages/engine/src/challenges/solvability.test.ts [2m([22m[2m20 tests[22m[2m)[22m[33m 13639[2mms[22m[39m
+   [33m[2m✓[22m[39m resolubilidade (solucionadores internos)[2m > [22mSokoban master 2 tem solução [33m 1003[2mms[22m[39m
+   [33m[2m✓[22m[39m resolubilidade (solucionadores internos)[2m > [22mSokoban master 3 tem solução [33m 10557[2mms[22m[39m
+   [33m[2m✓[22m[39m resolubilidade (solucionadores internos)[2m > [22mSokoban master 4 tem solução [33m 506[2mms[22m[39m
+   [33m[2m✓[22m[39m resolubilidade (solucionadores internos)[2m > [22mSudokus 9×9 (32 e 26 pistas) têm solução única [33m 754[2mms[22m[39m
+[90mstdout[2m | apps/game/src/endgame/endgame.combat.test.ts[2m > [22m[2mlutas exclusivas do endgame pela API Python (substitui a cobertura comum)[2m > [22m[2ma Arena mestre percorre arcane_pair, arcane_crossfire e arcane_wave; a clássica, arcane_duel
+[22m[39mARENA classic {"id":1,"mode":"arena","difficulty":"classic","version":1,"seed":2654435766,"actor":1,"started":12,"stage":1,"cleared":1,"damage":42,"dealt":55,"moves":12,"instructions":236,"participants":[1],"supplies":0,"modifiers":["Suprimentos compartilhados"],"relic":null,"ended":789,"result":"victory","coins":50} [ [32m'arcane_duel'[39m ]
+ARENA master {"id":1,"mode":"arena","difficulty":"master","version":1,"seed":2654435766,"actor":1,"started":12,"stage":3,"cleared":2,"damage":411,"dealt":334,"moves":30,"instructions":1270,"participants":[1],"supplies":3,"modifiers":["Suprimentos compartilhados"],"relic":null,"ended":3741,"result":"defeat","coins":0} [ [32m'arcane_pair'[39m, [32m'arcane_crossfire'[39m, [32m'arcane_wave'[39m ]
+
+ [32m✓[39m apps/game/src/endgame/endgame.rules.test.ts [2m([22m[2m13 tests[22m[2m)[22m[32m 246[2mms[22m[39m
+ [32m✓[39m apps/game/src/endgame/endgame.combat.test.ts [2m([22m[2m10 tests[22m[2m)[22m[33m 367[2mms[22m[39m
+ [32m✓[39m apps/game/src/runtime/javascriptCleanup.test.ts [2m([22m[2m9 tests[22m[2m)[22m[32m 297[2mms[22m[39m
+ [32m✓[39m apps/game/src/runtime/session.journey.test.ts [2m([22m[2m1 test[22m[2m)[22m[32m 155[2mms[22m[39m
+ [32m✓[39m apps/game/src/endgame/sandbox.test.ts [2m([22m[2m4 tests[22m[2m)[22m[33m 421[2mms[22m[39m
+ [32m✓[39m apps/game/src/lessons.go.test.ts [2m([22m[2m143 tests[22m[2m)[22m[33m 461[2mms[22m[39m
+[90mstdout[2m | apps/game/src/challenges/journey11.test.ts[2m > [22m[2mcampanha nova conquista a Coroa, usa escamas e compara estratégias num mundo separado
+[22m[39mJOURNEY11 {"tick":549948,"level":54,"techs":31,"artifacts":["snake_crown","hourglass"],"scales":9,"wins":[{"kind":"sokoban","status":"COMPLETED"},{"kind":"snake","status":"COMPLETED"},{"kind":"circuits","status":"COMPLETED"},{"kind":"towers","status":"COMPLETED"}],"comparison":[{"variant":"Reta","version":"411d31f6","seed":7,"status":"PASSED","metrics":{"challengeScore":1,"challengeWins":0,"instructions":9},"realMs":5.966099999999869},{"variant":"Ciclo","version":"1bbf4cdb","seed":7,"status":"PASSED","metrics":{"challengeScore":16,"challengeWins":1,"instructions":527},"realMs":9.122699999999895},{"variant":"Reta","version":"411d31f6","seed":29,"status":"PASSED","metrics":{"challengeScore":1,"challengeWins":0,"instructions":9},"realMs":4.847500000000082},{"variant":"Ciclo","version":"1bbf4cdb","seed":29,"status":"PASSED","metrics":{"challengeScore":16,"challengeWins":1,"instructions":646},"realMs":12.541500000000042}]}
+
+ [32m✓[39m apps/game/src/runtime/session.dungeon.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 163[2mms[22m[39m
+ [32m✓[39m apps/game/src/challenges/journey11.test.ts [2m([22m[2m1 test[22m[2m)[22m[32m 249[2mms[22m[39m
+[90mstdout[2m | apps/game/src/runtime/session.journey07.test.ts[2m > [22m[2mprogressão legítima até a masmorra[2m > [22m[2mcampanha nova → moedas → fecho de dungeon_entry → cripta explorada por código
+[22m[39mJOURNEY07 [33m24[39m ciclos de farm; tick [33m171729[39m passos [33m900[39m descobertas [33m48[39m objetivos no_waste
+
+ [32m✓[39m apps/game/src/runtime/session.journey07.test.ts [2m([22m[2m1 test[22m[2m)[22m[32m 138[2mms[22m[39m
+ [32m✓[39m apps/game/src/runtime/session.objectives.test.ts [2m([22m[2m10 tests[22m[2m)[22m[32m 214[2mms[22m[39m
+ [32m✓[39m packages/engine/src/killedAt.test.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 129[2mms[22m[39m
+ [32m✓[39m apps/game/src/persistence/db.test.ts [2m([22m[2m25 tests[22m[2m)[22m[32m 258[2mms[22m[39m
+ [32m✓[39m apps/game/src/balance/bosses07.balance.test.ts [2m([22m[2m2 tests[22m[2m | [22m[33m1 skipped[39m[2m)[22m[32m 119[2mms[22m[39m
+ [32m✓[39m apps/game/src/runtime/session.creatures.test.ts [2m([22m[2m20 tests[22m[2m)[22m[32m 155[2mms[22m[39m
+ [32m✓[39m apps/game/src/endgame/genesis.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 96[2mms[22m[39m
+ [32m✓[39m apps/game/src/endgame/endgame.python.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 68[2mms[22m[39m
+ [32m✓[39m packages/engine/src/creatures.test.ts [2m([22m[2m60 tests[22m[2m)[22m[32m 139[2mms[22m[39m
+ [32m✓[39m apps/game/src/runtime/session.test.ts [2m([22m[2m8 tests[22m[2m)[22m[32m 113[2mms[22m[39m
+ [32m✓[39m apps/game/src/persistence/dungeons.persist.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 96[2mms[22m[39m
+ [32m✓[39m apps/game/src/runtime/base09.test.ts [2m([22m[2m12 tests[22m[2m)[22m[32m 141[2mms[22m[39m
+ [32m✓[39m apps/game/src/runtime/debugger.test.ts [2m([22m[2m20 tests[22m[2m)[22m[32m 132[2mms[22m[39m
+ [32m✓[39m apps/game/src/runtime/runtimeContract.test.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 104[2mms[22m[39m
+ [32m✓[39m packages/engine/src/dungeonMech.test.ts [2m([22m[2m13 tests[22m[2m)[22m[32m 97[2mms[22m[39m
+ [32m✓[39m packages/scripting/src/python-diff.test.ts [2m([22m[2m59 tests[22m[2m)[22m[33m 15871[2mms[22m[39m
+   [33m[2m✓[22m[39m conformidade com Python real (subconjunto suportado)[2m > [22mlistas [33m 498[2mms[22m[39m
+   [33m[2m✓[22m[39m conformidade com Python real (subconjunto suportado)[2m > [22mtuplas [33m 414[2mms[22m[39m
+   [33m[2m✓[22m[39m conformidade com Python real (subconjunto suportado)[2m > [22mdicionarios [33m 305[2mms[22m[39m
+   [33m[2m✓[22m[39m conformidade com Python real (subconjunto suportado)[2m > [22mconjuntos [33m 320[2mms[22m[39m
+   [33m[2m✓[22m[39m conformidade com Python real (subconjunto suportado)[2m > [22mfib [33m 343[2mms[22m[39m
+   [33m[2m✓[22m[39m conformidade com Python real (subconjunto suportado)[2m > [22mfila_pilha_07 [33m 332[2mms[22m[39m
+   [33m[2m✓[22m[39m erros: Python também falha onde o jogo falha[2m > [22m"print(1 / 0)" [33m 664[2mms[22m[39m
+   [33m[2m✓[22m[39m erros: Python também falha onde o jogo falha[2m > [22m"print(1 // 0)" [33m 479[2mms[22m[39m
+   [33m[2m✓[22m[39m erros: Python também falha onde o jogo falha[2m > [22m"print(1 % 0)" [33m 554[2mms[22m[39m
+   [33m[2m✓[22m[39m erros: Python também falha onde o jogo falha[2m > [22m"xs = [1]\nprint(xs[3])" [33m 595[2mms[22m[39m
+   [33m[2m✓[22m[39m erros: Python também falha onde o jogo falha[2m > [22m"d = {}\nprint(d[\"x\"])" [33m 667[2mms[22m[39m
+   [33m[2m✓[22m[39m erros: Python também falha onde o jogo falha[2m > [22m"print(1 + \"a\")" [33m 500[2mms[22m[39m
+   [33m[2m✓[22m[39m erros: Python também falha onde o jogo falha[2m > [22m"print(1 < \"a\")" [33m 547[2mms[22m[39m
+   [33m[2m✓[22m[39m erros: Python também falha onde o jogo falha[2m > [22m"p = (1, 2)\np[0] = 1" [33m 541[2mms[22m[39m
+   [33m[2m✓[22m[39m erros: Python também falha onde o jogo falha[2m > [22m"d = {[1]: 2}" [33m 445[2mms[22m[39m
+   [33m[2m✓[22m[39m erros: Python também falha onde o jogo falha[2m > [22m"s = set()\ns.remove(1)" [33m 452[2mms[22m[39m
+   [33m[2m✓[22m[39m erros: Python também falha onde o jogo falha[2m > [22m"xs = []\nxs.pop()" [33m 397[2mms[22m[39m
+   [33m[2m✓[22m[39m erros: Python também falha onde o jogo falha[2m > [22m"print(min([]))" [33m 496[2mms[22m[39m
+   [33m[2m✓[22m[39m erros: Python também falha onde o jogo falha[2m > [22m"print(max())" [33m 300[2mms[22m[39m
+   [33m[2m✓[22m[39m erros: Python também falha onde o jogo falha[2m > [22m"print(sorted([1, \"a\"]))" [33m 302[2mms[22m[39m
+   [33m[2m✓[22m[39m erros: Python também falha onde o jogo falha[2m > [22m"xs = [1]\nprint(xs.index(5))" [33m 546[2mms[22m[39m
+   [33m[2m✓[22m[39m erros: Python também falha onde o jogo falha[2m > [22m"print(abs(\"a\"))" [33m 446[2mms[22m[39m
+ [32m✓[39m apps/game/src/persistence/encounters.persist.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 92[2mms[22m[39m
+ [32m✓[39m apps/game/src/education/execution.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 56[2mms[22m[39m
+ [32m✓[39m apps/game/src/persistence/tracker.test.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 76[2mms[22m[39m
+ [32m✓[39m packages/engine/src/dungeonSys.test.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 75[2mms[22m[39m
+ [32m✓[39m packages/scripting/src/go/go.diff.test.ts [2m([22m[2m213 tests[22m[2m | [22m[33m105 skipped[39m[2m)[22m[32m 118[2mms[22m[39m
+ [32m✓[39m apps/game/src/runtime/session.economy.test.ts [2m([22m[2m13 tests[22m[2m)[22m[32m 85[2mms[22m[39m
+ [32m✓[39m apps/game/src/balance/explorersJava.test.ts [2m([22m[2m24 tests[22m[2m)[22m[33m 16223[2mms[22m[39m
+   [33m[2m✓[22m[39m exploração do Paladino[2m > [22msai da Cripta com a semente 2 [33m 1697[2mms[22m[39m
+   [33m[2m✓[22m[39m exploração do Paladino[2m > [22msai da Cripta com a semente 3 [33m 370[2mms[22m[39m
+   [33m[2m✓[22m[39m exploração do Paladino[2m > [22msai da Cripta com a semente 5 [33m 1288[2mms[22m[39m
+   [33m[2m✓[22m[39m exploração do Paladino[2m > [22msai da Cripta com a semente 8 [33m 1248[2mms[22m[39m
+   [33m[2m✓[22m[39m exploração do Paladino[2m > [22msai da Cripta com a semente 13 [33m 345[2mms[22m[39m
+   [33m[2m✓[22m[39m exploração do Paladino[2m > [22mbusca o baú do Labirinto e volta à entrada com a semente 1 [33m 355[2mms[22m[39m
+   [33m[2m✓[22m[39m exploração do Paladino[2m > [22mbusca o baú do Labirinto e volta à entrada com a semente 3 [33m 367[2mms[22m[39m
+   [33m[2m✓[22m[39m exploração do Paladino[2m > [22mbusca o baú do Labirinto e volta à entrada com a semente 5 [33m 630[2mms[22m[39m
+   [33m[2m✓[22m[39m exploração do Paladino[2m > [22mbusca o baú do Labirinto e volta à entrada com a semente 8 [33m 380[2mms[22m[39m
+   [33m[2m✓[22m[39m exploração do Paladino[2m > [22mbusca o baú do Labirinto e volta à entrada com a semente 13 [33m 369[2mms[22m[39m
+   [33m[2m✓[22m[39m exploração do Paladino[2m > [22mDijkstra e A* saem de Crypt com a semente 1 [33m 309[2mms[22m[39m
+   [33m[2m✓[22m[39m exploração do Paladino[2m > [22mDijkstra e A* saem de Crypt com a semente 2 [33m 4311[2mms[22m[39m
+   [33m[2m✓[22m[39m exploração do Paladino[2m > [22mDijkstra e A* saem de Crypt com a semente 3 [33m 611[2mms[22m[39m
+   [33m[2m✓[22m[39m exploração do Paladino[2m > [22mDijkstra e A* saem de Crystal com a semente 1 [33m 1702[2mms[22m[39m
+   [33m[2m✓[22m[39m exploração do Paladino[2m > [22mDijkstra e A* saem de Crystal com a semente 2 [33m 704[2mms[22m[39m
+   [33m[2m✓[22m[39m exploração do Paladino[2m > [22mDijkstra e A* saem de Crystal com a semente 3 [33m 737[2mms[22m[39m
+[90mstdout[2m | apps/game/src/runtime/session.journey10.test.ts[2m > [22m[2mcampanha nova chega ao depurador, profiler e laboratório só jogando
+[22m[39mJOURNEY10 {"tickAtLab":141600,"techs":14,"level":27}
+
+ [32m✓[39m apps/game/src/runtime/session.journey10.test.ts [2m([22m[2m1 test[22m[2m)[22m[32m 66[2mms[22m[39m
+ [32m✓[39m packages/engine/src/world.test.ts [2m([22m[2m29 tests[22m[2m)[22m[32m 82[2mms[22m[39m
+[90mstdout[2m | apps/game/src/balance/balance.test.ts[2m > [22m[2mbalanceamento por simulação (interpretador e motor reais)[2m > [22m[2mrelatório (30 min simulados)
+[22m[39m
+### Resultados em 30 minutos simulados (seed 1)
+
+| Estratégia | Moedas/min | Recursos/min | Ticks | Movimentos | Ataques válidos | Ataques no vazio | Ocioso | Nível | Arena |
+|---|---|---|---|---|---|---|---|---|---|
+| A — Parado na origem | 61.8 | 123.6 | 180000 | 0 | 1855 | 3 | 0% | 39 | 1×1 |
+| B — Condicional com sensores | 58.9 | 117.8 | 180000 | 0 | 1768 | 0 | 0% | 38 | 1×1 |
+| C — Patrulha | 147.5 | 199 | 180000 | 1762 | 1545 | 0 | 0% | 35 | 8×8 |
+| D — Patrulha modular | 139.8 | 188.8 | 180000 | 1689 | 1471 | 0 | 0% | 34 | 8×8 |
+
+| Tempo até (min) | A | B | C | D |
+|---|---|---|---|---|
+| collect | 0.0 | 0.0 | 0.0 | 0.0 |
+| while | 0.1 | 0.1 | 0.1 | 0.1 |
+| enemy_sense | — | 0.3 | 0.3 | 0.3 |
+| if | — | 0.6 | 0.6 | 0.6 |
+| movement | — | — | 0.9 | 0.9 |
+| arena2 | — | — | 1.3 | 1.3 |
+| for_range | — | — | 1.3 | 1.3 |
+| arena3 | — | — | 1.4 | 1.7 |
+| functions | — | — | — | 1.4 |
+| arena4 | — | — | 3.5 | 4.9 |
+| arena5 | — | — | 9.5 | 11.0 |
+| arena8 | — | — | 14.5 | 16.2 |
+
+
+### Resultados em 10 minutos simulados (seed 1)
+
+| Estratégia | Moedas/min | Recursos/min | Ticks | Movimentos | Ataques válidos | Ataques no vazio | Ocioso | Nível | Arena |
+|---|---|---|---|---|---|---|---|---|---|
+| A — Parado na origem | 53.6 | 107.1 | 60000 | 0 | 537 | 3 | 0.1% | 21 | 1×1 |
+| B — Condicional com sensores | 50.4 | 100.7 | 60000 | 0 | 505 | 0 | 0% | 20 | 1×1 |
+| C — Patrulha | 117.6 | 162.1 | 60000 | 507 | 446 | 0 | 0% | 19 | 5×5 |
+| D — Patrulha modular | 105.2 | 145.7 | 60000 | 466 | 406 | 0 | 0% | 18 | 4×4 |
+
+| Tempo até (min) | A | B | C | D |
+|---|---|---|---|---|
+| collect | 0.0 | 0.0 | 0.0 | 0.0 |
+| while | 0.1 | 0.1 | 0.1 | 0.1 |
+| enemy_sense | — | 0.3 | 0.3 | 0.3 |
+| if | — | 0.6 | 0.6 | 0.6 |
+| movement | — | — | 0.9 | 0.9 |
+| arena2 | — | — | 1.3 | 1.3 |
+| for_range | — | — | 1.3 | 1.3 |
+| arena3 | — | — | 1.4 | 1.7 |
+| functions | — | — | — | 1.4 |
+| arena4 | — | — | 3.5 | 4.9 |
+| arena5 | — | — | 9.5 | — |
+| arena8 | — | — | — | — |
+
+
+ [32m✓[39m apps/game/src/balance/balance.test.ts [2m([22m[2m7 tests[22m[2m)[22m[32m 97[2mms[22m[39m
+ [32m✓[39m apps/game/src/challenges/snake11.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 66[2mms[22m[39m
+ [32m✓[39m apps/game/src/runtime/session.training.test.ts [2m([22m[2m7 tests[22m[2m)[22m[32m 44[2mms[22m[39m
+ [32m✓[39m packages/scripting/src/scripting.test.ts [2m([22m[2m68 tests[22m[2m)[22m[32m 83[2mms[22m[39m
+ [32m✓[39m packages/scripting/src/go/go.semantics.test.ts [2m([22m[2m11 tests[22m[2m)[22m[32m 46[2mms[22m[39m
+ [32m✓[39m packages/engine/src/encounter.test.ts [2m([22m[2m13 tests[22m[2m)[22m[32m 36[2mms[22m[39m
+ [32m✓[39m packages/engine/src/monsters.test.ts [2m([22m[2m17 tests[22m[2m)[22m[32m 25[2mms[22m[39m
+ [32m✓[39m apps/game/src/runtime/session.grid.test.ts [2m([22m[2m8 tests[22m[2m)[22m[32m 60[2mms[22m[39m
+ [32m✓[39m apps/game/src/runtime/session.encounter.test.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 38[2mms[22m[39m
+ [32m✓[39m apps/game/src/runtime/session.hero.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 20[2mms[22m[39m
+ [32m✓[39m apps/game/src/runtime/session.crafting.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 21[2mms[22m[39m
+ [32m✓[39m apps/game/src/runtime/adminHost.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 29[2mms[22m[39m
+ [32m✓[39m apps/game/src/runtime/session.skills.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 24[2mms[22m[39m
+ [32m✓[39m apps/game/src/runtime/session.equipment.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 24[2mms[22m[39m
+ [32m✓[39m apps/game/src/persistence/library.db.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 30[2mms[22m[39m
+ [32m✓[39m apps/game/src/lab/matrix11.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 21[2mms[22m[39m
+ [32m✓[39m packages/engine/src/training.test.ts [2m([22m[2m12 tests[22m[2m)[22m[32m 21[2mms[22m[39m
+ [32m✓[39m packages/engine/src/holy.test.ts [2m([22m[2m9 tests[22m[2m)[22m[32m 17[2mms[22m[39m
+ [32m✓[39m packages/engine/src/skills.test.ts [2m([22m[2m11 tests[22m[2m)[22m[32m 18[2mms[22m[39m
+ [32m✓[39m packages/engine/src/equipment.test.ts [2m([22m[2m10 tests[22m[2m)[22m[32m 12[2mms[22m[39m
+ [32m✓[39m packages/engine/src/crafting.test.ts [2m([22m[2m10 tests[22m[2m)[22m[32m 16[2mms[22m[39m
+ [32m✓[39m apps/game/src/runtime/javaSignatures.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 22[2mms[22m[39m
+ [32m✓[39m packages/engine/src/catalyst.test.ts [2m([22m[2m7 tests[22m[2m)[22m[32m 14[2mms[22m[39m
+ [32m✓[39m packages/engine/src/hero.test.ts [2m([22m[2m13 tests[22m[2m)[22m[32m 12[2mms[22m[39m
+ [32m✓[39m packages/engine/src/combat.test.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 5[2mms[22m[39m
+ [32m✓[39m packages/engine/src/chain.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 5[2mms[22m[39m
+ [32m✓[39m packages/engine/src/energy.test.ts [2m([22m[2m10 tests[22m[2m)[22m[32m 11[2mms[22m[39m
+ [32m✓[39m packages/engine/src/economy.test.ts [2m([22m[2m7 tests[22m[2m)[22m[32m 10[2mms[22m[39m
+ [32m✓[39m apps/game/src/education/returnedValue.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 4[2mms[22m[39m
+ [32m✓[39m apps/game/src/scenes/pixels.test.ts [2m([22m[2m1 test[22m[2m)[22m[32m 3[2mms[22m[39m
+ [2m[90m↓[39m[22m apps/game/src/balance/bench09.test.ts [2m([22m[2m1 test[22m[2m | [22m[33m1 skipped[39m[2m)[22m
+ [2m[90m↓[39m[22m apps/game/src/balance/bench.test.ts [2m([22m[2m1 test[22m[2m | [22m[33m1 skipped[39m[2m)[22m
+ [2m[90m↓[39m[22m apps/game/src/balance/bench07.test.ts [2m([22m[2m1 test[22m[2m | [22m[33m1 skipped[39m[2m)[22m
+ [2m[90m↓[39m[22m apps/game/src/balance/bench10.test.ts [2m([22m[2m1 test[22m[2m | [22m[33m1 skipped[39m[2m)[22m
+ [32m✓[39m apps/game/src/persistence/library.test.ts [2m([22m[2m1 test[22m[2m)[22m[32m 9[2mms[22m[39m
+ [32m✓[39m apps/game/src/endgame/genesisCSharp.test.ts [2m([22m[2m1 test[22m[2m)[22m[32m 4[2mms[22m[39m
+ [2m[90m↓[39m[22m apps/game/src/balance/bench08.test.ts [2m([22m[2m1 test[22m[2m | [22m[33m1 skipped[39m[2m)[22m
+ [2m[90m↓[39m[22m apps/game/src/balance/economy.balance.test.ts [2m([22m[2m1 test[22m[2m | [22m[33m1 skipped[39m[2m)[22m
+ [2m[90m↓[39m[22m apps/game/src/balance/evasion07.balance.test.ts [2m([22m[2m1 test[22m[2m | [22m[33m1 skipped[39m[2m)[22m
+ [2m[90m↓[39m[22m apps/game/src/balance/energy.balance.test.ts [2m([22m[2m1 test[22m[2m | [22m[33m1 skipped[39m[2m)[22m
+ [2m[90m↓[39m[22m apps/game/src/balance/rpg.balance.test.ts [2m([22m[2m1 test[22m[2m | [22m[33m1 skipped[39m[2m)[22m
+ [2m[90m↓[39m[22m apps/game/src/balance/creatures.balance.test.ts [2m([22m[2m1 test[22m[2m | [22m[33m1 skipped[39m[2m)[22m
+ [2m[90m↓[39m[22m apps/game/src/challenges/bench11.test.ts [2m([22m[2m2 tests[22m[2m | [22m[33m2 skipped[39m[2m)[22m
+ [2m[90m↓[39m[22m apps/game/src/balance/slimeMelee.balance.test.ts [2m([22m[2m1 test[22m[2m | [22m[33m1 skipped[39m[2m)[22m
+ [2m[90m↓[39m[22m apps/game/src/education/performance.test.ts [2m([22m[2m1 test[22m[2m | [22m[33m1 skipped[39m[2m)[22m
+ [2m[90m↓[39m[22m apps/game/src/endgame/genesis.refs.test.ts [2m([22m[2m3 tests[22m[2m | [22m[33m3 skipped[39m[2m)[22m
+ [2m[90m↓[39m[22m apps/game/src/endgame/genesisJava.test.ts [2m([22m[2m5 tests[22m[2m | [22m[33m5 skipped[39m[2m)[22m
+ [2m[90m↓[39m[22m apps/game/src/endgame/genesisJavaScript.test.ts [2m([22m[2m5 tests[22m[2m | [22m[33m5 skipped[39m[2m)[22m
+ [32m✓[39m apps/game/src/runtime/javascriptDeterminism.test.ts [2m([22m[2m69 tests[22m[2m)[22m[33m 20911[2mms[22m[39m
+   [33m[2m✓[22m[39m matriz de determinismo javascript[2m > [22mmagia_rei: lotes, instrumentação e replay chegam ao mesmo mundo [33m 324[2mms[22m[39m
+   [33m[2m✓[22m[39m matriz de determinismo javascript[2m > [22mdefesa_imperador: lotes, instrumentação e replay chegam ao mesmo mundo [33m 322[2mms[22m[39m
+   [33m[2m✓[22m[39m matriz de determinismo javascript[2m > [22mlabirinto: lotes, instrumentação e replay chegam ao mesmo mundo [33m 2045[2mms[22m[39m
+   [33m[2m✓[22m[39m matriz de determinismo javascript[2m > [22mcripta: lotes, instrumentação e replay chegam ao mesmo mundo [33m 940[2mms[22m[39m
+   [33m[2m✓[22m[39m matriz de determinismo javascript[2m > [22mabismo: lotes, instrumentação e replay chegam ao mesmo mundo [33m 1797[2mms[22m[39m
+   [33m[2m✓[22m[39m matriz de determinismo javascript[2m > [22mrush: lotes, instrumentação e replay chegam ao mesmo mundo [33m 595[2mms[22m[39m
+   [33m[2m✓[22m[39m matriz de determinismo java[2m > [22mmagia_rei: lotes, instrumentação e replay chegam ao mesmo mundo [33m 315[2mms[22m[39m
+   [33m[2m✓[22m[39m matriz de determinismo java[2m > [22mhibrido_hidra: lotes, instrumentação e replay chegam ao mesmo mundo [33m 352[2mms[22m[39m
+   [33m[2m✓[22m[39m matriz de determinismo java[2m > [22mlabirinto: lotes, instrumentação e replay chegam ao mesmo mundo [33m 1862[2mms[22m[39m
+   [33m[2m✓[22m[39m matriz de determinismo java[2m > [22mcripta: lotes, instrumentação e replay chegam ao mesmo mundo [33m 1541[2mms[22m[39m
+   [33m[2m✓[22m[39m matriz de determinismo java[2m > [22mabismo: lotes, instrumentação e replay chegam ao mesmo mundo [33m 1726[2mms[22m[39m
+   [33m[2m✓[22m[39m matriz de determinismo java[2m > [22mrush: lotes, instrumentação e replay chegam ao mesmo mundo [33m 481[2mms[22m[39m
+   [33m[2m✓[22m[39m matriz de determinismo csharp[2m > [22mcripta: lotes, instrumentação e replay chegam ao mesmo mundo [33m 430[2mms[22m[39m
+   [33m[2m✓[22m[39m matriz de determinismo csharp[2m > [22mabismo: lotes, instrumentação e replay chegam ao mesmo mundo [33m 548[2mms[22m[39m
+   [33m[2m✓[22m[39m matriz de determinismo go[2m > [22mcripta: lotes, instrumentação e replay chegam ao mesmo mundo [33m 364[2mms[22m[39m
+   [33m[2m✓[22m[39m matriz de determinismo go[2m > [22mabismo: lotes, instrumentação e replay chegam ao mesmo mundo [33m 552[2mms[22m[39m
+ [32m✓[39m apps/game/src/challenges/games11.test.ts [2m([22m[2m30 tests[22m[2m)[22m[33m 43455[2mms[22m[39m
+   [33m[2m✓[22m[39m estratégias de referência (Python real)[2m > [22mSokoban BFS Apprentice 2 [33m 354[2mms[22m[39m
+   [33m[2m✓[22m[39m estratégias de referência (Python real)[2m > [22mSokoban BFS Expert 1 [33m 2424[2mms[22m[39m
+   [33m[2m✓[22m[39m estratégias de referência (Python real)[2m > [22mSokoban BFS Expert 2 [33m 29914[2mms[22m[39m
+   [33m[2m✓[22m[39m estratégias de referência (Python real)[2m > [22mSokoban BFS Expert 3 [33m 4926[2mms[22m[39m
+   [33m[2m✓[22m[39m estratégias de referência (Python real)[2m > [22mSokoban BFS Expert 4 [33m 480[2mms[22m[39m
+   [33m[2m✓[22m[39m estratégias de referência (Python real)[2m > [22mSudoku backtracking Expert [33m 3498[2mms[22m[39m
+   [33m[2m✓[22m[39m estratégias de referência (Python real)[2m > [22mXadrez busca por experimento Expert 1 [33m 381[2mms[22m[39m
+   [33m[2m✓[22m[39m estratégias de referência (Python real)[2m > [22mTetraminós heurística de alturas Master [33m 541[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m103 passed[39m[22m[2m | [22m[33m23 skipped[39m[90m (126)[39m
+[2m      Tests [22m [1m[32m2592 passed[39m[22m[2m | [22m[33m1059 skipped[39m[90m (3651)[39m
+[2m   Start at [22m 11:26:39
+[2m   Duration [22m 45.30s[2m (transform 8.24s, setup 0ms, collect 74.45s, tests 191.36s, environment 25ms, prepare 26.15s)[22m
+
+vitest exit 0

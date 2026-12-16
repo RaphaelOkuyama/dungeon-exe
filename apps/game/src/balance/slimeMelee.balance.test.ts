@@ -3,6 +3,7 @@ import { expect, it } from 'vitest';
 import type { GameEvent } from '@dungeon/engine';
 import { tacticalBoss } from './bossFinal';
 import { fightCSharp } from './csharpStrategies';
+import { fightCpp } from './cppStrategies';
 import { encounterSession, KIT, runEncounter } from './enc06';
 import { javaTacticalBoss } from './javaBosses';
 import { JS_SLIME_MELEE, jsTacticalBoss } from './javascriptBosses';
@@ -19,6 +20,7 @@ const scripts = {
   candidate: JS_SLIME_MELEE,
   java: javaTacticalBoss('SlimeKing', 'melee'),
   csharp: fightCSharp('SlimeKing', false, false),
+  cpp: fightCpp('SlimeKing', false, false),
 };
 const languageOf = (entry: keyof typeof scripts) => (entry === 'candidate' ? 'javascript' : entry);
 

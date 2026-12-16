@@ -3,12 +3,20 @@ import { pythonRuntime } from './pythonRuntime';
 import { javaRuntime } from './java/runtime';
 import { csharpRuntime } from './csharp/runtime';
 import { javaScriptRuntime } from './javascript/runtime';
+import { goRuntime } from './go/runtime';
+import { cRuntime } from './c/runtime';
+import { cppRuntime } from './cpp/runtime';
+import { rustRuntime } from './rust/runtime';
 
 const runtimes = Object.freeze({
   python: Object.freeze(pythonRuntime),
   javascript: Object.freeze(javaScriptRuntime),
   java: Object.freeze(javaRuntime),
   csharp: Object.freeze(csharpRuntime),
+  go: Object.freeze(goRuntime),
+  c: Object.freeze(cRuntime),
+  cpp: Object.freeze(cppRuntime),
+  rust: Object.freeze(rustRuntime),
 });
 
 export const registeredRuntimes = Object.freeze(Object.keys(runtimes) as AvailableLanguage[]);

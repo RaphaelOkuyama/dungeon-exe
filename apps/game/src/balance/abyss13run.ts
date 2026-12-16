@@ -7,6 +7,10 @@ import { abyssProgram, type AbyssStrategy } from './abyss13';
 import { abyssJavaScript } from './javascriptStrategies';
 import { abyssJava } from './javaStrategies';
 import { abyssCSharp } from './csharpStrategies';
+import { abyssGo } from './goStrategies';
+import { abyssC } from './cStrategies';
+import { abyssCpp } from './cppStrategies';
+import { abyssRust } from './rustStrategies';
 
 /**
  * Comparação justa das estratégias A–E do Abismo: mesmo herói (campanha legítima da 09, nível 39), mesmo equipamento,
@@ -85,7 +89,15 @@ export function runAbyss(
         ? abyssJava(difficulty, floors)
         : language === 'csharp'
           ? abyssCSharp(difficulty, floors)
-          : abyssProgram(strategy, difficulty, floors),
+          : language === 'go'
+            ? abyssGo(difficulty, floors)
+            : language === 'c'
+              ? abyssC(difficulty, floors)
+              : language === 'cpp'
+                ? abyssCpp(difficulty, floors)
+                : language === 'rust'
+                  ? abyssRust(difficulty, floors)
+                  : abyssProgram(strategy, difficulty, floors),
   );
   for (let i = 0; i < 400 && s.runState === 'RUNNING'; i++) {
     s.advance(20_000);

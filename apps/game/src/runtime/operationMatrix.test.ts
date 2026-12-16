@@ -1,7 +1,19 @@
 import { writeFileSync } from 'node:fs';
 import { afterAll, describe, expect, it } from 'vitest';
 import { NAMESPACES, TECHS, World } from '@dungeon/engine';
-import { csharpSource, javaSource, type Value } from '@dungeon/scripting';
+import {
+  cEnumerator,
+  cPrototype,
+  cSource,
+  cppEnumerator,
+  cppSource,
+  rustEnumerator,
+  rustSource,
+  csharpSource,
+  goSource,
+  javaSource,
+  type Value,
+} from '@dungeon/scripting';
 import { boundary } from './gameplayApi';
 import { GAMEPLAY_OPERATIONS } from './hostApi';
 import { JAVA_HOST_SIGNATURES } from './javaSignatures';
@@ -150,7 +162,141 @@ const written = {
         )
         .join('\n'),
     ),
+  go: (lines: string[]) =>
+    goSource(
+      lines
+        .map(
+          (line) =>
+            '\t' + line.replace(/\[1, 2\]|PAR/g, '[]int{1, 2}').replace('{"a": 1}', 'map[string]int{"a": 1}'),
+        )
+        .join('\n'),
+    ),
+  c: (lines: string[]) => cSource(lines.map((line, i) => '    ' + cLine(line, i)).join('\n')),
+  cpp: (lines: string[]) => cppSource(lines.map((line) => '    ' + cppLine(line)).join('\n')),
+  rust: (lines: string[]) => rustSource(lines.map((line) => '    ' + rustLine(line)).join('\n')),
 };
+/** Em Rust os catálogos são enums Copy; Object vira Value e int[] vira &[i32]. */
+function rustLine(line: string): string {
+  const text = line.replace(/\b([A-Z]\w*)\.(\w+)/g, (_, ns: string, member: string) =>
+    rustEnumerator(ns, member),
+  );
+  const call = /^(\w+)\((.*)\)$/.exec(text);
+  if (!call) return text + ';';
+  const args: string[] = [];
+  let depth = 0,
+    start = 0;
+  for (let i = 0; i < call[2]!.length; i++) {
+    const ch = call[2]![i]!;
+    if ('[{('.includes(ch)) depth++;
+    else if (')}]'.includes(ch)) depth--;
+    else if (ch === ',' && !depth) {
+      args.push(call[2]!.slice(start, i).trim());
+      start = i + 1;
+    }
+  }
+  if (call[2]!.trim()) args.push(call[2]!.slice(start).trim());
+  const sig = JAVA_HOST_SIGNATURES[call[1]!]?.filter(({ params }) => params.length === args.length).at(-1);
+  const out = args.map((arg, i) => {
+    const type = sig?.params[i];
+    if (arg === 'PAR' || arg.startsWith('['))
+      return type === 'Object' ? 'Value::from(vec![1, 2])' : '&[1, 2]';
+    if (arg.startsWith('{')) return '{ let mut m = HashMap::new(); m.insert("a", 1); Value::from(m) }';
+    if (arg === 'None') return 'None';
+    return type === 'Object' ? `Value::from(${arg})` : arg;
+  });
+  return `${call[1]}(${out.join(', ')});`;
+}
+/** Em C++ os catálogos são enum class; Object vira Value e int[] vira std::vector<int>. */
+function cppLine(line: string): string {
+  const text = line.replace(/\b([A-Z]\w*)\.(\w+)/g, (_, ns: string, member: string) =>
+    cppEnumerator(ns, member),
+  );
+  const call = /^(\w+)\((.*)\)$/.exec(text);
+  if (!call) return text + ';';
+  const args: string[] = [];
+  let depth = 0,
+    start = 0;
+  for (let i = 0; i < call[2]!.length; i++) {
+    const ch = call[2]![i]!;
+    if ('[{('.includes(ch)) depth++;
+    else if (')}]'.includes(ch)) depth--;
+    else if (ch === ',' && !depth) {
+      args.push(call[2]!.slice(start, i).trim());
+      start = i + 1;
+    }
+  }
+  if (call[2]!.trim()) args.push(call[2]!.slice(start).trim());
+  const sig = JAVA_HOST_SIGNATURES[call[1]!]?.filter(({ params }) => params.length === args.length).at(-1);
+  const out = args.map((arg, i) => {
+    const type = sig?.params[i];
+    if (arg === 'PAR' || arg.startsWith('['))
+      return type === 'Object' ? 'Value(std::vector<Value>{Value(1), Value(2)})' : 'std::vector<int>{1, 2}';
+    if (arg.startsWith('{')) return 'Value(std::map<std::string, Value>{{"a", Value(1)}})';
+    return type === 'Object' ? `Value(${arg})` : arg;
+  });
+  return `${call[1]}(${out.join(', ')});`;
+}
+/**
+ * Em C cada linha vira um bloco numa só linha: enumeradores em maiúsculas, Object como Value,
+ * int[] como IntArray, Integer por ponteiro e resultado anulável por ponteiro de saída.
+ */
+function cLine(line: string, n: number): string {
+  const text = line
+    .replace(/\b([A-Z]\w*)\.(\w+)/g, (_, ns: string, member: string) => cEnumerator(ns, member))
+    .replace(/\b(North|South|East|West)\b/g, (d) => d.toUpperCase());
+  const call = /^(\w+)\((.*)\)$/.exec(text);
+  if (!call) return text + ';';
+  const name = call[1]!,
+    inner = call[2]!;
+  const args: string[] = [];
+  let depth = 0,
+    start = 0;
+  for (let i = 0; i < inner.length; i++) {
+    const ch = inner[i]!;
+    if ('[{('.includes(ch)) depth++;
+    else if (')}]'.includes(ch)) depth--;
+    else if (ch === ',' && !depth) {
+      args.push(inner.slice(start, i).trim());
+      start = i + 1;
+    }
+  }
+  if (inner.trim()) args.push(inner.slice(start).trim());
+  const sig = JAVA_HOST_SIGNATURES[name]?.filter(({ params }) => params.length === args.length).at(-1);
+  if (!sig) return text + ';';
+  const decls: string[] = [];
+  const value = (arg: string, k: string): string => {
+    if (arg === 'PAR' || arg.startsWith('[')) {
+      decls.push(`Value l${k}[] = {value_int(1), value_int(2)};`);
+      return `value_list(l${k}, 2)`;
+    }
+    if (arg.startsWith('{')) {
+      decls.push(`Value k${k}[] = {value_str("a")}; Value v${k}[] = {value_int(1)};`);
+      return `value_map(k${k}, v${k}, 1)`;
+    }
+    if (arg.startsWith('"')) return `value_str(${arg})`;
+    return arg === 'true' ? 'value_bool(true)' : `value_int(${arg})`;
+  };
+  const out = sig.params.map((type, i) => {
+    const arg = args[i]!,
+      k = `${n}_${i}`;
+    if (type === 'Object') return value(arg, k);
+    if (type === 'int[]') {
+      decls.push(`int a${k}[] = {1, 2}; IntArray p${k} = {2, a${k}};`);
+      return `p${k}`;
+    }
+    if (type === 'Integer') {
+      decls.push(`int i${k} = ${arg};`);
+      return `&i${k}`;
+    }
+    return arg;
+  });
+  const target = /(\w[\w ]*?) \*out\)$/.exec(cPrototype(name, sig))?.[1];
+  if (target) {
+    decls.push(`${target} r${n};`);
+    out.push(`&r${n}`);
+  }
+  return `{ ${decls.join(' ')} ${name}(${out.join(', ')}); }`;
+}
 /** Java recusa estes argumentos na compilação, antes de qualquer efeito; as outras, na chamada. */
 const STATICALLY_REJECTED = new Set([
   'get_resource(7)',
@@ -158,6 +304,13 @@ const STATICALLY_REJECTED = new Set([
   'has_tech(Technology.While)',
   'can_learn_tech(Technology.While)',
   'learn_tech(Technology.While)',
+  'get_market_stock(Material.gel); get_buy_price(Material.gel); get_energy_supply()',
+]);
+
+const GO_INT_ENUMS = new Set(['get_resource(7)']);
+/** Em C enumeradores são int: um MATERIAL_* aceito onde se espera Resource é conversão válida. */
+const C_INT_ENUMS = new Set([
+  ...GO_INT_ENUMS,
   'get_market_stock(Material.gel); get_buy_price(Material.gel); get_energy_supply()',
 ]);
 
@@ -183,9 +336,13 @@ function run(language: keyof typeof written, lines: string[]) {
     ]);
   const code = written[language](lines);
   const offset =
-    language === 'java' || language === 'csharp'
-      ? code.slice(0, code.indexOf(lines[0]!.slice(0, 8))).split('\n').length - 1
-      : 0;
+    language === 'c' || language === 'cpp'
+      ? code.split('\n').findIndex((line) => line.startsWith('int main')) + 1
+      : language === 'rust'
+        ? code.split('\n').findIndex((line) => line.startsWith('fn main')) + 1
+        : language === 'java' || language === 'csharp' || language === 'go'
+          ? code.slice(0, code.indexOf(lines[0]!.slice(0, 8))).split('\n').length - 1
+          : 0;
   session.runCode(code);
   session.advance(4000);
   const error = session.diagnostics[0];
@@ -212,7 +369,7 @@ const sweep = GAMEPLAY_OPERATIONS.flatMap(({ python }) => {
   return overload ? [[python, `${python}(${overload.params.map(sample).join(', ')})`] as const] : [];
 });
 
-describe('matriz de operações Python × JavaScript × Java × C#', () => {
+describe('matriz de operações Python × JavaScript × Java × C# × Go × C × C++', () => {
   const audit: Record<string, { cases: number; compared: string[]; invoked: string[] }> = {};
   for (const [family, cases] of Object.entries(FAMILIES))
     it(family, () => {
@@ -221,9 +378,16 @@ describe('matriz de operações Python × JavaScript × Java × C#', () => {
       for (const lines of cases) {
         const label = lines.join('; ');
         const py = run('python', lines);
-        for (const language of ['javascript', 'java', 'csharp'] as const) {
+        for (const language of ['javascript', 'java', 'csharp', 'go', 'c', 'cpp', 'rust'] as const) {
           const other = run(language, lines);
           if (language === 'csharp') for (const [name] of other.calls) invoked.add(name as string);
+          // Em Go os enums são tipos nomeados de int: Resource(7) é HolyWater, não erro. Ver docs/go-api.md.
+          // Em C também (docs/c-subset.md).
+          if ((language === 'go' || language === 'c') && STATICALLY_REJECTED.has(label)) {
+            if (!(language === 'c' ? C_INT_ENUMS : GO_INT_ENUMS).has(label))
+              expect(other.error, label).toBeDefined();
+            continue;
+          }
           if (language !== 'javascript' && STATICALLY_REJECTED.has(label)) {
             expect(py.error, label).toBeDefined();
             expect(other.error, label).toBeDefined();
@@ -242,12 +406,12 @@ describe('matriz de operações Python × JavaScript × Java × C#', () => {
   const swept: Record<string, { call: string; equal: string[]; outcome: string }> = {};
   /** Devolvem [quantidade, ticks observados]: o segundo valor depende do custo de cada linguagem. */
   const observed = new Set(['get_production_rate', 'get_consumption_rate']);
-  it('varre uma chamada válida de cada operação nas quatro linguagens', () => {
+  it('varre uma chamada válida de cada operação nas sete linguagens', () => {
     const different: unknown[] = [];
     for (const [name, call] of sweep) {
       const py = run('python', [call]),
         equal = ['python'];
-      for (const language of ['javascript', 'java', 'csharp'] as const) {
+      for (const language of ['javascript', 'java', 'csharp', 'go', 'c', 'cpp'] as const) {
         const other = run(language, [call]);
         if (observed.has(name))
           for (const { calls } of [py, other])
@@ -264,7 +428,7 @@ describe('matriz de operações Python × JavaScript × Java × C#', () => {
     if (!output) return;
     const operationNames = new Set([
       ...Object.values(audit).flatMap((family) => family.compared),
-      ...Object.keys(swept).filter((name) => swept[name]!.equal.length === 4),
+      ...Object.keys(swept).filter((name) => swept[name]!.equal.length === 7),
     ]);
     writeFileSync(
       output,
@@ -272,7 +436,7 @@ describe('matriz de operações Python × JavaScript × Java × C#', () => {
         {
           catalogue: GAMEPLAY_OPERATIONS.length,
           compared: operationNames.size,
-          languages: ['python', 'javascript', 'java', 'csharp'],
+          languages: ['python', 'javascript', 'java', 'csharp', 'go', 'c'],
           families: audit,
           sweep: swept,
           inventory: GAMEPLAY_OPERATIONS.map(({ id, python }) => ({

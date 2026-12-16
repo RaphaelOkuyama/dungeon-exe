@@ -7,6 +7,10 @@ import { allyProgram, combatProgram, type Combat13 } from './arena13';
 import { javaEndgameAlly, javaEndgameProgram } from './javaBosses';
 import { jsEndgameAlly, jsEndgameProgram } from './javascriptBosses';
 import { csharpEndgameAlly, csharpEndgameProgram } from './csharpStrategies';
+import { goEndgameAlly, goEndgameProgram } from './goStrategies';
+import { cEndgameAlly, cEndgameProgram } from './cStrategies';
+import { cppEndgameAlly, cppEndgameProgram } from './cppStrategies';
+import { rustEndgameAlly, rustEndgameProgram } from './rustStrategies';
 
 /** JavaScript e Java só portam a família H (magia por resistência); as demais seguem só em Python. */
 const LANGUAGES = {
@@ -14,6 +18,10 @@ const LANGUAGES = {
   javascript: { program: (_: Combat13, open: string) => jsEndgameProgram(open), ally: () => jsEndgameAlly() },
   java: { program: (_: Combat13, open: string) => javaEndgameProgram(open), ally: () => javaEndgameAlly() },
   csharp: { program: (_: Combat13, open: string) => csharpEndgameProgram(open), ally: csharpEndgameAlly },
+  go: { program: (_: Combat13, open: string) => goEndgameProgram(open), ally: goEndgameAlly },
+  c: { program: (_: Combat13, open: string) => cEndgameProgram(open), ally: cEndgameAlly },
+  cpp: { program: (_: Combat13, open: string) => cppEndgameProgram(open), ally: cppEndgameAlly },
+  rust: { program: (_: Combat13, open: string) => rustEndgameProgram(open), ally: rustEndgameAlly },
 };
 const LANGUAGE = (process.env['ARENA13_LANGUAGE'] ?? 'python') as keyof typeof LANGUAGES;
 const { program, ally } = LANGUAGES[LANGUAGE];

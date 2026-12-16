@@ -200,3 +200,13 @@ A expansão para save v10 mantém os campos anteriores do primeiro aventureiro e
 - `packages/scripting/src/csharp/` reúne AST, compilação tipada, valores e execução cooperativa. Os auxiliares de diagnóstico usam a mesma infraestrutura de análise do Java.
 - `RuntimeRegistry` seleciona C#. O compilador usa o catálogo compartilhado de assinaturas no contexto da campanha. O despacho continua pelo adaptador semântico de host e `BoundaryValue`.
 - Monaco, Laboratório, Juiz, inventários de scripts e replays usam a identidade da campanha. O oráculo externo pertence aos testes. [Runtime C#](csharp-runtime.md)
+
+## 14.4 — Runtime Go
+
+- `packages/scripting/src/go/`: lexer com inserção de `;`, parser, verificador de tipos e VM cooperativa. Goroutines num agendador FIFO determinístico com preempção a cada 200 unidades; só a goroutine principal chama a API.
+- As assinaturas de `runtime/javaSignatures.ts` são traduzidas por `goApiType`. O despacho continua pelo mesmo adaptador de host. [Runtime Go](go-runtime.md)
+
+## 14.5 — Runtime C
+
+- `packages/scripting/src/c/`: lexer com pré-processador, parser, verificador de tipos LP64, VM cooperativa e memória virtual (`memory.ts`) com blocos, ponteiros `{bloco, deslocamento}`, mapa-sombra e mapa de inicialização.
+- As assinaturas de `runtime/javaSignatures.ts` são traduzidas por `cApiType`/`cPrototype`; resultados anuláveis usam ponteiro de saída. Os dados devolvidos pelo jogo são blocos somente leitura com coletor de alcance. O despacho continua pelo mesmo adaptador de host. [Runtime C](c-runtime.md) · [Memória C](c-memory.md)

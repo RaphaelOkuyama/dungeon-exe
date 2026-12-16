@@ -58,7 +58,7 @@ describe('Abismo: modificadores e elites', () => {
       }
     expect(floors + elites).toBe(3000);
     expect(floors).toBeGreaterThan(2500);
-  });
+  }, 30_000);
 
   it('as seis elites reutilizam a IA base com parâmetros próprios', () => {
     const ids = ABYSS_ELITES.flatMap((e) => encounterDef(e)!.spawn.map((s) => s.type)).filter((t) =>

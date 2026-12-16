@@ -27,6 +27,14 @@ import { JAVA_PAGES } from './lessonsJava';
 import { JAVA_GAMEPLAY_PAGES } from './lessonsJavaGameplay';
 import { CSHARP_PAGES } from './lessonsCSharp';
 import { CSHARP_GAMEPLAY_PAGES } from './lessonsCSharpGameplay';
+import { GO_PAGES } from './lessonsGo';
+import { GO_GAMEPLAY_PAGES } from './lessonsGoGameplay';
+import { C_PAGES } from './lessonsC';
+import { C_GAMEPLAY_PAGES } from './lessonsCGameplay';
+import { CPP_PAGES } from './lessonsCpp';
+import { CPP_GAMEPLAY_PAGES } from './lessonsCppGameplay';
+import { RUST_PAGES } from './lessonsRust';
+import { RUST_GAMEPLAY_PAGES } from './lessonsRustGameplay';
 import { LESSONS_04 } from './lessons04';
 import { LESSONS_05 } from './lessons05';
 import { LESSONS_06 } from './lessons06';
@@ -805,6 +813,10 @@ const lessonsByLanguage: Record<AvailableLanguage, readonly Lesson[]> = {
   javascript: inLanguage(...JAVASCRIPT_PAGES, ...JAVASCRIPT_GAMEPLAY_PAGES),
   java: inLanguage(...JAVA_PAGES, ...JAVA_GAMEPLAY_PAGES),
   csharp: inLanguage(...CSHARP_PAGES, ...CSHARP_GAMEPLAY_PAGES),
+  go: inLanguage(...GO_PAGES, ...GO_GAMEPLAY_PAGES),
+  c: inLanguage(...C_PAGES, ...C_GAMEPLAY_PAGES),
+  cpp: inLanguage(...CPP_PAGES, ...CPP_GAMEPLAY_PAGES),
+  rust: inLanguage(...RUST_PAGES, ...RUST_GAMEPLAY_PAGES),
 };
 
 export const lessonsFor = (language: AvailableLanguage) => lessonsByLanguage[language];

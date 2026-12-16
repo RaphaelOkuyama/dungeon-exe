@@ -120,6 +120,10 @@ const JAVA_FARM = [
 ].join('\n');
 
 async function gutter(page: Page, line: number) {
+  // O terminal se reposiciona no evento `resize` (React); espere o quadro seguinte para não medir a posição antiga.
+  await page.evaluate(
+    () => new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(() => setTimeout(done)))),
+  );
   const n = page.locator('.monaco-editor .line-numbers', { hasText: new RegExp(`^${line}$`) }).first();
   const box = (await n.boundingBox())!;
   const margin = (await page.locator('.monaco-editor .glyph-margin').first().boundingBox())!;

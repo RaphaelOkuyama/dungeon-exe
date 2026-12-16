@@ -116,14 +116,16 @@ it('rejeita linguagem incompatível antes de executar, restaurar, submeter ou re
     ok: true,
     save: { language: 'python' },
   });
-  expect(parseSave({ ...save, language: 'go' }).ok).toBe(false);
-  expect(() => runtimeFor('go')).toThrow(/indisponível/);
+  expect(parseSave({ ...save, language: 'desconhecida' }).ok).toBe(false);
+  expect(() => runtimeFor('desconhecida')).toThrow(/indisponível/);
   const session = new Session(save.world);
   expect(() => session.runCode('attack()', 'javascript')).toThrow(/incompatível/);
   const guild = new GuildSession(save.world);
   expect(() => guild.setCode(2, 'attack()', 'javascript')).toThrow(/incompatível/);
   expect(guild.world.state.tick).toBe(0);
-  expect(() => parseGenesis(JSON.stringify({ ...GENESIS_BOOTSTRAP, language: 'go' }))).toThrow(/language/);
+  expect(() => parseGenesis(JSON.stringify({ ...GENESIS_BOOTSTRAP, language: 'desconhecida' }))).toThrow(
+    /language/,
+  );
   expect(() =>
     parseGenesis(
       JSON.stringify({
@@ -132,11 +134,13 @@ it('rejeita linguagem incompatível antes de executar, restaurar, submeter ou re
       }),
     ),
   ).toThrow(/language/);
-  expect(() => parseSandbox(JSON.stringify({ ...SANDBOX_PRESET, language: 'go' }))).toThrow(/language/);
-  expect(() => restoreRevision({ language: 'javascript' } as Revision, 'python')).toThrow(/incompatível/);
-  await expect(evaluateContract(CONTRACTS[0]!, ['attack()'], { language: 'go' })).rejects.toThrow(
-    /indisponível/,
+  expect(() => parseSandbox(JSON.stringify({ ...SANDBOX_PRESET, language: 'desconhecida' }))).toThrow(
+    /language/,
   );
+  expect(() => restoreRevision({ language: 'javascript' } as Revision, 'python')).toThrow(/incompatível/);
+  await expect(
+    evaluateContract(CONTRACTS[0]!, ['attack()'], { language: 'desconhecida' as never }),
+  ).rejects.toThrow(/indisponível/);
 
   const lab = new LabRun(save.world);
   expect(() => lab.command({ kind: 'run', agent: 1, code: 'attack()', language: 'javascript' })).toThrow(

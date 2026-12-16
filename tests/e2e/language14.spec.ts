@@ -3,17 +3,12 @@ import { expect, test } from './fixtures';
 import { CAMPAIGN_BOSSES, generateValid } from '../../packages/engine/src/index';
 import { ALL, open, runToEnd, save3, saveCurrent } from './helpers';
 
-test('cria um Guerreiro Python e apresenta as quatro linguagens planejadas sem controles de seleção', async ({
-  page,
-}) => {
+test('cria um Guerreiro Python com todas as oito linguagens disponíveis', async ({ page }) => {
   await page.goto('/');
   await page.getByTestId('menu-new').click();
   await expect(page.getByTestId('campaign-language')).toHaveText('Python · Guerreiro');
-  await page.getByText('Linguagens planejadas').click();
-  const planned = page.getByRole('list', { name: 'Linguagens planejadas' });
-  await expect(planned.getByRole('listitem')).toHaveCount(4);
-  await expect(planned.getByText(/Go.*indisponível/)).toBeVisible();
-  await expect(planned.getByRole('button')).toHaveCount(0);
+  await expect(page.getByRole('radio')).toHaveCount(8);
+  await expect(page.getByText('Linguagens planejadas')).toHaveCount(0);
   await page.getByTestId('campaign-name').fill('Guarda da fronteira');
   await page.getByTestId('campaign-create').click();
   await expect(page.getByTestId('campaign-identity')).toHaveAttribute('data-language', 'python');

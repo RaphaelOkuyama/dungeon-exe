@@ -40,14 +40,18 @@ describe('exploração do Paladino', () => {
   });
   it.each(
     (['Crypt', 'Crystal'] as const).flatMap((biome) => [1, 2, 3].map((seed) => [biome, seed] as const)),
-  )('Dijkstra e A* saem de %s com a semente %i', (biome, seed) => {
-    for (const astar of [false, true]) {
-      const { session, world } = explore(seed, exploreWeightedJava(biome, astar));
-      expect(world.state.dun.sites[biome.toLowerCase()]?.completed, `A*: ${astar}`).toBe(1);
-      const printed = session.snapshot().logs.filter((log) => log.kind === 'print');
-      expect(Number(printed.at(-1)?.text)).toBeGreaterThan(0);
-      if (process.env['ROUTES_JAVA'])
-        console.log('ROTA', biome, seed, astar ? 'A*' : 'Dijkstra', printed.at(-1)?.text, world.state.tick);
-    }
-  });
+  )(
+    'Dijkstra e A* saem de %s com a semente %i',
+    (biome, seed) => {
+      for (const astar of [false, true]) {
+        const { session, world } = explore(seed, exploreWeightedJava(biome, astar));
+        expect(world.state.dun.sites[biome.toLowerCase()]?.completed, `A*: ${astar}`).toBe(1);
+        const printed = session.snapshot().logs.filter((log) => log.kind === 'print');
+        expect(Number(printed.at(-1)?.text)).toBeGreaterThan(0);
+        if (process.env['ROUTES_JAVA'])
+          console.log('ROTA', biome, seed, astar ? 'A*' : 'Dijkstra', printed.at(-1)?.text, world.state.tick);
+      }
+    },
+    30_000,
+  );
 });

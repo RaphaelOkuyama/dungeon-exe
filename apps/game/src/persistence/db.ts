@@ -1,6 +1,10 @@
 import { NG_RULES, createWorldState, newEndgame, type NewGameRule } from '@dungeon/engine';
 import {
+  C_STARTER,
+  CPP_STARTER,
+  RUST_STARTER,
   CSHARP_STARTER,
+  GO_STARTER,
   JAVA_STARTER,
   LEGACY_LANGUAGE,
   runtimeFor,
@@ -59,6 +63,10 @@ const INITIAL_SOURCES: Record<AvailableLanguage, string> = {
   javascript: 'attack();\n',
   java: JAVA_STARTER + '\n',
   csharp: CSHARP_STARTER + '\n',
+  go: GO_STARTER + '\n',
+  c: C_STARTER,
+  cpp: CPP_STARTER,
+  rust: RUST_STARTER,
 };
 
 export function newCampaign(

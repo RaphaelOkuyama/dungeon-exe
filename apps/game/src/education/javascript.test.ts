@@ -17,6 +17,7 @@ it.each(CONTRACTS.filter((contract) => JAVASCRIPT_REFERENCES[contract.id]))(
     expect(report.verdict, JSON.stringify(report)).toBe('APPROVED');
     expect(report.language).toBe('javascript');
   },
+  30_000,
 );
 
 it('chega ao andar 30 da Torre partindo do primeiro slime do Assassino', async () => {

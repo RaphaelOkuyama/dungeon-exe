@@ -39,12 +39,20 @@ import { literal, matchesLiteral } from './returnedValue';
 import { JAVASCRIPT_TARIFF, JAVASCRIPT_TARIFF_MUTANTS } from './javascriptReferences';
 import { JAVA_TARIFF, JAVA_TARIFF_MUTANTS } from './javaReferences';
 import { CSHARP_TARIFF, CSHARP_TARIFF_MUTANTS } from './csharpReferences';
+import { GO_TARIFF, GO_TARIFF_MUTANTS } from './goReferences';
+import { C_TARIFF, C_TARIFF_MUTANTS } from './cReferences';
+import { CPP_TARIFF, CPP_TARIFF_MUTANTS } from './cppReferences';
+import { RUST_TARIFF, RUST_TARIFF_MUTANTS } from './rustReferences';
 
 const TARIFFS: Record<AvailableLanguage, { correct: string; mutants: readonly string[] }> = {
   python: { correct: CORRECT_TARIFF, mutants: MUTATIONS },
   javascript: { correct: JAVASCRIPT_TARIFF, mutants: JAVASCRIPT_TARIFF_MUTANTS },
   java: { correct: JAVA_TARIFF, mutants: JAVA_TARIFF_MUTANTS },
   csharp: { correct: CSHARP_TARIFF, mutants: CSHARP_TARIFF_MUTANTS },
+  go: { correct: GO_TARIFF, mutants: GO_TARIFF_MUTANTS },
+  c: { correct: C_TARIFF, mutants: C_TARIFF_MUTANTS },
+  cpp: { correct: CPP_TARIFF, mutants: CPP_TARIFF_MUTANTS },
+  rust: { correct: RUST_TARIFF, mutants: RUST_TARIFF_MUTANTS },
 };
 
 const emptyMetrics = (): EducationMetrics => ({
@@ -185,7 +193,7 @@ async function runCase(
         ? 'INTERNAL_ERROR'
         : failure
           ? 'WRONG_ANSWER'
-          : /profundidade|recursão.*exced|variáveis demais|(?:lista|coleção|texto|tupla|conjunto|dicionário).*grande|memória (?:Java|C#)|Limite Java|(?:Java|C#) excede o (?:limite|orçamento)/i.test(
+          : /profundidade|recursão.*exced|variáveis demais|(?:lista|coleção|texto|tupla|conjunto|dicionário).*grande|memória (?:Java|C#|dinâmica)|Limite Java|(?:Java|C#) excede o (?:limite|orçamento)|Pilha C esgotada|Alocações vivas demais|(?:Texto|Saída) C excede/i.test(
                 error.message,
               )
             ? 'MEMORY_LIMIT'

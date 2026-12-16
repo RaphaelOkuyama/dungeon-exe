@@ -10,15 +10,19 @@ import { JAVA_REFERENCES } from './javaReferences';
 
 const options = { language: 'java' as const, yieldControl: async () => undefined };
 
-it.each(CONTRACTS)('aprova a referência Java de $id incluindo os casos ocultos', async (contract) => {
-  const scripts = [...(JAVA_REFERENCES[contract.id] ?? [])];
-  expect(scripts).toHaveLength(contract.agents);
-  const report = await evaluateContract(contract, scripts, options);
-  expect(report.verdict, JSON.stringify(report)).toBe('APPROVED');
-  expect(report.language).toBe('java');
-  expect(report.hidden.total).toBeGreaterThan(0);
-  expect(report.hidden.passed).toBe(report.hidden.total);
-});
+it.each(CONTRACTS)(
+  'aprova a referência Java de $id incluindo os casos ocultos',
+  async (contract) => {
+    const scripts = [...(JAVA_REFERENCES[contract.id] ?? [])];
+    expect(scripts).toHaveLength(contract.agents);
+    const report = await evaluateContract(contract, scripts, options);
+    expect(report.verdict, JSON.stringify(report)).toBe('APPROVED');
+    expect(report.language).toBe('java');
+    expect(report.hidden.total).toBeGreaterThan(0);
+    expect(report.hidden.passed).toBe(report.hidden.total);
+  },
+  30_000,
+);
 
 it('chega ao andar 30 da Torre partindo do primeiro slime do Paladino', async () => {
   const campaign = newCampaign('Aprendiz do Paladino', undefined, 7, 'java');

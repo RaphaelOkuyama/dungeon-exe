@@ -1,7 +1,7 @@
 import { writeFileSync } from 'node:fs';
 import { expect, it } from 'vitest';
 import type { WorldState } from '@dungeon/engine';
-import { csharpSource, javaSource } from '@dungeon/scripting';
+import { cSource, cppSource, csharpSource, goSource, javaSource, rustSource } from '@dungeon/scripting';
 import journey09 from '../../../../docs/benchmarks/journey-09-world.json';
 import { GuildSession } from './guildSession';
 
@@ -64,10 +64,179 @@ const csharp = (source: string) =>
       .replace('complete_task(t[0])', 'complete_task((int)t[0])'),
   );
 
+/** Papéis em Go escritos à mão: a mesma ordem de chamadas, com comma-ok onde a API pode faltar. */
+const GO_ROLES: Record<string, string> = {
+  [LEADER]: goSource(
+    '\tn := 0\n\tfor {\n\t\tfor range 8 {\n\t\t\tenqueue_task("lote", n)\n\t\t\tn++\n\t\t}\n\t\tfor range 40 {\n\t\t\tattack()\n\t\t\tcollect()\n\t\t}\n\t}',
+  ),
+  [ROLES[0]!]: goSource('\tfor {\n\t\tattack()\n\t\tcollect()\n\t}'),
+  [ROLES[1]!]: goSource(`\tfor {
+\t\tif acquire_lock("oficina", 60) {
+\t\t\tif t := claim_task("lote"); t != nil {
+\t\t\t\tatomic_add("feitos", 1)
+\t\t\t\tcomplete_task(t[0].(int))
+\t\t\t}
+\t\t\trelease_lock("oficina")
+\t\t}
+\t\twait(25)
+\t}`),
+  [ROLES[2]!]: goSource(`\tid := get_self_id()
+\tfor {
+\t\tto := id + 4
+\t\tif to > 32 {
+\t\t\tto = 2
+\t\t}
+\t\tsend_message(to, id)
+\t\tif m := wait_message(80); m != nil {
+\t\t\tatomic_add("mensagens", 1)
+\t\t}
+\t\tattack()
+\t\tcollect()
+\t}`),
+  [ROLES[3]!]: goSource(`\tfor {
+\t\tif t := claim_task("lote"); t != nil {
+\t\t\tatomic_add("feitos", 1)
+\t\t\tcomplete_task(t[0].(int))
+\t\t} else {
+\t\t\twait(40)
+\t\t}
+\t}`),
+};
+const go = (source: string) => GO_ROLES[source]!;
+
+/** Papéis em C: a mesma ordem de chamadas; valores vão como Value e saídas opcionais por ponteiro. */
+const C_ROLES: Record<string, string> = {
+  [LEADER]: cSource(`    int n = 0;
+    long id;
+    while (true) {
+        for (int i = 0; i < 8; i++) enqueue_task("lote", value_int(n++), &id);
+        for (int k = 0; k < 40; k++) {
+            attack();
+            collect();
+        }
+    }`),
+  [ROLES[0]!]: cSource('    while (true) {\n        attack();\n        collect();\n    }'),
+  [ROLES[1]!]: cSource(`    long total;
+    while (true) {
+        if (acquire_lock("oficina", 60)) {
+            ValueArray t = claim_task("lote");
+            if (t.len > 0) {
+                atomic_add("feitos", 1, &total);
+                complete_task(t.items[0].i);
+            }
+            release_lock("oficina");
+        }
+        wait(25);
+    }`),
+  [ROLES[2]!]: cSource(`    int id = get_self_id();
+    long total;
+    while (true) {
+        send_message(id + 4 > 32 ? 2 : id + 4, value_int(id));
+        ValueArray m = wait_message(80);
+        if (m.len > 0) atomic_add("mensagens", 1, &total);
+        attack();
+        collect();
+    }`),
+  [ROLES[3]!]: cSource(`    long total;
+    while (true) {
+        ValueArray t = claim_task("lote");
+        if (t.len > 0) {
+            atomic_add("feitos", 1, &total);
+            complete_task(t.items[0].i);
+        } else {
+            wait(40);
+        }
+    }`),
+};
+const c = (source: string) => C_ROLES[source]!;
+const CPP_ROLES: Record<string, string> = {
+  [LEADER]: cppSource(`    int n = 0;
+    while (true) {
+        for (int i = 0; i < 8; i++) enqueue_task("lote", Value(n++));
+        for (int k = 0; k < 40; k++) {
+            attack();
+            collect();
+        }
+    }`),
+  [ROLES[0]!]: cppSource('    while (true) {\n        attack();\n        collect();\n    }'),
+  [ROLES[1]!]: cppSource(`    while (true) {
+        if (acquire_lock("oficina", 60)) {
+            auto t = claim_task("lote");
+            if (!t.empty()) {
+                atomic_add("feitos", 1);
+                complete_task(t[0].as_int());
+            }
+            release_lock("oficina");
+        }
+        wait(25);
+    }`),
+  [ROLES[2]!]: cppSource(`    int id = get_self_id();
+    while (true) {
+        send_message(id + 4 > 32 ? 2 : id + 4, Value(id));
+        if (!wait_message(80).empty()) atomic_add("mensagens", 1);
+        attack();
+        collect();
+    }`),
+  [ROLES[3]!]: cppSource(`    while (true) {
+        auto t = claim_task("lote");
+        if (!t.empty()) {
+            atomic_add("feitos", 1);
+            complete_task(t[0].as_int());
+        } else {
+            wait(40);
+        }
+    }`),
+};
+const cpp = (source: string) => CPP_ROLES[source]!;
+const RUST_ROLES: Record<string, string> = {
+  [LEADER]: rustSource(`    let mut n = 0;
+    loop {
+        for _ in 0..8 { enqueue_task("lote", Value::from(n)); n += 1; }
+        for _ in 0..40 {
+            attack();
+            collect();
+        }
+    }`),
+  [ROLES[0]!]: rustSource('    loop {\n        attack();\n        collect();\n    }'),
+  [ROLES[1]!]: rustSource(`    loop {
+        if acquire_lock("oficina", 60) {
+            let t = claim_task("lote");
+            if !t.is_empty() {
+                atomic_add("feitos", 1);
+                complete_task(t[0].as_i64());
+            }
+            release_lock("oficina");
+        }
+        wait(25);
+    }`),
+  [ROLES[2]!]: rustSource(`    let id = get_self_id();
+    loop {
+        let dest = if id + 4 > 32 { 2 } else { id + 4 };
+        send_message(dest, Value::from(id));
+        if !wait_message(80).is_empty() { atomic_add("mensagens", 1); }
+        attack();
+        collect();
+    }`),
+  [ROLES[3]!]: rustSource(`    loop {
+        let t = claim_task("lote");
+        if !t.is_empty() {
+            atomic_add("feitos", 1);
+            complete_task(t[0].as_i64());
+        } else {
+            wait(25);
+        }
+    }`),
+};
+const rust = (source: string) => RUST_ROLES[source]!;
+
 for (const [language, env, write] of [
   ['javascript', 'PROLONGED_JS', (source: string) => source],
   ['java', 'PROLONGED_JAVA', java],
   ['csharp', 'PROLONGED_CSHARP', csharp],
+  ['go', 'PROLONGED_GO', go],
+  ['c', 'PROLONGED_C', c],
+  ['cpp', 'PROLONGED_CPP', cpp],
+  ['rust', 'PROLONGED_RUST', rust],
 ] as const)
   it.runIf(!!process.env[env])(
     `guilda ${language} de 32 membros mantém produção e serviços estáveis`,

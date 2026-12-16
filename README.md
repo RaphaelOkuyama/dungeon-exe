@@ -16,6 +16,9 @@ Cada classe usa uma linguagem real. A escolha vale para toda a campanha.
 | Assassino  | JavaScript |
 | Paladino   | Java       |
 | Feiticeiro | C#         |
+| Necromante | Go         |
+| Guardião   | C          |
+| Arquimago  | C++        |
 
 O primeiro programa tem uma linha:
 
@@ -54,11 +57,11 @@ Abra http://localhost:5173.
 ## Por dentro
 
 - `packages/engine`: mundo, combate, economia e regras. É determinístico e não depende da interface.
-- `packages/scripting`: os interpretadores das quatro linguagens. O código do jogador nunca passa por `eval`.
+- `packages/scripting`: os interpretadores das sete linguagens. O código do jogador nunca passa por `eval`.
 - `apps/game`: interface em React, cena em Phaser, editor Monaco e salvamento local.
 - `tests/e2e`: testes com Playwright.
 
-Os interpretadores cobrem um subconjunto de cada linguagem. Java e C# são comparados com o JDK 21 e o .NET 8 reais, e o que fica de fora é recusado com aviso. Veja os limites de [JavaScript](docs/javascript-subset.md), [Java](docs/java-subset.md) e [C#](docs/csharp-subset.md).
+Os interpretadores cobrem um subconjunto de cada linguagem. Java e C# são comparados com o JDK 21 e o .NET 8 reais, e Go e C têm oráculo pronto para o toolchain Go e para gcc/clang. O que fica de fora é recusado com aviso. Veja os limites de [JavaScript](docs/javascript-subset.md), [Java](docs/java-subset.md), [C#](docs/csharp-subset.md), [Go](docs/go-subset.md) e [C](docs/c-subset.md).
 
 O histórico está em [docs/PROGRESS.md](docs/PROGRESS.md) e o desenho do jogo em [docs/GDD.md](docs/GDD.md).
 

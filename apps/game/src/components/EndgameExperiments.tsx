@@ -2,6 +2,10 @@ import { useEffect, useRef, useState } from 'react';
 import {
   assertLanguage,
   isAvailableLanguage,
+  goSource,
+  cSource,
+  cppSource,
+  rustSource,
   javaSource,
   languageDefinition,
   LEGACY_LANGUAGE,
@@ -154,13 +158,21 @@ export function SandboxPanel() {
     /* A definição ainda pode estar em edição. */
   }
   const patrol =
-    language === 'csharp'
-      ? 'using static Dungeon.Game;\nfor (int i = 0; i < 3; i++) move(East);'
-      : language === 'javascript'
-        ? 'for (let i = 0; i < 3; i++) move(East);'
-        : language === 'java'
-          ? javaSource('        for (int i = 0; i < 3; i++) move(East);')
-          : 'for i in range(3):\n    move(East)';
+    language === 'rust'
+      ? rustSource('    for _ in 0..3 { move(East); }')
+      : language === 'cpp'
+        ? cppSource('    for (int i = 0; i < 3; i++) move(East);')
+        : language === 'c'
+          ? cSource('    for (int i = 0; i < 3; i++) move(EAST);')
+          : language === 'go'
+            ? goSource('\tfor range 3 {\n\t\tmove(East)\n\t}')
+            : language === 'csharp'
+              ? 'using static Dungeon.Game;\nfor (int i = 0; i < 3; i++) move(East);'
+              : language === 'javascript'
+                ? 'for (let i = 0; i < 3; i++) move(East);'
+                : language === 'java'
+                  ? javaSource('        for (int i = 0; i < 3; i++) move(East);')
+                  : 'for i in range(3):\n    move(East)';
 
   let agents = 1;
   try {
