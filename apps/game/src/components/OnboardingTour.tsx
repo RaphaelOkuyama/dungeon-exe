@@ -127,10 +127,13 @@ export function OnboardingTour() {
         className="glass"
         style={{
           position: 'fixed',
-          right: 18,
-          bottom: 18,
-          width: 'min(360px, calc(100vw - 36px))',
-          padding: '14px 16px',
+          right: window.innerWidth < 700 ? 12 : 18,
+          left: window.innerWidth < 700 ? 12 : undefined,
+          bottom: 12,
+          width: window.innerWidth < 700 ? 'auto' : 'min(360px, calc(100vw - 36px))',
+          maxHeight: '42vh',
+          overflowY: 'auto',
+          padding: window.innerWidth < 700 ? '10px 12px' : '14px 16px',
           borderRadius: 12,
           border: '1px solid rgba(66,226,204,0.55)',
           background: 'rgba(11, 18, 32, 0.94)',

@@ -72,13 +72,13 @@ export function NewCampaign() {
           style={{
             display: 'flex',
             alignItems: 'center',
-            gap: 16,
-            padding: '12px 16px',
-            marginTop: 8,
-            borderRadius: 12,
-            background: `radial-gradient(circle at 18% 50%, ${theme.hex}2e, rgba(15,23,42,0.75) 68%)`,
+            gap: 12,
+            padding: '8px 12px',
+            marginTop: 6,
+            borderRadius: 10,
+            background: `radial-gradient(circle at 14% 50%, ${theme.hex}2e, rgba(15,23,42,0.75) 68%)`,
             border: `1px solid ${theme.hex}88`,
-            boxShadow: `0 0 24px ${theme.hex}24`,
+            boxShadow: `0 0 20px ${theme.hex}24`,
             transition: 'all 220ms ease',
           }}
         >
@@ -86,17 +86,18 @@ export function NewCampaign() {
             style={{
               display: 'grid',
               placeItems: 'center',
-              width: 96,
-              height: 108,
-              borderRadius: 10,
+              width: 72,
+              height: 78,
+              flexShrink: 0,
+              borderRadius: 8,
               background: `radial-gradient(circle, ${theme.hex}33, transparent 72%)`,
-              filter: `drop-shadow(0 0 10px ${theme.hex}88)`,
+              filter: `drop-shadow(0 0 8px ${theme.hex}88)`,
             }}
           >
-            <Portrait id={language} size={84} />
+            <Portrait id={language} size={64} />
           </div>
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
-            <strong data-testid="campaign-language" style={{ fontSize: 16, color: theme.secondaryHex }}>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
+            <strong data-testid="campaign-language" style={{ fontSize: 15, color: theme.secondaryHex }}>
               {active.name} · {active.className}
             </strong>
             <span style={{ fontSize: 12, color: '#cbd5e1' }}>

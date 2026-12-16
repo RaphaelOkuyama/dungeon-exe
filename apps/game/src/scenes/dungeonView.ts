@@ -12,6 +12,16 @@ import {
   type WorldState,
 } from '@dungeon/engine';
 
+const BIOME_BACKDROP: Record<
+  string,
+  { bg: number; border: number; accent: number; stone: number; wall: number }
+> = {
+  crypt: { bg: 0x09131e, border: 0x334e68, accent: 0x94a3b8, stone: 0x243b4e, wall: 0x0b1622 },
+  crystal: { bg: 0x100b26, border: 0x38bdf8, accent: 0x67e8f9, stone: 0x242654, wall: 0x120e2b },
+  maze: { bg: 0x170a1c, border: 0xc026d3, accent: 0xec4899, stone: 0x341c3d, wall: 0x16091b },
+  abyss: { bg: 0x180710, border: 0xe11d48, accent: 0xa855f7, stone: 0x321426, wall: 0x12060c },
+};
+
 const TERR_COLOR: Record<Terrain, number> = {
   stone: 0x284356,
   wall: 0x0a1621,
@@ -38,9 +48,22 @@ export function drawDungeon(
 ) {
   const site: DunSite | undefined = world.dun.sites[world.dun.active ?? ''];
   if (!site) return;
+  const biomeKey = world.dun.active === 'abyss' ? 'abyss' : site.kind;
+  const theme = BIOME_BACKDROP[biomeKey] ?? BIOME_BACKDROP.crypt!;
+  // cenário de fundo exclusivo por bioma
+  g.fillStyle(theme.bg, 1);
+  g.fillRect(0, 0, W, H);
+  for (let i = 0; i < 6; i++) {
+    const bx = (((i * 113 + Math.sin(tt * 0.5 + i) * 18) % W) + W) % W;
+    const by = (((i * 71 + Math.cos(tt * 0.4 + i) * 14) % H) + H) % H;
+    g.fillStyle(theme.accent, 0.08 + Math.sin(tt * 2 + i) * 0.03);
+    g.fillCircle(bx, by, 32 + (i % 3) * 14);
+  }
   const cs = Math.floor(Math.min(600 / site.w, 340 / site.h));
   const ox = Math.round((W - cs * site.w) / 2);
   const oy = Math.round((H - cs * site.h) / 2) + 6;
+  g.lineStyle(2, theme.border, 0.65);
+  g.strokeRect(ox - 4, oy - 4, cs * site.w + 8, cs * site.h + 8);
   const px = (x: number) => ox + x * cs;
   const py = (y: number) => oy + (site.h - 1 - y) * cs;
   const vis = new Set(
@@ -86,7 +109,8 @@ export function drawDungeon(
             b: 'bridge',
           } as Record<string, Terrain>
         )[ch] ?? 'stone';
-      g.fillStyle(TERR_COLOR[t], 1);
+      const col = t === 'stone' ? theme.stone : t === 'wall' ? theme.wall : TERR_COLOR[t];
+      g.fillStyle(col, 1);
       g.fillRect(px(x), py(y), cs, cs);
       g.lineStyle(1, 0x000000, 0.25);
       g.strokeRect(px(x), py(y), cs, cs);

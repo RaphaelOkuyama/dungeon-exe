@@ -22,17 +22,25 @@ export function Controls({
 }) {
   const { campaign, runState, speed, setSpeed, run, step, send, selected, snapshot, code, files } = useGame();
   const [quickSim, setQuickSim] = useState<TurboReport | null>(null);
+  const [simBusy, setSimBusy] = useState(false);
   const runQuickSim = () => {
-    if (!campaign || !snapshot) return;
-    setQuickSim(
-      simulateTurbo({
-        code,
-        files,
-        language: campaign.language,
-        world: snapshot.world,
-        maxTicks: 50_000,
-      }),
-    );
+    if (!campaign || !snapshot || simBusy) return;
+    setSimBusy(true);
+    setTimeout(() => {
+      try {
+        setQuickSim(
+          simulateTurbo({
+            code,
+            files,
+            language: campaign.language,
+            world: snapshot.world,
+            maxTicks: 25_000,
+          }),
+        );
+      } finally {
+        setSimBusy(false);
+      }
+    }, 0);
   };
   return (
     <>
@@ -113,12 +121,12 @@ export function Controls({
         <button
           className="btn"
           data-testid="quick-simulate"
-          title="Simulação Turbo headless (50k ticks sem alterar a campanha)"
-          aria-label="Simular 50k ticks"
-          disabled={runState === 'RUNNING'}
+          title="Simulação Turbo headless (25k ticks sem alterar a campanha)"
+          aria-label="Simular 25k ticks"
+          disabled={runState === 'RUNNING' || simBusy}
           onClick={runQuickSim}
         >
-          ⚡ <span>Sim</span>
+          ⚡ <span>{simBusy ? '…' : 'Sim'}</span>
         </button>
         <div className="speed" role="group" aria-label="Velocidade">
           {SPEEDS.map((n) => (

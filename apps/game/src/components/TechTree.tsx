@@ -72,10 +72,92 @@ export function layout(techs: readonly TechDef[]) {
   return { pos, width, height: rows.length * Y + 32, edges };
 }
 const map = layout(TECHS);
+const TECH_BADGE: Record<string, string> = {
+  arcane_academy: '🎓',
+  enemy_sense: '👁',
+  movement: '🧭',
+  pos_sense: '📍',
+  resource_sense: '📦',
+  time_sense: '⏱',
+  print_tech: '💬',
+  swift1: '⚡',
+  swift2: '⚡⚡',
+  tile_clear: '🧹',
+  summon_basic: '✨',
+  skeleton: '💀',
+  circle: '⭕',
+  tile_sense: '🧱',
+  cost_sense: '🏷',
+  crystal: '💎',
+  creature_state: '🔎',
+  golem: '🗿',
+  fusion_sense: '💠',
+  measure: '📏',
+  measure_adjacent: '📐',
+  swap: '⇄',
+  energy: '⚡',
+  rune: 'ᚱ',
+  resonance: '🔗',
+  holy_spring: '⛲',
+  holy_apply: '💧',
+  holy_sense: '🫧',
+  energy_control: '🔋',
+  energy_reserve: '🔌',
+  research_api: '🔬',
+  catalysts: '⚗',
+  corruption: '☣',
+  vitals: '❤',
+  training_field: '⚔',
+  rest: '⛺',
+  equipment: '🛡',
+  crafting: '🔨',
+  alchemy: '🧪',
+  skills: '🔥',
+  enchanting: '✦',
+  encounters: '🎯',
+  dodge: '💨',
+  charge: '🏹',
+  boss_sense: '👑',
+  dungeon_entry: '🚪',
+  vision: '🔦',
+  mechanisms: '⚙',
+  maze_craft: '🌀',
+  guild_company: '👥',
+  guild_group: '🛡',
+  guild_squad: '⚔',
+  guild_order: '🏰',
+  guild_grand: '👑',
+  guild_messages: '✉',
+  guild_reservations: '🔒',
+  guild_tasks: '📋',
+  guild_memory: '🧠',
+  guild_sync: '⏳',
+  guild_party: '🤝',
+  debugger: '🐞',
+  profiler: '📊',
+  challenge_hall: '🏆',
+  endgame_portal: '🌌',
+};
+
 const glyph = (t: TechDef) => {
   if (t.id === 'collect') return <Coin />;
   if (t.id === 'attack') return <Icon name="hero" />;
   if (t.arena) return <Icon name="grid" />;
+  if (TECH_BADGE[t.id]) return <span aria-hidden="true">{TECH_BADGE[t.id]}</span>;
+  if (t.id.includes('snake')) return <span aria-hidden="true">🐍</span>;
+  if (t.id.includes('sokoban')) return <span aria-hidden="true">📦</span>;
+  if (t.id.includes('tetromino')) return <span aria-hidden="true">🧩</span>;
+  if (t.id.includes('sudoku')) return <span aria-hidden="true">🔢</span>;
+  if (t.id.includes('chess')) return <span aria-hidden="true">♞</span>;
+  if (t.id.includes('mirror')) return <span aria-hidden="true">🪞</span>;
+  if (t.id.includes('circuit')) return <span aria-hidden="true">🔌</span>;
+  if (t.id.includes('tower')) return <span aria-hidden="true">🗼</span>;
+  if (t.id.includes('life')) return <span aria-hidden="true">🧬</span>;
+  if (t.id.includes('base') || t.category === 'construcao') return <span aria-hidden="true">🏗</span>;
+  if (t.category === 'industria') return <span aria-hidden="true">🏭</span>;
+  if (t.category === 'logistica') return <span aria-hidden="true">🚚</span>;
+  if (t.category === 'comercio') return <span aria-hidden="true">⚖</span>;
+  if (t.category === 'servicos') return <span aria-hidden="true">🛎</span>;
   if (t.unlocksSyntax.length) {
     const symbol =
       (
