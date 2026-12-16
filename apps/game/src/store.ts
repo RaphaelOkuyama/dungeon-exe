@@ -47,6 +47,7 @@ export interface ArenaView {
   zoom: number;
   coords: boolean;
   follow: boolean;
+  heatmap: boolean;
   pan: { x: number; y: number } | null;
 }
 
@@ -89,6 +90,8 @@ interface GameStore {
   savedAt: number | null;
   dirty: boolean;
   view: ArenaView;
+  tourOpen: boolean;
+  setTourOpen: (open: boolean) => void;
   inspect: { x: number; y: number } | null;
   setView: (v: Partial<ArenaView>) => void;
   go: (s: Screen) => void;
@@ -161,7 +164,9 @@ export const useGame = create<GameStore>((set, get) => ({
   settings: DEFAULT_SETTINGS,
   savedAt: null,
   dirty: false,
-  view: { zoom: 1, coords: false, follow: true, pan: null },
+  view: { zoom: 1, coords: false, follow: true, heatmap: false, pan: null },
+  tourOpen: false,
+  setTourOpen: (tourOpen) => set({ tourOpen }),
   inspect: null,
   dev: NO_DEV,
   toggleBreakpoint: (line) => {

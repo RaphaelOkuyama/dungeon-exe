@@ -54,15 +54,19 @@ export function OnboardingTour() {
   const snapshot = useGame((s) => s.snapshot);
   const modal = useGame((s) => s.modal);
   const runState = useGame((s) => s.runState);
+  const tourOpen = useGame((s) => s.tourOpen);
+  const setTourOpen = useGame((s) => s.setTourOpen);
   const [step, setStep] = useState(0);
   const [dismissed, setDismissed] = useState(() => readDone());
   const [rect, setRect] = useState<DOMRect | null>(null);
 
   const isFresh = !!snapshot && snapshot.world.tick === 0 && !snapshot.world.introDone;
-  const visible = !dismissed && isFresh && modal === null && runState === 'IDLE';
+  const visible = (tourOpen || (!dismissed && isFresh && runState === 'IDLE')) && modal === null;
 
   const close = () => {
     setDismissed(true);
+    setTourOpen(false);
+    setStep(0);
     try {
       localStorage.setItem(TOUR_KEY, '1');
     } catch {

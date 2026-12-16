@@ -38,7 +38,7 @@ export function TopBar({
   const [expanded, expand] = useState(false);
   const bar = useRef<HTMLElement>(null);
   const trigger = useRef<HTMLButtonElement>(null);
-  const { view, setView, runState } = useGame();
+  const { view, setView, runState, setTourOpen } = useGame();
   useEffect(() => {
     if (!expanded) return;
     const outside = (e: PointerEvent) => {
@@ -229,8 +229,28 @@ export function TopBar({
               />
               Câmera automática
             </label>
+            <label className="chk">
+              <input
+                type="checkbox"
+                data-testid="toggle-heatmap"
+                checked={view.heatmap}
+                onChange={(e) => setView({ heatmap: e.target.checked })}
+              />
+              Heatmap de gargalos
+            </label>
           </>
         )}
+        <button
+          className="btn"
+          data-testid="reopen-tour"
+          onClick={() => {
+            setTourOpen(true);
+            expand(false);
+          }}
+        >
+          <Icon name="info" />
+          Rever tutorial
+        </button>
         <button
           className="btn"
           data-testid="restore-terminal"

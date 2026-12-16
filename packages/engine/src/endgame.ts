@@ -1,4 +1,5 @@
 import type { World, WorldState } from './world';
+import { WINDOW_TICKS, windowStat } from './economy';
 import { FIRST_ADVENTURER } from './guild';
 import { encounterDef } from './encounters';
 import { generateValid, mix, type DunKind } from './dungeon';
@@ -334,7 +335,7 @@ export function endgameAchievements(w: WorldState) {
 }
 
 export function campaignRequirements(w: WorldState) {
-  return [
+  const base = [
     ...CAMPAIGN_BOSSES.map((id) => ({
       id,
       label: encounterDef(id)!.name,
@@ -346,6 +347,18 @@ export function campaignRequirements(w: WorldState) {
       done: Object.entries(w.dun.sites).some(([key, site]) => key !== 'abyss' && site.completed > 0),
     },
   ];
+  if ((w.economyVersion ?? 1) >= 2) {
+    const crystalsMin = windowStat(w.eco.ledger, w.tick, 'crystals', WINDOW_TICKS.minute).produced;
+    const coresMin = windowStat(w.eco.ledger, w.tick, 'cores', WINDOW_TICKS.minute).produced;
+    const bonesMin = windowStat(w.eco.ledger, w.tick, 'bones', WINDOW_TICKS.minute).produced;
+    const done = (w.mastery?.throughputMet ?? 0) >= 1 || crystalsMin >= 12 || coresMin >= 8 || bonesMin >= 20;
+    base.push({
+      id: 'throughput',
+      label: 'Vazão sustentada (≥ 12 cristais, 8 núcleos ou 20 ossos no último minuto)',
+      done,
+    });
+  }
+  return base;
 }
 
 /**

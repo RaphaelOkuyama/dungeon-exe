@@ -25,5 +25,6 @@ export function requirement(w: WorldState, id: string) {
       ancient: w.ancient,
     },
     w.economyVersion ?? 1,
+    w.mastery,
   );
 }

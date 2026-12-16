@@ -328,6 +328,7 @@ const FusionSchema = z.object({
 
 const WorldBase = {
   economyVersion: z.union([z.literal(1), z.literal(2)]).optional(),
+  mastery: z.record(z.string(), count).optional(),
   serpent: z
     .object({
       active: z.boolean(),

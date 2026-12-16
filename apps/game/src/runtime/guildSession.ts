@@ -243,6 +243,7 @@ export class GuildSession implements AdminHost {
       this.stop(id);
       this.run(id, code);
       if (this.scriptState(id) === 'RUNNING') {
+        this.world.noteMastery('spawnedAgents', 1);
         this.note(origin, 'run', `spawn:${id}:${script}`, true);
         return id;
       }

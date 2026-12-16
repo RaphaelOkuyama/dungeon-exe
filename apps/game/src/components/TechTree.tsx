@@ -1,6 +1,6 @@
 import { materials, requirement } from './techAvailability';
 import { useEffect, useMemo, useRef, useLayoutEffect, useState } from 'react';
-import { CATEGORIES, TECHS, techCost, techStatus, type TechDef } from '@dungeon/engine';
+import { CATEGORIES, TECHS, TECH_MASTERY, techCost, techStatus, type TechDef } from '@dungeon/engine';
 import { useGame } from '../store';
 import { Coin, Icon, Jelly } from './Icons';
 
@@ -184,6 +184,12 @@ export function TechTree() {
   const ready = available.filter((t) => !requirement(w, t.id));
   const suggested = ready[0] ?? available[0] ?? TECHS[0]!;
   const [chosen, choose] = useState(suggested);
+  const [justBought, setJustBought] = useState<string | null>(null);
+  const buyTech = (id: string) => {
+    setJustBought(id);
+    send({ type: 'buy', id });
+    setTimeout(() => setJustBought((cur) => (cur === id ? null : cur)), 900);
+  };
   const [query, setQuery] = useState('');
   const [cursor, setCursor] = useState(0);
   const [zoom, setZoom] = useState(1);
@@ -433,13 +439,28 @@ export function TechTree() {
                 const state = techStatus(w.techs, t.id);
                 const p = map.pos.get(t.id)!;
                 const hot = ready.includes(t);
+                const gates =
+                  (w.economyVersion ?? 1) >= 2 && state !== 'acquired' ? TECH_MASTERY[t.id] : undefined;
+                const pendingGate = gates?.find((g) => (w.mastery?.[g.key] ?? 0) < g.min);
                 return (
                   <button
                     key={t.id}
                     type="button"
                     className={`node ${state} ${q ? (results.includes(t) ? 'hit' : 'dim') : ''}`}
-                    style={{ left: p.x - WIDTH / 2, top: p.y, width: WIDTH, height: HEIGHT }}
-                    title={t.name}
+                    style={{
+                      left: p.x - WIDTH / 2,
+                      top: p.y,
+                      width: WIDTH,
+                      height: HEIGHT,
+                      ...(justBought === t.id
+                        ? {
+                            boxShadow: '0 0 0 4px rgba(66,226,204,0.55), 0 0 28px rgba(251,191,36,0.75)',
+                            transform: 'scale(1.08)',
+                            transition: 'transform 220ms ease, box-shadow 220ms ease',
+                          }
+                        : undefined),
+                    }}
+                    title={pendingGate ? `${t.name} · ${pendingGate.label}` : t.name}
                     data-testid={'tech-' + t.id}
                     data-status={state}
                     data-ready={hot}
@@ -448,6 +469,24 @@ export function TechTree() {
                   >
                     <span className="rune">{glyph(t)}</span>
                     <span className="node-name">{t.name}</span>
+                    {pendingGate && (
+                      <span
+                        data-testid={`mastery-badge-${t.id}`}
+                        style={{
+                          position: 'absolute',
+                          right: 4,
+                          bottom: 3,
+                          fontSize: 10,
+                          padding: '0 4px',
+                          borderRadius: 4,
+                          background: 'rgba(245,158,11,0.22)',
+                          border: '1px solid rgba(245,158,11,0.55)',
+                          color: '#fde68a',
+                        }}
+                      >
+                        {w.mastery?.[pendingGate.key] ?? 0}/{pendingGate.min}
+                      </span>
+                    )}
                     <span className="seal">
                       <Icon name={state === 'acquired' ? 'check' : state === 'locked' ? 'lock' : 'down'} />
                     </span>
@@ -505,7 +544,7 @@ export function TechTree() {
                   <button
                     className="btn primary"
                     data-testid={'buy-' + active.id}
-                    onClick={() => send({ type: 'buy', id: active.id })}
+                    onClick={() => buyTech(active.id)}
                   >
                     Adquirir
                   </button>

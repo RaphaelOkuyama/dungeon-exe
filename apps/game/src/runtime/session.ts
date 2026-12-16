@@ -557,6 +557,7 @@ export class Session {
           jelly: `Gelatina insuficiente para ${name}.`,
           level: `${name} exige um nível maior.`,
           locked: `${name} exige outro conhecimento antes.`,
+          mastery: `${name} exige provar maestria da etapa anterior na prática.`,
           materials: `Faltam materiais (ossos, cristais ou núcleos) para ${name}.`,
           owned: `${name} já foi adquirido.`,
           unknown: 'Conhecimento desconhecido.',

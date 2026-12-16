@@ -1812,6 +1812,52 @@ export function techCost(def: TechDef, economyVersion: EconomyVersion = 1): { co
   return out;
 }
 
+export type MasteryId =
+  | 'isolatedSkeletons'
+  | 'resonanceBonuses'
+  | 'blessedMaterializations'
+  | 'maxFusionDefeated'
+  | 'maxEnergyStreak'
+  | 'chainReactions'
+  | 'weaknessKills'
+  | 'spawnedAgents'
+  | 'throughputMet';
+
+export type MasteryState = Partial<Record<MasteryId, number>>;
+
+export interface MasteryGate {
+  key: MasteryId;
+  min: number;
+  label: string;
+}
+
+/** Portões de maestria (economia v2): provam uso real das funções da árvore antes de abrir o próximo tier. */
+export const TECH_MASTERY: Record<string, MasteryGate[]> = {
+  crystal: [{ key: 'isolatedSkeletons', min: 4, label: 'Forme 4 Esqueletos isolados (padrão xadrez)' }],
+  golem: [{ key: 'resonanceBonuses', min: 1, label: 'Ative 1 Ressonância de Cristal com get_synergy()' }],
+  rune: [{ key: 'maxFusionDefeated', min: 2, label: 'Derrote 1 Colosso de Golem fundido (≥ 2×2)' }],
+  dungeon_entry: [
+    { key: 'chainReactions', min: 1, label: 'Dispare 1 reação em cadeia de Guardiões Rúnicos' },
+    { key: 'weaknessKills', min: 1, label: 'Derrote 1 inimigo no treino explorando fraqueza elemental' },
+  ],
+  guild_squad: [{ key: 'spawnedAgents', min: 1, label: 'Despache 1 agente paralelo com spawn_agent()' }],
+};
+
+export function masteryBlock(
+  id: string,
+  mastery: MasteryState | undefined,
+  economyVersion: EconomyVersion = 1,
+): string | null {
+  if (economyVersion < 2) return null;
+  const gates = TECH_MASTERY[id];
+  if (!gates) return null;
+  for (const g of gates) {
+    const have = mastery?.[g.key] ?? 0;
+    if (have < g.min) return `Maestria pendente: ${g.label} (${have}/${g.min}).`;
+  }
+  return null;
+}
+
 /** Primeiro motivo pelo qual uma tecnologia não pode ser comprada agora (null = pode). */
 export function blockReason(
   techs: readonly string[],
@@ -1821,12 +1867,15 @@ export function blockReason(
   id: string,
   stock: Partial<Record<string, number>> = {},
   economyVersion: EconomyVersion = 1,
+  mastery?: MasteryState,
 ): string | null {
   const def = byId.get(id);
   if (!def) return 'Conhecimento desconhecido.';
   if (techs.includes(id)) return 'Já adquirido.';
   const missing = def.requires.filter((r) => !techs.includes(r)).map((r) => byId.get(r)?.name ?? r);
   if (missing.length) return `Exige: ${missing.join(', ')}.`;
+  const mBlock = masteryBlock(id, mastery, economyVersion);
+  if (mBlock) return mBlock;
   if (def.minLevel && level < def.minLevel) return `Exige nível ${def.minLevel} (você está no ${level}).`;
   const cost = techCost(def, economyVersion);
   if (coins < cost.coins) return `Faltam ${cost.coins - coins} moeda(s).`;

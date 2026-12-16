@@ -1,4 +1,5 @@
 import { Portrait } from '../components/Portrait';
+import { languageVisual } from '../scenes/languageTheme';
 import { useState } from 'react';
 import { LANGUAGES, LEGACY_LANGUAGE, languageDefinition, type AvailableLanguage } from '@dungeon/scripting';
 import { useGame } from '../store';
@@ -11,6 +12,7 @@ export function NewCampaign() {
   const [err, setErr] = useState('');
   const [language, setLanguage] = useState<AvailableLanguage>(LEGACY_LANGUAGE);
   const active = languageDefinition(language)!;
+  const theme = languageVisual(language);
   async function create() {
     setBusy(true);
     try {
@@ -65,10 +67,46 @@ export function NewCampaign() {
                 ],
           )}
         </fieldset>
-        <strong data-testid="campaign-language">
-          {active.name} · {active.className}
-        </strong>
-        <small>A linguagem fica definida para toda a campanha.</small>
+        <div
+          data-testid="class-showcase"
+          style={{
+            display: 'flex',
+            alignItems: 'center',
+            gap: 16,
+            padding: '12px 16px',
+            marginTop: 8,
+            borderRadius: 12,
+            background: `radial-gradient(circle at 18% 50%, ${theme.hex}2e, rgba(15,23,42,0.75) 68%)`,
+            border: `1px solid ${theme.hex}88`,
+            boxShadow: `0 0 24px ${theme.hex}24`,
+            transition: 'all 220ms ease',
+          }}
+        >
+          <div
+            style={{
+              display: 'grid',
+              placeItems: 'center',
+              width: 96,
+              height: 108,
+              borderRadius: 10,
+              background: `radial-gradient(circle, ${theme.hex}33, transparent 72%)`,
+              filter: `drop-shadow(0 0 10px ${theme.hex}88)`,
+            }}
+          >
+            <Portrait id={language} size={84} />
+          </div>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
+            <strong data-testid="campaign-language" style={{ fontSize: 16, color: theme.secondaryHex }}>
+              {active.name} · {active.className}
+            </strong>
+            <span style={{ fontSize: 12, color: '#cbd5e1' }}>
+              Assinatura visual: <b style={{ color: theme.hex }}>{theme.label}</b>
+            </span>
+            <small>
+              A linguagem fica definida para toda a campanha. Atributos idênticos em todas as classes.
+            </small>
+          </div>
+        </div>
       </div>
       {err && <p className="error">{err}</p>}
       <div className="row">

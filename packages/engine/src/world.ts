@@ -34,7 +34,15 @@ import { skillRange } from './encounter';
 import { nextRandom } from './rng';
 import { upgradeCost, upgradeDef } from './upgrades';
 import { createEconomy, record, validAmount, validCost, type EconomyState } from './economy';
-import { arenaSize, blockReason, techById, techCost } from './tech';
+import {
+  arenaSize,
+  blockReason,
+  masteryBlock,
+  techById,
+  techCost,
+  type MasteryId,
+  type MasteryState,
+} from './tech';
 import {
   computeStats,
   heroAt,
@@ -143,6 +151,7 @@ export interface SerpentState {
 
 export interface WorldState {
   economyVersion?: EconomyVersion;
+  mastery?: MasteryState;
   serpent?: SerpentState | null;
   endgame?: EndgameProgress;
   education?: import('./education').EducationProgress;
@@ -223,7 +232,10 @@ export interface ActionResult {
 
 export type BuyResult =
   | { ok: true }
-  | { ok: false; reason: 'unknown' | 'owned' | 'locked' | 'poor' | 'level' | 'jelly' | 'materials' };
+  | {
+      ok: false;
+      reason: 'unknown' | 'owned' | 'locked' | 'mastery' | 'poor' | 'level' | 'jelly' | 'materials';
+    };
 
 export const DIRECTIONS: Record<Direction, { dx: number; dy: number }> = {
   North: { dx: 0, dy: 1 },
@@ -965,6 +977,13 @@ export class World {
     if (this.blocked() || this.workReserved()) return { ok: false, ticks: CONFIG.costs.invalid };
     if (!this.has('holy_apply')) return { ok: false, ticks: CONFIG.costs.invalid };
     const c = this.cell;
+    if (this.isV2 && c.bless >= 800) {
+      // na v2, regar célula já saturada desperdiça 1 água sagrada (força get_blessing())
+      if (!this.spend({ water: 1 })) return { ok: false, ticks: CONFIG.costs.invalid };
+      this.stats.waterWasted++;
+      this.stats.wasteTotal++;
+      return { ok: false, ticks: CONFIG.costs.useWater };
+    }
     if (c.bless >= 1000 || !this.spend({ water: 1 })) return { ok: false, ticks: CONFIG.costs.invalid };
     c.bless = Math.min(1000, c.bless + CONFIG.holy.applyBonus);
     this.stats.waterApplied++;
@@ -1026,6 +1045,14 @@ export class World {
 
   private get isV2(): boolean {
     return (this.state.economyVersion ?? 1) >= 2;
+  }
+
+  /** Registra progresso permanente de maestria no estado do mundo (usado pelos portões da árvore v2). */
+  noteMastery(key: MasteryId, val: number, mode: 'inc' | 'max' = 'inc'): void {
+    const m = (this.state.mastery ??= {});
+    const cur = m[key] ?? 0;
+    const next = mode === 'max' ? Math.max(cur, val) : cur + val;
+    if (next !== cur) m[key] = next;
   }
 
   private matTicks(type: EnemyId): number {
@@ -1169,6 +1196,7 @@ export class World {
         m.readyAt = tick;
         if (c.bless > 0) {
           this.stats.blessedMaterializations++;
+          this.noteMastery('blessedMaterializations', 1);
           this.objDirty = true;
         }
         m.state = m.willFail ? 'FAILED' : 'READY';
@@ -1802,7 +1830,10 @@ export class World {
     this.clearEffects('enemy');
     t.kills++;
     this.rpgTouch();
-    if (this.lastHitWeak) this.stats.weaknessKills++;
+    if (this.lastHitWeak) {
+      this.stats.weaknessKills++;
+      this.noteMastery('weaknessKills', 1);
+    }
     this.lastHitWeak = false;
     t.spawnAt = s.tick + CONFIG.training.respawn;
     this.stats.trainingKills++;
@@ -2339,10 +2370,20 @@ export class World {
         this.stats.energyBonuses++;
         this.stats.energyStreak++;
         this.stats.maxEnergyStreak = Math.max(this.stats.maxEnergyStreak, this.stats.energyStreak);
+        this.noteMastery('maxEnergyStreak', this.stats.energyStreak, 'max');
       } else {
-        if (this.isV2 && m.power !== max) reward.energy = Math.max(1, Math.floor(m.power / 2));
+        if (this.isV2 && m.power !== max) {
+          // força bruta fora da ordem máxima na v2: rende 0 e drena energia acumulada
+          reward.energy = 0;
+          if (s.energy > 0) s.energy = Math.max(0, s.energy - m.power);
+        }
         this.stats.energyStreak = 0;
       }
+    }
+    if (this.isV2) {
+      // força bruta sem fusão / sem ordenação não rende núcleos nem runas na v2
+      if (m.type === 'Golem') reward.cores = 0;
+      if (m.type === 'RuneGuardian') reward.runes = 0;
     }
     if (m.type === 'CrystalElemental' && m.syn && !m.syn.used) {
       const at = this.cellAt(m.syn.x, m.syn.y)?.mon;
@@ -2352,6 +2393,7 @@ export class World {
         reward.crystals = (reward.crystals ?? 0) * mult;
         bonus = 'resonance';
         this.stats.resonanceBonuses++;
+        this.noteMastery('resonanceBonuses', 1);
       }
     }
     if (m.corrupt) {
@@ -2395,7 +2437,10 @@ export class World {
         live.push([i % s.w, Math.floor(i / s.w)]);
     }
     const adj = live.some(([ax, ay]) => live.some(([bx, by]) => Math.abs(ax - bx) + Math.abs(ay - by) === 1));
-    if (!adj) this.stats.isolatedSkeletons = Math.max(this.stats.isolatedSkeletons, live.length);
+    if (!adj) {
+      this.stats.isolatedSkeletons = Math.max(this.stats.isolatedSkeletons, live.length);
+      this.noteMastery('isolatedSkeletons', live.length, 'max');
+    }
   }
 
   // ---------- fusão de golens ----------
@@ -2474,6 +2519,7 @@ export class World {
       }
     s.fusions = s.fusions.filter((q) => q.id !== f.id);
     this.stats.maxFusionDefeated = Math.max(this.stats.maxFusionDefeated, n);
+    this.noteMastery('maxFusionDefeated', n, 'max');
     this.stats.monsterKills['Golem'] = (this.stats.monsterKills['Golem'] ?? 0) + 1;
     const anchor = this.cellAt(f.ax, f.ay)!;
     const { coins, jelly, ...rest } = anchor.loot;
@@ -2517,6 +2563,7 @@ export class World {
     hit.mon!.hp = 0;
     this.gain(hit, { runes, coins: guardians });
     this.stats.chainReactions++;
+    this.noteMastery('chainReactions', 1);
     this.stats.monsterKills['RuneGuardian'] = (this.stats.monsterKills['RuneGuardian'] ?? 0) + guardians;
     this.emit({ type: 'CHAIN_REACTION', tick: s.tick, size: Math.min(s.w, s.h), guardians, runes });
     const { coins, jelly, ...rest } = hit.loot;
@@ -2531,6 +2578,7 @@ export class World {
     if (!def) return 'unknown';
     if (s.techs.includes(id)) return 'owned';
     if (def.requires.some((r) => !s.techs.includes(r))) return 'locked';
+    if (masteryBlock(id, s.mastery, s.economyVersion ?? 1)) return 'mastery';
     if (def.minLevel && s.level < def.minLevel) return 'level';
     const cost = techCost(def, s.economyVersion ?? 1);
     if (this.availableStock('coins') < cost.coins) return 'poor';

@@ -1,5 +1,7 @@
+import { useState } from 'react';
 import { languageDefinition } from '@dungeon/scripting';
 import { useGame } from '../store';
+import { simulateTurbo, type TurboReport } from '../runtime/simulator';
 import { Icon, Pause, Play, Step, Stop } from './Icons';
 
 const SPEEDS = [1, 2, 4, 8, 16];
@@ -18,7 +20,20 @@ export function Controls({
   move: React.HTMLAttributes<HTMLButtonElement>;
   minimize: () => void;
 }) {
-  const { campaign, runState, speed, setSpeed, run, step, send, selected, snapshot } = useGame();
+  const { campaign, runState, speed, setSpeed, run, step, send, selected, snapshot, code, files } = useGame();
+  const [quickSim, setQuickSim] = useState<TurboReport | null>(null);
+  const runQuickSim = () => {
+    if (!campaign || !snapshot) return;
+    setQuickSim(
+      simulateTurbo({
+        code,
+        files,
+        language: campaign.language,
+        world: snapshot.world,
+        maxTicks: 50_000,
+      }),
+    );
+  };
   return (
     <>
       <div className="filebar">
@@ -95,6 +110,16 @@ export function Controls({
         >
           <Step /> <span>Passo</span>
         </button>
+        <button
+          className="btn"
+          data-testid="quick-simulate"
+          title="Simulação Turbo headless (50k ticks sem alterar a campanha)"
+          aria-label="Simular 50k ticks"
+          disabled={runState === 'RUNNING'}
+          onClick={runQuickSim}
+        >
+          ⚡ <span>Sim</span>
+        </button>
         <div className="speed" role="group" aria-label="Velocidade">
           {SPEEDS.map((n) => (
             <button
@@ -109,6 +134,36 @@ export function Controls({
           ))}
         </div>
       </div>
+      {quickSim && (
+        <div
+          data-testid="quick-sim-banner"
+          style={{
+            display: 'flex',
+            justifyContent: 'space-between',
+            alignItems: 'center',
+            gap: 8,
+            padding: '4px 10px',
+            fontSize: 11,
+            background: 'rgba(15,23,42,0.85)',
+            borderBottom: '1px solid rgba(66,226,204,0.35)',
+            color: '#cbd5e1',
+          }}
+        >
+          <span>
+            ⚡ <b>{quickSim.ticks}</b> ticks ({quickSim.realMs} ms) · Efic. <b>{quickSim.efficiencyPct}%</b> ·
+            Desperdício: <b>{quickSim.wasteTicks}</b> · Abates: <b>{quickSim.kills}</b>
+            {quickSim.diagnostics[0] ? ` · ⚠ ${quickSim.diagnostics[0].message}` : ''}
+          </span>
+          <button
+            type="button"
+            className="btn ghost"
+            onClick={() => setQuickSim(null)}
+            style={{ padding: '0 6px', fontSize: 11 }}
+          >
+            ×
+          </button>
+        </div>
+      )}
     </>
   );
 }

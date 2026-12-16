@@ -1261,7 +1261,16 @@ export class EncounterSystem {
     const roll = rollCrit(this.w.stat('critChance'), e.rng);
     e.rng = roll.rng;
     const base = this.w.stat('attack');
-    const raw = roll.crit ? withCrit(base, this.w.stat('critMultiplier')) : base;
+    let raw = roll.crit ? withCrit(base, this.w.stat('critMultiplier')) : base;
+    // Escudo Adaptativo (economia v2): repetir attack() 3× seguidas contra um chefe reduz dano físico em 90%
+    if (
+      (this.w.state.economyVersion ?? 1) >= 2 &&
+      monsterDef(f.type)?.boss &&
+      e.hist.length >= 3 &&
+      e.hist.slice(-3).every((a) => a === 'attack')
+    ) {
+      raw = Math.max(1, Math.floor(raw * 0.1));
+    }
     this.note('attack');
     this.w.emit({ type: 'HERO_STRIKE', tick: this.tick, foe: f.id, skill: '' });
     this.hitFoe(f, raw, 'physical', roll.crit);

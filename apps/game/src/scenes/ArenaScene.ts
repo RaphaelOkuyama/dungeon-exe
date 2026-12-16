@@ -1,9 +1,11 @@
 import { sprites, paintSprite, type SpriteId } from './pixels';
 import { drawDungeon } from './dungeonView';
 import { playEventSfx } from '../audio/sfx';
+import { languageVisual } from './languageTheme';
 import Phaser from 'phaser';
 import {
   CONFIG,
+  encounterDef,
   monsterDef,
   computeStats,
   effectDef,
@@ -86,6 +88,11 @@ export class ArenaScene extends Phaser.Scene {
   private occupancy: number[] = [];
   private pos = { x: 0, y: 0, set: false };
   private agentPos = new Map<number, { x: number; y: number }>();
+  private hurtAnim = 0;
+  private moveHop = 0;
+  private trailGhosts: { x: number; y: number; life: number; color: number }[] = [];
+  private bossBanner: { name: string; life: number } | null = null;
+  private bossBannerText?: Phaser.GameObjects.Text;
   private arrow = { dir: '' as string, life: 0 };
   private flash = new Map<number, number>();
   private known = { w: 1, h: 1 };
@@ -163,13 +170,15 @@ export class ArenaScene extends Phaser.Scene {
     const at = (x: number, y: number) => this.center(gm, x, y);
     const fs = (n: number) => Math.max(10, n * Math.sqrt(k));
     const stNow = useGame.getState();
+    const lv = languageVisual(stNow.campaign?.language);
     playEventSfx(e, stNow.settings.sound !== false, stNow.speed);
     switch (e.type) {
       case 'ENTITY_ATTACKED': {
         const p = at(e.x, e.y);
         this.swing = 0;
         this.squash = 1;
-        this.rings.push({ x: p.x + 95 * k, y: p.y + 10 * k, r: 6, life: 1, color: C.light });
+        this.rings.push({ x: p.x + 95 * k, y: p.y + 10 * k, r: 6, life: 1, color: lv.primary });
+        for (let i = 0; i < 6; i++) this.burst(p.x + 95 * k, p.y + 10 * k, lv.primary, 90 * k);
         this.floatText(p.x + 95 * k, p.y - 40 * k, `-${e.damage}`, '#f87171', fs(20));
         break;
       }
@@ -223,10 +232,12 @@ export class ArenaScene extends Phaser.Scene {
       }
       case 'HERO_HIT':
         this.stageFx.hero = 1;
+        this.hurtAnim = 1;
         this.floatText(W / 2 - 90, 180, `-${e.damage}`, DMG_COLOR[e.damageType] ?? '#f87171', 22);
         break;
       case 'HERO_DEFEATED':
         this.stageFx.hero = 1;
+        this.hurtAnim = 1;
         this.floatText(W / 2, 150, 'Derrotado', '#f87171', 28);
         break;
       case 'HERO_RECOVERED':
@@ -276,14 +287,43 @@ export class ArenaScene extends Phaser.Scene {
         const p = at(e.x, e.y);
         for (let i = 0; i < Math.min(8, e.coins * 3); i++) this.fly(p.x, p.y, C.gold);
         for (let i = 0; i < Math.min(8, e.jelly * 3); i++) this.fly(p.x, p.y, C.green);
+        const extraColors: Record<string, number> = {
+          bones: 0xffdfbb,
+          crystals: 0x38bdf8,
+          cores: 0xc3bed3,
+          energy: 0xfacc15,
+          runes: 0xd59bfe,
+          essence: 0xec7ba7,
+          ancient: 0xffe098,
+        };
+        if (e.extra) {
+          for (const [ek, ev] of Object.entries(e.extra)) {
+            const col = extraColors[ek];
+            if (col && ev && ev > 0) for (let i = 0; i < Math.min(6, ev * 2); i++) this.fly(p.x, p.y, col);
+          }
+        }
         if (e.coins) this.floatText(p.x, p.y - 60 * k, `+${e.coins}`, '#D4AF65', fs(20));
+        break;
+      }
+      case 'EXPERIENCE_GAINED': {
+        for (let i = 0; i < Math.min(5, Math.ceil(e.amount / 3)); i++)
+          this.fly(this.pos.x - 85 * k, this.pos.y + 10 * k, lv.secondary);
+        break;
+      }
+      case 'ENC_STARTED': {
+        const def = encounterDef(e.id);
+        if (def?.boss) this.bossBanner = { name: def.name.toUpperCase(), life: 2.6 };
         break;
       }
       case 'MOVED': {
         this.arrow = { dir: e.direction, life: 1 };
+        this.moveHop = 1;
+        const fp = at(e.from.x, e.from.y);
+        this.trailGhosts.push({ x: fp.x - 85 * k, y: fp.y + 60 * k, life: 1, color: lv.primary });
+        for (let i = 0; i < 3; i++) this.burst(fp.x - 60 * k, fp.y + 50 * k, lv.primary, 55 * k);
         if (e.wrapped) {
           const p = at(e.to.x, e.to.y);
-          this.rings.push({ x: p.x, y: p.y, r: 4, life: 1, color: C.blue });
+          this.rings.push({ x: p.x, y: p.y, r: 4, life: 1, color: lv.primary });
         }
         break;
       }
@@ -298,6 +338,12 @@ export class ArenaScene extends Phaser.Scene {
         break;
       }
       case 'LEVEL_UP':
+        this.rings.push(
+          { x: this.pos.x - 85 * k, y: this.pos.y + 20 * k, r: 10, life: 1, color: C.gold },
+          { x: this.pos.x - 85 * k, y: this.pos.y + 20 * k, r: 28, life: 1, color: lv.primary },
+        );
+        for (let i = 0; i < 16; i++)
+          this.burst(this.pos.x - 85 * k, this.pos.y + 20 * k, lv.primary, 130 * k);
         this.floatText(W / 2, 90, `NÍVEL ${e.level}`, '#D4AF65', 26);
         break;
       case 'TECHNOLOGY_UNLOCKED':
@@ -462,6 +508,42 @@ export class ArenaScene extends Phaser.Scene {
         const p = this.center(gm, x, y);
         const cur = this.appear[i] ?? 1;
         this.appear[i] = c.alive ? Math.min(1, cur + dt * 3) : Math.max(0, cur - dt * 3.2);
+        if (st.view.heatmap) {
+          const isV2 = (world?.economyVersion ?? 1) >= 2;
+          let adjSkel = false;
+          if (c.mon?.type === 'Skeleton' && (c.mon.state === 'MATERIALIZING' || c.mon.state === 'READY')) {
+            for (const [dx, dy] of [
+              [1, 0],
+              [-1, 0],
+              [0, 1],
+              [0, -1],
+            ] as const) {
+              const nx = x + dx;
+              const ny = y + dy;
+              if (nx >= 0 && ny >= 0 && nx < gm.w && ny < gm.h) {
+                const nm = world?.cells[ny * gm.w + nx]?.mon;
+                if (nm?.type === 'Skeleton' && (nm.state === 'MATERIALIZING' || nm.state === 'READY'))
+                  adjSkel = true;
+              }
+            }
+          }
+          const unblessedCrys = isV2 && c.mon?.type === 'CrystalElemental' && c.bless === 0;
+          const lowCircle =
+            isV2 && c.surface === 'circle' && (c.circleUses ?? 0) >= CONFIG.v2.circleMaxUses - 1;
+          const failedGolem = c.mon?.state === 'FAILED';
+          const heatCol =
+            adjSkel || failedGolem
+              ? 0xef4444
+              : unblessedCrys || lowCircle
+                ? 0xf59e0b
+                : c.bless > 0
+                  ? 0x22c55e
+                  : null;
+          if (heatCol !== null) {
+            g.fillStyle(heatCol, 0.28);
+            g.fillRect(p.x - gm.cs * 0.48, p.y - gm.cs * 0.48, gm.cs * 0.96, gm.cs * 0.96);
+          }
+        }
         if (c.surface === 'circle')
           this.drawCircle(
             g,
@@ -605,8 +687,44 @@ export class ArenaScene extends Phaser.Scene {
         const bob = active ? Math.sin(tt * 5 + member.id) * 2.5 : 0;
         this.actor(heroId, ax, ay + 24 * ak + bob * ak, 126 * ak, 138 * ak).setAlpha(active ? 0.96 : 0.72);
       }
+      this.hurtAnim = Math.max(0, this.hurtAnim - dt * 4);
+      this.moveHop = Math.max(0, this.moveHop - dt * 5);
+      for (const tg of this.trailGhosts) {
+        tg.life -= dt * 3.2;
+        if (tg.life > 0) {
+          g.fillStyle(tg.color, tg.life * 0.28);
+          g.fillEllipse(tg.x, tg.y + 18 * k, 72 * k, 22 * k);
+        }
+      }
+      this.trailGhosts = this.trailGhosts.filter((tg) => tg.life > 0);
       this.drawWarrior(g, this.pos.x - 85 * k, this.pos.y + 60 * k, k < 0.5 ? k * 1.25 : k, tt);
       this.drawArrow(g, gm);
+    }
+
+    if (this.bossBanner) {
+      this.bossBanner.life -= dt;
+      if (this.bossBanner.life <= 0) {
+        this.bossBanner = null;
+        this.bossBannerText?.setVisible(false);
+      } else {
+        const a = Math.min(1, this.bossBanner.life * 1.4);
+        g.fillStyle(0x070c17, 0.82 * a);
+        g.fillRect(W / 2 - 190, 26, 380, 38);
+        g.lineStyle(2, 0xd4af65, a);
+        g.strokeRect(W / 2 - 190, 26, 380, 38);
+        if (!this.bossBannerText) {
+          this.bossBannerText = this.add
+            .text(W / 2, 45, '', {
+              fontFamily: 'system-ui, sans-serif',
+              fontSize: '18px',
+              fontStyle: 'bold',
+              color: '#fde68a',
+            })
+            .setOrigin(0.5)
+            .setDepth(20);
+        }
+        this.bossBannerText.setText(`⚔ CHEFE · ${this.bossBanner.name}`).setAlpha(a).setVisible(true);
+      }
     }
 
     for (const r of this.rings) {
@@ -1105,11 +1223,28 @@ export class ArenaScene extends Phaser.Scene {
       }
     }
     // inimigos
+    const adaptiveShieldOn =
+      (w.economyVersion ?? 1) >= 2 && en.hist.length >= 3 && en.hist.slice(-3).every((a) => a === 'attack');
     for (const f of [...en.foes].sort((a, b) => b.y - a.y)) {
       const p = this.encCell(en, f.x, f.y);
       const hit = this.encFx.get(f.id) ?? 0;
       this.encFx.set(f.id, Math.max(0, hit - dt * 4));
       this.drawFoe(g, f, p.x, p.y + cs * 0.25, cs, t, hit);
+      if (adaptiveShieldOn && monsterDef(f.type)?.boss) {
+        // Escudo Adaptativo (90% redução física): hexágono pulsante azul-aço ao redor do chefe
+        const r = cs * 0.48;
+        g.lineStyle(3, 0x38bdf8, 0.65 + Math.sin(t * 7) * 0.25);
+        g.beginPath();
+        for (let s = 0; s < 6; s++) {
+          const ang = (s / 6) * Math.PI * 2 + t * 0.8;
+          const sx = p.x + Math.cos(ang) * r;
+          const sy = p.y - cs * 0.05 + Math.sin(ang) * r;
+          if (s === 0) g.moveTo(sx, sy);
+          else g.lineTo(sx, sy);
+        }
+        g.closePath();
+        g.strokePath();
+      }
       this.bar(g, p.x - cs * 0.4, p.y - cs * 0.62, cs * 0.8, f.hp / Math.max(1, f.maxHp), 0xe8574a, null);
     }
     // aventureiro
@@ -1334,16 +1469,114 @@ export class ArenaScene extends Phaser.Scene {
   }
 
   private drawWarrior(g: Phaser.GameObjects.Graphics, bx: number, by: number, k: number, t: number) {
-    const id = useGame.getState().campaign?.language ?? 'python';
+    const st = useGame.getState();
+    const id = st.campaign?.language ?? 'python';
+    const lv = languageVisual(id);
+    const running = st.runState === 'RUNNING';
     const strike = Math.sin(this.swing * Math.PI);
     const reach = this.reduced.matches ? 0 : strike;
-    const x = bx + reach * 57 * k;
-    const feet = by + 36 * k;
-    const idle = Math.sin(t * 2.7);
+    const hop = this.reduced.matches ? 0 : Math.sin(this.moveHop * Math.PI) * 14 * k;
+    const recoil = this.reduced.matches ? 0 : this.hurtAnim * 18 * k;
+    const x = bx + reach * 57 * k - recoil;
+    const feet = by + 36 * k - hop;
+    const idle = Math.sin(t * (running ? 4.2 : 2.1));
+    // iluminação dinâmica no solo sob o herói + sombra projetada
+    g.fillStyle(lv.primary, running ? 0.14 : 0.06);
+    g.fillEllipse(x, by + 36 * k, 155 * k, 38 * k);
     g.fillStyle(0x02101b, 0.58);
-    g.fillEllipse(x, feet, 110 * k, 20 * k);
-    const height = (138 + idle * 2) * k;
-    this.actor(id, x, feet - reach * 6 * k, 126 * k, height);
+    g.fillEllipse(x, by + 36 * k, (110 - hop * 0.4) * k, 20 * k);
+    // aparência evolutiva por nível (5+, 15+, 25+)
+    const lvl = st.snapshot?.world.level ?? 1;
+    if (lvl >= 5) {
+      g.lineStyle(1.5, lv.primary, 0.35 + Math.sin(t * 3) * 0.15);
+      g.strokeEllipse(x, by + 36 * k, 118 * k, 24 * k);
+    }
+    if (lvl >= 15) {
+      g.lineStyle(2, lv.secondary, 0.42 + Math.sin(t * 4) * 0.18);
+      g.strokeCircle(x, feet - 62 * k, 62 * k);
+    }
+    if (lvl >= 25) {
+      g.lineStyle(2, 0xfbbf24, 0.5 + Math.sin(t * 5) * 0.2);
+      g.strokeEllipse(x, feet - 148 * k, 46 * k, 10 * k);
+    }
+    // assinatura visual exclusiva por linguagem durante a execução
+    if (running && !this.reduced.matches) {
+      const cy = feet - 66 * k;
+      switch (lv.motif) {
+        case 'pulse': // Python: energia turquesa
+          g.lineStyle(2.5, lv.primary, 0.45 + Math.sin(t * 6) * 0.25);
+          g.strokeCircle(x, cy, (48 + Math.sin(t * 5) * 8) * k);
+          break;
+        case 'shadow': // JS: sombras violetas
+          g.fillStyle(lv.primary, 0.22);
+          g.fillEllipse(x - 18 * k, cy + 12 * k, 68 * k, 104 * k);
+          break;
+        case 'halo': // Java: luz sagrada dourada
+          g.lineStyle(2, lv.primary, 0.55);
+          for (let i = 0; i < 4; i++) {
+            const a = (i * Math.PI) / 2 + t * 1.4;
+            g.lineBetween(
+              x + Math.cos(a) * 38 * k,
+              cy + Math.sin(a) * 38 * k,
+              x + Math.cos(a) * 62 * k,
+              cy + Math.sin(a) * 62 * k,
+            );
+          }
+          break;
+        case 'flame': // C#: chamas escarlates
+          for (let i = 0; i < 4; i++) {
+            const fx = x + Math.sin(t * 7 + i * 1.7) * 34 * k;
+            const fy = feet - ((t * 55 + i * 28) % 90) * k;
+            g.fillStyle(i % 2 === 0 ? lv.primary : lv.secondary, 0.55);
+            g.fillTriangle(fx - 6 * k, fy + 8 * k, fx, fy - 10 * k, fx + 6 * k, fy + 8 * k);
+          }
+          break;
+        case 'wisp': // Go: invocações espectrais verdes
+          for (let i = 0; i < 3; i++) {
+            const a = t * 2.6 + (i * Math.PI * 2) / 3;
+            g.fillStyle(lv.primary, 0.65);
+            g.fillCircle(x + Math.cos(a) * 52 * k, cy + Math.sin(a) * 24 * k, 6 * k);
+          }
+          break;
+        case 'shard': // C: fragmentos de pedra
+          for (let i = 0; i < 3; i++) {
+            const a = t * 1.8 + (i * Math.PI * 2) / 3;
+            const sx = x + Math.cos(a) * 50 * k;
+            const sy = cy + Math.sin(a) * 28 * k;
+            g.fillStyle(lv.primary, 0.7);
+            g.fillRect(sx - 5 * k, sy - 5 * k, 10 * k, 10 * k);
+          }
+          break;
+        case 'star': // C++: constelações e círculos azuis
+          g.lineStyle(1.8, lv.primary, 0.55);
+          g.strokeCircle(x, cy, 56 * k);
+          for (let i = 0; i < 5; i++) {
+            const a = t * 1.2 + (i * Math.PI * 2) / 5;
+            g.fillStyle(lv.secondary, 0.85);
+            g.fillCircle(x + Math.cos(a) * 56 * k, cy + Math.sin(a) * 56 * k, 3.5 * k);
+          }
+          break;
+        case 'ember': // Rust: runas e brasas incandescentes
+          for (let i = 0; i < 5; i++) {
+            const ex = x + Math.cos(t * 3 + i * 1.3) * 42 * k;
+            const ey = feet - ((t * 48 + i * 22) % 105) * k;
+            g.fillStyle(i % 2 === 0 ? lv.primary : 0xfef08a, 0.8);
+            g.fillCircle(ex, ey, 3.5 * k);
+          }
+          break;
+      }
+    }
+    const height = (138 + idle * (running ? 2.5 : 3.5)) * k;
+    const heroActor = this.actor(id, x, feet - reach * 6 * k, 126 * k, height);
+    if (this.hurtAnim > 0.1) heroActor.setTint(0xf87171);
+    else heroActor.clearTint();
+    if (reach > 0.25) {
+      // arco de golpe na cor exclusiva da linguagem
+      g.lineStyle(4 * k, lv.primary, reach * 0.85);
+      g.beginPath();
+      g.arc(x + 28 * k, feet - 64 * k, 58 * k, -1.1, 0.7, false);
+      g.strokePath();
+    }
     const w = useGame.getState().snapshot?.world;
     if (w?.chal?.equipped || w?.endgame?.equipped) {
       // relíquia/artefato equipado: coroa dourada flutuante sobre o herói (estilo chapéus do TFWR)
