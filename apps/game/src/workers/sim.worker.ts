@@ -227,6 +227,9 @@ onmessage = (ev: MessageEvent<ToWorker>) => {
       educationBusy = false;
       post(undefined, { busy: false, notice: 'Avaliação cancelada.' });
       return;
+    case 'files':
+      session.setProjectFiles(m.files);
+      return;
     case 'run':
       session.run(m.id ?? 1, m.code, m.language);
       break;

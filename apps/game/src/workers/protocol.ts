@@ -28,6 +28,7 @@ export type ToWorker =
   | { type: 'recruit'; name: string }
   | { type: 'member'; id: number; name: string; role: string }
   | { type: 'code'; id: number; code: string; language?: LanguageId }
+  | { type: 'files'; files: Record<string, string> }
   | { type: 'world-pause'; paused: boolean }
   | { type: 'run-all'; scripts: { id: number; code: string; language?: LanguageId }[] }
   | { type: 'stop-all' }

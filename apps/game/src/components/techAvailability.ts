@@ -10,12 +10,20 @@ export const materials = [
 ] as const;
 
 export function requirement(w: WorldState, id: string) {
-  return blockReason(w.techs, w.level, w.coins, w.jelly, id, {
-    bones: w.bones,
-    crystals: w.crystals,
-    cores: w.cores,
-    energy: w.energy,
-    runes: w.runes,
-    ancient: w.ancient,
-  });
+  return blockReason(
+    w.techs,
+    w.level,
+    w.coins,
+    w.jelly,
+    id,
+    {
+      bones: w.bones,
+      crystals: w.crystals,
+      cores: w.cores,
+      energy: w.energy,
+      runes: w.runes,
+      ancient: w.ancient,
+    },
+    w.economyVersion ?? 1,
+  );
 }

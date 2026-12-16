@@ -450,9 +450,11 @@ export class ChallengeSystem {
       if (!s.claims.includes(first)) {
         s.claims.push(first);
         const r = C().first[a.difficulty];
-        w.deposit('coins', r.coins);
+        const coins =
+          (w.state.economyVersion ?? 1) >= 2 ? CONFIG.v2.challengeFirstCoins[a.difficulty] : r.coins;
+        w.deposit('coins', coins);
         s.fragments += r.fragments;
-        parts.push(`+${r.coins} moedas, +${r.fragments} fragmentos (primeira vitória)`);
+        parts.push(`+${coins} moedas, +${r.fragments} fragmentos (primeira vitória)`);
       } else {
         const r = C().repeat[a.difficulty];
         w.deposit('coins', r);

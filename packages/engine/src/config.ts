@@ -1,3 +1,7 @@
+/** Versão de economia: 1 = legado (saves antigos), 2 = rebalanceamento rígido (padrão TFWR). */
+export type EconomyVersion = 1 | 2;
+export const ECONOMY_VERSION: EconomyVersion = 2;
+
 /** Todos os números de balanceamento ficam aqui. Unidade de tempo: tick (100 ticks = 1 s a 1x). */
 export const CONFIG = {
   ticksPerSecond: 100,
@@ -246,5 +250,36 @@ export const CONFIG = {
     silenceMessages: 5,
     silenceCost: 20,
     historyLimit: 50,
+  },
+  /** Rebalanceamento rígido (economia v2): elimina farm infinito de slime e exige otimização real nas 8 linguagens. */
+  v2: {
+    /** Arena de produção só concede XP abaixo deste nível; acima, apenas combate real (treino, encontros, masmorras). */
+    productionXpCapLevel: 5,
+    /** Origem paga 1 moeda só até o jogador desbloquear Esqueleto; demais células pagam apenas gelatina. */
+    slimeOrigin: { coins: 1, jelly: 1 },
+    slimeOther: { coins: 0, jelly: 2 },
+    /** Tempos de materialização crescentes (cada criatura mais demorada que a anterior). */
+    materialization: {
+      Skeleton: 220,
+      CrystalElemental: 450,
+      Golem: 360,
+      EnergyElemental: 300,
+      RuneGuardian: 280,
+    },
+    golemFailChance: 0.22,
+    energyMinEligible: 8,
+    resonanceMultiplier: 5,
+    /** Círculo mágico desgasta após N invocações derrotadas e precisa ser repreparado. */
+    circleMaxUses: 3,
+    /** Elemental de Cristal sem Água Sagrada materializa pela metade da velocidade. */
+    crystalUnblessedRate: 500,
+    /** Recompensas de objetivos reduzidas a 30% para não financiar tecnologias inteiras sozinhas. */
+    objectiveRewardScale: 0.3,
+    /** Moedas da primeira vitória em desafios reduzidas (fragmentos preservados). */
+    challengeFirstCoins: { apprentice: 50, expert: 140, master: 315 },
+    /** Golpe no vazio custa mais ticks para incentivar sensores. */
+    attackMiss: 65,
+    /** Curva de XP não-linear (~8× mais XP até o nível 30). */
+    xpToNext: (level: number) => Math.round(18 * level * Math.pow(level, 0.6)),
   },
 } as const;

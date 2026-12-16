@@ -166,7 +166,7 @@ it('valida e associa o código C# com os conhecimentos iniciais', () => {
 it('oferece as 339 operações no compilador tipado da campanha', () => {
   const runtime = runtimeFor('csharp'),
     context = validationContext('csharp', techs, [], false);
-  expect(GAMEPLAY_OPERATIONS).toHaveLength(339);
+  expect(GAMEPLAY_OPERATIONS).toHaveLength(348);
   const misses = GAMEPLAY_OPERATIONS.flatMap(({ python: name }) => {
     const signature = JAVA_HOST_SIGNATURES[name]?.[0];
     if (!signature) return [name + ' sem assinatura'];

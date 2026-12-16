@@ -277,9 +277,10 @@ const ChalSchema = z.object({
 export const SettingsSchema = z.object({
   defaultSpeed: z.number().int().min(1).max(16),
   autosave: z.boolean(),
+  sound: z.boolean().optional(),
 });
 export type Settings = z.infer<typeof SettingsSchema>;
-export const DEFAULT_SETTINGS: Settings = { defaultSpeed: 4, autosave: true };
+export const DEFAULT_SETTINGS: Settings = { defaultSpeed: 4, autosave: true, sound: true };
 
 const count = z.number().int().min(0);
 const LootV2Schema = z.object({ coins: count, jelly: count });
@@ -326,6 +327,16 @@ const FusionSchema = z.object({
 });
 
 const WorldBase = {
+  economyVersion: z.union([z.literal(1), z.literal(2)]).optional(),
+  serpent: z
+    .object({
+      active: z.boolean(),
+      trail: z.array(z.tuple([count, count])).max(64),
+      apple: z.tuple([count, count]),
+      collected: count,
+    })
+    .nullable()
+    .optional(),
   seed: z.number(),
   rng: z.number(),
   tick: count,
@@ -445,6 +456,7 @@ const CellV4Schema = CellSchema.extend({
   mon: MonsterV4Schema.nullable(),
   loot: LootSchema.extend({ water: count, catalyst: count, essence: count, ancient: count.default(0) }),
   bless: z.number().int().min(0).max(1000),
+  circleUses: count.optional(),
 });
 
 const HeroSchema = z.object({
@@ -1179,6 +1191,7 @@ const SaveBase = {
   language: z.enum(AVAILABLE_LANGUAGES).default(LEGACY_LANGUAGE),
   updatedAt: z.number(),
   code: z.string().max(20_000),
+  files: z.record(z.string().min(1).max(60), z.string().max(20_000)).optional(),
   settings: SettingsSchema,
 };
 

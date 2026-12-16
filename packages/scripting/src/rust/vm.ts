@@ -705,7 +705,10 @@ export function executeRust(model: Model, host: RustHost, initialMeter?: Executi
         column: callCol,
       });
 
-    if (fn.name !== 'main') userCalls++;
+    if (fn.name !== 'main') {
+      userCalls++;
+      yield* charge(2, callLine, callCol);
+    }
     const argView: [string, string][] = fn.params.map((p, i) => [
       p.pat.tag === 'ident' ? p.pat.name : `p${i}`,
       formatRVal(args[i] ?? UNIT, true),
@@ -1311,7 +1314,7 @@ export function executeRust(model: Model, host: RustHost, initialMeter?: Executi
         const iter = deref(yield* evalExpr(expr.iter), expr.line, expr.column);
         const items = materializeIter(iter, expr.line, expr.column);
         for (const item of items) {
-          yield* charge(1, expr.line, expr.column);
+          yield* charge(4, expr.line, expr.column);
           curFrame().scopes.push(new Map());
           const binds: [string, RVal][] = [];
           matchPat(expr.pat, item, binds, expr.line, expr.column);

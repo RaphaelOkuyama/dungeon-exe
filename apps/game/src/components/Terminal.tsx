@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type KeyboardEvent, type PointerEvent } from 'react';
 import { useGame } from '../store';
+import { mainFilename } from '../runtime/modules';
 import { Controls } from './Controls';
 import { Editor } from './Editor';
 import { Console } from './Console';
@@ -74,6 +75,11 @@ export function useTerminal() {
 
 export function Terminal({ visible, rect, consoleOpen, update, toggle }: ReturnType<typeof useTerminal>) {
   const [, refresh] = useState(0);
+  const [adding, setAdding] = useState(false);
+  const [newName, setNewName] = useState('');
+  const { files, activeFile, setActiveFile, addFile, deleteFile, selected, campaign } = useGame();
+  const main = mainFilename(campaign?.language ?? 'python');
+  const fileNames = Object.keys(files);
   useEffect(() => {
     const resize = () => refresh((v) => v + 1);
     window.addEventListener('resize', resize);
@@ -128,6 +134,132 @@ export function Terminal({ visible, rect, consoleOpen, update, toggle }: ReturnT
       style={{ left: bounds.x, top: bounds.y, width: bounds.width, height: bounds.height }}
     >
       <Controls move={handle(false)} minimize={toggle} />
+      {selected === 1 && fileNames.length > 0 && (
+        <div
+          data-testid="file-tabs"
+          style={{
+            display: 'flex',
+            alignItems: 'center',
+            gap: 4,
+            padding: '4px 8px',
+            borderBottom: '1px solid rgba(148,163,184,0.16)',
+            overflowX: 'auto',
+            fontSize: 12,
+          }}
+        >
+          {fileNames.map((name) => {
+            const isActive = name === activeFile;
+            return (
+              <span
+                key={name}
+                style={{
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: 4,
+                  padding: '2px 7px',
+                  borderRadius: 4,
+                  background: isActive ? 'rgba(66,226,204,0.18)' : 'rgba(15,23,42,0.45)',
+                  border: isActive ? '1px solid rgba(66,226,204,0.55)' : '1px solid rgba(148,163,184,0.2)',
+                  color: isActive ? '#e2e8f0' : '#94a3b8',
+                  cursor: 'pointer',
+                  whiteSpace: 'nowrap',
+                }}
+              >
+                <button
+                  type="button"
+                  data-testid={`file-tab-${name}`}
+                  onClick={() => setActiveFile(name)}
+                  style={{
+                    background: 'none',
+                    border: 0,
+                    color: 'inherit',
+                    padding: 0,
+                    cursor: 'pointer',
+                    fontSize: 12,
+                  }}
+                >
+                  {name}
+                </button>
+                {name !== main && (
+                  <button
+                    type="button"
+                    aria-label={`Remover ${name}`}
+                    data-testid={`file-del-${name}`}
+                    onClick={() => deleteFile(name)}
+                    style={{
+                      background: 'none',
+                      border: 0,
+                      color: '#94a3b8',
+                      padding: '0 2px',
+                      cursor: 'pointer',
+                      fontSize: 12,
+                    }}
+                  >
+                    ×
+                  </button>
+                )}
+              </span>
+            );
+          })}
+          {adding ? (
+            <form
+              onSubmit={(ev) => {
+                ev.preventDefault();
+                if (addFile(newName)) {
+                  setNewName('');
+                  setAdding(false);
+                }
+              }}
+              style={{ display: 'inline-flex', gap: 4, alignItems: 'center' }}
+            >
+              <input
+                type="text"
+                autoFocus
+                data-testid="new-file-input"
+                placeholder="modulo"
+                value={newName}
+                onChange={(ev) => setNewName(ev.target.value)}
+                onKeyDown={(ev) => {
+                  if (ev.key === 'Escape') {
+                    setAdding(false);
+                    setNewName('');
+                  }
+                }}
+                style={{
+                  width: 96,
+                  padding: '2px 5px',
+                  fontSize: 12,
+                  borderRadius: 4,
+                  border: '1px solid rgba(66,226,204,0.5)',
+                  background: '#0f172a',
+                  color: '#e2e8f0',
+                }}
+              />
+              <button type="submit" className="btn" style={{ padding: '2px 6px', fontSize: 11 }}>
+                OK
+              </button>
+            </form>
+          ) : (
+            <button
+              type="button"
+              data-testid="add-file-btn"
+              title="Novo arquivo do projeto"
+              onClick={() => setAdding(true)}
+              style={{
+                background: 'rgba(15,23,42,0.45)',
+                border: '1px dashed rgba(148,163,184,0.35)',
+                borderRadius: 4,
+                color: '#cbd5e1',
+                padding: '2px 7px',
+                cursor: 'pointer',
+                fontSize: 12,
+              }}
+            >
+              +
+            </button>
+          )}
+        </div>
+      )}
       <Editor />
       <Console collapsed={!consoleOpen} collapse={(value) => update({ consoleOpen: !value })} />
       <button

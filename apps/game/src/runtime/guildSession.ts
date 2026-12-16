@@ -7,6 +7,7 @@ import {
 } from '@dungeon/engine';
 import { assertLanguage, LEGACY_LANGUAGE, type AvailableLanguage, type LanguageId } from '@dungeon/scripting';
 import { Session, type LabHost, type Snapshot } from './session';
+import { lookupProjectFile, resolveModules } from './modules';
 import { RESTART_GAP, type AdminEntry, type AdminHost, type AdminOrigin } from './adminHost';
 import type { BreakpointSpec, StepKind } from './debugger';
 import { IndustryMonitor, Timeline, waitGraph } from './diagnostics';
@@ -23,6 +24,18 @@ interface Execution {
 export class GuildSession implements AdminHost {
   /** Scripts imutáveis que run_registered() pode atribuir (o Gênesis registra os do manifesto). */
   readonly registry = new Map<string, string>();
+  /** Arquivos do projeto multi-arquivo do jogador (sincronizados pelo editor para spawn_agent). */
+  projectFiles: Record<string, string> = {};
+
+  setProjectFiles(files: Record<string, string>) {
+    this.projectFiles = { ...files };
+    for (const [name, code] of Object.entries(files)) {
+      const resolved = resolveModules(code, this.projectFiles, this.language);
+      this.registry.set(name, resolved);
+      const stem = name.replace(/\.[^.]+$/, '');
+      if (stem && stem !== name) this.registry.set(stem, resolved);
+    }
+  }
   /** Registro das ações administrativas, com origem (limitado; contagens agregadas em adminCounts). */
   readonly adminLog: AdminEntry[] = [];
   readonly adminCounts: Record<AdminOrigin, number> = { script: 0, manifest: 0, interface: 0 };
@@ -207,6 +220,43 @@ export class GuildSession implements AdminHost {
     const ok = !!session && actor !== this.world.adventurerId && session.runState !== 'IDLE';
     if (ok) this.stop(actor);
     return this.note(origin, 'stop', String(actor), ok);
+  }
+
+  /** Estilo spawn_drone: encontra um agente ocioso da guilda e executa o arquivo/script do projeto nele. */
+  spawnAgent(script: string, origin: AdminOrigin): number {
+    let code = this.registry.get(script);
+    if (code === undefined) {
+      const found = lookupProjectFile(this.projectFiles, script, this.language);
+      if (found) code = resolveModules(found.code, this.projectFiles, this.language);
+    }
+    if (code === undefined) {
+      this.note(origin, 'run', `spawn:${script}`, false);
+      return 0;
+    }
+    const tick = this.world.state.tick;
+    for (const { id, session } of this.executions) {
+      if (id === FIRST_ADVENTURER || id === this.world.adventurerId) continue;
+      if (session.runState === 'RUNNING') continue;
+      const last = this.lastStart.get(id);
+      if (last !== undefined && tick - last < RESTART_GAP) continue;
+      this.lastStart.set(id, tick);
+      this.stop(id);
+      this.run(id, code);
+      if (this.scriptState(id) === 'RUNNING') {
+        this.note(origin, 'run', `spawn:${id}:${script}`, true);
+        return id;
+      }
+    }
+    this.note(origin, 'run', `spawn:${script}`, false);
+    return 0;
+  }
+
+  agentCount(): number {
+    return this.executions.filter(({ session }) => session.runState === 'RUNNING').length;
+  }
+
+  maxAgents(): number {
+    return this.executions.length;
   }
 
   editMember(id: number, name: string, role: string): boolean {

@@ -26,6 +26,15 @@ export function SettingsPanel({ value, onChange }: { value: Settings; onChange: 
         />
         Salvar automaticamente
       </label>
+      <label className="check">
+        <input
+          type="checkbox"
+          data-testid="setting-sound"
+          checked={value.sound !== false}
+          onChange={(e) => onChange({ ...value, sound: e.target.checked })}
+        />
+        Efeitos sonoros (áudio procedural)
+      </label>
     </div>
   );
 }

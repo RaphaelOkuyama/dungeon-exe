@@ -233,7 +233,7 @@ it('alcança cada uma das 339 operações com argumentos do tipo declarado', () 
     )
       rejected.push(`${op.python}: ${problem.kind} ${problem.message}`);
   }
-  expect(GAMEPLAY_OPERATIONS.length).toBe(339);
+  expect(GAMEPLAY_OPERATIONS.length).toBe(348);
   expect(rejected).toEqual([]);
 });
 

@@ -1,3 +1,4 @@
+import { type EconomyVersion } from './config';
 import { RESOURCE_ENUM, type Cost } from './creatures';
 import { STAT_NAMES } from './hero';
 import { DAMAGE_ENUM } from './combat';
@@ -595,6 +596,7 @@ export const TECHS: TechDef[] = [
     'Invoca Guardiões Rúnicos. Um tabuleiro ordenado dispara uma reação em cadeia.',
     {
       materials: { crystals: 20, cores: 10 },
+      unlocksFunctions: ['start_serpent', 'stop_serpent', 'get_serpent_apple', 'get_serpent_length'],
     },
   ),
   t(
@@ -1139,7 +1141,17 @@ export const TECHS: TechDef[] = [
     'Recrute um segundo aventureiro. Cada script avança no próprio ritmo sob o relógio da campanha.',
     {
       jelly: 10,
-      unlocksFunctions: ['get_self_id', 'get_self_name', 'get_adventurers', 'get_adventurer_state'],
+      unlocksFunctions: [
+        'get_self_id',
+        'get_self_name',
+        'get_adventurers',
+        'get_adventurer_state',
+        'spawn_agent',
+        'wait_for',
+        'has_finished',
+        'agent_count',
+        'max_agents',
+      ],
     },
   ),
   t(
@@ -1762,6 +1774,44 @@ export function techStatus(techs: readonly string[], id: string): TechStatus {
   return def && def.requires.every((r) => techs.includes(r)) ? 'available' : 'locked';
 }
 
+const STARTER_TECHS = new Set([
+  'attack',
+  'collect',
+  'while',
+  'arcane_academy',
+  'enemy_sense',
+  'if',
+  'movement',
+  'else_elif',
+  'tile_clear',
+  'summon_basic',
+  'skeleton',
+]);
+
+/** Custo efetivo da tecnologia conforme a versão da economia (v1 legado, v2 rebalanceamento rígido). */
+export function techCost(def: TechDef, economyVersion: EconomyVersion = 1): { coins: number } & Cost {
+  if (economyVersion < 2 || STARTER_TECHS.has(def.id)) return def.cost;
+  const baseCoins = def.cost.coins;
+  const coinMult = baseCoins <= 100 ? 1.5 : baseCoins <= 400 ? 2.2 : 3.0;
+  const out: { coins: number } & Cost = { coins: Math.round(baseCoins * coinMult) };
+  for (const [k, v] of Object.entries(def.cost)) {
+    if (k === 'coins' || !v) continue;
+    (out as Record<string, number>)[k] = Math.ceil(v * 1.8);
+  }
+  // Expansões de arena exigem materiais das criaturas na v2 (impede zerar só no slime)
+  if (def.id === 'arena4') {
+    out.coins = 400;
+    out.bones = Math.max(out.bones ?? 0, 30);
+  } else if (def.id === 'arena5') {
+    out.coins = 1000;
+    out.crystals = Math.max(out.crystals ?? 0, 40);
+  } else if (def.id === 'arena8') {
+    out.coins = 2400;
+    out.cores = Math.max(out.cores ?? 0, 60);
+  }
+  return out;
+}
+
 /** Primeiro motivo pelo qual uma tecnologia não pode ser comprada agora (null = pode). */
 export function blockReason(
   techs: readonly string[],
@@ -1770,6 +1820,7 @@ export function blockReason(
   jelly: number,
   id: string,
   stock: Partial<Record<string, number>> = {},
+  economyVersion: EconomyVersion = 1,
 ): string | null {
   const def = byId.get(id);
   if (!def) return 'Conhecimento desconhecido.';
@@ -1777,10 +1828,11 @@ export function blockReason(
   const missing = def.requires.filter((r) => !techs.includes(r)).map((r) => byId.get(r)?.name ?? r);
   if (missing.length) return `Exige: ${missing.join(', ')}.`;
   if (def.minLevel && level < def.minLevel) return `Exige nível ${def.minLevel} (você está no ${level}).`;
-  if (coins < def.cost.coins) return `Faltam ${def.cost.coins - coins} moeda(s).`;
-  if (coins >= def.cost.coins && jelly < (def.cost.jelly ?? 0))
-    return `Faltam ${(def.cost.jelly ?? 0) - jelly} gelatina(s).`;
-  for (const [k, v] of Object.entries(def.cost)) {
+  const cost = techCost(def, economyVersion);
+  if (coins < cost.coins) return `Faltam ${cost.coins - coins} moeda(s).`;
+  if (coins >= cost.coins && jelly < (cost.jelly ?? 0))
+    return `Faltam ${(cost.jelly ?? 0) - jelly} gelatina(s).`;
+  for (const [k, v] of Object.entries(cost)) {
     if (k === 'coins' || k === 'jelly' || !v) continue;
     const have = stock[k] ?? 0;
     if (have < v) return `Faltam ${v - have} ${MATERIAL_NAMES[k] ?? k}.`;

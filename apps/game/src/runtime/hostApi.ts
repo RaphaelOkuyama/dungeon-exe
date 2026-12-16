@@ -10,6 +10,7 @@ import {
   type CallMeta,
   NAMESPACES,
   techById,
+  techCost,
   techFromConstant,
   RESOURCE_ENUM,
   RESOURCE_IDS,
@@ -161,6 +162,10 @@ const CALLABLE = new Map<string, [number, number]>([
   ['get_enemy_state', [0, 0]],
   ['measure', [0, 1]],
   ['swap', [1, 1]],
+  ['start_serpent', [0, 0]],
+  ['stop_serpent', [0, 0]],
+  ['get_serpent_apple', [0, 0]],
+  ['get_serpent_length', [0, 0]],
   ['get_synergy', [0, 0]],
   ['is_fused', [0, 0]],
   ['get_fusion_size', [0, 0]],
@@ -561,6 +566,16 @@ export function createHost(
           return act(world.prepareCircle());
         case 'clear_tile':
           return act(world.clearTile());
+        case 'start_serpent':
+          return act(world.startSerpent());
+        case 'stop_serpent':
+          return act(world.stopSerpent());
+        case 'get_serpent_apple': {
+          const ap = world.serpentApple();
+          return sense(ap ? new PyTuple([ap[0], ap[1]]) : null);
+        }
+        case 'get_serpent_length':
+          return sense(world.serpentLength());
         case 'use_holy_water':
           return act(world.useHolyWater());
         case 'is_unlocked':
@@ -568,7 +583,7 @@ export function createHost(
         case 'can_unlock':
           return sense(world.buyBlock(techArg(name, args[0]!)) === null);
         case 'get_unlock_cost':
-          return sense(techById(techArg(name, args[0]!))!.cost.coins);
+          return sense(techCost(techById(techArg(name, args[0]!))!, world.state.economyVersion ?? 1).coins);
         case 'unlock': {
           const r = world.buy(techArg(name, args[0]!));
           if (r.ok) stats.codeUnlocks++;

@@ -1,6 +1,6 @@
 import { materials, requirement } from './techAvailability';
 import { useEffect, useMemo, useRef, useLayoutEffect, useState } from 'react';
-import { CATEGORIES, TECHS, techStatus, type TechDef } from '@dungeon/engine';
+import { CATEGORIES, TECHS, techCost, techStatus, type TechDef } from '@dungeon/engine';
 import { useGame } from '../store';
 import { Coin, Icon, Jelly } from './Icons';
 
@@ -462,30 +462,34 @@ export function TechTree() {
             <div className="topic">{CATEGORIES.find((c) => c.id === active.category)?.name}</div>
             <h2>{active.name}</h2>
             <p>{active.description}</p>
-            {status !== 'acquired' && (
-              <div className="price">
-                {active.cost.coins > 0 && (
-                  <span>
-                    <Coin />
-                    {active.cost.coins}
-                  </span>
-                )}
-                {!!active.cost.jelly && (
-                  <span>
-                    <Jelly />
-                    {active.cost.jelly}
-                  </span>
-                )}
-                {materials.map(([k, label]) =>
-                  active.cost[k] ? (
-                    <span key={k}>
-                      {active.cost[k]} {label}
-                    </span>
-                  ) : null,
-                )}
-                {!!active.minLevel && <span>Nível {active.minLevel}</span>}
-              </div>
-            )}
+            {status !== 'acquired' &&
+              (() => {
+                const cost = techCost(active, w.economyVersion ?? 1);
+                return (
+                  <div className="price">
+                    {cost.coins > 0 && (
+                      <span>
+                        <Coin />
+                        {cost.coins}
+                      </span>
+                    )}
+                    {!!cost.jelly && (
+                      <span>
+                        <Jelly />
+                        {cost.jelly}
+                      </span>
+                    )}
+                    {materials.map(([k, label]) =>
+                      cost[k] ? (
+                        <span key={k}>
+                          {cost[k]} {label}
+                        </span>
+                      ) : null,
+                    )}
+                    {!!active.minLevel && <span>Nível {active.minLevel}</span>}
+                  </div>
+                );
+              })()}
             {reason && (
               <p className="missing" data-testid={'reason-' + active.id}>
                 {reason}

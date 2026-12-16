@@ -264,7 +264,11 @@ export function TopBar({
 export function Resources() {
   const { snapshot, campaign } = useGame();
   const w = snapshot?.world;
-  const need = w ? CONFIG.xpToNext(w.level) : 10;
+  const need = w
+    ? (w.economyVersion ?? 1) >= 2
+      ? CONFIG.v2.xpToNext(w.level)
+      : CONFIG.xpToNext(w.level)
+    : 10;
   const hero = w ? heroAt(w.hero, w.tick, w.level, equipmentTotals(w.inv).stats) : null;
   const max = w ? computeStats(w.level, equipmentTotals(w.inv).stats) : null;
   return (

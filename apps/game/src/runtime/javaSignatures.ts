@@ -17,6 +17,12 @@ function declare(names: string, result: string, params: readonly string[] = [], 
 declare('has_tech can_learn_tech learn_tech recruit_adventurer', 'boolean', ['String']);
 declare('get_registered_scripts', 'String[]');
 declare('run_registered', 'boolean', ['int', 'String']);
+declare('spawn_agent', 'long', ['String']);
+declare('wait_for has_finished', 'boolean', ['int']);
+declare('agent_count max_agents', 'long');
+declare('start_serpent stop_serpent', 'boolean');
+declare('get_serpent_apple', 'int[]');
+declare('get_serpent_length', 'long');
 declare('get_script_state', 'String', ['int']);
 declare('stop_adventurer join_ally_encounter heal_ally', 'boolean', ['int']);
 declare('get_available_resource get_reserved_resource', 'long', ['Resource']);

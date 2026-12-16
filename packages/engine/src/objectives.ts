@@ -20,6 +20,17 @@ export interface RunStats {
   arena: number;
   /** implementação 03 */
   summons: number;
+  /** telemetria de gargalos (economia v2) */
+  ticksMove: number;
+  ticksAttack: number;
+  ticksMiss: number;
+  ticksCollect: number;
+  ticksSummon: number;
+  ticksInvalid: number;
+  ticksCompute: number;
+  skeletonAdjSlow: number;
+  crystalUnblessedSlow: number;
+  circleDegraded: number;
   monsterKills: Record<string, number>;
   /** maior número de esqueletos vivos ao mesmo tempo sem nenhum par cardinalmente adjacente */
   isolatedSkeletons: number;
@@ -135,6 +146,16 @@ export const emptyStats = (): RunStats => ({
   storedPositions: 0,
   arena: 1,
   summons: 0,
+  ticksMove: 0,
+  ticksAttack: 0,
+  ticksMiss: 0,
+  ticksCollect: 0,
+  ticksSummon: 0,
+  ticksInvalid: 0,
+  ticksCompute: 0,
+  skeletonAdjSlow: 0,
+  crystalUnblessedSlow: 0,
+  circleDegraded: 0,
   monsterKills: {},
   isolatedSkeletons: 0,
   crystalsCollected: 0,

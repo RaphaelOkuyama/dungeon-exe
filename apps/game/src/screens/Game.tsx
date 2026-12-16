@@ -15,6 +15,7 @@ import { SettingsPanel } from '../components/SettingsPanel';
 import { GuildPanel } from '../components/GuildPanel';
 import { BasePanel } from '../components/BasePanel';
 import { ChallengeArena } from '../components/ChallengeBoard';
+import { OnboardingTour } from '../components/OnboardingTour';
 
 // carregados sob demanda: fora do pacote inicial da campanha
 const LabScreen = lazy(() => import('./LabScreen'));
@@ -158,6 +159,7 @@ export function Game() {
         />
         <SidePanel tab={tab} setTab={setTab} goal={goal(snapshot.world)} />
         <Terminal {...terminal} />
+        <OnboardingTour />
       </main>
       {modal === 'tree' && (
         <Modal title="Árvore do Conhecimento" onClose={() => openModal(null)}>

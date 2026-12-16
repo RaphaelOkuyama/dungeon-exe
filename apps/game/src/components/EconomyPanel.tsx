@@ -22,7 +22,7 @@ const sign = (n: number) => (n > 0 ? '+' : n < 0 ? '−' : '±');
 
 /** Painel econômico: só lê o que o motor contabilizou. Estimativas são identificadas como tal. */
 export function EconomyPanel() {
-  const { snapshot, send } = useGame();
+  const { snapshot, prevStats, send } = useGame();
   const [win, setWin] = useState<'minute' | 'five' | 'session'>('minute');
   const w = snapshot?.world;
   if (!w) return null;
@@ -181,6 +181,128 @@ export function EconomyPanel() {
             </div>
           );
         })}
+      </section>
+
+      <section className="eco-bottlenecks" data-testid="bottleneck-telemetry">
+        <h3>Telemetria de gargalos</h3>
+        {(() => {
+          const st = snapshot!.stats;
+          const total = Math.max(1, st.ticks);
+          const waste = st.ticksMiss + st.ticksInvalid;
+          const compute = Math.max(
+            0,
+            st.ticks - (st.ticksAttack + st.ticksMove + st.ticksCollect + st.ticksSummon + waste),
+          );
+          const segments = [
+            { id: 'attack', label: 'Ataque', ticks: st.ticksAttack, color: '#4ade80' },
+            { id: 'move', label: 'Movimento', ticks: st.ticksMove, color: '#60a5fa' },
+            { id: 'collect', label: 'Coleta', ticks: st.ticksCollect, color: '#fbbf24' },
+            { id: 'summon', label: 'Invocação', ticks: st.ticksSummon, color: '#a78bfa' },
+            { id: 'waste', label: 'Desperdício', ticks: waste, color: '#f87171' },
+            { id: 'compute', label: 'Código/Espera', ticks: compute, color: '#64748b' },
+          ];
+          const pct = (n: number) => Math.round((n / total) * 100);
+          const eff = (s: typeof st) => {
+            const t = Math.max(1, s.ticks);
+            const useful = s.ticksAttack + s.ticksMove + s.ticksCollect + s.ticksSummon;
+            return Math.round((useful / t) * 100);
+          };
+          const alerts: string[] = [];
+          if (st.ticks > 0 && waste / total >= 0.1)
+            alerts.push(
+              `Golpes no vazio/ações inválidas consumiram ${pct(waste)}% dos ticks — use sensores (can_attack, can_collect).`,
+            );
+          if (st.skeletonAdjSlow > 0)
+            alerts.push(
+              `Esqueletos adjacentes perderam velocidade (${st.skeletonAdjSlow} ticks sob penalidade) — use padrão xadrez (x + y) % 2 == 0.`,
+            );
+          if (st.crystalUnblessedSlow > 0)
+            alerts.push(
+              `Cristais sem Água Sagrada materializaram 2× mais devagar (${st.crystalUnblessedSlow} ticks) — aplique use_water().`,
+            );
+          if (st.circleDegraded > 0)
+            alerts.push(
+              `${st.circleDegraded} círculo(s) mágico(s) desgastaram após 3 invocações — cheque get_tile_type() e reprepare.`,
+            );
+          if ((w.economyVersion ?? 1) >= 2 && w.level >= 5)
+            alerts.push(
+              'Arena de produção não concede XP acima do nível 5 (economia v2) — evolua no Campo de Treinamento ou Masmorras.',
+            );
+          return (
+            <>
+              <div
+                style={{
+                  display: 'flex',
+                  height: 12,
+                  borderRadius: 6,
+                  overflow: 'hidden',
+                  background: '#1e293b',
+                  marginBottom: 8,
+                }}
+                aria-label="Distribuição de ticks da execução atual"
+              >
+                {segments.map((seg) =>
+                  seg.ticks > 0 ? (
+                    <div
+                      key={seg.id}
+                      style={{ width: `${(seg.ticks / total) * 100}%`, background: seg.color }}
+                      title={`${seg.label}: ${seg.ticks} ticks (${pct(seg.ticks)}%)`}
+                    />
+                  ) : null,
+                )}
+              </div>
+              <div
+                style={{ display: 'flex', flexWrap: 'wrap', gap: '8px 14px', fontSize: 12, marginBottom: 8 }}
+              >
+                {segments.map((seg) => (
+                  <span key={seg.id}>
+                    <span
+                      style={{
+                        display: 'inline-block',
+                        width: 8,
+                        height: 8,
+                        borderRadius: 2,
+                        background: seg.color,
+                        marginRight: 4,
+                      }}
+                    />
+                    {seg.label}: <b>{pct(seg.ticks)}%</b> ({seg.ticks})
+                  </span>
+                ))}
+              </div>
+              {alerts.length > 0 ? (
+                <ul style={{ margin: '6px 0', paddingLeft: 18, fontSize: 12 }}>
+                  {alerts.map((a, idx) => (
+                    <li key={idx} className="warn">
+                      ⚠ {a}
+                    </li>
+                  ))}
+                </ul>
+              ) : (
+                <small>Sem gargalos críticos detectados nesta execução.</small>
+              )}
+              {prevStats && (
+                <div
+                  data-testid="run-comparator"
+                  style={{
+                    marginTop: 10,
+                    paddingTop: 8,
+                    borderTop: '1px solid rgba(148,163,184,0.2)',
+                    fontSize: 12,
+                  }}
+                >
+                  <b>Comparador (execução atual vs anterior):</b>{' '}
+                  <span>
+                    Eficiência útil: <b>{eff(st)}%</b> ({sign(eff(st) - eff(prevStats))}
+                    {Math.abs(eff(st) - eff(prevStats))} pp) · Ticks: <b>{st.ticks}</b> (anterior:{' '}
+                    {prevStats.ticks}) · Desperdício: <b>{waste}</b> (anterior:{' '}
+                    {prevStats.ticksMiss + prevStats.ticksInvalid})
+                  </span>
+                </div>
+              )}
+            </>
+          );
+        })()}
       </section>
 
       <section className="eco-chain" data-testid="eco-chain">

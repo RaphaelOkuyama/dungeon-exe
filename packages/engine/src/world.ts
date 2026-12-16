@@ -1,4 +1,4 @@
-import { CONFIG } from './config';
+import { CONFIG, type EconomyVersion } from './config';
 import { ChallengeSystem, type ChalState } from './challenges/system';
 import { EndgameSystem, type EndgameProgress } from './endgame';
 import {
@@ -34,7 +34,7 @@ import { skillRange } from './encounter';
 import { nextRandom } from './rng';
 import { upgradeCost, upgradeDef } from './upgrades';
 import { createEconomy, record, validAmount, validCost, type EconomyState } from './economy';
-import { arenaSize, blockReason, techById } from './tech';
+import { arenaSize, blockReason, techById, techCost } from './tech';
 import {
   computeStats,
   heroAt,
@@ -101,6 +101,8 @@ export interface Cell {
   mon: Monster | null;
   /** bênção da água sagrada em milésimos (0..1000) */
   bless: number;
+  /** usos acumulados do círculo mágico (economia v2: desgasta após N invocações derrotadas) */
+  circleUses?: number;
 }
 
 export const TRAINING_KINDS = ['Slime', 'Skeleton', 'CrystalElemental', 'EnergyElemental'] as const;
@@ -132,7 +134,16 @@ export interface TrainingEnemyDef {
 export const trainingDef = (k: EnemyId): TrainingEnemyDef | undefined =>
   (CONFIG.training.enemies as Record<string, TrainingEnemyDef>)[k];
 
+export interface SerpentState {
+  active: boolean;
+  trail: [number, number][];
+  apple: [number, number];
+  collected: number;
+}
+
 export interface WorldState {
+  economyVersion?: EconomyVersion;
+  serpent?: SerpentState | null;
   endgame?: EndgameProgress;
   education?: import('./education').EducationProgress;
   experimental?: true;
@@ -260,9 +271,10 @@ export function newTraining(seed: number): TrainingState {
   };
 }
 
-export function createWorldState(seed: number): WorldState {
+export function createWorldState(seed: number, economyVersion: EconomyVersion = 1): WorldState {
   const [variant, rng] = nextRandom(seed >>> 0);
   return {
+    economyVersion,
     seed,
     rng,
     tick: 0,
@@ -936,7 +948,7 @@ export class World {
     if (!this.has('catalysts') || !m || m.state !== 'MATERIALIZING' || m.cat || !this.spend({ catalyst: 1 }))
       return { ok: false, ticks: CONFIG.costs.invalid };
     m.cat = true;
-    m.work = Math.max(0, m.work - Math.round(enemyDef(m.type)!.materializationTicks * 1000 * K.workCut));
+    m.work = Math.max(0, m.work - Math.round(this.matTicks(m.type) * 1000 * K.workCut));
     s.eco.corruption++;
     const corrupted = s.eco.corruption >= K.corruptionThreshold;
     if (corrupted) {
@@ -1012,6 +1024,51 @@ export class World {
     return this.state[id] - this.guildServices.reserved(id, true);
   }
 
+  private get isV2(): boolean {
+    return (this.state.economyVersion ?? 1) >= 2;
+  }
+
+  private matTicks(type: EnemyId): number {
+    if (this.isV2) {
+      const m = CONFIG.v2.materialization as Partial<Record<EnemyId, number>>;
+      if (m[type] !== undefined) return m[type]!;
+    }
+    return enemyDef(type)!.materializationTicks;
+  }
+
+  /** Taxa de materialização por tick (milésimos). Compartilhada entre tick() e skipIdle() para determinismo exato. */
+  private matRate(
+    index: number,
+    c: Cell,
+    m: Monster,
+  ): { rate: number; adjSlow: boolean; unblessedSlow: boolean } {
+    let rate = 1000 + CONFIG.holy.maxBonus * c.bless;
+    let adjSlow = false;
+    let unblessedSlow = false;
+    if (this.isV2) {
+      if (m.type === 'CrystalElemental' && c.bless === 0) {
+        rate = CONFIG.v2.crystalUnblessedRate;
+        unblessedSlow = true;
+      } else if (m.type === 'Skeleton') {
+        const w = this.state.w;
+        const adj = this.neighbors(index % w, Math.floor(index / w)).filter(
+          (q) =>
+            q.cell.mon?.type === 'Skeleton' &&
+            (q.cell.mon.state === 'MATERIALIZING' || q.cell.mon.state === 'READY'),
+        ).length;
+        if (adj > 0) {
+          rate = Math.max(125, Math.floor(rate / (1 << adj)));
+          adjSlow = true;
+        }
+      }
+    }
+    return { rate, adjSlow, unblessedSlow };
+  }
+
+  private missTicks(): number {
+    return this.scale(this.isV2 ? CONFIG.v2.attackMiss : CONFIG.costs.attackMiss);
+  }
+
   /** Avança 1 tick de tempo simulado. Ordem estável: células por índice. */
   /**
    * Avança até `max` ticks em que, comprovadamente, `tick()` não faria nada além de acumular progresso
@@ -1039,13 +1096,14 @@ export class World {
     if (this.membersRuntime.size)
       for (const actor of this.membersRuntime.values()) first = Math.min(first, actor.due);
     let blessed = false;
-    for (const c of s.cells) {
+    for (let i = 0; i < s.cells.length; i++) {
+      const c = s.cells[i]!;
       if (c.bless > 0) blessed = true;
       const m = c.mon;
       if (m === null) {
         if (!c.alive && c.mode === 'slime') first = Math.min(first, Math.max(c.respawnAt, t0 + 1));
       } else if (m.state === 'MATERIALIZING') {
-        const rate = 1000 + CONFIG.holy.maxBonus * c.bless;
+        const { rate } = this.matRate(i, c, m);
         first = Math.min(first, t0 + Math.max(1, Math.ceil(m.work / rate)));
       }
     }
@@ -1053,12 +1111,15 @@ export class World {
       first = Math.min(first, (Math.floor(t0 / CONFIG.holy.decayEvery) + 1) * CONFIG.holy.decayEvery);
     const k = Math.min(max, first - t0 - 1);
     if (k <= 0) return 0;
-    for (const c of s.cells) {
+    for (let i = 0; i < s.cells.length; i++) {
+      const c = s.cells[i]!;
       const m = c.mon;
       if (m !== null && m.state === 'MATERIALIZING') {
-        const rate = 1000 + CONFIG.holy.maxBonus * c.bless;
+        const { rate, adjSlow, unblessedSlow } = this.matRate(i, c, m);
         m.work -= rate * k;
         m.readyAt = t0 + k + Math.ceil(m.work / rate);
+        if (adjSlow) this.stats.skeletonAdjSlow += k;
+        if (unblessedSlow) this.stats.crystalUnblessedSlow += k;
       }
     }
     if (this.holyOn) s.eco.waterProgress += k;
@@ -1096,7 +1157,9 @@ export class World {
         this.emit({ type: 'ENEMY_RESPAWNED', tick, x: i % w, y: Math.floor(i / w) });
       } else if (m.state === 'MATERIALIZING') {
         // progresso acumulado: a bênção vigente em CADA tick define o ritmo (lotes diferentes dão o mesmo resultado)
-        const rate = 1000 + CONFIG.holy.maxBonus * c.bless;
+        const { rate, adjSlow, unblessedSlow } = this.matRate(i, c, m);
+        if (adjSlow) this.stats.skeletonAdjSlow++;
+        if (unblessedSlow) this.stats.crystalUnblessedSlow++;
         m.work -= rate;
         if (m.work > 0) {
           m.readyAt = tick + Math.ceil(m.work / rate);
@@ -1705,9 +1768,12 @@ export class World {
     const t = s.training;
     if (!t.present) {
       this.emit({ type: 'ATTACK_FAILED', tick: s.tick, x: s.x, y: s.y });
-      return { ok: false, ticks: this.scale(CONFIG.costs.attackMiss) };
+      const miss = this.missTicks();
+      this.stats.ticksMiss += miss;
+      return { ok: false, ticks: miss };
     }
     const ticks = this.act(CONFIG.costs.attack);
+    this.stats.ticksAttack += ticks;
     const roll = rollCrit(this.stat('critChance'), t.rng);
     t.rng = roll.rng;
     const raw = roll.crit ? withCrit(this.stat('attack'), this.stat('critMultiplier')) : this.stat('attack');
@@ -1934,13 +2000,17 @@ export class World {
     if (c.mon) return this.attackMonster(c);
     if (c.mode !== 'slime' || !c.alive) {
       this.emit({ type: 'ATTACK_FAILED', tick: s.tick, x: s.x, y: s.y });
-      return { ok: false, ticks: this.scale(CONFIG.costs.attackMiss) };
+      const miss = this.missTicks();
+      this.stats.ticksMiss += miss;
+      return { ok: false, ticks: miss };
     }
     const damage = Math.min(this.prodDamage(), c.hp);
     c.hp -= damage;
     this.emit({ type: 'ENTITY_ATTACKED', tick: s.tick, x: s.x, y: s.y, damage });
     if (c.hp <= 0) this.defeat(c);
-    return { ok: true, ticks: this.act(CONFIG.costs.attack) };
+    const ticks = this.act(CONFIG.costs.attack);
+    this.stats.ticksAttack += ticks;
+    return { ok: true, ticks };
   }
 
   collect(): ActionResult {
@@ -1950,6 +2020,7 @@ export class World {
     const c = this.cell;
     if (!hasLoot(c.loot)) {
       this.emit({ type: 'COLLECT_FAILED', tick: s.tick });
+      this.stats.ticksInvalid += CONFIG.costs.invalid;
       return { ok: false, ticks: CONFIG.costs.invalid };
     }
     const got = c.loot;
@@ -1968,7 +2039,9 @@ export class World {
     this.stats.crystalsCollected += rest?.crystals ?? 0;
     this.emit({ type: 'RESOURCE_COLLECTED', tick: s.tick, x: s.x, y: s.y, coins, jelly, extra: rest });
     if (c.mon?.state === 'DEFEATED') c.mon = null; // célula volta a Empty
-    return { ok: true, ticks: this.act(CONFIG.costs.collect, this.gear.collectCut) };
+    const ticks = this.act(CONFIG.costs.collect, this.gear.collectCut);
+    this.stats.ticksCollect += ticks;
+    return { ok: true, ticks };
   }
 
   move(d: Direction): ActionResult {
@@ -1978,6 +2051,7 @@ export class World {
       return this.has('movement') ? this.encSys.move(d) : { ok: false, ticks: CONFIG.costs.invalid };
     if (this.blocked()) return { ok: false, ticks: CONFIG.costs.invalid };
     if (!this.has('movement')) return { ok: false, ticks: CONFIG.costs.invalid };
+    if (s.serpent?.active) return this.moveSerpent(d);
     const from = { x: s.x, y: s.y };
     const { dx, dy } = DIRECTIONS[d];
     const nx = mod(s.x + dx, s.w);
@@ -1986,7 +2060,107 @@ export class World {
     s.x = nx;
     s.y = ny;
     this.emit({ type: 'MOVED', tick: s.tick, from, to: { x: nx, y: ny }, direction: d, wrapped });
-    return { ok: true, ticks: this.act(CONFIG.costs.move, this.gear.moveCut) };
+    const ticks = this.act(CONFIG.costs.move, this.gear.moveCut);
+    this.stats.ticksMove += ticks;
+    return { ok: true, ticks };
+  }
+
+  /** Modo Serpente / Rastro Rúnico (estilo Chapéu de Dinossauro do TFWR): recompensa L² em runas. */
+  startSerpent(): ActionResult {
+    const s = this.state;
+    if (this.blocked() || s.w < 2 || s.h < 2 || s.serpent?.active)
+      return { ok: false, ticks: CONFIG.costs.invalid };
+    const trail: [number, number][] = [[s.x, s.y]];
+    const apple = this.nextSerpentApple(trail);
+    if (!apple) return { ok: false, ticks: CONFIG.costs.invalid };
+    s.serpent = { active: true, trail, apple, collected: 0 };
+    return { ok: true, ticks: CONFIG.costs.move };
+  }
+
+  stopSerpent(): ActionResult {
+    const s = this.state;
+    if (!s.serpent?.active) return { ok: false, ticks: CONFIG.costs.invalid };
+    this.finishSerpent();
+    return { ok: true, ticks: CONFIG.costs.move };
+  }
+
+  serpentApple(): [number, number] | null {
+    return this.state.serpent?.active ? [...this.state.serpent.apple] : null;
+  }
+
+  serpentLength(): number {
+    return this.state.serpent?.active ? this.state.serpent.trail.length : 0;
+  }
+
+  private nextSerpentApple(trail: [number, number][]): [number, number] | null {
+    const s = this.state;
+    const occ = new Set(trail.map(([x, y]) => `${x},${y}`));
+    const free: [number, number][] = [];
+    for (let y = 0; y < s.h; y++) for (let x = 0; x < s.w; x++) if (!occ.has(`${x},${y}`)) free.push([x, y]);
+    if (free.length === 0) return null;
+    const [r, rng] = nextRandom(s.rng);
+    s.rng = rng;
+    return free[Math.floor(r * free.length)]!;
+  }
+
+  private finishSerpent() {
+    const s = this.state;
+    const sp = s.serpent;
+    if (!sp) return;
+    const n = sp.collected;
+    s.serpent = null;
+    if (n > 0) {
+      const runes = n * n;
+      const coins = n * 2;
+      this.deposit('runes', runes);
+      this.deposit('coins', coins);
+      this.emit({
+        type: 'RESOURCE_COLLECTED',
+        tick: s.tick,
+        x: s.x,
+        y: s.y,
+        coins,
+        jelly: 0,
+        extra: { runes },
+      });
+    }
+  }
+
+  private moveSerpent(d: Direction): ActionResult {
+    const s = this.state;
+    const sp = s.serpent!;
+    const from = { x: s.x, y: s.y };
+    const { dx, dy } = DIRECTIONS[d];
+    const nx = s.x + dx;
+    const ny = s.y + dy;
+    const outOfBounds = nx < 0 || ny < 0 || nx >= s.w || ny >= s.h;
+    const tail = sp.trail[0]!;
+    const hitSelf = sp.trail.some(([tx, ty], idx) => idx > 0 && tx === nx && ty === ny);
+    const hitTail = tail[0] === nx && tail[1] === ny && (nx !== sp.apple[0] || ny !== sp.apple[1]);
+    if (outOfBounds || hitSelf || (hitTail && sp.trail.length > 2)) {
+      this.finishSerpent();
+      this.stats.ticksInvalid += CONFIG.costs.invalid;
+      return { ok: false, ticks: CONFIG.costs.invalid };
+    }
+    s.x = nx;
+    s.y = ny;
+    sp.trail.push([nx, ny]);
+    if (nx === sp.apple[0] && ny === sp.apple[1]) {
+      sp.collected++;
+      const next = this.nextSerpentApple(sp.trail);
+      if (!next) {
+        // Grade 100% preenchida (ciclo Hamiltoniano completo)!
+        this.finishSerpent();
+      } else {
+        sp.apple = next;
+      }
+    } else {
+      sp.trail.shift();
+    }
+    this.emit({ type: 'MOVED', tick: s.tick, from, to: { x: nx, y: ny }, direction: d, wrapped: false });
+    const ticks = this.act(CONFIG.costs.move, this.gear.moveCut);
+    this.stats.ticksMove += ticks;
+    return { ok: true, ticks };
   }
 
   /** Prepara um círculo mágico. Repetir não faz nada (e custa só 1 tick). */
@@ -1996,7 +2170,9 @@ export class World {
     const c = this.cell;
     if (!this.has('circle') || c.surface === 'circle') return { ok: false, ticks: CONFIG.costs.invalid };
     c.surface = 'circle';
+    c.circleUses = 0;
     this.emit({ type: 'CIRCLE_PREPARED', tick: s.tick, x: s.x, y: s.y });
+    this.stats.ticksSummon += CONFIG.costs.prepareCircle;
     return { ok: true, ticks: CONFIG.costs.prepareCircle };
   }
 
@@ -2017,13 +2193,14 @@ export class World {
       return r;
     };
     const E = CONFIG.enemies;
+    const mat = this.matTicks(type);
     const m: Monster = {
       id: s.nextId++,
       type,
-      state: def.materializationTicks > 0 ? 'MATERIALIZING' : 'READY',
+      state: mat > 0 ? 'MATERIALIZING' : 'READY',
       hp: def.maxHealth,
-      readyAt: s.tick + def.materializationTicks,
-      work: def.materializationTicks * 1000,
+      readyAt: s.tick + mat,
+      work: mat * 1000,
       willFail: false,
       power: 0,
       fusion: null,
@@ -2031,7 +2208,8 @@ export class World {
       corrupt: false,
       syn: null,
     };
-    if (type === 'Golem') m.willFail = draw() < E.golem.failChance;
+    const failChance = this.isV2 ? CONFIG.v2.golemFailChance : E.golem.failChance;
+    if (type === 'Golem') m.willFail = draw() < failChance;
     else if (type === 'EnergyElemental')
       m.power =
         E.energy.minIntensity + Math.floor(draw() * (E.energy.maxIntensity - E.energy.minIntensity + 1));
@@ -2047,10 +2225,9 @@ export class World {
     this.stats.summons++;
     this.emit({ type: 'SUMMON_STARTED', tick: s.tick, x: s.x, y: s.y, enemy: type });
     if (type === 'Skeleton') this.noteIsolation();
-    return {
-      ok: true,
-      ticks: Math.max(1, Math.round((CONFIG.costs.summon * (1000 - this.gear.summonCut)) / 1000)),
-    };
+    const ticks = Math.max(1, Math.round((CONFIG.costs.summon * (1000 - this.gear.summonCut)) / 1000));
+    this.stats.ticksSummon += ticks;
+    return { ok: true, ticks };
   }
 
   /**
@@ -2108,9 +2285,12 @@ export class World {
     if (m.state !== 'READY' && m.state !== 'FUSION_MEMBER') {
       // ataque prematuro / criatura defeituosa / já derrotada: golpe no vazio
       this.emit({ type: 'ATTACK_FAILED', tick: s.tick, x: s.x, y: s.y });
-      return { ok: false, ticks: this.scale(CONFIG.costs.attackMiss) };
+      const miss = this.missTicks();
+      this.stats.ticksMiss += miss;
+      return { ok: false, ticks: miss };
     }
     const ticks = this.act(CONFIG.costs.attack);
+    this.stats.ticksAttack += ticks;
     if (m.type === 'Golem' && m.state === 'READY') this.tryFuse(s.x, s.y);
     if (m.state === 'FUSION_MEMBER') {
       this.attackFusion(m);
@@ -2152,19 +2332,24 @@ export class World {
       reward.energy = m.power;
       const elig = this.eligibleEnergy();
       const max = Math.max(...elig.map((e) => e.power));
-      if (elig.length >= CONFIG.enemies.energy.minEligible && m.power === max) {
+      const minElig = this.isV2 ? CONFIG.v2.energyMinEligible : CONFIG.enemies.energy.minEligible;
+      if (elig.length >= minElig && m.power === max) {
         reward.energy = m.power * CONFIG.enemies.energy.multiplier;
         bonus = 'energy';
         this.stats.energyBonuses++;
         this.stats.energyStreak++;
         this.stats.maxEnergyStreak = Math.max(this.stats.maxEnergyStreak, this.stats.energyStreak);
-      } else this.stats.energyStreak = 0;
+      } else {
+        if (this.isV2 && m.power !== max) reward.energy = Math.max(1, Math.floor(m.power / 2));
+        this.stats.energyStreak = 0;
+      }
     }
     if (m.type === 'CrystalElemental' && m.syn && !m.syn.used) {
       const at = this.cellAt(m.syn.x, m.syn.y)?.mon;
       m.syn.used = true; // uma ressonância só é consumida uma vez
       if (at && at.type === m.syn.type && at.state === 'READY' && !at.corrupt) {
-        reward.crystals = (reward.crystals ?? 0) * CONFIG.enemies.resonanceMultiplier;
+        const mult = this.isV2 ? CONFIG.v2.resonanceMultiplier : CONFIG.enemies.resonanceMultiplier;
+        reward.crystals = (reward.crystals ?? 0) * mult;
         bonus = 'resonance';
         this.stats.resonanceBonuses++;
       }
@@ -2183,7 +2368,15 @@ export class World {
     const { coins, jelly, ...rest } = c.loot;
     this.emit({ type: 'LOOT_DROPPED', tick: s.tick, x, y, coins, jelly, extra: rest });
     this.emit({ type: 'MONSTER_DEFEATED', tick: s.tick, x, y, enemy: m.type, ...(bonus ? { bonus } : {}) });
-    this.gainXp(def.xp);
+    if (this.isV2 && def.requiresCircle && c.surface === 'circle') {
+      c.circleUses = (c.circleUses ?? 0) + 1;
+      if (c.circleUses >= CONFIG.v2.circleMaxUses) {
+        c.surface = 'stone';
+        c.circleUses = 0;
+        this.stats.circleDegraded++;
+      }
+    }
+    this.gainProductionXp(def.xp);
   }
 
   private eligibleEnergy(): Monster[] {
@@ -2286,7 +2479,7 @@ export class World {
     const { coins, jelly, ...rest } = anchor.loot;
     this.emit({ type: 'LOOT_DROPPED', tick: s.tick, x: f.ax, y: f.ay, coins, jelly, extra: rest });
     this.emit({ type: 'FUSION_DEFEATED', tick: s.tick, id: f.id, size: n, ax: f.ax, ay: f.ay, cores });
-    this.gainXp(enemyDef('Golem')!.xp * n * n);
+    this.gainProductionXp(enemyDef('Golem')!.xp * n * n);
   }
 
   // ---------- guardiões rúnicos ----------
@@ -2328,7 +2521,7 @@ export class World {
     this.emit({ type: 'CHAIN_REACTION', tick: s.tick, size: Math.min(s.w, s.h), guardians, runes });
     const { coins, jelly, ...rest } = hit.loot;
     this.emit({ type: 'LOOT_DROPPED', tick: s.tick, x: s.x, y: s.y, coins, jelly, extra: rest });
-    this.gainXp(enemyDef('RuneGuardian')!.xp * guardians);
+    this.gainProductionXp(enemyDef('RuneGuardian')!.xp * guardians);
   }
 
   /** Compra atômica: valida tudo antes de alterar o estado. */
@@ -2339,9 +2532,10 @@ export class World {
     if (s.techs.includes(id)) return 'owned';
     if (def.requires.some((r) => !s.techs.includes(r))) return 'locked';
     if (def.minLevel && s.level < def.minLevel) return 'level';
-    if (this.availableStock('coins') < def.cost.coins) return 'poor';
-    if (this.availableStock('jelly') < (def.cost.jelly ?? 0)) return 'jelly';
-    for (const k of RESOURCE_IDS) if (this.availableStock(k) < (def.cost[k] ?? 0)) return 'materials';
+    const cost = techCost(def, s.economyVersion ?? 1);
+    if (this.availableStock('coins') < cost.coins) return 'poor';
+    if (this.availableStock('jelly') < (cost.jelly ?? 0)) return 'jelly';
+    for (const k of RESOURCE_IDS) if (this.availableStock(k) < (cost[k] ?? 0)) return 'materials';
     return null;
   }
 
@@ -2351,7 +2545,7 @@ export class World {
     const block = this.buyBlock(id);
     if (block) return { ok: false, reason: block };
     const def = techById(id)!;
-    this.spend({ ...def.cost });
+    this.spend({ ...techCost(def, s.economyVersion ?? 1) });
     s.techs = [...s.techs, id];
     this.emit({ type: 'TECHNOLOGY_UNLOCKED', tick: s.tick, techId: id });
     const size = arenaSize(s.techs);
@@ -2473,8 +2667,9 @@ export class World {
   private finishObjective(id: string, reward: number) {
     const s = this.state;
     s.objectives = [...s.objectives, id];
-    this.deposit('coins', reward);
-    this.emit({ type: 'OBJECTIVE_COMPLETED', tick: s.tick, id, reward });
+    const actual = this.isV2 ? Math.max(1, Math.round(reward * CONFIG.v2.objectiveRewardScale)) : reward;
+    this.deposit('coins', actual);
+    this.emit({ type: 'OBJECTIVE_COMPLETED', tick: s.tick, id, reward: actual });
   }
 
   emit(e: GameEvent) {
@@ -2535,12 +2730,20 @@ export class World {
         jelly: 0,
       });
     } else {
-      const r = origin ? CONFIG.rewards.origin : CONFIG.rewards.other;
+      const r = this.isV2
+        ? origin
+          ? s.techs.includes('skeleton')
+            ? { coins: 0, jelly: 1 }
+            : CONFIG.v2.slimeOrigin
+          : CONFIG.v2.slimeOther
+        : origin
+          ? CONFIG.rewards.origin
+          : CONFIG.rewards.other;
       c.loot.coins += r.coins;
       c.loot.jelly += r.jelly;
       this.emit({ type: 'LOOT_DROPPED', tick: s.tick, x: s.x, y: s.y, coins: r.coins, jelly: r.jelly });
     }
-    this.gainXp(CONFIG.rewards.xp);
+    this.gainProductionXp(CONFIG.rewards.xp);
   }
 
   /** Respawn das demais células: 100..499 ticks, sorteio determinístico guardado no estado. */
@@ -2550,17 +2753,33 @@ export class World {
     return CONFIG.slime.otherRespawnMin + Math.floor(r * CONFIG.slime.otherRespawnSpread);
   }
 
-  gainXp(amount: number) {
+  /** Na economia v2, a arena de produção para de conceder XP no nível `productionXpCapLevel`. */
+  private gainProductionXp(amount: number) {
+    if (this.isV2) {
+      const cap = CONFIG.v2.productionXpCapLevel;
+      if (this.state.level >= cap) return;
+      this.gainXp(amount, cap);
+      return;
+    }
+    this.gainXp(amount);
+  }
+
+  xpToNext(level = this.state.level): number {
+    return this.isV2 ? CONFIG.v2.xpToNext(level) : CONFIG.xpToNext(level);
+  }
+
+  gainXp(amount: number, maxLevel = Infinity) {
     const s = this.state;
     s.xp += amount;
     this.emit({ type: 'EXPERIENCE_GAINED', tick: s.tick, amount });
-    while (s.xp >= CONFIG.xpToNext(s.level)) {
-      s.xp -= CONFIG.xpToNext(s.level);
+    while (s.level < maxLevel && s.xp >= this.xpToNext(s.level)) {
+      s.xp -= this.xpToNext(s.level);
       this.syncHero(); // contabiliza com os atributos do nível antigo
       s.level++;
       this.invalidateStats();
       this.emit({ type: 'LEVEL_UP', tick: s.tick, level: s.level });
     }
+    if (s.level >= maxLevel && s.xp >= this.xpToNext(s.level)) s.xp = this.xpToNext(s.level) - 1;
   }
 }
 

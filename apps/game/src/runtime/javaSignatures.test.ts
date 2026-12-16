@@ -6,7 +6,7 @@ import { LAB_FUNCTIONS } from './session';
 
 describe('assinaturas Java da fronteira de gameplay', () => {
   it('cobre as 339 operações e cada aridade autorizada pela tabela compartilhada', () => {
-    expect(GAMEPLAY_OPERATIONS).toHaveLength(339);
+    expect(GAMEPLAY_OPERATIONS).toHaveLength(348);
     expect(Object.keys(JAVA_HOST_SIGNATURES).sort()).toEqual(
       [...GAMEPLAY_OPERATIONS.map(({ python }) => python), ...LAB_FUNCTIONS].sort(),
     );

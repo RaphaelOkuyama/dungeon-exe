@@ -1,5 +1,5 @@
 import { create } from 'zustand';
-import { ADVENTURER_FIELDS, type GameEvent, type WorldState } from '@dungeon/engine';
+import { ADVENTURER_FIELDS, type GameEvent, type RunStats, type WorldState } from '@dungeon/engine';
 import type { LogLine, RunState, Snapshot } from './runtime/session';
 import type { Diagnostic } from '@dungeon/scripting';
 import type { Save, Settings } from './persistence/schema';
@@ -17,6 +17,7 @@ import { SaveTracker, saveOrdered } from './persistence/tracker';
 import SimWorker from './workers/sim.worker?worker';
 import type { ToWorker } from './workers/protocol';
 import { codeHash, type BreakpointSpec, type StepKind } from './runtime/debugger';
+import { defaultFileStub, mainFilename, normalizeFilename, resolveModules } from './runtime/modules';
 import type { DebugMode } from './runtime/guildSession';
 import type { PublicCase } from './education/catalog';
 
@@ -55,6 +56,7 @@ interface GameStore {
   grimoirePage: string;
   campaign: Save | null;
   snapshot: Snapshot | null;
+  prevStats: RunStats | null;
   campaignWorld: WorldState | null;
   challengeNotice: string;
   education: Snapshot['education'];
@@ -75,6 +77,11 @@ interface GameStore {
   diagnostics: Diagnostic[];
   logs: LogLine[];
   code: string;
+  files: Record<string, string>;
+  activeFile: string;
+  setActiveFile: (name: string) => void;
+  addFile: (rawName: string) => string | null;
+  deleteFile: (name: string) => void;
   selected: number;
   drafts: Record<number, string>;
   speed: number;
@@ -130,6 +137,7 @@ export const useGame = create<GameStore>((set, get) => ({
   grimoirePage: 'attack',
   campaign: null,
   snapshot: null,
+  prevStats: null,
   campaignWorld: null,
   challengeNotice: '',
   education: undefined,
@@ -145,6 +153,8 @@ export const useGame = create<GameStore>((set, get) => ({
   diagnostics: [],
   logs: [],
   code: '',
+  files: {},
+  activeFile: 'main.py',
   selected: 1,
   drafts: {},
   speed: DEFAULT_SETTINGS.defaultSpeed,
@@ -285,17 +295,22 @@ export const useGame = create<GameStore>((set, get) => ({
       });
     };
     const speed = save.settings.defaultSpeed;
+    const main = mainFilename(save.language);
+    const files = { ...(save.files ?? {}), [main]: save.code };
     set({
       screen: 'game',
       modal: null,
       campaign: save,
       view: { ...get().view, pan: null, zoom: 1 },
       code: save.code,
+      files,
+      activeFile: main,
       selected: 1,
       drafts: { 1: save.code },
       speed,
       settings: save.settings,
       snapshot: null,
+      prevStats: null,
       campaignWorld: null,
       challengeNotice: '',
       education: undefined,
@@ -321,6 +336,7 @@ export const useGame = create<GameStore>((set, get) => ({
       language: save.language,
       campaignId: save.id,
     });
+    get().send({ type: 'files', files });
     void getKv(`bp:${save.id}`)
       .then((bp) => {
         if (!bp || typeof bp !== 'object' || get().campaign?.id !== save.id) return;
@@ -331,10 +347,47 @@ export const useGame = create<GameStore>((set, get) => ({
   },
   setCode: (code) => {
     tracker.noteCode();
-    const { selected, drafts, send } = get();
+    const { selected, drafts, send, files, activeFile, campaign } = get();
+    const main = mainFilename(campaign?.language ?? 'python');
+    if (selected === 1) {
+      const nextFiles = { ...files, [activeFile]: code };
+      const nextDrafts = activeFile === main ? { ...drafts, 1: code } : drafts;
+      set({ code, dirty: true, files: nextFiles, drafts: nextDrafts });
+      send({ type: 'files', files: nextFiles });
+      syncBreakpoints(get());
+      return;
+    }
     set({ code, dirty: true, drafts: { ...drafts, [selected]: code } });
-    if (selected !== 1) send({ type: 'code', id: selected, code });
+    send({ type: 'code', id: selected, code });
     syncBreakpoints(get());
+  },
+  setActiveFile: (name) => {
+    const { files } = get();
+    if (files[name] === undefined) return;
+    set({ activeFile: name, code: files[name]! });
+  },
+  addFile: (rawName) => {
+    const { files, campaign, send } = get();
+    const lang = campaign?.language ?? 'python';
+    const name = normalizeFilename(rawName, lang);
+    if (!name || files[name] !== undefined || Object.keys(files).length >= 16) return null;
+    const stub = defaultFileStub(name, lang);
+    const nextFiles = { ...files, [name]: stub };
+    tracker.noteCode();
+    set({ files: nextFiles, activeFile: name, code: stub, dirty: true });
+    send({ type: 'files', files: nextFiles });
+    return name;
+  },
+  deleteFile: (name) => {
+    const { files, activeFile, campaign, send } = get();
+    const main = mainFilename(campaign?.language ?? 'python');
+    if (name === main || files[name] === undefined) return;
+    const nextFiles = { ...files };
+    delete nextFiles[name];
+    const nextActive = activeFile === name ? main : activeFile;
+    tracker.noteCode();
+    set({ files: nextFiles, activeFile: nextActive, code: nextFiles[nextActive] ?? '', dirty: true });
+    send({ type: 'files', files: nextFiles });
   },
   selectAdventurer: (id) => {
     const s = get();
@@ -378,15 +431,20 @@ export const useGame = create<GameStore>((set, get) => ({
   },
   run: () => {
     const s = get();
+    if (s.snapshot && s.snapshot.stats.ticks > 0) set({ prevStats: s.snapshot.stats });
+    const lang = s.campaign?.language ?? 'python';
+    const resolved = s.selected === 1 ? resolveModules(s.code, s.files, lang) : s.code;
     syncBreakpoints(s);
-    s.send({ type: 'run', code: s.code, id: s.selected });
+    s.send({ type: 'run', code: resolved, id: s.selected });
   },
   step: () => {
     const s = get();
-    s.send({ type: 'step', code: s.code, id: s.selected });
+    const lang = s.campaign?.language ?? 'python';
+    const resolved = s.selected === 1 ? resolveModules(s.code, s.files, lang) : s.code;
+    s.send({ type: 'step', code: resolved, id: s.selected });
   },
   save: async () => {
-    const { campaign, snapshot, drafts, settings, campaignWorld } = get();
+    const { campaign, snapshot, drafts, files, settings, campaignWorld } = get();
     if (!campaign || !snapshot || !campaignWorld) return;
     const tk = tracker;
     const mark = tk.begin(snapshot.rev);
@@ -417,6 +475,7 @@ export const useGame = create<GameStore>((set, get) => ({
                 ? GUILD_SAVE_VERSION
                 : SAVE_VERSION,
       code: drafts[1] ?? campaign.code,
+      ...(Object.keys(files).length > 1 ? { files } : {}),
       settings,
       world,
       updatedAt: Date.now(),

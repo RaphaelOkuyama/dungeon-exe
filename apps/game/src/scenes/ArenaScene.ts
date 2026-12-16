@@ -1,7 +1,9 @@
 import { sprites, paintSprite, type SpriteId } from './pixels';
 import { drawDungeon } from './dungeonView';
+import { playEventSfx } from '../audio/sfx';
 import Phaser from 'phaser';
 import {
+  CONFIG,
   monsterDef,
   computeStats,
   effectDef,
@@ -83,6 +85,7 @@ export class ArenaScene extends Phaser.Scene {
   private appear: number[] = [];
   private occupancy: number[] = [];
   private pos = { x: 0, y: 0, set: false };
+  private agentPos = new Map<number, { x: number; y: number }>();
   private arrow = { dir: '' as string, life: 0 };
   private flash = new Map<number, number>();
   private known = { w: 1, h: 1 };
@@ -159,6 +162,8 @@ export class ArenaScene extends Phaser.Scene {
     const k = gm.cs / UNIT;
     const at = (x: number, y: number) => this.center(gm, x, y);
     const fs = (n: number) => Math.max(10, n * Math.sqrt(k));
+    const stNow = useGame.getState();
+    playEventSfx(e, stNow.settings.sound !== false, stNow.speed);
     switch (e.type) {
       case 'ENTITY_ATTACKED': {
         const p = at(e.x, e.y);
@@ -457,10 +462,20 @@ export class ArenaScene extends Phaser.Scene {
         const p = this.center(gm, x, y);
         const cur = this.appear[i] ?? 1;
         this.appear[i] = c.alive ? Math.min(1, cur + dt * 3) : Math.max(0, cur - dt * 3.2);
-        if (c.surface === 'circle') this.drawCircle(g, p.x, p.y, gm.cs, tt);
+        if (c.surface === 'circle')
+          this.drawCircle(
+            g,
+            p.x,
+            p.y,
+            gm.cs,
+            tt,
+            (world?.economyVersion ?? 1) >= 2 ? CONFIG.v2.circleMaxUses - (c.circleUses ?? 0) : undefined,
+          );
         this.drawLoot(g, c, p.x + 95 * k, p.y + 60 * k, k);
         if (c.bless > 0) {
-          // bênção: 1 a 4 anéis (formas, não só cor) com brilho que pulsa
+          // solo abençoado: brilho aquático + 1 a 4 anéis pulsantes
+          g.fillStyle(0x0284c7, 0.12 + (c.bless / 1000) * 0.14);
+          g.fillRect(p.x - gm.cs * 0.46, p.y - gm.cs * 0.46, gm.cs * 0.92, gm.cs * 0.92);
           const rings = Math.min(4, Math.ceil(c.bless / 250));
           for (let r = 0; r < rings; r++) {
             g.lineStyle(2, 0x67e8f9, 0.35 + Math.sin(tt * 3 + r) * 0.15);
@@ -469,7 +484,32 @@ export class ArenaScene extends Phaser.Scene {
         }
         if (c.mon?.state === 'FUSION_MEMBER') continue;
         if (c.mon) {
-          this.drawCreature(g, c.mon, p.x + 95 * k, p.y + 60 * k, k, tt, world?.tick ?? 0);
+          const isV2 = (world?.economyVersion ?? 1) >= 2;
+          let adjCount = 0;
+          if (c.mon.type === 'Skeleton' && (c.mon.state === 'MATERIALIZING' || c.mon.state === 'READY')) {
+            const dirs: [number, number][] = [
+              [1, 0],
+              [0, 1],
+              [-1, 0],
+              [0, -1],
+            ];
+            for (const [dx, dy] of dirs) {
+              const nx = x + dx;
+              const ny = y + dy;
+              if (nx < 0 || ny < 0 || nx >= gm.w || ny >= gm.h) continue;
+              const nm = world?.cells[ny * gm.w + nx]?.mon;
+              if (nm?.type === 'Skeleton' && (nm.state === 'MATERIALIZING' || nm.state === 'READY')) {
+                adjCount++;
+                if (isV2 && (dx > 0 || dy > 0)) {
+                  const np = this.center(gm, nx, ny);
+                  g.lineStyle(3, 0xf87171, 0.45 + Math.sin(tt * 5) * 0.2);
+                  g.lineBetween(p.x, p.y, np.x, np.y);
+                }
+              }
+            }
+          }
+          const slowed = isV2 && (adjCount > 0 || (c.mon.type === 'CrystalElemental' && c.bless === 0));
+          this.drawCreature(g, c.mon, p.x + 95 * k, p.y + 60 * k, k, tt, world?.tick ?? 0, isV2, slowed);
           if (c.mon.corrupt && c.mon.state !== 'DEFEATED') {
             // corrupção: aura roxa + marca em X (visível sem depender de cor)
             const cx = p.x + 95 * k;
@@ -495,6 +535,31 @@ export class ArenaScene extends Phaser.Scene {
         this.drawSlime(g, c, this.appear[i]!, p.x + 95 * k, p.y + 60 * k, k, tt, current, this.occupancy[i]!);
       }
       for (const f of world?.fusions ?? []) this.drawColossus(g, gm, f, tt);
+      if (world?.serpent?.active) {
+        const sp = world.serpent;
+        // Rastro Rúnico (Modo Serpente): segmentos conectados + Essência Rúnica pulsante
+        for (let idx = 0; idx < sp.trail.length; idx++) {
+          const [tx, ty] = sp.trail[idx]!;
+          const tp = this.center(gm, tx, ty);
+          const ratio = (idx + 1) / sp.trail.length;
+          g.fillStyle(0xa78bfa, 0.22 + ratio * 0.45);
+          g.fillRoundedRect(tp.x - gm.cs * 0.28, tp.y - gm.cs * 0.28, gm.cs * 0.56, gm.cs * 0.56, 8);
+          if (idx > 0) {
+            const [px, py] = sp.trail[idx - 1]!;
+            const pp = this.center(gm, px, py);
+            g.lineStyle(Math.max(4, gm.cs * 0.14), 0xc4b5fd, 0.65);
+            g.lineBetween(pp.x, pp.y, tp.x, tp.y);
+          }
+        }
+        const ap = this.center(gm, sp.apple[0], sp.apple[1]);
+        const ar = gm.cs * (0.18 + Math.sin(tt * 6) * 0.04);
+        g.fillStyle(0xfbbf24, 0.35);
+        g.fillCircle(ap.x, ap.y, ar * 1.6);
+        g.fillStyle(0xfef08a, 0.95);
+        g.fillCircle(ap.x, ap.y, ar);
+        g.lineStyle(2, 0xd97706, 0.9);
+        g.strokeCircle(ap.x, ap.y, ar);
+      }
       if (world?.eco.energyActive) {
         const pulse = 0.5 + Math.sin(tt * 10) * 0.25;
         g.lineStyle(3, 0xfde047, pulse);
@@ -503,26 +568,42 @@ export class ArenaScene extends Phaser.Scene {
         g.strokeCircle(this.pos.x - 85 * k, this.pos.y + 20 * k, 88 * k);
       }
       const other = st.campaignWorld;
-      const production = other?.guild
+      const production: { id: number; x: number; y: number }[] = other?.guild
         ? [
             ...(st.selected !== 1 && !other.dun.active && !other.enc && !other.training.active
-              ? [other]
+              ? [{ id: 1, x: other.x, y: other.y }]
               : []),
-            ...other.guild.members.filter(
-              (m) => m.id !== st.selected && !m.dun.active && !m.enc && !m.team && !m.training.active,
-            ),
+            ...other.guild.members
+              .filter((m) => m.id !== st.selected && !m.dun.active && !m.enc && !m.team && !m.training.active)
+              .map((m) => ({ id: m.id, x: m.x, y: m.y })),
           ]
         : [];
+      const AGENT_COLORS = [0x38bdf8, 0xa78bfa, 0xfbbf24, 0x34d399, 0xfb7185, 0x67e8f9];
+      const runningIds = new Set(
+        (st.snapshot?.guild?.members ?? []).filter((m) => m.status === 'RUNNING').map((m) => m.id),
+      );
+      const heroId = st.campaign?.language ?? 'python';
       const counts = new Map<number, number>();
       for (const member of production) {
         const index = member.y * gm.w + member.x;
         const offset = counts.get(index) ?? 0;
         counts.set(index, offset + 1);
-        const p = this.center(gm, member.x, member.y);
-        const x = p.x - 35 * k + (offset % 8) * 13 * k;
-        const y = p.y - 40 * k + Math.floor(offset / 8) * 13 * k;
-        g.fillStyle(0x67e8f9, 0.85);
-        g.fillCircle(x, y, 5 * k);
+        const target = this.center(gm, member.x, member.y);
+        const tx = target.x - 42 * k + (offset % 4) * 24 * k;
+        const ty = target.y + 42 * k - Math.floor(offset / 4) * 20 * k;
+        const prev = this.agentPos.get(member.id);
+        const ax = prev ? prev.x + (tx - prev.x) * f : tx;
+        const ay = prev ? prev.y + (ty - prev.y) * f : ty;
+        this.agentPos.set(member.id, { x: ax, y: ay });
+        const col = AGENT_COLORS[(member.id - 1) % AGENT_COLORS.length]!;
+        const active = runningIds.has(member.id);
+        const ak = (k < 0.5 ? k * 1.25 : k) * 0.68;
+        g.fillStyle(col, active ? 0.25 : 0.14);
+        g.fillEllipse(ax, ay + 24 * ak, 92 * ak, 22 * ak);
+        g.lineStyle(2, col, active ? 0.7 + Math.sin(tt * 6 + member.id) * 0.25 : 0.45);
+        g.strokeEllipse(ax, ay + 24 * ak, 98 * ak, 24 * ak);
+        const bob = active ? Math.sin(tt * 5 + member.id) * 2.5 : 0;
+        this.actor(heroId, ax, ay + 24 * ak + bob * ak, 126 * ak, 138 * ak).setAlpha(active ? 0.96 : 0.72);
       }
       this.drawWarrior(g, this.pos.x - 85 * k, this.pos.y + 60 * k, k < 0.5 ? k * 1.25 : k, tt);
       this.drawArrow(g, gm);
@@ -671,27 +752,49 @@ export class ArenaScene extends Phaser.Scene {
     g.fillRect(x0 - w * 0.04, y0 + h * 0.3, w * 0.08, h * 0.4);
     g.fillRect(x1 - w * 0.04, y0 + h * 0.3, w * 0.08, h * 0.4);
     const glow = 0.7 + Math.sin(t * 3) * 0.2;
+    // aura dourada proporcional ao tamanho da fusão
+    g.lineStyle(3, 0xfbbf24, 0.25 + Math.sin(t * 2.5) * 0.12);
+    g.strokeRect(x0 - 4, y0 + h * 0.12 - 4, w + 8, h * 0.88 + 8);
+    // coroa rúnica no topo do Colosso
+    g.fillStyle(0xd4af65, 0.95);
+    g.fillTriangle(x0 + w * 0.28, y0 + h * 0.12, x0 + w * 0.36, y0 + h * 0.06, x0 + w * 0.44, y0 + h * 0.12);
+    g.fillTriangle(x0 + w * 0.42, y0 + h * 0.12, x0 + w * 0.5, y0 + h * 0.04, x0 + w * 0.58, y0 + h * 0.12);
+    g.fillTriangle(x0 + w * 0.56, y0 + h * 0.12, x0 + w * 0.64, y0 + h * 0.06, x0 + w * 0.72, y0 + h * 0.12);
+    // olhos e fissura energética central
     g.fillStyle(0xfbbf24, glow);
     g.fillRect(x0 + w * 0.22, y0 + h * 0.34, w * 0.18, h * 0.07);
     g.fillRect(x0 + w * 0.6, y0 + h * 0.34, w * 0.18, h * 0.07);
+    g.fillStyle(0xfef08a, glow * 0.8);
+    g.fillRect(x0 + w * 0.46, y0 + h * 0.52, w * 0.08, h * 0.28);
     g.lineStyle(4, 0xd4af65, 1);
     g.strokeRect(x0, y0 + h * 0.12, w, h * 0.88);
     // barra de vida da fusão
     g.fillStyle(0x0b0d14, 0.8);
-    g.fillRect(x0, y0 + h * 0.03, w, h * 0.05);
+    g.fillRect(x0, y0 + h * 0.01, w, h * 0.04);
     g.fillStyle(0xf87171, 1);
-    g.fillRect(x0, y0 + h * 0.03, w * Math.max(0, f.hp / f.maxHp), h * 0.05);
+    g.fillRect(x0, y0 + h * 0.01, w * Math.max(0, f.hp / f.maxHp), h * 0.04);
   }
 
-  private drawCircle(g: Phaser.GameObjects.Graphics, x: number, y: number, cs: number, t: number) {
+  private drawCircle(
+    g: Phaser.GameObjects.Graphics,
+    x: number,
+    y: number,
+    cs: number,
+    t: number,
+    charges?: number,
+  ) {
     const r = cs * 0.4;
-    g.lineStyle(2, C.violet, 0.55 + Math.sin(t * 2) * 0.15);
+    const low = charges !== undefined && charges <= 1;
+    const col = low ? 0xf59e0b : C.violet;
+    g.lineStyle(2, col, 0.55 + Math.sin(t * 2) * 0.15);
     g.strokeCircle(x, y + cs * 0.05, r);
     g.strokeCircle(x, y + cs * 0.05, r * 0.72);
-    for (let i = 0; i < 5; i++) {
-      const a = (i / 5) * Math.PI * 2 - Math.PI / 2 + t * 0.2;
-      g.fillStyle(C.violet, 0.6);
-      g.fillCircle(x + Math.cos(a) * r, y + cs * 0.05 + Math.sin(a) * r, Math.max(2, cs * 0.02));
+    const nodes = charges !== undefined ? CONFIG.v2.circleMaxUses : 5;
+    for (let i = 0; i < nodes; i++) {
+      const a = (i / nodes) * Math.PI * 2 - Math.PI / 2 + t * 0.2;
+      const lit = charges === undefined || i < charges;
+      g.fillStyle(lit ? col : 0x334155, lit ? 0.8 : 0.4);
+      g.fillCircle(x + Math.cos(a) * r, y + cs * 0.05 + Math.sin(a) * r, Math.max(2.5, cs * 0.025));
     }
   }
 
@@ -704,9 +807,23 @@ export class ArenaScene extends Phaser.Scene {
     k: number,
     t: number,
     tick: number,
+    isV2 = false,
+    slowed = false,
   ) {
-    const mat = enemyDef(m.type)?.materializationTicks ?? 100;
-    const prog = m.state === 'MATERIALIZING' ? Math.max(0.1, Math.min(1, 1 - (m.readyAt - tick) / mat)) : 1;
+    const baseMat =
+      (isV2 ? (CONFIG.v2.materialization as Partial<Record<string, number>>)[m.type] : undefined) ??
+      enemyDef(m.type)?.materializationTicks ??
+      100;
+    const prog =
+      m.state === 'MATERIALIZING'
+        ? Math.max(
+            0.08,
+            Math.min(
+              1,
+              m.work !== undefined ? 1 - m.work / (baseMat * 1000) : 1 - (m.readyAt - tick) / baseMat,
+            ),
+          )
+        : 1;
     const a = prog;
     const bob = Math.sin(t * 2.2 + m.id) * 3;
     g.save();
@@ -792,8 +909,13 @@ export class ArenaScene extends Phaser.Scene {
         break;
     }
     if (m.state === 'MATERIALIZING') {
-      g.lineStyle(3, C.violet, 0.8);
-      g.strokeCircle(0, -50, 52 * (1 - prog) + 8);
+      const ringCol = slowed ? 0xf59e0b : C.violet;
+      g.lineStyle(3, ringCol, 0.3);
+      g.strokeCircle(0, -50, 46);
+      g.lineStyle(4, ringCol, 0.9);
+      g.beginPath();
+      g.arc(0, -50, 46, -Math.PI / 2, -Math.PI / 2 + prog * Math.PI * 2, false);
+      g.strokePath();
     }
     g.restore();
   }
@@ -1222,6 +1344,18 @@ export class ArenaScene extends Phaser.Scene {
     g.fillEllipse(x, feet, 110 * k, 20 * k);
     const height = (138 + idle * 2) * k;
     this.actor(id, x, feet - reach * 6 * k, 126 * k, height);
+    const w = useGame.getState().snapshot?.world;
+    if (w?.chal?.equipped || w?.endgame?.equipped) {
+      // relíquia/artefato equipado: coroa dourada flutuante sobre o herói (estilo chapéus do TFWR)
+      const cy = feet - height - 10 * k + Math.sin(t * 4) * 2.5 * k;
+      const crownCol = w.endgame?.equipped ? 0xa78bfa : 0xfbbf24;
+      g.fillStyle(crownCol, 0.92);
+      g.fillTriangle(x - 16 * k, cy + 8 * k, x - 10 * k, cy - 4 * k, x - 2 * k, cy + 8 * k);
+      g.fillTriangle(x - 6 * k, cy + 8 * k, x, cy - 8 * k, x + 6 * k, cy + 8 * k);
+      g.fillTriangle(x + 2 * k, cy + 8 * k, x + 10 * k, cy - 4 * k, x + 16 * k, cy + 8 * k);
+      g.lineStyle(1.5, 0xfef08a, 0.85);
+      g.strokeEllipse(x, cy + 8 * k, 34 * k, 6 * k);
+    }
     // O giro nasce na mão do personagem. A lâmina retorna à posição de repouso antes do próximo golpe.
     const angle = -1.17 + reach * 1.58;
     const rogue = id === 'javascript';

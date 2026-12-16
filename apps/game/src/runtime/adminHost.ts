@@ -11,6 +11,11 @@ export const ADMIN_ARITIES: [string, [number, number]][] = [
   ['run_registered', [2, 2]],
   ['get_script_state', [1, 1]],
   ['stop_adventurer', [1, 1]],
+  ['spawn_agent', [1, 1]],
+  ['wait_for', [1, 1]],
+  ['has_finished', [1, 1]],
+  ['agent_count', [0, 0]],
+  ['max_agents', [0, 0]],
 ];
 export const ADMIN_SET: ReadonlySet<string> = new Set(ADMIN_ARITIES.map(([name]) => name));
 /** Intervalo mínimo entre partidas do mesmo aventureiro: reinício nunca é de graça. */
@@ -35,6 +40,9 @@ export interface AdminHost {
   runRegistered(actor: number, script: string, origin: AdminOrigin): boolean;
   scriptState(actor: number): string | null;
   stopAdventurer(actor: number, origin: AdminOrigin): boolean;
+  spawnAgent(script: string, origin: AdminOrigin): number;
+  agentCount(): number;
+  maxAgents(): number;
 }
 
 /** Sessão sem guilda (testes, Grimório): só o estudo funciona; não há quem recrutar ou coordenar. */
@@ -46,6 +54,9 @@ const solo = (world: World): AdminHost => ({
   runRegistered: () => false,
   scriptState: () => null,
   stopAdventurer: () => false,
+  spawnAgent: () => 0,
+  agentCount: () => 1,
+  maxAgents: () => 1,
 });
 
 export function adminCall(host: AdminHost | null, world: World, name: string, args: Value[]): HostReply {
@@ -92,6 +103,21 @@ export function adminCall(host: AdminHost | null, world: World, name: string, ar
     case 'stop_adventurer':
       leader();
       return { value: admin.stopAdventurer(member(args[0]), 'script'), ticks: 5 };
+    case 'spawn_agent':
+      leader();
+      return { value: admin.spawnAgent(text(args[0], 60), 'script'), ticks: 10 };
+    case 'wait_for': {
+      const st = admin.scriptState(member(args[0]));
+      return { value: st !== 'RUNNING', ticks: 10 };
+    }
+    case 'has_finished': {
+      const st = admin.scriptState(member(args[0]));
+      return { value: st !== 'RUNNING', ticks: 1 };
+    }
+    case 'agent_count':
+      return { value: admin.agentCount(), ticks: 1 };
+    case 'max_agents':
+      return { value: admin.maxAgents(), ticks: 1 };
   }
   throw new HostError(`${name}() desconhecida.`);
 }

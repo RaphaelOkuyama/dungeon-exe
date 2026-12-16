@@ -1,4 +1,4 @@
-import { NG_RULES, createWorldState, newEndgame, type NewGameRule } from '@dungeon/engine';
+import { ECONOMY_VERSION, NG_RULES, createWorldState, newEndgame, type NewGameRule } from '@dungeon/engine';
 import {
   C_STARTER,
   CPP_STARTER,
@@ -84,7 +84,7 @@ export function newCampaign(
     updatedAt: Date.now(),
     code: INITIAL_SOURCES[language],
     settings,
-    world: createWorldState(seed),
+    world: createWorldState(seed, ECONOMY_VERSION),
   };
 }
 

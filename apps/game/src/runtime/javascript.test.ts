@@ -150,6 +150,6 @@ it('alcança cada uma das operações de gameplay pelo mesmo despacho do Python'
     if (/não existe no jogo|indisponível neste perfil|ainda não foi adquirida/.test(message))
       unreachable.push(op.python);
   }
-  expect(GAMEPLAY_OPERATIONS.length).toBe(339);
+  expect(GAMEPLAY_OPERATIONS.length).toBe(348);
   expect(unreachable).toEqual([]);
 });

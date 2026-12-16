@@ -14,9 +14,16 @@ import {
 import { useGame } from '../store';
 import { newGamePlus, putSave } from '../persistence/db';
 import { GenesisPanel, SandboxPanel } from './EndgameExperiments';
+import {
+  loadSpeedrunRecords,
+  saveSpeedrunRecord,
+  simulateTurbo,
+  type SpeedrunRecord,
+  type TurboReport,
+} from '../runtime/simulator';
 import '../styles/endgame.css';
 
-const tabs = ['Portal', 'Abismo', 'Combate', 'Legado', 'Sandbox', 'Gênesis'] as const;
+const tabs = ['Portal', 'Abismo', 'Combate', 'Legado', 'Simulação', 'Sandbox', 'Gênesis'] as const;
 const difficulties = {
   classic: 'Clássica',
   endurance: 'Resistência',
@@ -37,7 +44,38 @@ export default function EndgamePanel() {
   const [rules, setRules] = useState<NewGameRule[]>([]);
   const [error, setError] = useState('');
   const [creating, setCreating] = useState(false);
+  const [turbo, setTurbo] = useState<TurboReport | null>(null);
+  const [records, setRecords] = useState<SpeedrunRecord[]>(() => loadSpeedrunRecords());
+  const code = useGame((s) => s.code);
+  const files = useGame((s) => s.files);
   if (!world || !campaign) return null;
+  const runTurbo = (fromZero: boolean) => {
+    const rep = simulateTurbo({
+      code,
+      files,
+      language: campaign.language,
+      world,
+      fromZero,
+      seed: fromZero ? 7 : world.seed,
+      maxTicks: 50_000,
+    });
+    setTurbo(rep);
+    if (fromZero && rep.milestones.length > 0) {
+      const top = rep.milestones[rep.milestones.length - 1]!;
+      setRecords(
+        saveSpeedrunRecord({
+          id: `${Date.now()}`,
+          date: Date.now(),
+          language: campaign.language,
+          seed: 7,
+          goal: top.label,
+          ticks: top.tick,
+          realMs: rep.realMs,
+          efficiencyPct: rep.efficiencyPct,
+        }),
+      );
+    }
+  };
   const progress = world.endgame;
   const completed = progress?.completed != null;
   const attempt = progress?.active;
@@ -353,6 +391,70 @@ export default function EndgamePanel() {
               {record.ended - record.started} ticks · {record.instructions} instruções
             </p>
           ))}
+        </section>
+      )}
+      {tab === 'Simulação' && (
+        <section className="endgame-section" data-testid="turbo-sim-panel">
+          <h3>Simulação Turbo (`simulate()`) e Corrida do Zero</h3>
+          <p>
+            Execute seu script atual em velocidade máxima headless (50.000 ticks em milissegundos) sem afetar
+            a campanha, ou dispute a Corrida do Zero (seed 7 · economia v2) comparando suas 8 linguagens.
+          </p>
+          <div className="endgame-actions">
+            <button className="btn primary" data-testid="run-turbo-clone" onClick={() => runTurbo(false)}>
+              Simular campanha atual (50k ticks)
+            </button>
+            <button className="btn" data-testid="run-turbo-zero" onClick={() => runTurbo(true)}>
+              Corrida do Zero (Seed 7 · v2)
+            </button>
+          </div>
+          {turbo && (
+            <div data-testid="turbo-report" style={{ marginTop: 12, fontSize: 13 }}>
+              <p>
+                <b>{turbo.fromZero ? 'Corrida do Zero' : 'Clone da campanha'}</b> · <b>{turbo.language}</b> ·{' '}
+                {turbo.ticks} ticks em <b>{turbo.realMs} ms</b> ({turbo.runState})
+              </p>
+              <p>
+                Eficiência útil: <b>{turbo.efficiencyPct}%</b> · Desperdício: <b>{turbo.wasteTicks}</b> ticks
+                · Nível <b>{turbo.level}</b> · Arena{' '}
+                <b>
+                  {turbo.arena}×{turbo.arena}
+                </b>{' '}
+                · Abates: <b>{turbo.kills}</b>
+              </p>
+              {Object.keys(turbo.produced).length > 0 && (
+                <p>
+                  Produzido:{' '}
+                  {Object.entries(turbo.produced)
+                    .map(([k, v]) => `${k}: +${v}`)
+                    .join(' · ')}
+                </p>
+              )}
+              {turbo.milestones.length > 0 && (
+                <ul>
+                  {turbo.milestones.map((m) => (
+                    <li key={m.id}>
+                      {m.label}: <b>{m.tick} ticks</b>
+                    </li>
+                  ))}
+                </ul>
+              )}
+              {turbo.diagnostics.length > 0 && <p className="warn">⚠ {turbo.diagnostics[0]!.message}</p>}
+            </div>
+          )}
+          {records.length > 0 && (
+            <div style={{ marginTop: 14 }}>
+              <h4>Leaderboard local (Corrida do Zero)</h4>
+              <ul data-testid="speedrun-leaderboard">
+                {records.slice(0, 8).map((r) => (
+                  <li key={r.id}>
+                    <b>{r.language}</b> · {r.goal} em <b>{r.ticks} ticks</b> ({r.efficiencyPct}% efic. ·{' '}
+                    {r.realMs} ms)
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
         </section>
       )}
       {tab === 'Sandbox' && <SandboxPanel />}

@@ -108,7 +108,7 @@ function zeroCall(name: string, params: readonly string[], result: string) {
 it('oferece as 339 operações no verificador tipado da campanha', () => {
   const runtime = runtimeFor('c'),
     context = validationContext('c', techs, [], false);
-  expect(GAMEPLAY_OPERATIONS).toHaveLength(339);
+  expect(GAMEPLAY_OPERATIONS).toHaveLength(348);
   const misses = GAMEPLAY_OPERATIONS.flatMap(({ python: name }) => {
     const signature = JAVA_HOST_SIGNATURES[name]?.[0];
     if (!signature) return [name + ' sem assinatura'];
